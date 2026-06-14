@@ -28,7 +28,7 @@ Core interactive practice:
 - **Float plan and day-sail planner** — saved shore-contact plan, weather/tide/current/route checklist, go/no-go planning drill, weak review, and logbook export
 - **Practice logbook** — saved browser log for sailing hours, conditions, skills practiced, confidence, weak spots, skill analytics, stale gaps, next-drill queue, and CSV export
 - **Progress backup** — export, import, review, and clear saved browser progress across the trainer
-- **Personalized exam cram** — printable final review that turns saved tests, weak areas, checkride, practical skills, chartwork, weather, VHF, rules, COB, flashcards, and logbook data into final priorities
+- **Personalized exam cram** — printable final review that turns saved tests, weak areas, simulator weak decisions, checkride, practical skills, chartwork, weather, VHF, rules, COB, flashcards, and logbook data into final priorities
 - **Weather decision trainer** — saved go/no-go drills, marine forecast decoder practice, risk-cue review, and logbook export
 - **Chartwork trainer** — saved navigation-math drills for knots, nautical miles, ETA, reciprocal bearings, current set/drift, buoyage, chart symbols, anchor scope, weak-topic review, and logbook export
 - **Tides and currents trainer** — saved depth-under-keel planner, flood/ebb/slack drill, set/drift calculator, weak-topic review, NOAA source links, and logbook export
