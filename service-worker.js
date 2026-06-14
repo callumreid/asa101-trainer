@@ -1,4 +1,4 @@
-const CACHE_VERSION = "sailingtrainer-2026-06-14-pwa126";
+const CACHE_VERSION = "sailingtrainer-2026-06-14-pwa127";
 const PRECACHE_URLS = [
   "/",
   "/site.css",
@@ -12,6 +12,7 @@ const PRECACHE_URLS = [
   "/mistake-clinic",
   "/vessel-check",
   "/final-sail",
+  "/daily-drill",
   "/standards-audit",
   "/instructor-packet",
   "/weak-areas",

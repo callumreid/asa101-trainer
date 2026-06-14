@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASA 101 Daily Mixed Skipper Drill - Retrieval Practice Game</title>
+<meta name="description" content="Run a saved daily ASA 101 mixed skipper drill with short-answer prompts for rules, commands, trim, safety, VHF, docking, anchoring, weather, navigation aids, and dock-to-dock order.">
+<link rel="canonical" href="https://sailingtrainer.com/daily-drill">
+<meta property="og:title" content="ASA 101 Daily Mixed Skipper Drill">
+<meta property="og:description" content="Short daily mixed recall for ASA 101 sailing knowledge, skipper calls, safety decisions, and practical sequence order.">
+<meta property="og:type" content="article">
+<!-- SEO enhancements -->
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#146a8c">
+<meta property="og:site_name" content="ASA 101 Skipper Trainer">
+<meta property="og:url" content="https://sailingtrainer.com/daily-drill">
+<meta property="og:image" content="https://sailingtrainer.com/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ASA 101 Daily Mixed Skipper Drill">
+<meta name="twitter:description" content="Saved daily mixed recall for ASA 101 rules, commands, safety, docking, weather, and skipper sequence order.">
+<meta name="twitter:image" content="https://sailingtrainer.com/og.png">
+<!-- /SEO enhancements -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Sailing Trainer">
+<link rel="stylesheet" href="/site.css">
+<style>
+.drill-shell{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:14px}
+.prompt-card{border:1px solid var(--border);border-radius:8px;background:var(--card);padding:14px}
+.prompt-answer{border:1px solid var(--border);border-radius:8px;background:var(--midbg);padding:12px;margin-top:10px}
+.domain-strip{display:flex;gap:6px;flex-wrap:wrap;margin:.35rem 0}
+.domain-strip .pill{font-size:12px}
+.drill-controls{display:flex;gap:8px;flex-wrap:wrap}
+.drill-controls button{min-width:92px}
+.answer-box{width:100%;min-height:110px;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit}
+.mini-list{margin:0;padding-left:1.1rem}
+@media(max-width:780px){.drill-shell{grid-template-columns:1fr}.drill-controls button{flex:1 1 120px}}
+</style>
+<meta name="google-adsense-account" content="ca-pub-1188658046265173">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
+<!-- Structured data -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/daily-drill#learning-resource","url":"https://sailingtrainer.com/daily-drill","name":"ASA 101 Daily Mixed Skipper Drill","headline":"ASA 101 Daily Mixed Skipper Drill - Retrieval Practice Game","description":"Run a saved daily ASA 101 mixed skipper drill with short-answer prompts for rules, commands, trim, safety, VHF, docking, anchoring, weather, navigation aids, and dock-to-dock order.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Practice activity","Quiz","Assessment"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"retrieval practice"},{"@type":"Thing","name":"interleaved practice"},{"@type":"Thing","name":"sailing commands"},{"@type":"Thing","name":"sailing safety"},{"@type":"Thing","name":"navigation rules"}],"teaches":["mixed sailing recall","skipper decision making","sailing commands","navigation rules","crew overboard response","dock-to-dock sailing order"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<!-- /Structured data -->
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/">⛵ ASA 101 Skipper Trainer</a>
+  <a href="/daily-drill" class="on">Daily drill</a>
+  <a href="/practice-tests">Tests</a>
+  <a href="/cockpit-cards">Cockpit cards</a>
+  <a href="/final-sail">Final sail</a>
+  <a href="/study-guide">Study</a>
+  <a href="/course-plan">Plan</a>
+  <a href="/readiness">Readiness</a>
+  <a href="/logbook">Logbook</a>
+</header>
+<main>
+<h1>ASA 101 daily mixed skipper drill</h1>
+<p class="lead">Ten short prompts that mix written knowledge, skipper calls, and practical order. The deck favors saved weak signals when your browser has them, then fills the rest with broad ASA 101 coverage.</p>
+
+<div class="statbar">
+  <div class="stat"><span class="mini">Today</span><b id="todayBox">open</b></div>
+  <div class="stat"><span class="mini">Streak</span><b id="streakBox">0</b></div>
+  <div class="stat"><span class="mini">Best</span><b id="bestBox">0%</b></div>
+  <div class="stat"><span class="mini">Weak prompts</span><b id="weakBox">0</b></div>
+  <div class="stat"><span class="mini">Runs</span><b id="runsBox">0</b></div>
+</div>
+
+<section class="card">
+  <div class="drill-controls">
+    <button class="btn" onclick="startRun('mixed')">Start daily 10</button>
+    <button class="btn secondary" onclick="startRun('weak')">Weak focus</button>
+    <button class="btn secondary" onclick="saveDailyDrillToLogbook()">Save latest to logbook</button>
+    <a class="btn secondary" href="/progress">Progress backup</a>
+  </div>
+  <p class="mini">Saved locally in <code>asa101.dailyDrill.v1</code>. Runs can be exported from Progress backup.</p>
+</section>
+
+<section class="drill-shell">
+  <div>
+    <div id="promptStage"></div>
+    <div id="runDebrief"></div>
+  </div>
+  <aside class="card">
+    <h2 style="margin-top:0">Today's mix</h2>
+    <div id="mixBox"></div>
+  </aside>
+</section>
+
+<section>
+  <h2>Source scope</h2>
+  <ul class="source-list">
+    <li><a href="https://americansailing.com/wp-content/uploads/2025/01/Certification-ASA-101-Standards.pdf">American Sailing - ASA 101 Standards PDF</a></li>
+    <li><a href="https://www.ussailing.org/education/adult/certification-courses-endorsements/basic-keelboat/">US Sailing - Basic Keelboat</a></li>
+    <li><a href="https://www.retrievalpractice.org/why-it-works">RetrievalPractice.org - Why retrieval works</a></li>
+    <li><a href="https://www.learningscientists.org/blog/2024/8/22">The Learning Scientists - retrieval, spacing, interleaving, and feedback</a></li>
+  </ul>
+</section>
+</main>
+<footer>
+  <p>A free practice aid for the ASA 101 basic keelboat written exam. Not affiliated with or endorsed by the American Sailing Association. Some links on this site may be affiliate links; as an Amazon Associate this site earns from qualifying purchases.</p>
+  <p><a href="/">Trainer</a> · <a href="/daily-drill">Daily drill</a> · <a href="/practice-tests">Practice tests</a> · <a href="/cockpit-cards">Cockpit cards</a> · <a href="/final-sail">Final sail</a> · <a href="/readiness">Readiness</a> · <a href="/progress">Progress</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/callumreid/asa101-trainer">GitHub</a></p>
+</footer>
+<script>
+const DRILL_KEY="asa101.dailyDrill.v1", LOG_KEY="asa101.logbook.v1";
+const PROMPTS=[
+ {id:"port-starboard",domain:"rules",level:"core",prompt:"You are on port tack and a sailboat on starboard has a steady bearing. What is your skipper call?",answer:"Keep clear early and obviously. Tell crew you are the give-way boat and pass astern or otherwise create clear separation.",why:"Port keeps clear of starboard and give-way action should be early enough that the other skipper does not guess.",links:[["Right of way","/right-of-way"],["Rules game","/rules-road-game"]]},
+ {id:"windward-leeward",domain:"rules",level:"core",prompt:"Two sailboats are on the same tack and converging. Which boat keeps clear?",answer:"The windward boat keeps clear of the leeward boat.",why:"Same-tack rules protect the leeward boat's room to sail and maneuver.",links:[["Right of way","/right-of-way"]]},
+ {id:"overtaking",domain:"rules",level:"core",prompt:"A faster boat is coming up from more than 22.5 degrees abaft your beam. Who keeps clear?",answer:"The overtaking vessel keeps clear until finally past and clear.",why:"Overtaking responsibility does not disappear because one vessel is under sail.",links:[["Right of way","/right-of-way"]]},
+ {id:"red-right",domain:"aids",level:"core",prompt:"Say the quick memory rule for lateral marks when returning from sea.",answer:"Red right returning: red even nun marks to starboard, green odd can marks to port.",why:"The memory cue works in the conventional direction of buoyage and should still be checked against the chart.",links:[["Navigation aids","/navigation-aids"]]},
+ {id:"five-blasts",domain:"signals",level:"core",prompt:"What do five or more short blasts mean?",answer:"Danger or doubt.",why:"Five short blasts are used when another vessel's intentions are unclear or danger exists.",links:[["Sound signals","/sound-signals"]]},
+ {id:"tack-command",domain:"commands",level:"core",prompt:"Say the beginner-safe command sequence for a tack.",answer:"Lookout, Ready about, wait for ready, Helm's alee, release old jib sheet as it breaks, trim the new sheet, settle on the new course.",why:"Closed-loop readiness prevents crew from being surprised during the maneuver.",links:[["Helm commands","/helm-commands"],["Cockpit cards","/cockpit-cards"]]},
+ {id:"jibe-command",domain:"commands",level:"core",prompt:"Say the beginner-safe command sequence for a controlled jibe.",answer:"Lookout, crew low and clear, trim/control main, Ready to jibe, wait for ready, Jibe-ho, control boom across, ease and trim on the new side.",why:"A jibe is a boom-control problem as much as a steering problem.",links:[["Maneuvers","/maneuvers"],["Cockpit cards","/cockpit-cards"]]},
+ {id:"not-ready",domain:"commands",level:"core",prompt:"You call Ready about and the jib trimmer says not ready. What do you do?",answer:"Hold course, acknowledge not ready, fix the problem, ask again, and tack only after the crew is ready.",why:"Not-ready cancels the maneuver until the hazard is resolved.",links:[["Crew roles","/crew-roles"],["Helm commands","/helm-commands"]]},
+ {id:"trim-reach",domain:"trim",level:"core",prompt:"You bear away from close-hauled to a beam reach. What should happen to the sails?",answer:"Ease the sheets until the sails nearly luff, then trim just enough to restore flow.",why:"As the apparent wind moves aft, sails generally need to move out.",links:[["Sail trim","/sail-trim"],["Points of sail","/points-of-sail"]]},
+ {id:"pinching",domain:"trim",level:"core",prompt:"Speed is fading close-hauled and inside telltales lift. What is the first correction?",answer:"Ease slightly or bear away a touch to restore flow, then trim and settle.",why:"Pinching or overtrim stalls the boat and increases leeway.",links:[["Sail trim","/sail-trim"]]},
+ {id:"reef-trigger",domain:"weather",level:"core",prompt:"Name two beginner reef-or-return triggers.",answer:"Heavy weather helm, repeated rail-down heel, tired crew, building gusts, dark squall line, lee-shore risk, or class-limit winds.",why:"Reefing and returning are strongest when done before the boat is overloaded.",links:[["Reefing","/reefing-heavy-weather"],["Weather trainer","/weather-trainer"]]},
+ {id:"forecast-order",domain:"weather",level:"core",prompt:"Name the minimum weather briefing order before leaving the dock.",answer:"Check marine forecast, current observations, radar or sky trend if relevant, class wind limits, return trigger, and local hazards.",why:"A forecast is a go/no-go input, not decoration.",links:[["Weather","/weather"],["Weather trainer","/weather-trainer"]]},
+ {id:"cob-first",domain:"safety",level:"core",prompt:"Say the first-minute crew-overboard sequence.",answer:"Shout crew overboard, throw flotation, point continuously, mark position if available, assign roles, slow or turn under control, and return.",why:"The first minute protects sight, flotation, and crew organization.",links:[["Crew overboard","/crew-overboard"],["Safety","/safety"]]},
+ {id:"vhf-mayday",domain:"safety",level:"core",prompt:"Say the basic order of a Mayday call.",answer:"Mayday, vessel name, position, nature of distress, assistance needed, people aboard and vessel description, over.",why:"Emergency radio calls prioritize who, where, what, and what help is needed.",links:[["VHF radio","/vhf-radio"],["Cockpit cards","/cockpit-cards"]]},
+ {id:"fuel-smell",domain:"auxiliary",level:"core",prompt:"You smell gasoline before starting the engine. What is the skipper call?",answer:"Do not start. Stop, ventilate and investigate according to the boat/instructor procedure before trying again.",why:"Gasoline vapor can explode; starting is not a diagnostic step.",links:[["Auxiliary power","/auxiliary-power"],["Vessel check","/vessel-check"]]},
+ {id:"cooling-water",domain:"auxiliary",level:"core",prompt:"After starting the engine, there is no cooling-water flow where expected. What do you do?",answer:"Keep the engine from overheating: reduce load or shut down as appropriate, check intake/strainer/impeller path with instructor guidance, and use a backup plan.",why:"Cooling-water absence is a stop-and-diagnose cue.",links:[["Auxiliary power","/auxiliary-power"],["Boat systems","/boat-systems"]]},
+ {id:"dock-approach",domain:"docking",level:"core",prompt:"What is the safe docking abort rule?",answer:"If speed, angle, wind/current setup, traffic, or crew readiness is wrong, call go-around early.",why:"A go-around preserves control before the close-quarters problem becomes expensive or dangerous.",links:[["Docking","/docking-anchoring"],["Cockpit cards","/cockpit-cards"]]},
+ {id:"hands-feet",domain:"docking",level:"core",prompt:"What should crew never use to stop the boat at a dock?",answer:"Hands, feet, or bodies between boat and dock, piling, or another boat.",why:"Line roles and speed control protect crew; body parts are not fenders.",links:[["Docking","/docking-anchoring"],["Crew roles","/crew-roles"]]},
+ {id:"anchor-scope",domain:"anchoring",level:"core",prompt:"How do you calculate anchor scope for ASA 101 practice?",answer:"Use bow-to-bottom height, not just charted depth, then multiply by the desired scope ratio.",why:"Rode length must account for water depth, bow height, and tide change.",links:[["Docking and anchoring","/docking-anchoring"],["Chartwork","/chartwork"]]},
+ {id:"anchor-set",domain:"anchoring",level:"core",prompt:"Name two signs you should watch after setting an anchor.",answer:"Transits/GPS position, rode angle and load, depth changes, swing room, and whether the boat is dragging.",why:"Anchoring is not finished when the anchor hits bottom.",links:[["Docking and anchoring","/docking-anchoring"]]},
+ {id:"float-plan",domain:"planning",level:"core",prompt:"Name four things a float plan should include.",answer:"Boat, crew, route, departure, return time, shore contact, emergency instructions, weather limit, and communications plan.",why:"A float plan makes a short practice sail visible to someone ashore.",links:[["Float plan","/float-plan"]]},
+ {id:"crew-brief",domain:"planning",level:"core",prompt:"Name four items in a pre-departure crew briefing.",answer:"PFDs, safe movement, boom zone, line hazards, roles, commands, lookout, weather/return trigger, VHF basics, COB first actions.",why:"A crew brief turns passengers into useful crew before the boat gets busy.",links:[["Crew briefing","/crew-briefing"]]},
+ {id:"timeline-order",domain:"sequence",level:"core",prompt:"Put these in order: dock/moor, crew brief, weather check, sail trim, closeout.",answer:"Weather check, crew brief, sail/trim after departure, dock/moor on return, closeout.",why:"Dock-to-dock order protects planning margin before handling workload.",links:[["Final sail","/final-sail"],["Daily plan","/course-plan"]]},
+ {id:"secure-closeout",domain:"sequence",level:"core",prompt:"What closes a practice sail after the boat is tied up?",answer:"Sails secured, halyards/sheets tidy, systems returned to boat standard, gear stowed, crew checked, debrief one win and one miss, log the next drill.",why:"Closeout is part of seamanship and turns the sail into learning.",links:[["Final sail","/final-sail"],["Logbook","/logbook"]]},
+ {id:"heave-to",domain:"heavy weather",level:"stretch",prompt:"What is the learning purpose of heaving-to in beginner heavy-weather practice?",answer:"To slow the boat, reduce workload, organize crew, or create time while maintaining control under instructor guidance.",why:"It is a control and organization tactic, not a panic move.",links:[["Reefing","/reefing-heavy-weather"],["Maneuvers","/maneuvers"]]},
+ {id:"irons",domain:"maneuvers",level:"core",prompt:"The boat is stuck head-to-wind in irons. What is the recovery idea?",answer:"Stop pinching, let the bow fall off or back a sail as taught, rebuild flow, then trim and steer again.",why:"Flow over the sails and steerage come before pointing high.",links:[["Maneuvers","/maneuvers"],["Points of sail","/points-of-sail"]]},
+ {id:"knot-cleat",domain:"knots",level:"core",prompt:"Which knot or hitch secures a dock line to a cleat?",answer:"A cleat hitch.",why:"A cleat hitch is the standard quick, secure, releasable cleat attachment.",links:[["Knots","/knots"]]},
+ {id:"knot-bowline",domain:"knots",level:"core",prompt:"What is the main use of a bowline in beginner sailing?",answer:"A fixed loop that is secure under load and can usually be untied after load.",why:"It is useful for temporary loops but still needs to be dressed and checked.",links:[["Knots","/knots"]]},
+ {id:"nav-light-port",domain:"lights",level:"core",prompt:"At night, what color shows a vessel's port side?",answer:"Red.",why:"Red is port, green is starboard, white is stern or all-round depending on vessel/light.",links:[["Navigation lights","/navigation-lights"]]},
+ {id:"engine-in-gear",domain:"rules",level:"core",prompt:"A sailboat has its engine in gear. Under the rules, what kind of vessel is it?",answer:"Power-driven.",why:"A sailboat propelled by machinery follows power-driven responsibilities.",links:[["Right of way","/right-of-way"],["Auxiliary power","/auxiliary-power"]]}
+];
+let store=loadStore(), activeRun=null;
+function todayKey(){return new Date().toISOString().slice(0,10)}
+function defaultStore(){return{runs:[],misses:{},last:null,streak:0,lastDate:""}}
+function loadStore(){try{const raw=JSON.parse(localStorage.getItem(DRILL_KEY)||"{}");return raw&&typeof raw==="object"?Object.assign(defaultStore(),raw,{runs:Array.isArray(raw.runs)?raw.runs:[],misses:raw.misses&&typeof raw.misses==="object"?raw.misses:{}}):defaultStore()}catch(err){return defaultStore()}}
+function saveStore(eventName){store.updatedAt=new Date().toISOString();localStorage.setItem(DRILL_KEY,JSON.stringify(store));renderStats();if(window.va&&eventName)window.va("event",eventName,{runs:store.runs.length,weak:Object.keys(store.misses||{}).length})}
+function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function bestPct(runs){return (Array.isArray(runs)?runs:[]).reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0)}
+function readJson(key,fallback){try{const raw=JSON.parse(localStorage.getItem(key)||"null");return raw==null?fallback:raw}catch(err){return fallback}}
+function weakSignals(){const signals=[];const finalSail=readJson("asa101.finalSail.v1",{});Object.values(finalSail.misses||{}).forEach(function(miss){signals.push((miss.topic||"")+" "+(miss.title||"")+" "+(miss.choice||""))});const sim=readJson("asa101.simulator.v1",{});Object.values(sim.decisionWeak||{}).forEach(function(row){signals.push((row.topic||"")+" "+(row.title||""))});const tests=readJson("asa101.testSessions.v1",{});const cats=tests.categories&&typeof tests.categories==="object"?tests.categories:{};Object.keys(cats).forEach(function(cat){const row=cats[cat]||{};if((Number(row.seen)||0)>=2&&(Number(row.correct)||0)/(Number(row.seen)||1)<.8)signals.push(cat)});const cockpit=readJson("asa101.cockpitCards.v1",{});Object.keys(cockpit.ratings||{}).forEach(function(id){if(cockpit.ratings[id]==="practice")signals.push(id)});Object.keys(store.misses||{}).forEach(function(id){signals.push(id)});return signals.join(" ").toLowerCase()}
+function scorePromptForSignals(prompt,signals){const hay=(prompt.id+" "+prompt.domain+" "+prompt.prompt+" "+prompt.answer).toLowerCase();let score=0;signals.split(/\s+/).filter(Boolean).forEach(function(word){if(word.length>3&&hay.includes(word))score++});if(store.misses&&store.misses[prompt.id])score+=4;return score}
+function pickDeck(mode){const signals=weakSignals();const ranked=PROMPTS.map(function(prompt){return Object.assign({signalScore:scorePromptForSignals(prompt,signals)},prompt)}).sort(function(a,b){return mode==="weak"?(b.signalScore-a.signalScore||a.domain.localeCompare(b.domain)||a.id.localeCompare(b.id)):(Math.random()-.5)});const first=mode==="weak"?ranked.filter(function(prompt){return prompt.signalScore>0}).slice(0,7):ranked.slice(0,7);const fill=PROMPTS.filter(function(prompt){return!first.some(function(row){return row.id===prompt.id})}).sort(function(){return Math.random()-.5}).slice(0,10-first.length);return first.concat(fill).slice(0,10)}
+function startRun(mode){activeRun={mode,date:todayKey(),startedAt:new Date().toISOString(),index:0,deck:pickDeck(mode),answers:[],points:0};document.getElementById("runDebrief").innerHTML="";renderPrompt();renderMix();if(window.va)window.va("event","daily_drill_started",{mode})}
+function currentPrompt(){return activeRun&&activeRun.deck?activeRun.deck[activeRun.index]:null}
+function renderPrompt(){if(!activeRun){document.getElementById("promptStage").innerHTML="<div class='prompt-card'><h2 style='margin-top:0'>Ready</h2><p>Start with ten mixed prompts or focus the deck around saved weak signals.</p></div>";renderMix();return}if(activeRun.index>=activeRun.deck.length){finishRun();return}const prompt=currentPrompt(), prior=store.misses&&store.misses[prompt.id];document.getElementById("promptStage").innerHTML="<article class='prompt-card'><div class='domain-strip'><span class='pill'>"+esc(prompt.domain)+"</span><span class='pill'>"+esc(prompt.level)+"</span>"+(prior?"<span class='pill rep'>weak</span>":"")+"</div><p class='mini'>Prompt "+(activeRun.index+1)+"/"+activeRun.deck.length+"</p><h2 style='margin-top:0'>"+esc(prompt.prompt)+"</h2><textarea id='learnerAnswer' class='answer-box' placeholder='Answer from memory first.'></textarea><div id='answerPanel'></div><p class='drill-controls'><button class='btn' onclick='showAnswer()'>Reveal answer</button><button class='btn secondary' onclick='gradePrompt(true)'>Got it</button><button class='btn secondary' onclick='gradePrompt(false)'>Missed</button></p></article>"}
+function showAnswer(){const prompt=currentPrompt();if(!prompt)return;document.getElementById("answerPanel").innerHTML="<div class='prompt-answer'><strong>Answer:</strong> "+esc(prompt.answer)+"<p><strong>Why:</strong> "+esc(prompt.why)+"</p><p>"+prompt.links.map(function(link){return"<a class='pill' href='"+link[1]+"'>"+esc(link[0])+"</a>"}).join("")+"</p></div>"}
+function gradePrompt(ok){if(!activeRun||activeRun.index>=activeRun.deck.length)return;const prompt=currentPrompt(), answer=(document.getElementById("learnerAnswer")||{}).value||"";activeRun.answers.push({id:prompt.id,domain:prompt.domain,prompt:prompt.prompt,answer,ok,expected:prompt.answer,why:prompt.why,links:prompt.links});if(ok){activeRun.points++;if(store.misses&&store.misses[prompt.id])delete store.misses[prompt.id]}else{const old=store.misses[prompt.id]||{};store.misses[prompt.id]={domain:prompt.domain,prompt:prompt.prompt,count:(Number(old.count)||0)+1,lastMiss:new Date().toISOString(),expected:prompt.answer}}activeRun.index++;renderPrompt();renderMix()}
+function finishRun(){const pct=Math.round(activeRun.points/activeRun.deck.length*100), weak=activeRun.answers.filter(function(row){return!row.ok});const today=todayKey(), yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);store.streak=store.lastDate===today?Math.max(1,Number(store.streak)||1):(store.lastDate===yesterday?(Number(store.streak)||0)+1:1);store.lastDate=today;const run={date:today,endedAt:new Date().toISOString(),mode:activeRun.mode,pct,points:activeRun.points,total:activeRun.deck.length,answers:activeRun.answers,weak:weak.length};store.runs=[run].concat(Array.isArray(store.runs)?store.runs:[]).slice(0,30);store.last=run;saveStore("daily_drill_saved");document.getElementById("promptStage").innerHTML="<div class='callout'><strong>Daily mixed drill saved: "+pct+"%.</strong> "+activeRun.points+"/"+activeRun.deck.length+" prompts recalled, "+weak.length+" weak prompt"+(weak.length===1?"":"s")+" saved.</div>";document.getElementById("runDebrief").innerHTML=debriefHtml(run);activeRun=null;renderMix()}
+function debriefHtml(run){const weak=(run.answers||[]).filter(function(row){return!row.ok});return"<div class='card'><h2 style='margin-top:0'>Debrief</h2>"+(weak.length?"<p><strong>Next recall:</strong> "+esc(weak[0].domain+" - "+weak[0].prompt)+"</p><div class='grid'>"+weak.slice(0,4).map(function(row){return"<a class='card' href='"+(row.links&&row.links[0]?row.links[0][1]:"/study-guide")+"' style='text-decoration:none;color:var(--text)'><span class='pill'>"+esc(row.domain)+"</span><h3>"+esc(row.prompt)+"</h3><p>"+esc(row.expected)+"</p></a>"}).join("")+"</div>":"<p>No weak prompts saved. Run the weak-focus deck tomorrow to keep spacing active.</p>")+"<p><button class='btn' onclick='startRun(\"mixed\")'>Run another</button><button class='btn secondary' onclick='startRun(\"weak\")'>Weak focus</button><button class='btn secondary' onclick='saveDailyDrillToLogbook()'>Save latest to logbook</button></p></div>"}
+function renderStats(){const today=todayKey(), todays=(store.runs||[]).find(function(run){return run.date===today});document.getElementById("todayBox").textContent=todays?todays.pct+"%":"open";document.getElementById("streakBox").textContent=(Number(store.streak)||0)+" day"+((Number(store.streak)||0)===1?"":"s");document.getElementById("bestBox").textContent=bestPct(store.runs)+"%";document.getElementById("weakBox").textContent=Object.keys(store.misses||{}).length;document.getElementById("runsBox").textContent=(store.runs||[]).length}
+function renderMix(){const source=activeRun?activeRun.deck:(store.last&&store.last.answers?store.last.answers.map(function(row){return PROMPTS.find(function(prompt){return prompt.id===row.id})||row}):PROMPTS.slice(0,10));const counts={};source.forEach(function(prompt){counts[prompt.domain]=(counts[prompt.domain]||0)+1});document.getElementById("mixBox").innerHTML="<ul class='mini-list'>"+Object.keys(counts).sort().map(function(domain){return"<li><strong>"+esc(domain)+"</strong>: "+counts[domain]+"</li>"}).join("")+"</ul>"+(store.last?"<p class='mini'>Latest: "+store.last.pct+"% on "+store.last.date+".</p>":"<p class='mini'>No saved daily mixed drill yet.</p>")}
+function saveDailyDrillToLogbook(){const run=store.last;if(!run){document.getElementById("runDebrief").insertAdjacentHTML("beforeend","<p class='callout'>Run a daily mixed drill first.</p>");return}let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}const weak=(run.answers||[]).filter(function(row){return!row.ok}).slice(0,5);logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Daily mixed skipper drill",location:"Browser daily drill",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round(run.pct/20))),skills:["mixed retrieval","skipper decisions","ASA 101 recall"].concat(Array.from(new Set((run.answers||[]).map(function(row){return row.domain}))).slice(0,8)),notes:"Daily mixed skipper drill: "+run.pct+"%. Weak prompts: "+(weak.map(function(row){return row.domain+" - "+row.prompt}).join("; ")||"none")+".",next:weak[0]?"Review "+weak[0].domain+" using "+((weak[0].links&&weak[0].links[0])?weak[0].links[0][1]:"/study-guide")+".":"Run a weak-focus daily drill tomorrow."});localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("runDebrief").insertAdjacentHTML("beforeend","<p class='callout'><strong>Saved daily mixed drill to local logbook.</strong></p>");if(window.va)window.va("event","daily_drill_logbook_saved",{pct:run.pct})}
+renderStats();renderMix();renderPrompt();
+</script>
+<!-- Offline support -->
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("/service-worker.js").catch(function () {});
+  });
+}
+</script>
+<!-- /Offline support -->
+<!-- Vercel Web Analytics -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+<!-- /Vercel Web Analytics -->
+</body>
+</html>
