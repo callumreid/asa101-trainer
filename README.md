@@ -44,6 +44,12 @@ Run the static quality gate before pushing:
 node scripts/validate-site.mjs
 ```
 
+Run a production smoke check after deploy:
+
+```sh
+node scripts/check-live-site.mjs
+```
+
 ## Disclaimer
 
 Not affiliated with or endorsed by the American Sailing Association. Built by a sailing student as a study aid.

@@ -1,0 +1,60 @@
+const base = (process.argv[2] || "https://sailingtrainer.com").replace(/\/$/, "");
+
+const pageChecks = [
+  ["/", ["coachPanel", "Next best action", "/_vercel/insights/script.js", "/_vercel/speed-insights/script.js"]],
+  ["/practical-skills", ["ASA 101 practical skills coach", "asa101.practicalSkills.v1", "Got it"]],
+  ["/practice-tests", ["Bank size", "140+ question", "Practical", "asa101.weak.v1"]],
+  ["/knots", ["Visual tying lab", "asa101.knotLab.v1", "Start 60-second drill"]],
+  ["/docking-anchoring", ["Docking approach lab", "approachMode", "wind/current"]],
+  ["/readiness", ["Practical drills", "practicalSkills", "Recommended next actions"]],
+  ["/search?q=practical", ["ASA 101 practical skills coach", "/practical-skills"]],
+];
+
+const sitemapRoutes = [
+  "/",
+  "/practical-skills",
+  "/practice-tests",
+  "/knots",
+  "/docking-anchoring",
+  "/readiness",
+  "/search",
+];
+
+const failures = [];
+
+async function textGet(path) {
+  const response = await fetch(`${base}${path}`, { redirect: "follow" });
+  const text = await response.text();
+  if (!response.ok) failures.push(`${path}: HTTP ${response.status}`);
+  return text;
+}
+
+for (const [path, markers] of pageChecks) {
+  const text = await textGet(path);
+  for (const marker of markers) {
+    if (!text.includes(marker)) failures.push(`${path}: missing ${marker}`);
+  }
+}
+
+const sitemap = await textGet("/sitemap.xml");
+for (const route of sitemapRoutes) {
+  const url = route === "/" ? `${base}/` : `${base}${route}`;
+  if (!sitemap.includes(`<loc>${url}</loc>`)) failures.push(`sitemap missing ${url}`);
+}
+
+const serviceWorker = await textGet("/service-worker.js");
+for (const marker of ["pwa7", "/practical-skills", "/practice-tests", "/knots", "/docking-anchoring"]) {
+  if (!serviceWorker.includes(marker)) failures.push(`service-worker missing ${marker}`);
+}
+
+for (const path of ["/_vercel/insights/script.js", "/_vercel/speed-insights/script.js"]) {
+  const response = await fetch(`${base}${path}`, { method: "HEAD", redirect: "follow" });
+  if (!response.ok) failures.push(`${path}: HTTP ${response.status}`);
+}
+
+if (failures.length) {
+  console.error(failures.join("\n"));
+  process.exit(1);
+}
+
+console.log(`Live smoke passed for ${base}: ${pageChecks.length} pages, sitemap, service worker, analytics.`);
