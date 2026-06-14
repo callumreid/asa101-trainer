@@ -132,6 +132,7 @@ const CAT_META={
   Aids:{area:"rules",href:"/navigation-aids",learn:"Review lateral, preferred-channel, safe-water, special, and regulatory marks.",rehearse:"Trace a real harbor entrance and call each mark.",prove:"Run navigation-aids trainer above 80%."},
   Safety:{area:"safety",href:"/vessel-check",learn:"List required gear and no-go safety triggers from memory.",rehearse:"Physically locate gear and brief PFD, VHF, weather, and COB jobs.",prove:"Run vessel-check or safety trainer above 80%."},
   Knots:{area:"handling",href:"/knots",learn:"Name the job of each ASA 101 knot.",rehearse:"Tie each weak knot five times with real line.",prove:"Mark all six clean or run knot-use trainer above 80%."},
+  "Timed knot checkoff":{area:"handling",href:"/knots",learn:"Review the six required knot jobs and the common failure for each one.",rehearse:"Tie every missed knot with real line until it is dressed cleanly and explained aloud.",prove:"Run the six-knot checkoff station above 80% with no needs-coach stations."},
   Seamanship:{area:"planning",href:"/float-plan",learn:"Review conservative skipper habits: margins, dockline safety, swing room, debriefs.",rehearse:"Build a float plan and closeout checklist.",prove:"Save a logbook entry with one improved habit and one next drill."},
   "Dockline and fender setup":{area:"handling",href:"/docking-anchoring",learn:"Review the secure-boat sequence: fenders first, bow line, stern line, spring lines, crew safety, and closeout.",rehearse:"Use the dockline and fender setup lab until you can say why each line or fender belongs.",prove:"Score 80% or better on a secure setup run, then export the run to the logbook."},
   Weather:{area:"planning",href:"/weather",learn:"Read the marine forecast in order: warnings, wind, gusts, waves, visibility, tide/current, route, and crew limits.",rehearse:"Build a live forecast brief, then make go, reef, shorten, or stay-docked calls for three scenarios.",prove:"Score 80% or better on a live forecast brief or weather trainer run."},
@@ -219,7 +220,7 @@ function weakDetail(source,count,value){
 function collectWeakObject(map,weak,source,area,href,prefix){
   if(!weak||typeof weak!=="object")return;
   Object.entries(weak).slice(0,8).forEach(function(entry){
-    const id=entry[0], value=entry[1], count=typeof value==="number"?value:(Number(value.count)||1), parentTopic=value&&typeof value==="object"&&value.topic==="Dockline and fender setup"?value.topic:"", title=parentTopic||(value&&typeof value==="object"&&(value.title||value.topic||value.prompt||value.station))||id.replace(/[-_]/g," ");
+    const id=entry[0], value=entry[1], count=typeof value==="number"?value:(Number(value.count)||1), topic=value&&typeof value==="object"?value.topic:"", parentTopic=(topic==="Dockline and fender setup"||topic==="Timed knot checkoff")?topic:"", title=parentTopic||(value&&typeof value==="object"&&(value.title||value.topic||value.prompt||value.station))||id.replace(/[-_]/g," ");
     addRepair(map,baseRepair((prefix||source)+"-"+id,title,area,source,count*3,weakDetail(source,count,value),href));
   });
 }
@@ -243,7 +244,7 @@ function collectSafetyWeak(map){
 }
 function collectRuns(map,key,source,area,href){
   const saved=readJson(key,{});
-  const runs=[saved.runs,saved.sessions,saved.lineRuns,saved.handlingRuns,saved.decisionRuns,saved.labRuns,saved.controlRuns,saved.sequenceRuns,saved.skillRuns,saved.simRuns,saved.maneuverRuns,saved.secureRuns,saved.harborRuns,saved.mooringRuns,saved.anchorRuns,saved.routeRuns,saved.watchRuns,saved.skyRuns,saved.briefRuns,saved.methodRuns,saved.recoveryRuns,saved.faultRuns,saved.callRuns,saved.hotspotRuns,saved.composeRuns,saved.listenRuns,saved.tacticRuns,saved.legalRuns,saved.emergencyRuns,saved.shiftRuns,saved.diagnosticRuns].filter(Array.isArray).flat();
+  const runs=[saved.runs,saved.sessions,saved.lineRuns,saved.handlingRuns,saved.decisionRuns,saved.labRuns,saved.controlRuns,saved.sequenceRuns,saved.skillRuns,saved.checkoffRuns,saved.simRuns,saved.maneuverRuns,saved.secureRuns,saved.harborRuns,saved.mooringRuns,saved.anchorRuns,saved.routeRuns,saved.watchRuns,saved.skyRuns,saved.briefRuns,saved.methodRuns,saved.recoveryRuns,saved.faultRuns,saved.callRuns,saved.hotspotRuns,saved.composeRuns,saved.listenRuns,saved.tacticRuns,saved.legalRuns,saved.emergencyRuns,saved.shiftRuns,saved.diagnosticRuns].filter(Array.isArray).flat();
   collectRunArray(map,key,runs,source,area,href);
 }
 function collectRunArray(map,idPrefix,runs,source,area,href){

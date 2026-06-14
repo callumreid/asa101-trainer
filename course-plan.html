@@ -256,6 +256,10 @@ function savedRouteSnapshot(){
 	  const goNoGo=readJson("asa101.goNoGo.v1",{});
 	  const goNoGoRuns=Array.isArray(goNoGo.runs)?goNoGo.runs:[];
 	  const latestGoNoGo=goNoGoRuns[0]||goNoGo.latest||null;
+	  const knotLab=readJson("asa101.knotLab.v1",{});
+	  const knotRatings=knotLab.ratings&&typeof knotLab.ratings==="object"?Object.values(knotLab.ratings):[];
+	  const knotRuns=Array.isArray(knotLab.runs)?knotLab.runs:[];
+	  const knotCheckoffRuns=Array.isArray(knotLab.checkoffRuns)?knotLab.checkoffRuns:[];
 	  return {
 	    startSaved:!!latestStart,
 	    startRoutes:Array.isArray(startHere.history)?startHere.history.length:0,
@@ -324,6 +328,13 @@ function savedRouteSnapshot(){
     weakWrittenMisses:weakWritten?weakWritten.missed:0,
     flashStarted:flashRecords.length,
     flashDue:flashRecords.filter(function(card){return Number(card.due||0)<=Date.now()}).length,
+    knotClean:knotRatings.filter(function(v){return v==="clean"}).length,
+    knotReps:knotRatings.filter(function(v){return v==="rep"}).length,
+    knotRuns:knotRuns.length,
+    knotBest:bestPct(knotRuns),
+    knotCheckoffRuns:knotCheckoffRuns.length,
+    knotCheckoffBest:bestPct(knotCheckoffRuns),
+    knotMisses:countObject(knotLab.misses),
     windBest:Math.max(bestPct(points.runs),bestPct(trim.runs)),
     windRuns:(Array.isArray(points.runs)?points.runs.length:0)+(Array.isArray(trim.runs)?trim.runs.length:0),
     riggingBest:Math.max(bestPct(rigging.lineRuns),bestPct(rigging.handlingRuns),bestPct(rigging.sequences),bestPct(rigging.decisionRuns)),
@@ -381,6 +392,7 @@ function adaptiveRoute(){
 		  if(p.goNoGoWeak>0)route.push({title:"Repair go/no-go skipper calls",why:p.goNoGoWeak+" weak go/no-go topic"+(p.goNoGoWeak===1?" is":"s are")+" saved from the decision lab. Queue the weak calls and rerun until weather, vessel, crew, route/current, and daylight decisions are predictable.",links:[["Go/no-go lab","/go-no-go"],["Drill library","/drill-library"],["Vessel check","/vessel-check"]]});
 		  else if(p.goNoGoRuns<1||p.goNoGoBest<80)route.push({title:"Run a go/no-go decision lab",why:"Go/no-go reps "+p.goNoGoRuns+" at "+(p.goNoGoRuns?p.goNoGoBest+"% best":"not started")+". Practice reef, shorten, turn-back, fix-first, and stay-docked calls before treating safety prep as complete.",links:[["Go/no-go lab","/go-no-go"],["Weather brief","/weather"],["Float plan","/float-plan"]]});
 		  if(p.lessonRead<4||p.lessonProved<2||p.lessonChecks<2)route.push({title:"Work the lesson-book spine",why:"Lesson book "+p.lessonRead+"/10 read, "+p.lessonChecks+"/10 recall checks, "+p.lessonProved+"/10 proof tasks. Pair the next chapter with recall and one drill before branching into random practice.",links:[["Lesson book","/study-guide"],["Learning map","/learning-map"],["Checklist","/checklist"]]});
+	  if(p.knotCheckoffRuns<1||p.knotCheckoffBest<80||p.knotClean<6||p.knotReps>0)route.push({title:"Run the six-knot checkoff",why:"Knot checkoffs "+p.knotCheckoffRuns+" at "+(p.knotCheckoffRuns?p.knotCheckoffBest+"% best":"not started")+", clean ties "+p.knotClean+"/6, needs reps "+p.knotReps+". Prove the six ASA 101 knots with real line before treating knots as complete.",links:[["Knot checkoff","/knots"],["Practical skills","/practical-skills"],["Weak coach","/weak-areas"]]});
 	  if(p.simManeuverWeak>0)route.push({title:"Repeat simulator maneuver reps",why:p.simManeuverWeak+" weak maneuver rep"+(p.simManeuverWeak===1?" is":"s are")+" saved. Repeat the matching tack, trim, reef, traffic, or close-quarters rep before broad missions.",links:[["Simulator maneuver reps","/simulator"],["Drill library","/drill-library"],["Maneuvers","/maneuvers"]]});
 	  if(p.simCustomWeak>0)route.push({title:"Repair custom simulator challenge",why:p.simCustomWeak+" generated simulator challenge focus area"+(p.simCustomWeak===1?" is":"s are")+" weak. Rerun the same closed-course, traffic, squall, close-quarters, night, or current challenge and queue the weak criteria.",links:[["Custom simulator challenge","/simulator"],["Drill library","/drill-library"],["Weak coach","/weak-areas"]]});
 	  if(p.drillQueued<3&&p.drillPracticed<4)route.push({title:"Queue focused on-water drills",why:"Drill library has "+p.drillQueued+" queued drills and "+p.drillPracticed+" practiced drill types. Pick tacks, trim, safety, docking, and rules reps before building the practice sail.",links:[["Drill library","/drill-library"],["Practice session","/practice-session"],["Practical skills","/practical-skills"]]});
@@ -429,6 +441,7 @@ function dailyReviewItems(){
 	  if(p.goNoGoWeak>0)items.push({id:"go-no-go-repair",title:"Repair one go/no-go skipper call",why:p.goNoGoWeak+" weak decision topic"+(p.goNoGoWeak===1?" is":"s are")+" saved. Rerun the lab and queue the missed call if it repeats.",href:"/go-no-go"});
 	  else if(p.goNoGoRuns<1||p.goNoGoBest<80)items.push({id:"go-no-go-baseline",title:"Run one go/no-go decision lab",why:"Practice the dockside call across weather, vessel, crew, route/current, and daylight before more advanced simulator work.",href:"/go-no-go"});
 	  if(p.lessonRead<10||p.lessonChecks<10||p.lessonProved<10)items.push({id:"lesson-book-next",title:"Advance the lesson book",why:p.lessonRead+"/10 chapters read, "+p.lessonChecks+"/10 recall checks correct, and "+p.lessonProved+"/10 proof tasks saved. Turn one chapter into recall, a drill, and a proof task.",href:"/study-guide"});
+	  if(p.knotCheckoffRuns<1||p.knotCheckoffBest<80||p.knotClean<6||p.knotReps>0)items.push({id:"knot-checkoff",title:"Run a six-knot checkoff",why:"Knot checkoff best is "+(p.knotCheckoffRuns?p.knotCheckoffBest+"%":"not started")+", clean ties "+p.knotClean+"/6, needs reps "+p.knotReps+". Tie and explain all six knots with real line.",href:"/knots"});
 	  if(!p.dailyDone)items.push({id:"daily-test",title:"Run today's 10-question sail check",why:"Daily challenge is open. Use mixed recall before longer study; current streak is "+p.dailyStreak+" day"+(p.dailyStreak===1?"":"s")+".",href:"/practice-tests"});
 	  else if(p.dailyPct<80)items.push({id:"daily-repair",title:"Repair today's daily misses",why:"Daily challenge is saved at "+p.dailyPct+"%. Review the explanation and rerun the weakest written category while the miss is fresh.",href:"/practice-tests"});
   if(p.testBest>=80&&!p.certRuns)items.push({id:"cert-rehearsal",title:"Run a 100-question certification rehearsal",why:"Written practice is passing. Add one balanced 100-question rehearsal to prove category coverage and pace before the final cram loop.",href:"/practice-tests"});
