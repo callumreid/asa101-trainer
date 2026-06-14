@@ -34,6 +34,7 @@ Sitemap: https://sailingtrainer.com/sitemap.xml
 - https://sailingtrainer.com/maneuvers - saved maneuver decision trainer and guide for tacking, jibing, irons recovery, reefing, heaving-to, crew overboard, weak review, and logbook export.
 - https://sailingtrainer.com/flashcards - expanded spaced flashcards with hard/good/easy grading, category mastery, due forecast, and practical sailing recall cards.
 - https://sailingtrainer.com/sail-trim - saved telltale and sail trim trainer with weak-scenario review and logbook export.
+- https://sailingtrainer.com/reefing-heavy-weather - saved reefing and heavy-weather decision trainer with reef plan lab, sequence builder, weak-call review, and logbook export.
 - https://sailingtrainer.com/safety - saved pre-departure safety checklist and decision drill for gear, PFDs, float plans, COB first actions, weak-call review, and logbook export.
 - https://sailingtrainer.com/rules-road-game - saved rules-of-the-road scenario game with weak-topic review and logbook export.
 - https://sailingtrainer.com/chartwork - saved chartwork, ETA, bearing, buoyage, current set/drift, anchor-scope, weak-topic review, and logbook-export trainer.
