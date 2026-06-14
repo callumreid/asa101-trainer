@@ -7,7 +7,7 @@
 <meta name="description" content="Free interactive ASA 101 basic keelboat practice with a progress-aware training cockpit: daily mixed skipper drill, daily 10-question sail check, weak-area coach, standards evidence audit, lesson book, drill library, mistake clinic, vessel safety check, final sail scenarios, checkride simulator, practical skills coach, readiness dashboard, visual learning map, learning plan, certification path planner, boat systems, crew briefing, rigging, sail handling, helm commands, logbook, simulator missions, randomized practice tests, chartwork, tides, currents, reefing, heavy weather, rules game, points of sail, sail trim, right of way, aids, lights, signals, safety, auxiliary power, knots, weather, gear, and community links.">
 <link rel="canonical" href="https://sailingtrainer.com/">
 <meta property="og:title" content="Free ASA 101 Practice Test, Simulator &amp; Sailing Trainer">
-<meta property="og:description" content="Interactive sailing simulator missions, weak-area coach, standards audit, checkride prompts, on-water drill library, full practice tests, drill stations, and a complete ASA 101 study path. Free, no sign-up.">
+<meta property="og:description" content="Interactive sailing simulator missions with debrief checks, weak-area coach, standards audit, checkride prompts, on-water drill library, full practice tests, drill stations, and a complete ASA 101 study path. Free, no sign-up.">
 <meta property="og:type" content="website">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Free ASA 101 Practice Test, Simulator &amp; Sailing Trainer">
-<meta name="twitter:description" content="Interactive sailing simulator missions, weak-area coach, standards audit, checkride prompts, on-water drill library, full practice tests, drill stations, and a complete ASA 101 study path. Free, no sign-up.">
+<meta name="twitter:description" content="Interactive sailing simulator missions with debrief checks, weak-area coach, standards audit, checkride prompts, on-water drill library, full practice tests, drill stations, and a complete ASA 101 study path. Free, no sign-up.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -274,7 +274,7 @@ function setMode(id){cur=id;$("tabs").innerHTML=MODES.map(m=>'<button class="tab
  if(id==="home")renderHome();else if(id==="pos")renderPos();else if(id==="helm")renderHelm();else if(id==="row")renderRow();else if(id==="parts")renderParts();else if(id==="nav")renderNav();else if(id==="safety")renderSafety();else renderQuiz();}
 function filterStationCards(){const input=$("stationFilter"), count=$("stationCount"), grid=$("stationGrid");if(!input||!count||!grid)return;const q=input.value.trim().toLowerCase(), cards=[...grid.children];let shown=0;cards.forEach(card=>{const match=!q||card.textContent.toLowerCase().includes(q);card.hidden=!match;if(match)shown++;});count.textContent=shown+"/"+cards.length+" stations"}
 function renderHome(){$("stage").innerHTML='<div class="homeFilter"><input id="stationFilter" type="search" aria-label="Filter training stations" placeholder="Filter stations by topic, e.g. reef, VHF, docking, weather" oninput="filterStationCards()"><span id="stationCount" class="muted"></span></div><div class="home" id="stationGrid">'+
- '<a class="card" href="/simulator"><div class="hT">🧭 Sailing simulator</div><div class="hD">Course-gate missions with moving traffic contacts, CPA spacing, sandbox wind/current controls, route trail, auto-sail, keyboard controls, trim coach, skipper decision cards, skill passport, and weak-decision review.</div></a>'+
+ '<a class="card" href="/simulator"><div class="hT">🧭 Sailing simulator</div><div class="hD">Course-gate missions with moving traffic contacts, CPA spacing, sandbox wind/current controls, route trail, auto-sail, keyboard controls, trim coach, skipper decision cards, mission knowledge checks, skill passport, and weak-decision review.</div></a>'+
  '<a class="card" href="/checkride"><div class="hT">Checkride simulator</div><div class="hD">Answer oral and practical ASA 101 prompts, reveal instructor-style rubrics, self-grade, review misses, and save the session to your logbook.</div></a>'+
  '<a class="card" href="/final-sail"><div class="hT">Final sail scenario</div><div class="hD">Connect weather, crew briefing, helm commands, tacks, jibes, rules, current, COB, docking, and closeout in one saved skipper loop.</div></a>'+
  '<a class="card" href="/practice-tests"><div class="hT">📝 Full practice tests</div><div class="hD">Generate saved daily, 25-question, 50-question, full-bank, category, or weak-area tests with mastery stats and logbook export.</div></a>'+
