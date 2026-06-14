@@ -47,7 +47,7 @@ Sitemap: https://sailingtrainer.com/sitemap.xml
 - https://sailingtrainer.com/crew-roles - role-rotation planner for making every learner practice skipper, helm, trim, lookout, navigation/weather, safety, and dockline jobs.
 - https://sailingtrainer.com/boat-parts - saved clickable sloop diagram and function trainer for hull, rigging, sails, control lines, deck hardware, weak review, and logbook export.
 - https://sailingtrainer.com/rigging-sail-handling - saved rigging and sail-handling trainer with line-function quiz, hoist/lower sequence builder, winch safety, weak review, and logbook export.
-- https://sailingtrainer.com/points-of-sail - saved wind-angle lab and points-of-sail guide with no-go, close-hauled, reaching, running, trim feedback, weak review, and logbook export.
+- https://sailingtrainer.com/points-of-sail - saved wind-angle lab and points-of-sail guide with lift/header and layline decision game, no-go, close-hauled, reaching, running, trim feedback, weak review, and logbook export.
 - https://sailingtrainer.com/maneuvers - saved maneuver decision trainer, route-plotted sequence trainer, and close-quarters control lab for heading up, bearing away, tacking, jibing, speed control, backing the jib, irons recovery, reefing, heaving-to, crew overboard, return and secure, weak review, and logbook export.
 - https://sailingtrainer.com/flashcards - expanded spaced flashcards with hard/good/easy grading, category mastery, due forecast, and practical sailing recall cards.
 - https://sailingtrainer.com/sail-trim - saved telltale and sail trim trainer with an interactive heading/sheet/traveler/vang control lab, weak-scenario review, and logbook export.
