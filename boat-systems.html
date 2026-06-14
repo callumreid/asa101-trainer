@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sailboat Systems Trainer - Batteries, Bilge, Seacocks, Fuel, and Head</title>
-<meta name="description" content="Saved sailboat systems trainer for ASA 103 and ASA 104 prep: batteries, bilge pumps, seacocks, fuel, cooling water, marine head, freshwater, galley, shore power, and troubleshooting practice.">
+<meta name="description" content="Saved sailboat systems trainer for ASA 103 and ASA 104 prep: batteries, bilge pumps, seacocks, fuel, cooling water, marine head, freshwater, galley, shore power, visual fault tracing, and troubleshooting practice.">
 <link rel="canonical" href="https://sailingtrainer.com/boat-systems">
 <meta property="og:title" content="Sailboat Systems Trainer">
 <meta property="og:description" content="Practice cruising-boat systems checks and troubleshooting for batteries, bilge, seacocks, fuel, cooling water, head, freshwater, galley, and shore power.">
@@ -29,10 +29,14 @@
 <link rel="apple-touch-icon" href="/icon-192.png">
 <meta name="apple-mobile-web-app-title" content="Sailing Trainer">
 <link rel="stylesheet" href="/site.css">
+<style>
+.system-art{width:100%;max-width:760px;aspect-ratio:7/4;display:block;margin:12px auto;border:1px solid var(--border);border-radius:8px;background:#e6f3f5}
+.system-choices{display:grid;gap:8px;margin-top:10px}
+</style>
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/boat-systems#learning-resource","url":"https://sailingtrainer.com/boat-systems","name":"Sailboat Systems Trainer - Batteries, Bilge, Seacocks, Fuel, and Head","headline":"Sailboat Systems Trainer - Batteries, Bilge, Seacocks, Fuel, and Head","description":"Saved sailboat systems trainer for ASA 103 and ASA 104 prep: batteries, bilge pumps, seacocks, fuel, cooling water, marine head, freshwater, galley, shore power, and troubleshooting practice.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner to intermediate","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Practice activity","Checklist","Quiz"],"about":[{"@type":"Thing","name":"sailboat systems"},{"@type":"Thing","name":"ASA 104 boat systems"},{"@type":"Thing","name":"bilge pumps"},{"@type":"Thing","name":"seacocks"},{"@type":"Thing","name":"marine diesel engine"}],"teaches":["battery checks","bilge pump checks","seacock safety","marine head operation","fuel and ventilation safety","freshwater system checks","shore power departure checks","systems troubleshooting"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/boat-systems#learning-resource","url":"https://sailingtrainer.com/boat-systems","name":"Sailboat Systems Trainer - Batteries, Bilge, Seacocks, Fuel, and Head","headline":"Sailboat Systems Trainer - Batteries, Bilge, Seacocks, Fuel, and Head","description":"Saved sailboat systems trainer for ASA 103 and ASA 104 prep: batteries, bilge pumps, seacocks, fuel, cooling water, marine head, freshwater, galley, shore power, visual fault tracing, and troubleshooting practice.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner to intermediate","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Practice activity","Checklist","Quiz","Simulation"],"about":[{"@type":"Thing","name":"sailboat systems"},{"@type":"Thing","name":"ASA 104 boat systems"},{"@type":"Thing","name":"bilge pumps"},{"@type":"Thing","name":"seacocks"},{"@type":"Thing","name":"marine diesel engine"}],"teaches":["battery checks","bilge pump checks","seacock safety","marine head operation","fuel and ventilation safety","freshwater system checks","shore power departure checks","visual systems fault tracing","systems troubleshooting"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -59,7 +63,9 @@
 <div class="statbar">
   <div class="stat"><span class="mini">Systems checklist</span><b id="systemCheckBox">0/16</b></div>
   <div class="stat"><span class="mini">Trouble runs</span><b id="systemRunBox">0</b></div>
-  <div class="stat"><span class="mini">Best trouble run</span><b id="systemBestBox">0%</b></div>
+  <div class="stat"><span class="mini">Best systems run</span><b id="systemBestBox">0%</b></div>
+  <div class="stat"><span class="mini">Fault board</span><b id="systemFaultBox">0</b></div>
+  <div class="stat"><span class="mini">Fault best</span><b id="systemFaultBestBox">0%</b></div>
   <div class="stat"><span class="mini">Weak faults</span><b id="systemWeakBox">0</b></div>
   <div class="stat"><span class="mini">Brief saved</span><b id="systemBriefBox">no</b></div>
 </div>
@@ -84,6 +90,21 @@
   <div id="systemFeedback"></div>
   <p><button class="btn secondary" onclick="startSystemDrill('mixed')">Restart mixed</button><button class="btn secondary" onclick="startSystemDrill('weak')">Weak review</button><button class="btn secondary" onclick="saveSystemToLogbook()">Save latest to logbook</button></p>
   <div id="systemHistory"></div>
+</section>
+
+<h2>Visual systems fault board</h2>
+<section class="card" id="systems-fault-board">
+  <p class="mini">Read the boat diagram, then choose the first conservative fault-tracing move. The goal is not repair heroics; it is finding the source, isolating risk, preserving backups, and escalating early.</p>
+  <div class="statbar">
+    <div class="stat"><span class="mini">Fault scene</span><b id="faultSceneBox">1/5</b></div>
+    <div class="stat"><span class="mini">Latest fault</span><b id="faultScoreBox">-</b></div>
+    <div class="stat"><span class="mini">Weak system faults</span><b id="faultWeakBox">0</b></div>
+  </div>
+  <div id="faultVisual" aria-live="polite"></div>
+  <div id="faultPrompt" class="callout"></div>
+  <div id="faultChoices"></div>
+  <div id="faultFeedback"></div>
+  <p><button class="btn" onclick="nextSystemFault()">Next fault</button><button class="btn secondary" onclick="saveSystemToLogbook()">Save latest to logbook</button></p>
 </section>
 
 <h2>Systems briefing builder</h2>
@@ -155,10 +176,12 @@
 <script>
 const SYSTEM_KEY="asa101.boatSystems.v1";
 const LOG_KEY="asa101.logbook.v1";
-let systemState=loadJson(SYSTEM_KEY,{checked:{},runs:[],misses:{},brief:null});
+let systemState=normalizeSystemState(loadJson(SYSTEM_KEY,{}));
 let systemSession={mode:"mixed",order:[],index:0,score:0,answers:[],answered:false,done:false};
 let latestSystemOutput=null;
+let faultIndex=0, faultPicked=null;
 function loadJson(key,fallback){try{const raw=JSON.parse(localStorage.getItem(key)||"null");return raw==null?fallback:raw}catch(err){return fallback}}
+function normalizeSystemState(saved){saved=saved&&typeof saved==="object"?saved:{};return Object.assign({checked:{},runs:[],faultRuns:[],misses:{},brief:null,latest:null},saved,{checked:saved.checked&&typeof saved.checked==="object"?saved.checked:{},runs:Array.isArray(saved.runs)?saved.runs:[],faultRuns:Array.isArray(saved.faultRuns)?saved.faultRuns:[],misses:saved.misses&&typeof saved.misses==="object"?saved.misses:{}})}
 function saveSystemState(){try{localStorage.setItem(SYSTEM_KEY,JSON.stringify(systemState))}catch(err){}}
 function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
 function shuf(arr){return arr.map(function(v){return[Math.random(),v]}).sort(function(a,b){return a[0]-b[0]}).map(function(v){return v[1]})}
@@ -193,6 +216,13 @@ const SYSTEM_DRILL=[
   {id:"seacock",topic:"Seacocks",prompt:"You are leaving a moored boat unattended and are unsure which below-water seacocks should be closed.",best:3,choices:["Leave every valve open because it is convenient","Close the engine intake permanently and forget it","Open all valves to test them","Follow the boat checklist/base instructions, close unused below-water seacocks, and label/verify before the next use"],why:"Seacock habits are boat-specific, but unused below-water openings deserve deliberate control and labeling."},
   {id:"steering",topic:"Steering",prompt:"The wheel suddenly feels stiff and the boat is in open water with room.",best:0,choices:["Slow down, assign lookout, reduce load, inspect steering controls if safe, find the emergency tiller, and prepare backup options","Force the wheel harder","Have crew pull on the rudder post","Ignore it until docking"],why:"Steering symptoms are control problems. Slow, inspect, brief backup steering, and avoid entering tight water blindly."}
 ];
+const SYSTEM_FAULTS=[
+  {id:"rising-bilge",title:"Bilge pump cycling at the dock",cue:"The automatic bilge pump cycles twice in five minutes. The cabin sole is dry, but the bilge water level is rising.",weakTitle:"Bilge source tracing",answer:1,style:"bilge",coach:"A pump can hide a leak until it clogs or the battery dies. Stay dockside, find where water enters, test the manual backup, and close or isolate the right source only when you know what it is.",choices:[{label:"Assume the pump is handling it and depart",score:25},{label:"Stay dockside, trace the water source, test manual backup, and inspect seacocks/hoses",score:100},{label:"Turn off all batteries so the pump stops cycling",score:15}]},
+  {id:"cooling-flow",title:"No cooling-water flow",cue:"The engine is running, the alarm sounds, and little water appears at the exhaust outlet.",weakTitle:"Raw-water cooling response",answer:0,style:"engine",coach:"Cooling-water loss can overheat the engine quickly. Reduce load, shift neutral if safe, shut down if flow is absent, and check intake/strainer/impeller only as the boat and instructor allow.",choices:[{label:"Reduce load, neutral/shut down if needed, then check intake and strainer",score:100},{label:"Add throttle to force more water through",score:20},{label:"Ignore the alarm until the dock is closer",score:15}]},
+  {id:"gas-fumes",title:"Fuel smell before start",cue:"Crew smell gasoline near the companionway before starting a gasoline inboard.",weakTitle:"Fuel vapor no-start rule",answer:2,style:"fuel",coach:"Gasoline vapor is a no-start condition. Ventilate, sniff/check the bilge and engine space, remove ignition sources, and investigate before starting.",choices:[{label:"Start immediately so the alternator can charge the blower",score:10},{label:"Run the bilge pump and leave",score:20},{label:"Do not start; ventilate, investigate, and remove ignition sources",score:100}]},
+  {id:"freshwater-pump",title:"Freshwater pressure pump runs",cue:"The freshwater pressure pump keeps running with every faucet closed.",weakTitle:"Freshwater leak isolation",answer:1,style:"water",coach:"A continuous pressure pump can mean an empty tank, open faucet, or leak. Turn it off before it drains the tank, floods a locker, or burns out.",choices:[{label:"Leave it on until pressure builds",score:20},{label:"Switch the pump off, then check tank level, faucets, and leaks",score:100},{label:"Open all faucets to reduce pressure",score:25}]},
+  {id:"shore-power",title:"Shore power still connected",cue:"The engine is ready and lines are coming aboard, but the shore-power cord is still plugged in.",weakTitle:"Shore-power departure discipline",answer:0,style:"shore",coach:"Shore power belongs on the departure checklist. De-energize as directed, unplug, inspect, coil, and stow before the boat moves.",choices:[{label:"Turn off as directed, unplug, inspect, coil, and stow before moving",score:100},{label:"Motor away slowly and let crew unplug while departing",score:10},{label:"Pull the cord by the cable from the cockpit",score:20}]}
+];
 function renderChecklist(){
   const checked=systemState.checked&&typeof systemState.checked==="object"?systemState.checked:{};
   document.getElementById("systemChecklist").innerHTML=SYSTEM_CHECKS.map(function(item){return"<label class='choice' style='cursor:pointer'><input type='checkbox' "+(checked[item[0]]?"checked":"")+" onchange='toggleSystemCheck(\""+item[0]+"\",this.checked)'> <strong>"+esc(item[1])+"</strong></label>"}).join("");
@@ -202,12 +232,18 @@ function resetSystemChecklist(){if(!confirm("Clear the saved boat-systems checkl
 function renderStats(){
   const checked=systemState.checked&&typeof systemState.checked==="object"?Object.keys(systemState.checked).length:0;
   const runs=Array.isArray(systemState.runs)?systemState.runs:[];
+  const faultRuns=Array.isArray(systemState.faultRuns)?systemState.faultRuns:[];
   const weak=systemState.misses&&typeof systemState.misses==="object"?Object.keys(systemState.misses).length:0;
+  const best=Math.max(bestPct(runs),bestPct(faultRuns));
   document.getElementById("systemCheckBox").textContent=checked+"/"+SYSTEM_CHECKS.length;
   document.getElementById("systemRunBox").textContent=runs.length;
-  document.getElementById("systemBestBox").textContent=bestPct(runs)+"%";
+  document.getElementById("systemBestBox").textContent=best+"%";
+  document.getElementById("systemFaultBox").textContent=faultRuns.length;
+  document.getElementById("systemFaultBestBox").textContent=bestPct(faultRuns)+"%";
   document.getElementById("systemWeakBox").textContent=weak;
   document.getElementById("systemBriefBox").textContent=systemState.brief?"yes":"no";
+  document.getElementById("faultWeakBox").textContent=weak;
+  document.getElementById("faultScoreBox").textContent=faultRuns[0]?faultRuns[0].pct+"%":"-";
 }
 function startSystemDrill(mode){
   const weakIds=systemState.misses&&typeof systemState.misses==="object"?Object.keys(systemState.misses):[];
@@ -270,9 +306,45 @@ function finishSystemDrill(){
   if(window.va)window.va("event","boat_systems_drill_saved",{pct:pct,misses:run.misses.length});
 }
 function renderHistory(){
-  const runs=Array.isArray(systemState.runs)?systemState.runs:[];
-  document.getElementById("systemHistory").innerHTML=runs.length?"<h3>Saved troubleshooting runs</h3><ul>"+runs.slice(0,5).map(function(run){return"<li>"+new Date(run.date).toLocaleDateString()+": "+run.pct+"% ("+run.score+"/"+run.total+")</li>"}).join("")+"</ul>":"";
+  const runs=Array.isArray(systemState.runs)?systemState.runs:[], faultRuns=Array.isArray(systemState.faultRuns)?systemState.faultRuns:[];
+  document.getElementById("systemHistory").innerHTML=(runs.length||faultRuns.length)?"<h3>Saved systems runs</h3><ul>"+runs.slice(0,3).map(function(run){return"<li>Troubleshooting "+new Date(run.date).toLocaleDateString()+": "+run.pct+"% ("+run.score+"/"+run.total+")</li>"}).concat(faultRuns.slice(0,3).map(function(run){return"<li>Fault board "+new Date(run.date).toLocaleDateString()+": "+esc(run.title)+" - "+run.pct+"%</li>"})).join("")+"</ul>":"";
 }
+function systemFaultSvg(scene,picked){
+  const score=picked==null?"":(scene.choices[picked]&&scene.choices[picked].score)+"%";
+  const water=scene.style==="bilge"?"<path d='M164 242 C224 222 284 252 344 232 C388 218 424 228 460 214 L460 282 L164 282 Z' fill='#2d8bad' opacity='.8'/><text x='198' y='270' fill='#fff' font-size='17' font-weight='700'>rising bilge</text>":"";
+  const engine=scene.style==="engine"?"<g transform='translate(260 168)'><rect x='-52' y='-28' width='104' height='56' rx='8' fill='#ffffff' stroke='#314b59' stroke-width='3'/><text x='-38' y='6' fill='#102b3a' font-size='16' font-weight='700'>engine</text><path d='M52 0 C92 -20 124 -20 164 -4' fill='none' stroke='#d44b38' stroke-width='5' stroke-dasharray='8 8'/><text x='70' y='34' fill='#d44b38' font-size='15' font-weight='700'>no flow</text></g>":"";
+  const fuel=scene.style==="fuel"?"<g transform='translate(245 150)'><path d='M-88 42 C-42 -8 34 -8 82 42' fill='none' stroke='#d44b38' stroke-width='7' stroke-dasharray='10 8'/><path d='M-64 14 C-26 -20 34 -20 62 14' fill='none' stroke='#d44b38' stroke-width='5' stroke-dasharray='8 8'/><text x='-70' y='72' fill='#d44b38' font-size='17' font-weight='700'>fuel smell</text></g>":"";
+  const fresh=scene.style==="water"?"<g transform='translate(286 166)'><rect x='-86' y='-34' width='172' height='68' rx='10' fill='#ffffff' stroke='#314b59' stroke-width='3'/><text x='-64' y='-5' fill='#102b3a' font-size='16' font-weight='700'>pressure pump</text><path d='M-40 20 C-14 38 26 38 54 20' fill='none' stroke='#2d8bad' stroke-width='5'/><text x='-50' y='62' fill='#2d8bad' font-size='15' font-weight='700'>runs nonstop</text></g>":"";
+  const shore=scene.style==="shore"?"<g transform='translate(372 144)'><rect x='-18' y='-52' width='36' height='104' rx='5' fill='#9a8567'/><path d='M-96 20 C-36 -12 18 -10 76 22' fill='none' stroke='#ffcf54' stroke-width='8'/><text x='-120' y='64' fill='#684c00' font-size='16' font-weight='700'>cord connected</text></g>":"";
+  const label=score?"<text x='430' y='294' fill='#102b3a' font-size='18' font-weight='700'>choice "+score+"</text>":"";
+  return "<svg class='system-art' viewBox='0 0 560 320' role='img' aria-label='"+esc(scene.title)+" systems fault diagram'><rect width='560' height='320' fill='#dff1f4'/><rect x='40' y='94' width='480' height='148' rx='70' fill='#f8f2e4' stroke='#314b59' stroke-width='4'/><path d='M80 202 H470' stroke='#314b59' stroke-width='4'/><path d='M132 232 v-70 h42 v70 M408 232 v-82 h42 v82' stroke='#314b59' stroke-width='5'/><circle cx='130' cy='238' r='20' fill='#314b59'/><circle cx='450' cy='238' r='20' fill='#314b59'/><text x='70' y='68' fill='#102b3a' font-size='19' font-weight='700'>"+esc(scene.title)+"</text><g transform='translate(76 124)'><rect x='0' y='0' width='82' height='52' rx='8' fill='#ffffff' stroke='#314b59' stroke-width='3'/><text x='13' y='31' fill='#102b3a' font-size='16' font-weight='700'>panel</text></g>"+water+engine+fuel+fresh+shore+label+"</svg>";
+}
+function renderSystemFault(){
+  const scene=SYSTEM_FAULTS[faultIndex%SYSTEM_FAULTS.length];
+  document.getElementById("faultSceneBox").textContent=(faultIndex%SYSTEM_FAULTS.length+1)+"/"+SYSTEM_FAULTS.length;
+  document.getElementById("faultVisual").innerHTML=systemFaultSvg(scene,faultPicked);
+  document.getElementById("faultPrompt").innerHTML="<strong>"+esc(scene.title)+"</strong><br>"+esc(scene.cue);
+  document.getElementById("faultChoices").className="system-choices";
+  document.getElementById("faultChoices").innerHTML=scene.choices.map(function(choice,idx){let cls="choice";if(faultPicked!=null){if(idx===scene.answer)cls+=" ok";else if(idx===faultPicked)cls+=" no"}return"<button class='"+cls+"' onclick='chooseSystemFault("+idx+")' "+(faultPicked!=null?"disabled":"")+">"+esc(choice.label)+"</button>"}).join("");
+  document.getElementById("faultFeedback").innerHTML=faultPicked==null?"":"<div class='callout'><strong>"+(faultPicked===scene.answer?"Good fault trace.":"Better first move: "+esc(scene.choices[scene.answer].label)+".")+"</strong> "+esc(scene.coach)+"</div>";
+  renderStats();
+}
+function chooseSystemFault(index){
+  if(faultPicked!=null)return;
+  const scene=SYSTEM_FAULTS[faultIndex%SYSTEM_FAULTS.length], choice=scene.choices[index]||scene.choices[0], ok=index===scene.answer, pct=Number(choice.score)||0, missKey="fault-"+scene.id;
+  faultPicked=index;
+  systemState.misses=systemState.misses&&typeof systemState.misses==="object"?systemState.misses:{};
+  if(ok)delete systemState.misses[missKey];
+  else systemState.misses[missKey]={topic:scene.weakTitle,prompt:scene.cue,choice:choice.label,answer:scene.choices[scene.answer].label,count:(systemState.misses[missKey]?Number(systemState.misses[missKey].count)||0:0)+1,lastMiss:new Date().toISOString()};
+  const run={date:new Date().toISOString(),mode:"visual-fault",id:scene.id,title:scene.title,pct:pct,correct:ok,choice:choice.label,answer:scene.choices[scene.answer].label,misses:ok?[]:[scene.weakTitle]};
+  systemState.faultRuns=[run].concat(Array.isArray(systemState.faultRuns)?systemState.faultRuns:[]).slice(0,12);
+  systemState.latest={type:"fault",text:"Boat systems fault board: "+scene.title+" - "+pct+"%. Chose: "+choice.label+".",run:run};
+  latestSystemOutput=systemState.latest;
+  saveSystemState();
+  if(window.va)window.va("event","boat_systems_fault_saved",{id:scene.id,pct:pct,correct:ok});
+  renderSystemFault();
+}
+function nextSystemFault(){faultIndex=(faultIndex+1)%SYSTEM_FAULTS.length;faultPicked=null;renderSystemFault();}
 function briefInputs(){return{boat:document.getElementById("boatName").value.trim()||"the boat",engine:document.getElementById("engineType").value,battery:document.getElementById("batteryPlan").value,water:document.getElementById("waterPlan").value,notes:document.getElementById("systemNotes").value.trim()}}
 function buildSystemBrief(){
   const b=briefInputs();
@@ -302,11 +374,11 @@ function saveSystemBrief(){
 }
 function copySystemBrief(){const text=buildSystemBrief();if(navigator.clipboard)navigator.clipboard.writeText(text)}
 function saveSystemToLogbook(){
-  const output=latestSystemOutput||(systemState.latest&&systemState.latest.type==="brief"?{type:"brief",text:systemState.latest.text}:null);
+  const output=latestSystemOutput||(systemState.latest&&systemState.latest.text?{type:systemState.latest.type,text:systemState.latest.text}:null);
   if(!output){alert("Finish a troubleshooting run or save a systems brief first.");return}
   const logs=loadJson(LOG_KEY,[]);
   const next=Array.isArray(logs)?logs:[];
-  next.unshift({date:new Date().toISOString(),hours:0,boat:"",location:"Sailing Trainer",wind:"",weather:"",confidence:3,skills:["systems","safety"],notes:output.text,next:"Review the real boat's systems labels, seacocks, bilge pump, fuel shutoff, and emergency backups."});
+  next.unshift({date:new Date().toISOString(),hours:0,boat:"",location:"Sailing Trainer",wind:"",weather:"",confidence:3,skills:["systems","safety","fault tracing"],notes:output.text,next:"Review the real boat's systems labels, seacocks, bilge pump, fuel shutoff, cooling-water path, and emergency backups."});
   try{localStorage.setItem(LOG_KEY,JSON.stringify(next.slice(0,200)));alert("Saved to logbook.");if(window.va)window.va("event","boat_systems_logbook_saved",{type:output.type})}catch(err){alert("Could not save to logbook in this browser.")}
 }
 function restoreBrief(){
@@ -322,6 +394,7 @@ restoreBrief();
 renderChecklist();
 renderStats();
 buildSystemBrief();
+renderSystemFault();
 startSystemDrill("mixed");
 </script>
 <!-- Offline support -->
