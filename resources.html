@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ASA 101 Resources and Sources - Official Standards, Certification Paths, Weather</title>
-<meta name="description" content="Interactive ASA 101 resource finder and authoritative sources: ASA standards, ASA 103, ASA 104, ASA 105, ASA 114, US Sailing paths, USCG navigation rules, NWS marine weather, boat systems, auxiliary power, fueling safety, gear, schools, crew finders, and aids to navigation.">
+<meta name="description" content="Interactive ASA 101 resource finder and authoritative sources: ASA standards, ASA 103, ASA 104, ASA 105, ASA 114, US Sailing paths, USCG navigation rules, vessel safety checks, NWS marine weather, boat systems, auxiliary power, fueling safety, gear, schools, crew finders, and aids to navigation.">
 <link rel="canonical" href="https://sailingtrainer.com/resources">
 <meta property="og:title" content="ASA 101 Resources and Sources">
-<meta property="og:description" content="Search official standards, safety references, gear links, schools, crew finders, and sailing sources behind the free ASA 101 trainer.">
+<meta property="og:description" content="Search official standards, vessel safety checks, required gear references, gear links, schools, crew finders, and sailing sources behind the free ASA 101 trainer.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ASA 101 Resources and Sources">
-<meta name="twitter:description" content="Search official standards, safety references, gear links, schools, crew finders, and sailing sources.">
+<meta name="twitter:description" content="Search official standards, vessel safety checks, gear links, schools, crew finders, and sailing sources.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -32,7 +32,7 @@
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/resources#learning-resource","url":"https://sailingtrainer.com/resources","name":"ASA 101 Resources and Sources - Official Standards, Certification Paths, Weather","headline":"ASA 101 Resources and Sources - Official Standards, Certification Paths, Weather","description":"Interactive ASA 101 resource finder and authoritative sources behind Sailing Trainer: ASA standards, ASA 103, ASA 104, ASA 105, ASA 114, US Sailing paths, USCG navigation rules, federal recreational boat requirements, NWS marine weather, boat systems, auxiliary power, fueling safety, gear, schools, crew finders, and aids to navigation.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Study guide","about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"ASA 103"},{"@type":"Thing","name":"ASA 104"},{"@type":"Thing","name":"sailboat systems"},{"@type":"Thing","name":"basic keelboat sailing"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/resources#learning-resource","url":"https://sailingtrainer.com/resources","name":"ASA 101 Resources and Sources - Official Standards, Certification Paths, Weather","headline":"ASA 101 Resources and Sources - Official Standards, Certification Paths, Weather","description":"Interactive ASA 101 resource finder and authoritative sources behind Sailing Trainer: ASA standards, ASA 103, ASA 104, ASA 105, ASA 114, US Sailing paths, USCG navigation rules, federal recreational boat requirements, vessel safety checks, NWS marine weather, boat systems, auxiliary power, fueling safety, gear, schools, crew finders, and aids to navigation.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Study guide","about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"ASA 103"},{"@type":"Thing","name":"ASA 104"},{"@type":"Thing","name":"vessel safety check"},{"@type":"Thing","name":"sailboat systems"},{"@type":"Thing","name":"basic keelboat sailing"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -53,9 +53,10 @@
   <a href="/points-of-sail">Points</a>
   <a href="/maneuvers">Maneuvers</a>
   <a href="/right-of-way">Rules</a>
-  <a href="/navigation-aids">Aids</a>
-  <a href="/safety">Safety</a>
-  <a href="/knots">Knots</a>
+	  <a href="/navigation-aids">Aids</a>
+	  <a href="/safety">Safety</a>
+	  <a href="/vessel-check">Vessel</a>
+	  <a href="/knots">Knots</a>
   <a href="/weather">Weather</a>
   <a href="/sailing-terms">Terms</a>
   <a href="/resources" class="on">Resources</a>
@@ -68,7 +69,7 @@
 <section class="card">
   <h2 style="margin-top:0">Resource finder</h2>
   <p class="mini">Filter the most useful sources by what you need right now. The full source list remains below for auditability.</p>
-  <input id="resourceSearch" type="search" placeholder="Try ASA standard, PFD, weather, docking, podcast, crew, boat survey..." autocomplete="off" style="width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit" oninput="renderResourceFinder()">
+  <input id="resourceSearch" type="search" placeholder="Try ASA standard, PFD, vessel check, weather, docking, podcast, crew, boat survey..." autocomplete="off" style="width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit" oninput="renderResourceFinder()">
   <div class="toolbar" id="resourceFilters"></div>
   <p class="mini" id="resourceCount">Showing resources</p>
   <div id="resourceResults" class="grid"></div>
@@ -144,6 +145,7 @@
 <h2>Safety, gear, and weather</h2>
 <ul class="source-list">
 <li><a href="https://www.uscgboating.org/assets/1/AssetManager/Boaters-Guide-to-Federal-Requirements-for-Receational-Boats-20231108.pdf">U.S. Coast Guard - A Boater's Guide to the Federal Requirements for Recreational Boats</a> - PFDs, required equipment, weather, float plans, and pre-departure guidance.</li>
+<li><a href="https://cgaux.org/vsc/">U.S. Coast Guard Auxiliary - Vessel Safety Checks</a> - courtesy VSC program and checked items including life jackets, registration, navigation lights, ventilation, extinguishers, distress signals, horn, and battery connections.</li>
 <li><a href="https://boatus.org/study-guide/boating-equipment/required-equipment/">BoatUS Foundation - Required Equipment</a> - PFDs, distress signals, sound-producing devices, and safety equipment basics.</li>
 <li><a href="https://americansailing.com/articles/asa-essential-sailing-gear/">American Sailing - Essential Sailing Gear</a> - gloves, PFDs, footwear, sun protection, dry bags, and beginner sailing layers.</li>
 <li><a href="https://uscgboating.org/recreational-boaters/life-jacket-wear-wearing-your-life-jacket.php">U.S. Coast Guard - Life Jacket Wear</a> - PFD approval, fit, serviceability, and accessibility.</li>
@@ -187,7 +189,7 @@
 <li>It does not certify anyone. Certification comes from your ASA school and instructor.</li>
 </ul>
 
-<p><a class="btn" href="/checklist">Open the checklist</a><a class="btn secondary" href="/course-plan">Follow the learning plan</a><a class="btn secondary" href="/">Start practicing</a></p>
+<p><a class="btn" href="/checklist">Open the checklist</a><a class="btn secondary" href="/vessel-check">Run vessel check</a><a class="btn secondary" href="/course-plan">Follow the learning plan</a><a class="btn secondary" href="/">Start practicing</a></p>
 </main>
 <footer>
   <p>A free practice aid for the ASA 101 basic keelboat written exam. Not affiliated with or endorsed by the American Sailing Association. Some links on this site may be affiliate links; as an Amazon Associate this site earns from qualifying purchases.</p>
@@ -209,8 +211,9 @@ const RESOURCE_CARDS=[
   {title:"US Sailing Bareboat Cruising",type:"path",url:"https://www.ussailing.org/education/adult/certification-courses-endorsements/bareboat-cruising/",text:"US Sailing bareboat cruising outcomes for inboard auxiliary-powered cruising sailboats."},
   {title:"USCG Navigation Rules",type:"official",url:"https://www.navcen.uscg.gov/navigation-rules-amalgamated",text:"Primary reference for stand-on/give-way, overtaking, sailing vessels, narrow channels, lights, and sound signals."},
   {title:"eCFR Inland Rules",type:"official",url:"https://www.ecfr.gov/current/title-33/chapter-I/subchapter-E/part-83",text:"Current inland navigation rules text, useful for light and sound-signal details."},
-  {title:"USCG federal requirements",type:"safety",url:"https://www.uscgboating.org/assets/1/AssetManager/Boaters-Guide-to-Federal-Requirements-for-Receational-Boats-20231108.pdf",text:"Federal recreational boat requirements for PFDs, distress signals, sound devices, weather, and predeparture checks."},
-  {title:"USCG life jacket wear",type:"safety",url:"https://uscgboating.org/recreational-boaters/life-jacket-wear-wearing-your-life-jacket.php",text:"PFD approval, fit, accessibility, and serviceability guidance."},
+	  {title:"USCG federal requirements",type:"safety",url:"https://www.uscgboating.org/assets/1/AssetManager/Boaters-Guide-to-Federal-Requirements-for-Receational-Boats-20231108.pdf",text:"Federal recreational boat requirements for PFDs, distress signals, sound devices, weather, and predeparture checks."},
+	  {title:"USCG Auxiliary vessel safety checks",type:"safety",url:"https://cgaux.org/vsc/",text:"Courtesy vessel safety check program and required-item list for life jackets, registration, navigation lights, ventilation, fire extinguishers, distress signals, horn, and battery connections."},
+	  {title:"USCG life jacket wear",type:"safety",url:"https://uscgboating.org/recreational-boaters/life-jacket-wear-wearing-your-life-jacket.php",text:"PFD approval, fit, accessibility, and serviceability guidance."},
   {title:"NWS marine weather FAQ",type:"safety",url:"https://www.weather.gov/marine/faq",text:"Marine forecast terminology, Small Craft Advisory context, and weather-alert definitions."},
   {title:"NOAA Tides and Currents",type:"official",url:"https://tidesandcurrents.noaa.gov/",text:"Local water levels, tide predictions, current predictions, and oceanographic observations for trip planning."},
   {title:"NOAA Tides and Currents Education",type:"official",url:"https://tidesandcurrents.noaa.gov/education.html",text:"Tide and current education, definitions, lesson resources, and NOAA learning pages."},

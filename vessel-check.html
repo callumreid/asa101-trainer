@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASA 101 Vessel Safety Check Game - Pre-Departure Inspection</title>
+<meta name="description" content="Saved ASA 101 vessel safety check game for dockside pre-departure inspection: PFDs, throwable flotation, sound signals, VDS, fire extinguisher, navigation lights, fuel smell, cooling water, float plan, weather, crew briefing, and no-go calls.">
+<link rel="canonical" href="https://sailingtrainer.com/vessel-check">
+<meta property="og:title" content="ASA 101 Vessel Safety Check Game">
+<meta property="og:description" content="Practice deciding whether a 20-27 ft training keelboat is clear to depart, needs a fix, or should stay docked.">
+<meta property="og:type" content="article">
+<!-- SEO enhancements -->
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#146a8c">
+<meta property="og:site_name" content="ASA 101 Skipper Trainer">
+<meta property="og:url" content="https://sailingtrainer.com/vessel-check">
+<meta property="og:image" content="https://sailingtrainer.com/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ASA 101 Vessel Safety Check Game">
+<meta name="twitter:description" content="Dockside inspection practice for required gear, no-go hazards, crew briefing, and skipper departure decisions.">
+<meta name="twitter:image" content="https://sailingtrainer.com/og.png">
+<!-- /SEO enhancements -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Sailing Trainer">
+<link rel="stylesheet" href="/site.css">
+<style>
+.inspection-map{border:1px solid var(--border);border-radius:8px;background:var(--card);padding:12px;margin:14px 0}
+.inspection-map svg{display:block;width:100%;height:auto;max-height:310px}
+.station-dot{cursor:pointer}
+.station-dot circle{fill:var(--accent);stroke:#fff;stroke-width:2}
+.station-dot text{fill:#fff;font-weight:700;font-size:13px;text-anchor:middle;dominant-baseline:central}
+.station-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:10px}
+.station-card{border:1px solid var(--border);border-radius:8px;background:var(--midbg);padding:10px 12px}
+</style>
+<meta name="google-adsense-account" content="ca-pub-1188658046265173">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
+<!-- Structured data -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/vessel-check#learning-resource","url":"https://sailingtrainer.com/vessel-check","name":"ASA 101 Vessel Safety Check Game - Pre-Departure Inspection","headline":"ASA 101 Vessel Safety Check Game - Pre-Departure Inspection","description":"Saved ASA 101 vessel safety check game for dockside pre-departure inspection: PFDs, throwable flotation, sound signals, VDS, fire extinguisher, navigation lights, fuel smell, cooling water, float plan, weather, crew briefing, and no-go calls.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Practice activity","Safety checklist","Assessment"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"vessel safety check"},{"@type":"Thing","name":"boating safety equipment"},{"@type":"Thing","name":"pre-departure inspection"},{"@type":"Thing","name":"basic keelboat sailing"}],"teaches":["PFD readiness","throwable flotation","sound signal gear","visual distress signals","fire extinguisher access","navigation light checks","fuel-vapor no-go calls","cooling-water checks","float plan review","crew briefing","weather go-no-go decisions"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<!-- /Structured data -->
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/">ASA 101 Skipper Trainer</a>
+  <a href="/vessel-check" class="on">Vessel check</a>
+  <a href="/safety">Safety</a>
+  <a href="/crew-briefing">Briefing</a>
+  <a href="/float-plan">Float plan</a>
+  <a href="/auxiliary-power">Aux power</a>
+  <a href="/readiness">Readiness</a>
+  <a href="/learning-map">Map</a>
+  <a href="/practice-tests">Tests</a>
+  <a href="/resources">Resources</a>
+</header>
+<main>
+<h1>ASA 101 vessel safety check</h1>
+<p class="lead">A dockside inspection game for the question that matters before any drill: is this boat ready to leave, does something need a fix, or should the sail be canceled?</p>
+
+<div class="callout">ASA 101 is a daylight, light-to-moderate, 20-27 ft keelboat standard. The beginner habit is conservative: required gear found, no fuel or electrical red flags, crew briefed, weather checked, and a clean reason to leave the dock.</div>
+
+<div class="statbar">
+  <div class="stat"><span class="mini">Saved inspections</span><b id="runBox">0</b></div>
+  <div class="stat"><span class="mini">Best score</span><b id="bestBox">0%</b></div>
+  <div class="stat"><span class="mini">Weak items</span><b id="weakBox">0</b></div>
+  <div class="stat"><span class="mini">Latest decision</span><b id="latestBox">none</b></div>
+</div>
+
+<section class="card">
+  <h2 style="margin-top:0">Start an inspection run</h2>
+  <p class="mini">Runs save in this browser under <code>asa101.vesselCheck.v1</code>. Empty visits do not create a progress key.</p>
+  <div class="toolbar">
+    <button onclick="startRun('mixed')">Mixed dockside check</button>
+    <button onclick="startRun('required')">Required gear</button>
+    <button onclick="startRun('no-go')">No-go hazards</button>
+    <button onclick="startWeakReview()">Weak item review</button>
+  </div>
+</section>
+
+<section id="runStage" aria-live="polite"></section>
+
+<section class="card">
+  <h2 style="margin-top:0">Visual dockside walk-through</h2>
+  <p class="mini">Tap a station to see what a beginner skipper should inspect before casting off. This explorer does not save progress.</p>
+  <div class="inspection-map">
+    <svg viewBox="0 0 780 330" role="img" aria-label="Top-down keelboat inspection stations">
+      <rect x="0" y="0" width="780" height="330" rx="12" fill="#2b6e91"></rect>
+      <path d="M118 168 C168 82 319 54 574 92 C646 103 695 133 714 166 C692 206 637 230 552 242 C331 273 169 247 118 168 Z" fill="#f2eee2" stroke="#20313b" stroke-width="4"></path>
+      <path d="M290 120 H441 Q466 120 484 142 L508 174 H250 L268 142 Q278 120 290 120 Z" fill="#d8d3c4" stroke="#20313b" stroke-width="3"></path>
+      <path d="M154 163 Q209 129 263 144 L250 194 Q195 204 154 163 Z" fill="#c7bda7" stroke="#20313b" stroke-width="3"></path>
+      <line x1="384" y1="63" x2="384" y2="260" stroke="#20313b" stroke-width="5"></line>
+      <line x1="384" y1="122" x2="583" y2="172" stroke="#20313b" stroke-width="4"></line>
+      <path d="M386 66 L584 172 L388 238 Z" fill="rgba(255,255,255,.55)" stroke="#fff" stroke-width="3"></path>
+      <path d="M384 76 L265 163 L384 238 Z" fill="rgba(255,255,255,.42)" stroke="#fff" stroke-width="3"></path>
+      <g class="station-dot" onclick="selectStation('cockpit')" tabindex="0"><circle cx="210" cy="160" r="22"></circle><text x="210" y="160">1</text></g>
+      <g class="station-dot" onclick="selectStation('cabin')" tabindex="0"><circle cx="370" cy="148" r="22"></circle><text x="370" y="148">2</text></g>
+      <g class="station-dot" onclick="selectStation('engine')" tabindex="0"><circle cx="575" cy="180" r="22"></circle><text x="575" y="180">3</text></g>
+      <g class="station-dot" onclick="selectStation('deck')" tabindex="0"><circle cx="459" cy="81" r="22"></circle><text x="459" y="81">4</text></g>
+      <g class="station-dot" onclick="selectStation('crew')" tabindex="0"><circle cx="126" cy="244" r="22"></circle><text x="126" y="244">5</text></g>
+      <text x="202" y="52" fill="#fff" font-size="15">1 cockpit / throwable / sound</text>
+      <text x="486" y="52" fill="#fff" font-size="15">4 deck / rig / lights</text>
+      <text x="508" y="285" fill="#fff" font-size="15">3 engine / fuel / cooling water</text>
+      <text x="42" y="285" fill="#fff" font-size="15">5 crew / weather / float plan</text>
+    </svg>
+    <div id="stationResult" class="station-list"></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2 style="margin-top:0">Weak item review</h2>
+  <div id="weakList"></div>
+  <p><button class="btn secondary" onclick="clearWeak()">Clear weak items</button><button class="btn secondary" onclick="saveLatestToLogbook()">Save latest inspection to logbook</button><a class="btn secondary" href="/logbook">Open logbook</a></p>
+  <p class="mini" id="statusLine"></p>
+</section>
+
+<section class="card">
+  <h2 style="margin-top:0">Source-backed inspection links</h2>
+  <ul class="source-list">
+    <li><a href="https://americansailing.com/learn-to-sail/certifications/asa-101-keelboat-sailing-1/">American Sailing ASA 101 Keelboat Sailing 1</a> - beginner keelboat scope and certification context.</li>
+    <li><a href="https://www.ussailing.org/education/adult/certification-courses-endorsements/basic-keelboat/">US Sailing Basic Keelboat</a> - preparation, crew operation, departure, confined-water control, and navigation outcomes.</li>
+    <li><a href="https://www.uscgboating.org/assets/1/AssetManager/Boaters-Guide-to-Federal-Requirements-for-Receational-Boats-20231108.pdf">U.S. Coast Guard Federal Requirements Guide</a> - federal recreational boat equipment requirements and vessel safety check context.</li>
+    <li><a href="https://cgaux.org/vsc/">U.S. Coast Guard Auxiliary Vessel Safety Check</a> - free courtesy safety checks and local examiner program.</li>
+    <li><a href="https://boatus.org/study-guide/boating-equipment/required-equipment/">BoatUS Foundation Required Equipment</a> - PFDs, distress signals, fire extinguishers, ventilation, sound signals, and navigation lights.</li>
+    <li><a href="https://boatus.org/study-guide/">BoatUS Foundation Boating Safety Study Guide</a> - navigation, maneuvering, emergency preparation, environment, and boating safety topics.</li>
+  </ul>
+</section>
+</main>
+<footer>
+  <p>A free practice aid for the ASA 101 basic keelboat written exam and on-water preparation. Not affiliated with or endorsed by the American Sailing Association. Some links on this site may be affiliate links; as an Amazon Associate this site earns from qualifying purchases.</p>
+  <p><a href="/">Trainer</a> · <a href="/vessel-check">Vessel check</a> · <a href="/safety">Safety</a> · <a href="/readiness">Readiness</a> · <a href="/progress">Progress</a> · <a href="/resources">Resources</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/callumreid/asa101-trainer">GitHub</a></p>
+</footer>
+<script>
+const STORE_KEY="asa101.vesselCheck.v1";
+const LOG_KEY="asa101.logbook.v1";
+const CHOICES=["Clear to depart","Fix before leaving","No-go or cancel","Ask instructor or authority"];
+const CASES=[
+{id:"pfd-fit",cat:"required",station:"cockpit",title:"PFD count and fit",prompt:"A 25-foot training keelboat has three adults aboard, two adult PFDs, and one child PFD that does not fit anyone.",answer:1,why:"Each person needs a properly sized, serviceable, readily accessible wearable PFD before departure.",fix:"Find a fitting approved PFD for every person, or reduce crew before leaving.",drill:"Practice safety gear checks.",link:"/safety"},
+{id:"throwable-buried",cat:"required",station:"cockpit",title:"Throwable under gear",prompt:"The throwable cushion is aboard but buried under bags inside the cabin.",answer:1,why:"On a boat this size, throwable flotation should be immediately available, not theoretically aboard.",fix:"Move the throwable to a cockpit-ready location where crew can grab it fast.",drill:"Practice crew-overboard first actions.",link:"/crew-overboard"},
+{id:"sound-missing",cat:"required",station:"cockpit",title:"No horn or whistle",prompt:"The boat has no horn, whistle, or other sound-producing device.",answer:1,why:"An efficient sound signal is a basic requirement and a practical danger/doubt tool.",fix:"Put a working whistle, horn, or other sound device aboard before leaving.",drill:"Drill sound signals.",link:"/sound-signals"},
+{id:"expired-flares",cat:"required",station:"cabin",title:"Expired distress signals",prompt:"The coastal day sail may return near dusk, and the only pyrotechnic flares aboard are expired.",answer:1,why:"Expired signals should not be counted toward required visual distress signal carriage.",fix:"Carry approved in-date day/night signals appropriate to the water and timing.",drill:"Review safety equipment.",link:"/safety"},
+{id:"fire-blocked",cat:"required",station:"cabin",title:"Blocked extinguisher",prompt:"The required fire extinguisher is charged, but it is behind a full gear locker.",answer:1,why:"Emergency equipment must be accessible when seconds matter.",fix:"Move or clear access to the extinguisher and brief the crew on its location.",drill:"Practice emergency sequences.",link:"/safety"},
+{id:"nav-lights-dead",cat:"required",station:"deck",title:"Dead bow light",prompt:"A late afternoon lesson might finish after sunset, and the red/green bow light does not work.",answer:1,why:"Navigation lights are required from sunset to sunrise and in restricted visibility.",fix:"Repair lights or change the plan so the boat is back before lights are needed.",drill:"Practice navigation lights.",link:"/navigation-lights"},
+{id:"fuel-smell",cat:"no-go",station:"engine",title:"Fuel smell before start",prompt:"Before starting the auxiliary engine, someone smells gasoline or fuel vapor near the companionway.",answer:2,why:"Fuel vapor and ignition sources are a hard stop for a beginner skipper.",fix:"Do not start. Ventilate, investigate, remove ignition sources, and get instructor or marina help.",drill:"Practice auxiliary-power safety.",link:"/auxiliary-power"},
+{id:"no-cooling",cat:"no-go",station:"engine",title:"No cooling water",prompt:"The engine starts, but no cooling water appears where it normally should.",answer:1,why:"Running without cooling water can damage the engine quickly.",fix:"Shut down promptly and check intake, seacock, strainer, or instructor procedure before running again.",drill:"Practice engine-start checks.",link:"/auxiliary-power"},
+{id:"bilge-rising",cat:"no-go",station:"cabin",title:"Water rising in bilge",prompt:"The bilge has more water than usual, and the level rises again after pumping.",answer:2,why:"A rising bilge before departure means the boat may already be taking on water.",fix:"Find the source, check through-hulls and hose clamps, and do not depart until it is understood.",drill:"Practice emergency sequence lab.",link:"/safety"},
+{id:"through-hull",cat:"no-go",station:"cabin",title:"Unknown seacock",prompt:"A crew member finds an open seacock and nobody aboard knows what it serves.",answer:1,why:"Unidentified through-hulls are not an automatic panic, but they are not a shrug either.",fix:"Trace it with the instructor or owner, confirm normal position, and brief the crew.",drill:"Practice boat systems.",link:"/boat-systems"},
+{id:"battery-low",cat:"required",station:"engine",title:"Weak battery before departure",prompt:"The battery barely cranks the engine and the VHF display flickers when transmitting.",answer:1,why:"Electrical unreliability can become a communication, lighting, and engine-start problem.",fix:"Charge, switch, troubleshoot, or cancel depending on the boat and backup options.",drill:"Practice boat systems troubleshooting.",link:"/boat-systems"},
+{id:"weather-build",cat:"no-go",station:"crew",title:"Weather outside ASA 101 margin",prompt:"Forecast gusts are above the local beginner limit, thunderstorms are possible, and the route has a lee shore.",answer:2,why:"The safest beginner decision is often staying docked before weather removes options.",fix:"Shorten, choose protected water with an instructor, or cancel the sail.",drill:"Practice weather go/no-go calls.",link:"/weather-trainer"},
+{id:"float-plan-gap",cat:"planning",station:"crew",title:"No shore contact",prompt:"The route and return time are planned, but nobody ashore knows the boat description, crew, or when to call for help.",answer:1,why:"A float plan only works if a responsible person has enough information and an overdue trigger.",fix:"Send the shore contact boat, crew, route, return time, and escalation instructions.",drill:"Build a float plan.",link:"/float-plan"},
+{id:"briefing-gap",cat:"planning",station:"crew",title:"Unbriefed novice crew",prompt:"Two guests have never sailed and do not know boom danger, docking roles, or crew-overboard first actions.",answer:1,why:"Crew briefing is part of the safety system, especially with beginners.",fix:"Brief PFDs, movement, boom, loaded lines, lookout, docking roles, VHF, weather limits, and COB actions.",drill:"Build a crew briefing.",link:"/crew-briefing"},
+{id:"line-bight",cat:"no-go",station:"deck",title:"Loaded-line hazard",prompt:"A jib sheet is wrapped around a winch with an override, and a novice reaches into the bight to clear it.",answer:2,why:"Hands in loaded line paths can be injured fast.",fix:"Stop the maneuver, unload if possible, keep hands clear, and reteach line handling.",drill:"Practice rigging and loaded-line safety.",link:"/rigging-sail-handling"},
+{id:"anchor-missing",cat:"required",station:"deck",title:"No usable anchor",prompt:"The training route passes a lee shore, and the boat's anchor rode is missing its shackle pin.",answer:1,why:"ASA 101 may be local/daylight, but a usable anchor is an important backup and anchoring skill.",fix:"Rig a usable anchor system before departure or choose a dockside/instructor-only plan.",drill:"Practice anchoring and scope.",link:"/docking-anchoring"},
+{id:"clear-day",cat:"required",station:"crew",title:"Clean departure check",prompt:"PFDs fit and are accessible, throwable is cockpit-ready, sound device works, extinguisher is accessible, lights work, weather is inside limits, float plan is filed, crew is briefed, and no fuel smell exists.",answer:0,why:"This is the kind of clean, documented departure decision you want before a beginner lesson.",fix:"Leave conservatively and keep checking weather, traffic, crew fatigue, and boat condition.",drill:"Run a simulator mission.",link:"/simulator"},
+{id:"unknown-rule",cat:"planning",station:"crew",title:"Unsure local requirement",prompt:"You are not sure whether the state or lake requires an extra item beyond federal carriage basics.",answer:3,why:"Federal rules are a floor, and states or local waters can add requirements.",fix:"Ask the instructor, rental base, marina, state boating office, or local authority before relying on memory.",drill:"Open safety resources.",link:"/resources"}
+];
+const STATIONS=[
+{id:"cockpit",title:"Cockpit and deck reach",items:["PFDs fit and are reachable for every person.","Throwable device is immediately available.","Sound device is aboard and working.","Cockpit is clear of trip hazards and loaded-line bights."]},
+{id:"cabin",title:"Cabin and safety locker",items:["Fire extinguisher is charged and accessible.","Visual distress signals are correct for water/time and not expired.","Bilge is normal and not rising after pumping.","Seacock and through-hull positions are understood."]},
+{id:"engine",title:"Engine, fuel, and electrical",items:["No gasoline or fuel-vapor smell before start.","Engine starts only after neutral/prop-area checks.","Cooling water appears normally after start.","Battery supports lights, VHF, instruments, and restart margin."]},
+{id:"deck",title:"Deck, rig, anchor, and lights",items:["Navigation lights work if sunset or restricted visibility could happen.","Anchor, rode, shackles, and bitter end are usable.","Lines run cleanly with no overrides or trapped hands.","Rig, lifelines, fenders, and dock lines are ready for departure and return."]},
+{id:"crew",title:"Crew, weather, and plan",items:["Weather fits beginner daylight/light-to-moderate limits.","Float plan includes crew, boat, route, return time, and escalation contact.","Crew briefing covers PFDs, boom, movement, lookout, docking roles, VHF, and COB.","The skipper has a clear turn-back or stay-docked threshold."]}
+];
+let state=loadState();
+let activeRun=null;
+function $(id){return document.getElementById(id)}
+function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function shuffle(list){return list.map(function(item){return{item:item,sort:Math.random()}}).sort(function(a,b){return a.sort-b.sort}).map(function(row){return row.item})}
+function loadState(){try{const raw=JSON.parse(localStorage.getItem(STORE_KEY)||"{}");return raw&&typeof raw==="object"?{runs:Array.isArray(raw.runs)?raw.runs:[],weak:raw.weak&&typeof raw.weak==="object"?raw.weak:{}}:{runs:[],weak:{}}}catch(err){return{runs:[],weak:{}}}}
+function saveState(){try{localStorage.setItem(STORE_KEY,JSON.stringify(state))}catch(err){}}
+function bestRun(){return state.runs.reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0)}
+function caseById(id){return CASES.find(function(item){return item.id===id})}
+function answerLabel(index){return CHOICES[index]||"Decision"}
+function renderStats(){const latest=state.runs[0];$("runBox").textContent=state.runs.length;$("bestBox").textContent=bestRun()+"%";$("weakBox").textContent=Object.keys(state.weak).length;$("latestBox").textContent=latest?latest.pct+"%":"none";renderWeakList()}
+function startRun(mode){const pool=mode==="mixed"?CASES:CASES.filter(function(item){return item.cat===mode});activeRun={queue:shuffle(pool).slice(0,10),index:0,score:0,answers:[],mode:mode,answered:false};renderRun();if(window.va)window.va("event","vessel_check_started",{mode:mode})}
+function startWeakReview(){const ids=Object.keys(state.weak).sort(function(a,b){return (state.weak[b].count||0)-(state.weak[a].count||0)});if(!ids.length){$("runStage").innerHTML='<div class="callout">No weak vessel-check items saved yet. Run a mixed dockside check first.</div>';return}activeRun={queue:ids.map(caseById).filter(Boolean),index:0,score:0,answers:[],mode:"weak",answered:false};renderRun()}
+function renderRun(){if(!activeRun){$("runStage").innerHTML="";return}if(activeRun.index>=activeRun.queue.length){finishRun();return}const item=activeRun.queue[activeRun.index];$("runStage").innerHTML='<article class="coach-card"><div class="drill-status"><span>'+esc(item.station)+'</span><span>'+esc(item.cat)+'</span><span>'+(activeRun.index+1)+'/'+activeRun.queue.length+'</span></div><h2>'+esc(item.title)+'</h2><p class="lead" style="font-size:17px">'+esc(item.prompt)+'</p><div id="choiceBox">'+CHOICES.map(function(choice,i){return'<button class="choice" data-ok="'+(i===item.answer?1:0)+'" onclick="chooseAnswer('+i+',&quot;'+item.id+'&quot;)">'+esc(choice)+'</button>'}).join("")+'</div><div id="feedbackBox"></div></article>'}
+function chooseAnswer(index,id){if(!activeRun||activeRun.answered)return;activeRun.answered=true;const item=caseById(id);const ok=index===item.answer;activeRun.answers.push({id:id,ok:ok,pick:index,answer:item.answer});if(ok)activeRun.score++;else{const prev=state.weak[id]||{count:0,title:item.title,station:item.station};state.weak[id]=Object.assign(prev,{count:(prev.count||0)+1,last:new Date().toISOString()})}Array.from(document.querySelectorAll("#choiceBox .choice")).forEach(function(btn,i){btn.disabled=true;if(i===item.answer)btn.classList.add("ok");else if(i===index)btn.classList.add("no")});const label=activeRun.index>=activeRun.queue.length-1?"Finish inspection":"Next inspection item";$("feedbackBox").innerHTML='<div class="callout"><p><strong>Best call:</strong> '+esc(answerLabel(item.answer))+'. '+esc(item.why)+'</p><p><strong>Skipper fix:</strong> '+esc(item.fix)+'</p><p><a class="btn secondary" href="'+item.link+'">'+esc(item.drill)+'</a><button class="btn" onclick="nextCase()">'+label+'</button></p></div>';saveState();renderStats()}
+function nextCase(){if(!activeRun)return;activeRun.index++;activeRun.answered=false;renderRun()}
+function finishRun(){const total=activeRun.queue.length;const pct=Math.round(activeRun.score/total*100);const misses=activeRun.answers.filter(function(a){return !a.ok}).map(function(a){return a.id});state.runs.unshift({date:new Date().toISOString(),mode:activeRun.mode,score:activeRun.score,total:total,pct:pct,misses:misses});state.runs=state.runs.slice(0,20);saveState();const missedText=misses.length?misses.map(function(id){return caseById(id).title}).join("; "):"No misses saved.";activeRun=null;renderStats();$("runStage").innerHTML='<section class="card"><h2 style="margin-top:0">Inspection complete</h2><p class="lead">'+pct+'% ('+state.runs[0].score+'/'+total+')</p><p><strong>Missed items:</strong> '+esc(missedText)+'</p><p><button class="btn" onclick="startRun(&quot;mixed&quot;)">Run another inspection</button><button class="btn secondary" onclick="startWeakReview()">Review weak items</button><button class="btn secondary" onclick="saveLatestToLogbook()">Save to logbook</button></p></section>';if(window.va)window.va("event","vessel_check_saved",{pct:pct,misses:misses.length})}
+function selectStation(id){const station=STATIONS.find(function(item){return item.id===id})||STATIONS[0];$("stationResult").innerHTML='<div class="station-card"><span class="pill">'+esc(station.id)+'</span><h3 style="margin-top:8px">'+esc(station.title)+'</h3><ul>'+station.items.map(function(item){return'<li>'+esc(item)+'</li>'}).join("")+'</ul></div><div class="station-card"><h3 style="margin-top:0">Linked drills</h3><p><a class="btn secondary" href="/safety">Safety</a><a class="btn secondary" href="/auxiliary-power">Aux power</a><a class="btn secondary" href="/crew-briefing">Briefing</a><a class="btn secondary" href="/float-plan">Float plan</a></p></div>'}
+function renderWeakList(){const ids=Object.keys(state.weak).sort(function(a,b){return (state.weak[b].count||0)-(state.weak[a].count||0)});$("weakList").innerHTML=ids.length?ids.map(function(id){const item=caseById(id), weak=state.weak[id];return'<div class="card"><span class="pill">'+(weak.count||0)+' misses</span><h3>'+esc(item?item.title:weak.title||id)+'</h3><p class="mini">Last missed '+esc((weak.last||"").slice(0,10)||"unknown")+'</p>'+(item?'<p><strong>Best call:</strong> '+esc(answerLabel(item.answer))+'. '+esc(item.fix)+'</p><p><a class="btn secondary" href="'+item.link+'">'+esc(item.drill)+'</a></p>':"")+'</div>'}).join(""):'<p class="mini">No weak vessel-check items saved yet.</p>'}
+function clearWeak(){if(!confirm("Clear saved vessel-check weak items?"))return;state.weak={};saveState();renderStats();$("statusLine").textContent="Weak vessel-check items cleared."}
+function saveLatestToLogbook(){const latest=state.runs[0];if(!latest){$("statusLine").textContent="No saved vessel-check run yet.";return}let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}const misses=latest.misses.map(function(id){const item=caseById(id);return item?item.title:id});logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Vessel safety check",location:"Dockside inspection trainer",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round(latest.pct/20)||1)),skills:["pre-departure inspection","required gear","safety","crew briefing","go-no-go decision"],notes:"Vessel safety check run: "+latest.pct+"% ("+latest.score+"/"+latest.total+"). Misses: "+(misses.join("; ")||"none")+".",next:misses.slice(0,3).join("; ")||"Walk the visual dockside checklist on a real boat"});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));$("statusLine").textContent="Saved latest vessel-check run to logbook.";if(window.va)window.va("event","vessel_check_logbook_saved",{pct:latest.pct});}catch(err){$("statusLine").textContent="Could not save to logbook in this browser."}}
+selectStation("cockpit");renderStats();
+</script>
+<!-- Offline support -->
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("/service-worker.js").catch(function () {});
+  });
+}
+</script>
+<!-- /Offline support -->
+<!-- Vercel Web Analytics -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+<!-- /Vercel Web Analytics -->
+</body>
+</html>
