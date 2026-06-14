@@ -8,14 +8,15 @@ Sitemap: https://sailingtrainer.com/sitemap.xml
 
 ## Primary Learning Pages
 
-- https://sailingtrainer.com/course-plan - step-by-step ASA 101 learning plan with saved progress, adaptive study route, and daily review queue from saved tests, flashcards, safety practice, practice-session plans, simulator reps, weak simulator decisions, and logbook gaps.
+- https://sailingtrainer.com/course-plan - step-by-step ASA 101 learning plan with saved progress, adaptive study route, and daily review queue from saved tests, flashcards, safety practice, drill-library queues, practice-session plans, simulator reps, weak simulator decisions, and logbook gaps.
 - https://sailingtrainer.com/learning-map - progress-aware visual curriculum atlas grouping every Sailing Trainer module by skill area with untouched, started, solid, and reference statuses from saved browser data.
 - https://sailingtrainer.com/vessel-check - saved dockside vessel safety check game for 20-27 ft training keelboats, covering PFDs, throwable flotation, VDS, extinguishers, navigation lights, fuel smell, cooling water, bilge, weather, float plan, crew briefing, weak-item review, and logbook export.
 - https://sailingtrainer.com/certification-path - saved what-after-ASA-101 certification path planner comparing ASA 103, ASA 104, ASA 105, ASA 114, US Sailing Basic Keelboat, Basic Cruising, Bareboat Cruising, school questions, next-course readiness quiz, and practice route links.
 - https://sailingtrainer.com/readiness - readiness dashboard and next-action recommendations from saved progress, including simulator missions and weak skipper decisions.
 - https://sailingtrainer.com/progress - export/import backup tool for saved browser progress across the trainer.
 - https://sailingtrainer.com/practical-skills - on-water practical skills coach with checkride-style scoring and logbook-ready debriefs.
-- https://sailingtrainer.com/practice-session - saved dock-to-dock on-water practice-session builder with safety gates, drill blocks, proof tasks, completed session history, and logbook export.
+- https://sailingtrainer.com/drill-library - saved ASA 101 on-water drill library and practice queue for tacks, jibes, trim, docking, anchoring, crew overboard, weather, navigation rules, safety checks, auxiliary power, checkride reps, practiced history, logbook export, and practice-session integration.
+- https://sailingtrainer.com/practice-session - saved dock-to-dock on-water practice-session builder with drill-library queue support, safety gates, drill blocks, proof tasks, completed session history, and logbook export.
 - https://sailingtrainer.com/crew-briefing - saved pre-departure crew briefing builder, rehearsal check, weak review, safety script, and logbook export.
 - https://sailingtrainer.com/helm-commands - saved command-sequence and crew-call trainer for tacks, jibes, not-ready holds, docking line calls, and crew-overboard first actions.
 - https://sailingtrainer.com/logbook - saved sailing practice logbook with skill analytics, confidence trend, stale-gap detection, drill queue, and CSV export.
@@ -34,7 +35,8 @@ Sitemap: https://sailingtrainer.com/sitemap.xml
 - https://sailingtrainer.com/mistake-clinic - saved sailing mistake diagnosis clinic for failed tacks, overtrim, accidental jibes, docking speed, dragging anchors, fuel smell, no cooling water, crew overboard, rules uncertainty, VHF call order, weak symptom review, and logbook export.
 - https://sailingtrainer.com/practice-tests - 260+ question saved randomized practice tests, timed 50-minute exam mode, missed-question notebook and review mode, category mastery, traffic/CPA review, vessel-check and boat-systems prompts, weather review, practical-skills review, weak-area review, exam pace, and logbook export.
 - https://sailingtrainer.com/practical-skills - practical drills for dockside prep, departure, tacking, jibing, reefing, heaving-to, rules, crew overboard, docking, anchoring, and securing the boat.
-- https://sailingtrainer.com/practice-session - saved practice sail planner for converting dryland study into an on-water drill session with conditions, crew, safety gates, proof tasks, debrief, and logbook export.
+- https://sailingtrainer.com/drill-library - saved drill queue for converting dryland topics into exact on-water reps before the practice sail.
+- https://sailingtrainer.com/practice-session - saved practice sail planner for converting dryland study into an on-water drill session with conditions, crew, queued drill-library reps, safety gates, proof tasks, debrief, and logbook export.
 - https://sailingtrainer.com/boat-parts - saved clickable sloop diagram and function trainer for hull, rigging, sails, control lines, deck hardware, weak review, and logbook export.
 - https://sailingtrainer.com/rigging-sail-handling - saved rigging and sail-handling trainer with line-function quiz, hoist/lower sequence builder, winch safety, weak review, and logbook export.
 - https://sailingtrainer.com/points-of-sail - saved wind-angle lab and points-of-sail guide with no-go, close-hauled, reaching, running, trim feedback, weak review, and logbook export.

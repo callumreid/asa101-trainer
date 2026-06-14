@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>On-Water Sailing Practice Session Builder - ASA 101 Drill Plan</title>
-<meta name="description" content="Build a saved dock-to-dock ASA 101 on-water practice session with safety gates, drill blocks, crew roles, conditions, debrief prompts, and logbook export.">
+<meta name="description" content="Build a saved dock-to-dock ASA 101 on-water practice session with drill-library queue support, safety gates, crew roles, conditions, debrief prompts, and logbook export.">
 <link rel="canonical" href="https://sailingtrainer.com/practice-session">
 <meta property="og:title" content="On-Water Sailing Practice Session Builder">
-<meta property="og:description" content="Turn ASA 101 study into a real dock-to-dock practice sail with saved drill plans and logbook export.">
+<meta property="og:description" content="Turn ASA 101 study into a real dock-to-dock practice sail with saved drill-library queue support and logbook export.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="On-Water Sailing Practice Session Builder">
-<meta name="twitter:description" content="Saved dock-to-dock ASA 101 practice sail plans, safety gates, drill blocks, and logbook export.">
+<meta name="twitter:description" content="Saved dock-to-dock ASA 101 practice sail plans, drill-library queue support, safety gates, and logbook export.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -45,7 +45,7 @@ textarea{min-height:78px;resize:vertical}
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/practice-session#learning-resource","url":"https://sailingtrainer.com/practice-session","name":"On-Water Sailing Practice Session Builder - ASA 101 Drill Plan","headline":"On-Water Sailing Practice Session Builder - ASA 101 Drill Plan","description":"Build a saved dock-to-dock ASA 101 on-water practice session with safety gates, drill blocks, crew roles, conditions, debrief prompts, and logbook export.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Practice activity","Worksheet"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"on-water sailing practice"},{"@type":"Thing","name":"basic keelboat sailing"},{"@type":"Thing","name":"sailing drills"}],"teaches":["practice sail planning","crew briefing","sailing drills","on-water skills assessment","debriefing"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/practice-session#learning-resource","url":"https://sailingtrainer.com/practice-session","name":"On-Water Sailing Practice Session Builder - ASA 101 Drill Plan","headline":"On-Water Sailing Practice Session Builder - ASA 101 Drill Plan","description":"Build a saved dock-to-dock ASA 101 on-water practice session with drill-library queue support, safety gates, drill blocks, crew roles, conditions, debrief prompts, and logbook export.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Practice activity","Worksheet"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"on-water sailing practice"},{"@type":"Thing","name":"basic keelboat sailing"},{"@type":"Thing","name":"sailing drills"}],"teaches":["practice sail planning","crew briefing","sailing drills","on-water skills assessment","debriefing"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -53,6 +53,7 @@ textarea{min-height:78px;resize:vertical}
   <a class="brand" href="/">⛵ ASA 101 Skipper Trainer</a>
   <a href="/learning-map">Map</a>
   <a href="/course-plan">Plan</a>
+  <a href="/drill-library">Drills</a>
   <a href="/practice-session" class="on">Practice sail</a>
   <a href="/simulator">Simulator</a>
   <a href="/practical-skills">Practical</a>
@@ -69,6 +70,7 @@ textarea{min-height:78px;resize:vertical}
 <div class="statbar">
   <div class="stat"><span class="mini">Saved plans</span><b id="planCountBox">0</b></div>
   <div class="stat"><span class="mini">Completed sessions</span><b id="sessionCountBox">0</b></div>
+  <div class="stat"><span class="mini">Queued drills</span><b id="queuedDrillsBox">0</b></div>
   <div class="stat"><span class="mini">Safety gates</span><b id="gateBox">0/0</b></div>
   <div class="stat"><span class="mini">Last focus</span><b id="lastFocusBox">none</b></div>
 </div>
@@ -124,6 +126,7 @@ textarea{min-height:78px;resize:vertical}
 </footer>
 <script>
 const KEY="asa101.practiceSession.v1";
+const DRILL_KEY="asa101.drillLibrary.v1";
 const LOG_KEY="asa101.logbook.v1";
 const GATES=[
 ["weather","Weather window is inside beginner limits","Forecast, gusts, visibility, storms, daylight, tide/current, and bailout options were checked."],
@@ -176,7 +179,8 @@ function writeStore(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(
 function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
 function field(id){return document.getElementById(id)}
 function formState(){return{duration:Number(field("duration").value)||90,focus:field("focus").value,wind:field("wind").value,crew:field("crew").value,boat:field("boat").value.trim(),water:field("water").value.trim()}}
-function chosenBlocks(state){const focus=FOCUS[state.focus]||FOCUS.fundamentals;const blocks=[["Safety gate and brief","Use vessel check, weather limit, crew roles, float plan, PFDs, boom/line hazards, and return triggers before leaving.","Proof: no one leaves the dock without knowing stop conditions."]].concat(focus.drills);if(state.duration>=120)blocks.push(["Assessment lap","Repeat the hardest drill with a different helm/trimmer pair, then ask for rule, risk, action, and margin.","Proof: second repetition improves without extra prompting."]);if(state.duration>=180)blocks.push(["Independent skipper lap","Let the student skipper choose the route, call traffic, manage trim, and decide when to return inside the agreed limits.","Proof: instructor can stay quiet for several minutes."]);blocks.push(["Return, secure, and debrief","Return early enough to dock slowly, secure sails/lines, note weak spots, and choose the next drill.","Proof: debrief names one improved skill, one weak spot, and one next session target."]);return blocks}
+function libraryQueue(){if(Array.isArray(store.libraryQueue)&&store.libraryQueue.length)return store.libraryQueue;try{const raw=JSON.parse(localStorage.getItem(DRILL_KEY)||"{}");return Array.isArray(raw.queue)?raw.queue:[]}catch(err){return[]}}
+function chosenBlocks(state){const focus=FOCUS[state.focus]||FOCUS.fundamentals;const queued=libraryQueue().slice(0,5).map(function(item){return["Queued drill: "+item.title,item.brief+" Setup: "+(item.setup||"Use the real boat and conditions.")+" Reps: "+(item.reps||"Run controlled repetitions and stop early if safety margins shrink."),"Proof: "+(item.proof||"The crew can explain the result and the next correction.")]}), blocks=[["Safety gate and brief","Use vessel check, weather limit, crew roles, float plan, PFDs, boom/line hazards, and return triggers before leaving.","Proof: no one leaves the dock without knowing stop conditions."]].concat(queued).concat(focus.drills);if(state.duration>=120)blocks.push(["Assessment lap","Repeat the hardest drill with a different helm/trimmer pair, then ask for rule, risk, action, and margin.","Proof: second repetition improves without extra prompting."]);if(state.duration>=180)blocks.push(["Independent skipper lap","Let the student skipper choose the route, call traffic, manage trim, and decide when to return inside the agreed limits.","Proof: instructor can stay quiet for several minutes."]);blocks.push(["Return, secure, and debrief","Return early enough to dock slowly, secure sails/lines, note weak spots, and choose the next drill.","Proof: debrief names one improved skill, one weak spot, and one next session target."]);return blocks}
 function minutesFor(index,total,duration){if(index===0)return 10;if(index===total-1)return 12;const available=Math.max(30,duration-22);return Math.max(10,Math.round(available/(total-2)))}
 function sessionText(){const state=formState(), focus=FOCUS[state.focus]||FOCUS.fundamentals, blocks=chosenBlocks(state);return `ASA 101 ON-WATER PRACTICE SESSION
 
@@ -186,6 +190,7 @@ Session length: ${state.duration} minutes
 Primary focus: ${focus.label}
 Expected conditions: ${state.wind}
 Crew: ${state.crew}
+Queued drill-library items: ${libraryQueue().length}
 
 Dock-to-dock rule
 If weather, gear, crew readiness, visibility, current, traffic, or daylight moves outside the beginner plan, shorten, reef, return, or stop the drill.
@@ -200,7 +205,7 @@ Debrief
 - What still needs repetitions?
 - What one thing should be practiced next?
 - What should be logged before leaving the boat?`}
-function renderSession(){const state=formState(), focus=FOCUS[state.focus]||FOCUS.fundamentals, blocks=chosenBlocks(state);document.getElementById("blockStage").innerHTML=blocks.map(function(block,i){return"<article class='card'><h3 style='margin-top:0;padding-right:38px'>"+esc(block[0])+" <span class='mini'>"+minutesFor(i,blocks.length,state.duration)+" min</span></h3><p>"+esc(block[1])+"</p><p class='mini'><strong>"+esc(block[2])+"</strong></p></article>"}).join("");document.getElementById("prepLinks").innerHTML=focus.links.map(function(link){return"<a class='card' href='"+link[1]+"' style='text-decoration:none;color:var(--text)'><h3 style='margin-top:0'>"+esc(link[0])+"</h3><p>Open this trainer before the practice sail.</p></a>"}).join("")+"<a class='card' href='/float-plan' style='text-decoration:none;color:var(--text)'><h3 style='margin-top:0'>Float plan</h3><p>Leave route, return, and shore-contact details before departure.</p></a>";document.getElementById("sessionOutput").textContent=sessionText();renderStats()}
+function renderSession(){const state=formState(), focus=FOCUS[state.focus]||FOCUS.fundamentals, blocks=chosenBlocks(state);document.getElementById("blockStage").innerHTML=blocks.map(function(block,i){return"<article class='card'><h3 style='margin-top:0;padding-right:38px'>"+esc(block[0])+" <span class='mini'>"+minutesFor(i,blocks.length,state.duration)+" min</span></h3><p>"+esc(block[1])+"</p><p class='mini'><strong>"+esc(block[2])+"</strong></p></article>"}).join("");document.getElementById("prepLinks").innerHTML=focus.links.map(function(link){return"<a class='card' href='"+link[1]+"' style='text-decoration:none;color:var(--text)'><h3 style='margin-top:0'>"+esc(link[0])+"</h3><p>Open this trainer before the practice sail.</p></a>"}).join("")+"<a class='card' href='/drill-library' style='text-decoration:none;color:var(--text)'><h3 style='margin-top:0'>Drill library</h3><p>Queue specific tacking, docking, safety, rules, and trim reps before building the session.</p></a><a class='card' href='/float-plan' style='text-decoration:none;color:var(--text)'><h3 style='margin-top:0'>Float plan</h3><p>Leave route, return, and shore-contact details before departure.</p></a>";document.getElementById("sessionOutput").textContent=sessionText();renderStats()}
 function renderGates(){const checked=store.checked&&typeof store.checked==="object"?store.checked:{};document.getElementById("gateStage").innerHTML=GATES.map(function(gate){return"<label class='choice' style='cursor:pointer'><input type='checkbox' "+(checked[gate[0]]?"checked":"")+" onchange='toggleGate(\""+gate[0]+"\",this.checked)'> <strong>"+esc(gate[1])+"</strong><br><span class='mini'>"+esc(gate[2])+"</span></label>"}).join("")}
 function toggleGate(id,value){store.checked=store.checked&&typeof store.checked==="object"?store.checked:{};if(value)store.checked[id]=true;else delete store.checked[id];writeStore();renderStats()}
 function saveSessionPlan(){const state=formState();store.plans=Array.isArray(store.plans)?store.plans:[];const plan={date:new Date().toISOString(),state:state,blocks:chosenBlocks(state).map(function(block){return{title:block[0],drill:block[1],proof:block[2]}}),text:sessionText()};store.latestPlan=plan;store.plans.unshift(plan);store.plans=store.plans.slice(0,10);writeStore();document.getElementById("saveStatus").textContent="Saved practice-session plan.";if(window.va)window.va("event","practice_session_plan_saved",{focus:state.focus,duration:state.duration});renderStats()}
@@ -209,7 +214,7 @@ function readLogs(){try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]"
 function saveSessionToLogbook(){const state=formState(), focus=FOCUS[state.focus]||FOCUS.fundamentals, checked=store.checked&&typeof store.checked==="object"?Object.keys(store.checked).length:0;try{const logs=readLogs();logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:state.boat||"Practice-session plan",location:state.water||"Practice water",hours:Math.round(state.duration/6)/10,weather:state.wind,confidence:checked>=5?4:checked>=3?3:2,skills:["on-water practice",focus.label,"crew briefing","safety gates"],notes:"Practice-session plan: "+focus.label+". Safety gates checked: "+checked+"/"+GATES.length+". "+chosenBlocks(state).map(function(block){return block[0]}).join("; ")+".",next:"Debrief one improved skill, one weak spot, and one next drill after the sail."});localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("saveStatus").textContent="Saved practice session to local logbook.";if(window.va)window.va("event","practice_session_saved_to_logbook",{focus:state.focus,duration:state.duration});}catch(err){document.getElementById("saveStatus").textContent="Could not save to logbook in this browser."}}
 async function copySessionPlan(){try{await navigator.clipboard.writeText(sessionText());document.getElementById("saveStatus").textContent="Copied session plan."}catch(err){document.getElementById("saveStatus").textContent="Copy failed. Select the generated brief and copy manually."}}
 function clearSessionPlanner(){if(!confirm("Clear saved practice-session plans, sessions, and safety gates from this browser?"))return;localStorage.removeItem(KEY);store={};renderGates();renderSession();document.getElementById("saveStatus").textContent="Cleared saved practice-session data."}
-function renderStats(){const plans=Array.isArray(store.plans)?store.plans.length:0, sessions=Array.isArray(store.sessions)?store.sessions.length:0, checked=store.checked&&typeof store.checked==="object"?Object.keys(store.checked).length:0;document.getElementById("planCountBox").textContent=plans;document.getElementById("sessionCountBox").textContent=sessions;document.getElementById("gateBox").textContent=checked+"/"+GATES.length;document.getElementById("lastFocusBox").textContent=store.latestSession?store.latestSession.focus:(store.latestPlan&&store.latestPlan.state?FOCUS[store.latestPlan.state.focus].label:"none")}
+function renderStats(){const plans=Array.isArray(store.plans)?store.plans.length:0, sessions=Array.isArray(store.sessions)?store.sessions.length:0, checked=store.checked&&typeof store.checked==="object"?Object.keys(store.checked).length:0;document.getElementById("planCountBox").textContent=plans;document.getElementById("sessionCountBox").textContent=sessions;document.getElementById("queuedDrillsBox").textContent=libraryQueue().length;document.getElementById("gateBox").textContent=checked+"/"+GATES.length;document.getElementById("lastFocusBox").textContent=store.latestSession?store.latestSession.focus:(store.latestPlan&&store.latestPlan.state?FOCUS[store.latestPlan.state.focus].label:"none")}
 function hydrate(){const plan=store.latestPlan&&store.latestPlan.state?store.latestPlan.state:null;if(plan){field("duration").value=String(plan.duration||90);field("focus").value=plan.focus||"fundamentals";field("wind").value=plan.wind||"6-12 kt: ideal beginner practice";field("crew").value=plan.crew||"2 students + instructor";field("boat").value=plan.boat||"";field("water").value=plan.water||""}renderGates();renderSession()}
 hydrate();
 </script>
