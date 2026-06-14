@@ -9,6 +9,7 @@ Sitemap: https://sailingtrainer.com/sitemap.xml
 ## Primary Learning Pages
 
 - https://sailingtrainer.com/course-plan - step-by-step ASA 101 learning plan with saved progress, adaptive study route, and daily review queue from saved tests, flashcards, safety practice, simulator reps, weak simulator decisions, and logbook gaps.
+- https://sailingtrainer.com/learning-map - progress-aware visual curriculum atlas grouping every Sailing Trainer module by skill area with untouched, started, solid, and reference statuses from saved browser data.
 - https://sailingtrainer.com/certification-path - saved what-after-ASA-101 certification path planner comparing ASA 103, ASA 104, ASA 105, ASA 114, US Sailing Basic Keelboat, Basic Cruising, Bareboat Cruising, school questions, next-course readiness quiz, and practice route links.
 - https://sailingtrainer.com/readiness - readiness dashboard and next-action recommendations from saved progress, including simulator missions and weak skipper decisions.
 - https://sailingtrainer.com/progress - export/import backup tool for saved browser progress across the trainer.

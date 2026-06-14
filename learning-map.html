@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASA 101 Learning Map - Complete Sailing Curriculum Atlas</title>
+<meta name="description" content="Progress-aware ASA 101 learning map for Sailing Trainer: see every lesson, simulator, checklist, practice test, safety drill, weather tool, boat systems trainer, and next-step module grouped by skill area.">
+<link rel="canonical" href="https://sailingtrainer.com/learning-map">
+<meta property="og:title" content="ASA 101 Learning Map">
+<meta property="og:description" content="A complete visual map of the Sailing Trainer curriculum, grouped by skill area and personalized from saved browser progress.">
+<meta property="og:type" content="article">
+<!-- SEO enhancements -->
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#146a8c">
+<meta property="og:site_name" content="ASA 101 Skipper Trainer">
+<meta property="og:url" content="https://sailingtrainer.com/learning-map">
+<meta property="og:image" content="https://sailingtrainer.com/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ASA 101 Learning Map">
+<meta name="twitter:description" content="See the whole Sailing Trainer curriculum, grouped by skill area and personalized from saved progress.">
+<meta name="twitter:image" content="https://sailingtrainer.com/og.png">
+<!-- /SEO enhancements -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Sailing Trainer">
+<link rel="stylesheet" href="/site.css">
+<meta name="google-adsense-account" content="ca-pub-1188658046265173">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
+<!-- Structured data -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/learning-map#learning-resource","url":"https://sailingtrainer.com/learning-map","name":"ASA 101 Learning Map - Complete Sailing Curriculum Atlas","headline":"ASA 101 Learning Map - Complete Sailing Curriculum Atlas","description":"Progress-aware ASA 101 learning map for Sailing Trainer: see every lesson, simulator, checklist, practice test, safety drill, weather tool, boat systems trainer, and next-step module grouped by skill area.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Curriculum map","Study guide","Progress dashboard"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"basic keelboat sailing"},{"@type":"Thing","name":"sailing curriculum"},{"@type":"Thing","name":"sailing practice"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<!-- /Structured data -->
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/">⛵ ASA 101 Skipper Trainer</a>
+  <a href="/learning-map" class="on">Map</a>
+  <a href="/course-plan">Plan</a>
+  <a href="/readiness">Readiness</a>
+  <a href="/simulator">Simulator</a>
+  <a href="/practice-tests">Tests</a>
+  <a href="/practical-skills">Practical</a>
+  <a href="/certification-path">Path</a>
+  <a href="/boat-systems">Systems</a>
+  <a href="/logbook">Logbook</a>
+  <a href="/resources">Resources</a>
+</header>
+<main>
+<h1>ASA 101 learning map</h1>
+<p class="lead">A scannable atlas for the whole trainer. It groups every lesson, game, simulator, test, checklist, and next-step planner by skill area, then reads saved browser progress to show what is untouched, started, or solid.</p>
+
+<div class="statbar">
+  <div class="stat"><span class="mini">Modules mapped</span><b id="moduleCount">0</b></div>
+  <div class="stat"><span class="mini">Started</span><b id="startedCount">0</b></div>
+  <div class="stat"><span class="mini">Solid</span><b id="solidCount">0</b></div>
+  <div class="stat"><span class="mini">Next gap</span><b id="nextGapBox">checking</b></div>
+  <div class="stat"><span class="mini">Core coverage</span><b id="coreBox">0%</b></div>
+</div>
+
+<section class="card">
+  <h2 style="margin-top:0">Gap finder</h2>
+  <p class="mini">This page only reads known Sailing Trainer localStorage keys. It does not save anything. Open the first gap, practice, then come back to watch the map fill in.</p>
+  <div class="toolbar" id="mapFilters"></div>
+  <div id="nextGaps" class="grid"></div>
+  <p><button class="btn secondary" onclick="copyLearningSummary()">Copy map summary</button><a class="btn secondary" href="/progress">Open progress backup</a><a class="btn secondary" href="/course-plan">Open adaptive plan</a></p>
+</section>
+
+<div id="learningMap"></div>
+</main>
+<footer>
+  <p>A free practice aid for ASA 101 and next-step sailing study. Not affiliated with or endorsed by the American Sailing Association. Some links on this site may be affiliate links; as an Amazon Associate this site earns from qualifying purchases.</p>
+  <p><a href="/">Trainer</a> · <a href="/learning-map">Learning map</a> · <a href="/course-plan">Learning plan</a> · <a href="/readiness">Readiness</a> · <a href="/progress">Progress</a> · <a href="/resources">Resources</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/callumreid/asa101-trainer">GitHub</a></p>
+</footer>
+<script>
+const FILTERS=["all","core","practical","rules","planning","advanced","next"];
+let activeFilter="all";
+function loadJson(key,fallback){try{const raw=JSON.parse(localStorage.getItem(key)||"null");return raw==null?fallback:raw}catch(err){return fallback}}
+function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function pct(n,d){return d?Math.round(n/d*100):0}
+function bestPct(runs){return(Array.isArray(runs)?runs:[]).reduce(function(max,run){return Math.max(max,Number(run.pct)||Number(run.score)||0)},0)}
+function countObject(value){return value&&typeof value==="object"?Object.keys(value).length:0}
+function status(label,level,percent,detail){return{label:label,level:level,percent:percent,detail:detail}}
+function genericStatus(key){
+  const saved=loadJson(key,null);
+  if(saved==null)return status("untouched","empty",0,"No saved progress yet.");
+  if(Array.isArray(saved)){return saved.length?status(saved.length>=3?"solid":"started",saved.length>=3?"solid":"started",Math.min(100,saved.length*34),saved.length+" saved items"):status("untouched","empty",0,"No saved items yet.")}
+  if(typeof saved!=="object")return status("started","started",30,"Saved value exists.");
+  const runs=[saved.runs,saved.sessions,saved.lineRuns,saved.decisionRuns,saved.emergencyRuns,saved.shiftRuns,saved.sequenceRuns].filter(Array.isArray).flat();
+  const best=bestPct(runs);
+  const checked=countObject(saved.checked);
+  const fields=Object.keys(saved).length;
+  if(best>=80)return status("solid","solid",best,"Best saved run "+best+"%.");
+  if(runs.length)return status("started","started",Math.max(30,best),runs.length+" saved run"+(runs.length===1?"":"s")+".");
+  if(checked>=8)return status("solid","solid",85,checked+" checklist items saved.");
+  if(checked)return status("started","started",Math.min(70,checked*8),checked+" checklist items saved.");
+  if(fields>=4)return status("started","started",40,fields+" saved fields.");
+  return status("started","started",25,"Progress key exists.");
+}
+function statusFor(module){
+  if(module.kind==="static")return status("reference","reference",100,"Reference page.");
+  if(module.kind==="main"){
+    const s=loadJson("asa101.stats.v1",{});
+    const tries=Number(s.tries)||0, hits=Number(s.hits)||0;
+    if(tries>=25&&pct(hits,tries)>=80)return status("solid","solid",pct(hits,tries),tries+" quiz reps at "+pct(hits,tries)+"%.");
+    if(tries)return status("started","started",Math.min(75,pct(hits,tries)),tries+" quiz reps.");
+    return status("untouched","empty",0,"No main quiz reps saved.");
+  }
+  if(module.kind==="checklist"){
+    const arr=loadJson("asa101.checklist.v1",[]);
+    const done=Array.isArray(arr)?arr.length:0;
+    return done>=32?status("solid","solid",pct(done,40),done+"/40 items complete"):done?status("started","started",pct(done,40),done+"/40 items complete"):status("untouched","empty",0,"Checklist not started.");
+  }
+  if(module.kind==="practical"){
+    const saved=loadJson("asa101.practicalSkills.v1",{});
+    const ratings=saved&&saved.ratings?Object.values(saved.ratings):[];
+    const done=ratings.filter(v=>v==="done").length, reps=ratings.filter(v=>v==="rep").length, total=Number(saved.total)||33;
+    return done>=20?status("solid","solid",pct(done,total),done+"/"+total+" practical skills done"):done||reps?status("started","started",pct(done,total),done+" done, "+reps+" need reps"):status("untouched","empty",0,"No practical skills marked.");
+  }
+  if(module.kind==="logbook"){
+    const logs=loadJson("asa101.logbook.v1",[]);
+    const entries=Array.isArray(logs)?logs:[];
+    const hours=entries.reduce((sum,e)=>sum+(Number(e.hours)||0),0);
+    return hours>=4||entries.length>=5?status("solid","solid",100,entries.length+" entries, "+hours.toFixed(hours%1?1:0)+" hours"):entries.length?status("started","started",50,entries.length+" entries, "+hours.toFixed(hours%1?1:0)+" hours"):status("untouched","empty",0,"No logbook entries.");
+  }
+  if(module.kind==="test"){
+    const saved=loadJson("asa101.testSessions.v1",{});
+    const sessions=Array.isArray(saved.sessions)?saved.sessions:[];
+    const best=bestPct(sessions);
+    return best>=80?status("solid","solid",best,"Best practice test "+best+"%."):sessions.length?status("started","started",Math.max(35,best),sessions.length+" saved test sessions."):status("untouched","empty",0,"No saved practice tests.");
+  }
+  return genericStatus(module.key);
+}
+const AREAS=[
+  {name:"Start and orient",filter:"core",goal:"Understand the map before drilling randomly.",modules:[
+    {title:"Main trainer",href:"/",kind:"main",why:"Points, helm, rules, parts, aids, safety, knots, and written quiz stations."},
+    {title:"Learning map",href:"/learning-map",kind:"static",why:"This full curriculum atlas."},
+    {title:"Adaptive learning plan",href:"/course-plan",key:"asa101.coursePlan.v1",why:"Paced route and daily review queue."},
+    {title:"ASA 101 checklist",href:"/checklist",kind:"checklist",why:"Standards coverage and proof expectations."},
+    {title:"Study guide",href:"/study-guide",kind:"static",why:"Read once before drilling."},
+    {title:"Glossary and term trainer",href:"/sailing-terms",key:"asa101.terms.v1",why:"Vocabulary recall across boat, wind, maneuvers, rules, and safety."}
+  ]},
+  {name:"Wind, sails, and boat handling",filter:"practical",goal:"Make wind angle, trim, and maneuver calls automatic.",modules:[
+    {title:"Points of sail",href:"/points-of-sail",key:"asa101.pointsOfSail.v1",why:"Wind-angle recognition and trim basics."},
+    {title:"Sail trim",href:"/sail-trim",key:"asa101.sailTrim.v1",why:"Telltale, sheet, overpowered, and reefing decisions."},
+    {title:"Rigging and sail handling",href:"/rigging-sail-handling",key:"asa101.rigging.v1",why:"Lines, hoists, winches, loaded-line safety, and lowering."},
+    {title:"Helm commands",href:"/helm-commands",key:"asa101.helmCommands.v1",why:"Tack, jibe, docking, not-ready, and crew-overboard calls."},
+    {title:"Maneuvers",href:"/maneuvers",key:"asa101.maneuvers.v1",why:"Tacks, jibes, irons recovery, heaving-to, and control labs."},
+    {title:"Reefing and heavy weather",href:"/reefing-heavy-weather",key:"asa101.reefingHeavy.v1",why:"Early reefing, depowering, heaving-to, and weather-helm calls."},
+    {title:"Sailing simulator",href:"/simulator",key:"asa101.simulator.v1",why:"Course gates, trim, wind/current, traffic, and skipper decision cards."}
+  ]},
+  {name:"Boat, close quarters, and systems",filter:"advanced",goal:"Know the hardware and keep control near hard objects.",modules:[
+    {title:"Boat parts",href:"/boat-parts",key:"asa101.boatParts.v1",why:"Hull, rig, sails, control lines, and deck hardware."},
+    {title:"Docking and anchoring",href:"/docking-anchoring",key:"asa101.dockingAnchoring.v1",why:"Approaches, go-arounds, spring lines, scope, and drag checks."},
+    {title:"Auxiliary power",href:"/auxiliary-power",key:"asa101.auxPower.v1",why:"Fueling, neutral, cooling water, shift habits, and power approaches."},
+    {title:"Boat systems",href:"/boat-systems",key:"asa101.boatSystems.v1",why:"Batteries, bilge, seacocks, fuel, heads, water, galley, shore power."},
+    {title:"Knots",href:"/knots",key:"asa101.knotLab.v1",why:"The six ASA 101 knots by job and tying sequence."}
+  ]},
+  {name:"Rules, navigation, and signals",filter:"rules",goal:"Make traffic, mark, light, and sound decisions defensible.",modules:[
+    {title:"Right of way",href:"/right-of-way",key:"asa101.rightOfWay.v1",why:"Port/starboard, windward/leeward, overtaking, motorsailing, channels."},
+    {title:"Rules game",href:"/rules-road-game",key:"asa101.rulesGame.v1",why:"Mixed rules, lights, sound, fog, and traffic decisions."},
+    {title:"Navigation aids",href:"/navigation-aids",key:"asa101.navigationAids.v1",why:"Red right returning, cans, nuns, preferred channels, safe water."},
+    {title:"Navigation lights",href:"/navigation-lights",key:"asa101.navLights.v1",why:"Red/green/white, anchor lights, motorsailing, restricted visibility."},
+    {title:"Sound signals",href:"/sound-signals",key:"asa101.soundSignals.v1",why:"One/two/three/five short blasts, prolonged blasts, fog, and anchor signals."},
+    {title:"Chartwork",href:"/chartwork",key:"asa101.chartwork.v1",why:"Nautical miles, knots, ETA, bearings, scope, symbols, and set/drift."},
+    {title:"Tides and currents",href:"/tides-currents",key:"asa101.tidesCurrents.v1",why:"Tide windows, depth margin, flood/ebb/slack, current set and drift."}
+  ]},
+  {name:"Safety, planning, weather, and crew",filter:"planning",goal:"Plan conservatively, brief clearly, and respond early.",modules:[
+    {title:"Safety trainer",href:"/safety",key:"asa101.safety.v1",why:"PFDs, fire, flooding, grounding, squalls, lee shores, and safety gear."},
+    {title:"Crew overboard",href:"/crew-overboard",key:"asa101.cob.v1",why:"Shout, throw, point, mark, return, and recover under control."},
+    {title:"Crew briefing",href:"/crew-briefing",key:"asa101.crewBrief.v1",why:"PFDs, boom, movement, docking roles, VHF, weather, and COB."},
+    {title:"Float plan",href:"/float-plan",key:"asa101.floatplan.v1",why:"Route, return time, shore contact, emergency contacts, weather, and comms."},
+    {title:"Weather guide",href:"/weather",key:"asa101.weather.v1",why:"Forecast worksheet, go/no-go red flags, reefing and route margins."},
+    {title:"Weather trainer",href:"/weather-trainer",key:"asa101.weather.v1",why:"Forecast decoder and weather decision practice."},
+    {title:"VHF radio",href:"/vhf-radio",key:"asa101.vhf.v1",why:"Mayday, Pan-Pan, Securite, radio checks, hailing, and DSC habits."}
+  ]},
+  {name:"Assessment and next steps",filter:"next",goal:"Prove readiness, keep records, then decide what comes next.",modules:[
+    {title:"Practice tests",href:"/practice-tests",kind:"test",why:"220+ question bank, timed exam, weak review, and missed-question notebook."},
+    {title:"Flashcards",href:"/flashcards",key:"asa101.flashcards.v1",why:"Spaced recall across terms, rules, safety, weather, docking, VHF, and knots."},
+    {title:"Practical skills coach",href:"/practical-skills",kind:"practical",why:"On-water checkride-style self-assessment."},
+    {title:"Checkride simulator",href:"/checkride",key:"asa101.checkride.v1",why:"Oral and practical prompts with self-grading."},
+    {title:"Final sail",href:"/final-sail",key:"asa101.finalSail.v1",why:"Integrated skipper scenario from planning to closeout."},
+    {title:"Exam cram",href:"/exam-cram",kind:"static",why:"Personalized printable final review."},
+    {title:"Readiness dashboard",href:"/readiness",key:"asa101.readiness.v1",why:"Saved score and recommended next actions."},
+    {title:"Practice logbook",href:"/logbook",kind:"logbook",why:"Hours, conditions, skills, confidence, stale gaps, and CSV export."},
+    {title:"Gear guide",href:"/gear",key:"asa101.gearProfile.v1",why:"Class kit, buy/borrow decisions, gloves, foulies, PFDs, and packing."},
+    {title:"Community planner",href:"/community",key:"asa101.communityPlan.v1",why:"Schools, crew finder, outreach note, podcasts, forums, and Reddit links."},
+    {title:"First boat worksheet",href:"/boat-buying",key:"asa101.boatBuying.v1",why:"Listing triage, red flags, survey, sea trial, budget, and ownership prep."},
+    {title:"Certification path",href:"/certification-path",key:"asa101.pathPlanner.v1",why:"ASA 103/104/105/114 and US Sailing next-step planning."}
+  ]}
+];
+function allModules(){return AREAS.flatMap(area=>area.modules.map(module=>({...module,area:area.name,filter:area.filter})))}
+function filteredAreas(){return activeFilter==="all"?AREAS:AREAS.map(area=>({...area,modules:area.modules.filter(module=>area.filter===activeFilter||module.filter===activeFilter)})).filter(area=>area.modules.length)}
+function setFilter(filter){activeFilter=filter;renderMap()}
+function renderFilters(){document.getElementById("mapFilters").innerHTML=FILTERS.map(function(filter){return"<button class='"+(activeFilter===filter?"on":"")+"' onclick='setFilter(\""+filter+"\")'>"+filter+"</button>"}).join("")}
+function renderMap(){
+  renderFilters();
+  const modules=allModules();
+  const stats=modules.map(module=>({...module,status:statusFor(module)}));
+  const started=stats.filter(item=>item.status.level==="started"||item.status.level==="solid").length;
+  const solid=stats.filter(item=>item.status.level==="solid"||item.status.level==="reference").length;
+  const core=stats.filter(item=>item.filter!=="next");
+  const coreStarted=core.filter(item=>item.status.level==="started"||item.status.level==="solid"||item.status.level==="reference").length;
+  const gaps=stats.filter(item=>item.status.level==="empty");
+  document.getElementById("moduleCount").textContent=modules.length;
+  document.getElementById("startedCount").textContent=started;
+  document.getElementById("solidCount").textContent=solid;
+  document.getElementById("coreBox").textContent=pct(coreStarted,core.length)+"%";
+  document.getElementById("nextGapBox").textContent=gaps[0]?gaps[0].title:"none";
+  document.getElementById("nextGaps").innerHTML=(gaps.length?gaps.slice(0,4):stats.filter(item=>item.status.level==="started").slice(0,4)).map(function(item){return"<a class='card' href='"+item.href+"' style='text-decoration:none;color:var(--text)'><span class='pill'>"+esc(item.area)+"</span><h3>"+esc(item.title)+"</h3><p>"+esc(item.status.level==="empty"?"Untouched. Start here if this skill area matters next.":item.status.detail)+"</p></a>"}).join("")||"<div class='callout'>Everything on the map has either progress or reference status. Use readiness or final sail next.</div>";
+  document.getElementById("learningMap").innerHTML=filteredAreas().map(function(area){
+    const cards=area.modules.map(function(module){
+      const s=statusFor(module);
+      const tone=s.level==="solid"||s.level==="reference"?"ok":s.level==="started"?"warn":"";
+      return"<a class='coverage-card' href='"+module.href+"' style='text-decoration:none;color:var(--text)'><div class='coverage-top'><h3>"+esc(module.title)+"</h3><span class='pill "+tone+"'>"+esc(s.label)+"</span></div><div class='meter'><span style='width:"+s.percent+"%'></span></div><p>"+esc(module.why)+"</p><p class='mini'>"+esc(s.detail)+"</p></a>";
+    }).join("");
+    return"<section><h2>"+esc(area.name)+"</h2><p>"+esc(area.goal)+"</p><div class='grid'>"+cards+"</div></section>";
+  }).join("");
+}
+function copyLearningSummary(){
+  const lines=["Sailing Trainer learning map",new Date().toISOString(),""]; 
+  allModules().forEach(function(module){const s=statusFor(module);lines.push(module.area+" - "+module.title+": "+s.label+" ("+s.detail+")")});
+  if(navigator.clipboard)navigator.clipboard.writeText(lines.join("\n"));
+}
+renderMap();
+</script>
+<!-- Offline support -->
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("/service-worker.js").catch(function () {});
+  });
+}
+</script>
+<!-- /Offline support -->
+<!-- Vercel Web Analytics -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+<!-- /Vercel Web Analytics -->
+</body>
+</html>
