@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ASA 101 Resources and Sources - Official Standards, USCG Rules, Weather, Safety</title>
-<meta name="description" content="Official and authoritative resources behind Sailing Trainer: ASA 101 standards, USCG navigation rules, federal recreational boat requirements, NWS marine weather, and aids to navigation.">
+<meta name="description" content="Interactive ASA 101 resource finder and authoritative sources: ASA standards, USCG navigation rules, federal recreational boat requirements, NWS marine weather, gear, schools, crew finders, and aids to navigation.">
 <link rel="canonical" href="https://sailingtrainer.com/resources">
 <meta property="og:title" content="ASA 101 Resources and Sources">
-<meta property="og:description" content="Official standards and safety references behind the free ASA 101 trainer.">
+<meta property="og:description" content="Search official standards, safety references, gear links, schools, crew finders, and sailing sources behind the free ASA 101 trainer.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ASA 101 Resources and Sources">
-<meta name="twitter:description" content="Official standards and safety references behind the free ASA 101 trainer.">
+<meta name="twitter:description" content="Search official standards, safety references, gear links, schools, crew finders, and sailing sources.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -32,7 +32,7 @@
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/resources#learning-resource","url":"https://sailingtrainer.com/resources","name":"ASA 101 Resources and Sources - Official Standards, USCG Rules, Weather, Safety","headline":"ASA 101 Resources and Sources - Official Standards, USCG Rules, Weather, Safety","description":"Official and authoritative resources behind Sailing Trainer: ASA 101 standards, USCG navigation rules, federal recreational boat requirements, NWS marine weather, and aids to navigation.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Study guide","about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"basic keelboat sailing"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/resources#learning-resource","url":"https://sailingtrainer.com/resources","name":"ASA 101 Resources and Sources - Official Standards, USCG Rules, Weather, Safety","headline":"ASA 101 Resources and Sources - Official Standards, USCG Rules, Weather, Safety","description":"Interactive ASA 101 resource finder and authoritative sources behind Sailing Trainer: ASA standards, USCG navigation rules, federal recreational boat requirements, NWS marine weather, gear, schools, crew finders, and aids to navigation.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Study guide","about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"basic keelboat sailing"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -62,6 +62,15 @@
 <main>
 <h1>Resources and sources</h1>
 <p class="lead">This site is an independent practice aid. The curriculum is mapped to public standards and authoritative boating references, not copied exam material.</p>
+
+<section class="card">
+  <h2 style="margin-top:0">Resource finder</h2>
+  <p class="mini">Filter the most useful sources by what you need right now. The full source list remains below for auditability.</p>
+  <input id="resourceSearch" type="search" placeholder="Try ASA standard, PFD, weather, docking, podcast, crew, boat survey..." autocomplete="off" style="width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit" oninput="renderResourceFinder()">
+  <div class="toolbar" id="resourceFilters"></div>
+  <p class="mini" id="resourceCount">Showing resources</p>
+  <div id="resourceResults" class="grid"></div>
+</section>
 
 <h2>Official ASA material</h2>
 <ul class="source-list">
@@ -143,6 +152,45 @@
   <p>A free practice aid for the ASA 101 basic keelboat written exam. Not affiliated with or endorsed by the American Sailing Association. Some links on this site may be affiliate links; as an Amazon Associate this site earns from qualifying purchases.</p>
   <p><a href="/">Trainer</a> · <a href="/simulator">Simulator</a> · <a href="/practice-tests">Practice tests</a> · <a href="/course-plan">Learning plan</a> · <a href="/chartwork">Chartwork</a> · <a href="/rules-road-game">Rules game</a> · <a href="/flashcards">Flashcards</a> · <a href="/gear">Gear</a> · <a href="/community">Community</a> · <a href="/checklist">Checklist</a> · <a href="/resources">Resources</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/callumreid/asa101-trainer">GitHub</a></p>
 </footer>
+<script>
+const RESOURCE_FILTERS=["all","official","safety","skills","gear","community","buying"];
+let activeResourceFilter="all";
+const RESOURCE_CARDS=[
+  {title:"ASA 101 standard",type:"official",url:"https://americansailing.com/learn-to-sail/certifications/asa-101-keelboat-sailing-1/",text:"American Sailing course overview, certification expectations, and public ASA 101 scope."},
+  {title:"ASA 101 standards PDF",type:"official",url:"https://americansailing.com/wp-content/uploads/2025/01/Certification-ASA-101-Standards.pdf",text:"Public standards behind the checklist, practical skills coach, checkride prompts, and coverage map."},
+  {title:"USCG Navigation Rules",type:"official",url:"https://www.navcen.uscg.gov/navigation-rules-amalgamated",text:"Primary reference for stand-on/give-way, overtaking, sailing vessels, narrow channels, lights, and sound signals."},
+  {title:"eCFR Inland Rules",type:"official",url:"https://www.ecfr.gov/current/title-33/chapter-I/subchapter-E/part-83",text:"Current inland navigation rules text, useful for light and sound-signal details."},
+  {title:"USCG federal requirements",type:"safety",url:"https://www.uscgboating.org/assets/1/AssetManager/Boaters-Guide-to-Federal-Requirements-for-Receational-Boats-20231108.pdf",text:"Federal recreational boat requirements for PFDs, distress signals, sound devices, weather, and predeparture checks."},
+  {title:"USCG life jacket wear",type:"safety",url:"https://uscgboating.org/recreational-boaters/life-jacket-wear-wearing-your-life-jacket.php",text:"PFD approval, fit, accessibility, and serviceability guidance."},
+  {title:"NWS marine weather FAQ",type:"safety",url:"https://www.weather.gov/marine/faq",text:"Marine forecast terminology, Small Craft Advisory context, and weather-alert definitions."},
+  {title:"NOAA Chart No. 1",type:"official",url:"https://nauticalcharts.noaa.gov/publications/us-chart-1.html",text:"Official chart symbols, abbreviations, light characteristics, and buoyage references."},
+  {title:"BoatUS docking",type:"skills",url:"https://boatus.org/study-guide/navigation-maneuvering/docking/",text:"Close-quarters control, spring lines, docking, and undocking guidance."},
+  {title:"BoatUS anchoring and mooring",type:"skills",url:"https://boatus.org/study-guide/navigation-maneuvering/anchoring-mooring/",text:"Anchoring sequence, scope, mooring approach, and swing-room basics."},
+  {title:"US Sailing quick-stop rescue",type:"skills",url:"https://www.ussailing.org/news/quick-stop-rescue/",text:"Crew-overboard recovery priorities and quick-stop context."},
+  {title:"US Sailing telltales",type:"skills",url:"https://www.ussailing.org/news/jib-and-mainsail-trim-how-telltales-work/",text:"Jib and mainsail trim concepts for reading airflow."},
+  {title:"American Sailing gear",type:"gear",url:"https://americansailing.com/articles/asa-essential-sailing-gear/",text:"Beginner gear context for gloves, PFDs, shoes, sun protection, dry bags, and layers."},
+  {title:"BoatUS life jackets",type:"gear",url:"https://boatus.org/boating-safety/life-jackets/types/",text:"Life jacket requirements, type/label context, and throwable-device reminders."},
+  {title:"American Sailing school finder",type:"community",url:"https://americansailing.com/find-a-school/",text:"Find ASA schools for instruction, supervised practice, and next certifications."},
+  {title:"US Sailing school finder",type:"community",url:"https://www.ussailing.org/education/adult/certification-courses-endorsements/find-a-school/",text:"Find US Sailing adult keelboat instruction and schools."},
+  {title:"Latitude 38 Crew List",type:"community",url:"https://www.latitude38.com/crew-list-home/",text:"West Coast-oriented crew and skipper list for getting more time on boats."},
+  {title:"SpinSheet Crew Finder",type:"community",url:"https://www.spinsheet.com/crew-finder",text:"Chesapeake crew finder for sailors and boat owners."},
+  {title:"On the Wind podcast",type:"community",url:"https://archive.59-north.com/podcast",text:"Long-form seamanship and offshore sailing interviews from 59 North."},
+  {title:"BoatUS boat evaluation checklist",type:"buying",url:"https://www.boatus.com/app/views/201805/checklist.asp",text:"Preliminary used-boat inspection checklist for first-boat research."},
+  {title:"BoatUS boat survey guide",type:"buying",url:"https://www.boatus.com/expert-advice/expert-advice-archive/2026/january/the-boat-survey/",text:"Survey-day expectations and buyer-side survey context."},
+  {title:"Practical Sailor first sailboat guide",type:"buying",url:"https://www.practical-sailor.com/sails-rigging-deckgear/a-guide-to-buying-your-first-sailboat/",text:"Ownership costs and first sailboat buying context beyond the purchase price."}
+];
+function escResource(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function setResourceFilter(filter){activeResourceFilter=filter;renderResourceFinder()}
+function renderResourceFinder(){
+  const q=document.getElementById("resourceSearch").value.trim().toLowerCase();
+  document.getElementById("resourceFilters").innerHTML=RESOURCE_FILTERS.map(function(filter){return"<button class='"+(activeResourceFilter===filter?"on":"")+"' onclick='setResourceFilter(\""+filter+"\")'>"+filter+"</button>"}).join("");
+  const words=q.split(/\s+/).filter(Boolean);
+  const matches=RESOURCE_CARDS.filter(function(card){const hay=(card.title+" "+card.type+" "+card.text).toLowerCase();return(activeResourceFilter==="all"||card.type===activeResourceFilter)&&(!words.length||words.every(function(word){return hay.includes(word)}));});
+  document.getElementById("resourceCount").textContent="Showing "+matches.length+" of "+RESOURCE_CARDS.length+" highlighted resources";
+  document.getElementById("resourceResults").innerHTML=matches.map(function(card){return"<a class='card' href='"+escResource(card.url)+"' style='text-decoration:none;color:var(--text)'><span class='pill'>"+escResource(card.type)+"</span><h3>"+escResource(card.title)+"</h3><p>"+escResource(card.text)+"</p></a>"}).join("")||"<div class='callout'>No match. Try broader terms like rules, weather, gear, school, crew, survey, or docking.</div>";
+}
+renderResourceFinder();
+</script>
 <!-- Offline support -->
 <script>
 if ("serviceWorker" in navigator) {

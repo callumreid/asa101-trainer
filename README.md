@@ -53,6 +53,12 @@ Run a production smoke check after deploy:
 node scripts/check-live-site.mjs
 ```
 
+Run an outbound link audit when editing resource-heavy pages:
+
+```sh
+node scripts/check-outbound-links.mjs
+```
+
 ## Disclaimer
 
 Not affiliated with or endorsed by the American Sailing Association. Built by a sailing student as a study aid.
