@@ -267,8 +267,8 @@ function savedRouteSnapshot(){
     auxChecks:countObject(auxPower.checked),
     handlingBest:Math.max(bestPct(maneuvers.runs),bestPct(maneuvers.controlRuns),bestPct(docking.runs),bestPct(docking.simRuns),bestPct(docking.harborRuns),bestPct(docking.mooringRuns),bestPct(docking.anchorRuns),bestPct(reefing.runs),bestPct(cob.runs)),
     handlingRuns:(Array.isArray(maneuvers.runs)?maneuvers.runs.length:0)+(Array.isArray(maneuvers.controlRuns)?maneuvers.controlRuns.length:0)+(Array.isArray(docking.runs)?docking.runs.length:0)+(Array.isArray(docking.simRuns)?docking.simRuns.length:0)+(Array.isArray(docking.harborRuns)?docking.harborRuns.length:0)+(Array.isArray(docking.mooringRuns)?docking.mooringRuns.length:0)+(Array.isArray(docking.anchorRuns)?docking.anchorRuns.length:0)+(Array.isArray(reefing.runs)?reefing.runs.length:0)+(Array.isArray(cob.runs)?cob.runs.length:0),
-    finalBest:Math.max(bestPct(checkride.sessions),bestPct(finalSail.runs)),
-    finalRuns:(Array.isArray(checkride.sessions)?checkride.sessions.length:0)+(Array.isArray(finalSail.runs)?finalSail.runs.length:0),
+    finalBest:Math.max(bestPct(checkride.sessions),bestPct(finalSail.runs),bestPct(finalSail.timelineRuns),bestPct(finalSail.skillRuns)),
+    finalRuns:(Array.isArray(checkride.sessions)?checkride.sessions.length:0)+(Array.isArray(finalSail.runs)?finalSail.runs.length:0)+(Array.isArray(finalSail.timelineRuns)?finalSail.timelineRuns.length:0)+(Array.isArray(finalSail.skillRuns)?finalSail.skillRuns.length:0),
     logHours:Array.isArray(logs)?logs.reduce(function(sum,entry){return sum+(Number(entry.hours)||0)},0):0
   };
 }

@@ -96,7 +96,7 @@ function genericStatus(key){
   if(saved==null)return status("untouched","empty",0,"No saved progress yet.");
   if(Array.isArray(saved)){return saved.length?status(saved.length>=3?"solid":"started",saved.length>=3?"solid":"started",Math.min(100,saved.length*34),saved.length+" saved items"):status("untouched","empty",0,"No saved items yet.")}
   if(typeof saved!=="object")return status("started","started",30,"Saved value exists.");
-  const runs=[saved.runs,saved.sessions,saved.lineRuns,saved.decisionRuns,saved.labRuns,saved.controlRuns,saved.sequenceRuns,saved.skillRuns,saved.simRuns,saved.harborRuns,saved.mooringRuns,saved.anchorRuns,saved.routeRuns,saved.watchRuns,saved.skyRuns,saved.briefRuns,saved.recoveryRuns,saved.faultRuns,saved.callRuns,saved.hotspotRuns,saved.composeRuns,saved.listenRuns,saved.tacticRuns,saved.emergencyRuns,saved.shiftRuns,saved.diagnosticRuns].filter(Array.isArray).flat();
+  const runs=[saved.runs,saved.sessions,saved.lineRuns,saved.decisionRuns,saved.labRuns,saved.controlRuns,saved.sequenceRuns,saved.timelineRuns,saved.skillRuns,saved.simRuns,saved.harborRuns,saved.mooringRuns,saved.anchorRuns,saved.routeRuns,saved.watchRuns,saved.skyRuns,saved.briefRuns,saved.recoveryRuns,saved.faultRuns,saved.callRuns,saved.hotspotRuns,saved.composeRuns,saved.listenRuns,saved.tacticRuns,saved.emergencyRuns,saved.shiftRuns,saved.diagnosticRuns].filter(Array.isArray).flat();
   const best=bestPct(runs);
   const checked=countObject(saved.checked);
   const fields=Object.keys(saved).length;
@@ -221,7 +221,7 @@ const AREAS=[
     {title:"Weak-area coach",href:"/weak-areas",key:"asa101.weakCoach.v1",why:"Saved remediation plan that converts missed tests, standards gaps, simulator decisions, and weak drills into learn, rehearse, prove steps."},
     {title:"Mistake clinic",href:"/mistake-clinic",key:"asa101.mistakeClinic.v1",why:"Troubleshoot failed tacks, overtrim, docking speed, anchors, fuel smell, rules, and VHF calls."},
     {title:"Checkride simulator",href:"/checkride",key:"asa101.checkride.v1",why:"Timed oral answer lab plus oral and practical prompts with self-grading."},
-    {title:"Final sail",href:"/final-sail",key:"asa101.finalSail.v1",why:"Integrated skipper scenario and practical final-sail checkoff from planning to closeout."},
+    {title:"Final sail",href:"/final-sail",key:"asa101.finalSail.v1",why:"Integrated skipper scenario, dock-to-dock sequence game, and practical final-sail checkoff from planning to closeout."},
     {title:"Exam cram",href:"/exam-cram",kind:"static",why:"Personalized printable final review."},
     {title:"Readiness dashboard",href:"/readiness",key:"asa101.readiness.v1",why:"Saved score and recommended next actions."},
     {title:"Practice logbook",href:"/logbook",kind:"logbook",why:"Hours, conditions, skills, confidence, stale gaps, and CSV export."},
