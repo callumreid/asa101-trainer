@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sailing Safety for ASA 101 - Gear, PFDs, Float Plans, Weather, Crew Overboard</title>
-<meta name="description" content="Beginner sailing safety guide for ASA 101: required gear on a 25-foot sailboat, life jackets, throwable PFDs, distress signals, float plans, crew overboard, and pre-departure checks.">
+<title>Sailing Safety Trainer for ASA 101 - PFDs, Gear, Float Plan, COB</title>
+<meta name="description" content="Saved ASA 101 sailing safety trainer for PFDs, throwable devices, sound signals, visual distress signals, fire extinguishers, lights, float plans, crew overboard, pre-departure checks, weak review, and logbook export.">
 <link rel="canonical" href="https://sailingtrainer.com/safety">
 <meta property="og:title" content="Sailing Safety for ASA 101">
-<meta property="og:description" content="Required gear, PFDs, float plans, crew-overboard priorities, and pre-departure checks.">
+<meta property="og:description" content="Saved safety gear checklist and decision drill for PFDs, distress signals, fire extinguishers, float plans, crew overboard, and pre-departure checks.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sailing Safety for ASA 101">
-<meta name="twitter:description" content="Required gear, PFDs, float plans, crew-overboard priorities, and pre-departure checks.">
+<meta name="twitter:description" content="Saved ASA 101 safety gear checklist, safety decision drill, weak review, and logbook export.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -32,7 +32,7 @@
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/safety#learning-resource","url":"https://sailingtrainer.com/safety","name":"Sailing Safety for ASA 101 - Gear, PFDs, Float Plans, Weather, Crew Overboard","headline":"Sailing Safety for ASA 101 - Gear, PFDs, Float Plans, Weather, Crew Overboard","description":"Beginner sailing safety guide for ASA 101: required gear on a 25-foot sailboat, life jackets, throwable PFDs, distress signals, float plans, crew overboard, and pre-departure checks.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Study guide","about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"basic keelboat sailing"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/safety#learning-resource","url":"https://sailingtrainer.com/safety","name":"Sailing Safety Trainer for ASA 101 - PFDs, Gear, Float Plan, COB","headline":"Sailing Safety Trainer for ASA 101 - PFDs, Gear, Float Plan, COB","description":"Saved ASA 101 sailing safety trainer for PFDs, throwable devices, sound signals, visual distress signals, fire extinguishers, lights, float plans, crew overboard, pre-departure checks, weak review, and logbook export.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Study guide","Practice activity"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"basic keelboat sailing"},{"@type":"Thing","name":"boating safety equipment"},{"@type":"Thing","name":"crew overboard"}],"teaches":["PFD checks","throwable devices","sound signals","visual distress signals","fire extinguishers","navigation lights","float plans","pre-departure safety checks"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -59,6 +59,30 @@
 <main>
 <h1>Sailing safety for ASA 101</h1>
 <p class="lead">Safety questions are easy points on the written test and serious habits on the water. Learn the minimum gear, then build a skipper's pre-departure routine.</p>
+
+<div class="statbar">
+  <div class="stat"><span class="mini">Checklist</span><b id="safetyCheckBox">0/0</b></div>
+  <div class="stat"><span class="mini">Saved runs</span><b id="safetyRunBox">0</b></div>
+  <div class="stat"><span class="mini">Best score</span><b id="safetyBestBox">0%</b></div>
+  <div class="stat"><span class="mini">Weak safety calls</span><b id="safetyWeakBox">0</b></div>
+</div>
+
+<section>
+  <h2 style="margin-top:0">Saved pre-departure safety check</h2>
+  <p class="mini">Mark items only after you can find, inspect, and explain them. Progress is saved locally as <code>asa101.safety.v1</code>.</p>
+  <div id="safetyChecklist" class="grid"></div>
+</section>
+
+<section>
+  <h2 style="margin-top:0">Saved safety decision drill</h2>
+  <p>
+    <button class="btn" onclick="startSafetyDrill('mixed')">Start mixed drill</button>
+    <button class="btn secondary" onclick="startSafetyDrill('weak')">Weak review</button>
+    <button class="btn secondary" onclick="saveSafetyRunToLogbook()">Save latest to logbook</button>
+  </p>
+  <div id="safetyStage" aria-live="polite"></div>
+  <div id="safetyHistory" class="grid"></div>
+</section>
 
 <h2>Required gear mindset</h2>
 <p>The ASA 101 standard asks about a 25-foot recreational sailboat. Federal requirements vary by boat type, location, and equipment, and states can add rules. For the exam, know the categories and the logic.</p>
@@ -116,12 +140,57 @@
 
 <div class="callout">The best beginner safety move is deciding not to leave. ASA 101 covers daylight, familiar waters, and light-to-moderate winds. Do not let a certificate tempt you into conditions you have not practiced.</div>
 
-<p><a class="btn" href="/crew-overboard">Practice crew-overboard decisions</a><a class="btn secondary" href="/float-plan">Build float plan</a><a class="btn secondary" href="/vhf-radio">Practice VHF calls</a><a class="btn secondary" href="/sound-signals">Practice sound signals</a><a class="btn secondary" href="/#safety">Practice safety drill</a><a class="btn secondary" href="/weather">Study weather</a></p>
+<p><a class="btn" href="/crew-overboard">Practice crew-overboard decisions</a><a class="btn secondary" href="/float-plan">Build float plan</a><a class="btn secondary" href="/vhf-radio">Practice VHF calls</a><a class="btn secondary" href="/sound-signals">Practice sound signals</a><a class="btn secondary" href="#safetyStage">Practice safety drill</a><a class="btn secondary" href="/weather">Study weather</a></p>
 </main>
 <footer>
   <p>A free practice aid for the ASA 101 basic keelboat written exam. Not affiliated with or endorsed by the American Sailing Association. Some links on this site may be affiliate links; as an Amazon Associate this site earns from qualifying purchases.</p>
   <p><a href="/">Trainer</a> · <a href="/simulator">Simulator</a> · <a href="/practice-tests">Practice tests</a> · <a href="/flashcards">Flashcards</a> · <a href="/gear">Gear</a> · <a href="/community">Community</a> · <a href="/checklist">Checklist</a> · <a href="/resources">Resources</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/callumreid/asa101-trainer">GitHub</a></p>
 </footer>
+<script>
+const SAFETY_KEY="asa101.safety.v1";
+const LOG_KEY="asa101.logbook.v1";
+let safetyState=loadJson(SAFETY_KEY,{checked:{},runs:[],misses:{}});
+let safetySession=null;
+const SAFETY_CHECKS=[
+["pfd","Wearable PFDs","One properly sized, serviceable, readily accessible wearable PFD for each person."],
+["throwable","Throwable flotation","Throwable device available where required and reachable fast."],
+["sound","Sound device","Whistle, horn, or other sound-producing device aboard and usable."],
+["vds","Visual distress signals","Required day/night signals are present, serviceable, unexpired where needed, and accessible."],
+["fire","Fire extinguisher","Required extinguisher is accessible, charged/serviceable, and everyone knows where it is."],
+["lights","Navigation lights","Red/green/white lights work for sunset, night, and restricted visibility."],
+["float","Float plan","Route, return time, crew, boat details, and escalation contact left ashore."],
+["weather","Weather limits","Forecast, gusts, daylight, tide/current, and turn-back limits reviewed."],
+["brief","Crew briefing","PFDs, movement, boom, docking roles, VHF, and crew-overboard first actions covered."],
+["firstaid","First aid and exposure","First aid, water, sun, cold-water layer, and seasickness basics checked."]
+];
+const SAFETY_Q=[
+{id:"pfd-fit",topic:"PFDs",prompt:"A guest's PFD is U.S. Coast Guard-approved but too large and buried under bags. What is the skipper call?",choices:["Find a properly fitting PFD and keep it accessible before leaving","It counts because it has a label","Only adults need access","Stow it below until weather gets bad"],answer:0,why:"PFDs need to fit, be serviceable, and be readily accessible. Wearing them early is better."},
+{id:"throwable",topic:"Throwable",prompt:"On a 25-foot training sailboat, what should you know about throwable flotation?",choices:["Carry it where required and keep it immediately available","It replaces wearable PFDs","It is only for racing boats","It should be locked away"],answer:0,why:"Boats 16 feet and longer generally need a throwable device, and it must be reachable quickly."},
+{id:"sound-device",topic:"Sound device",prompt:"The boat has no horn or whistle aboard. What is the correct safety mindset?",choices:["Do not depart until an efficient sound-producing device is aboard","Use hand signals instead","Rely on a phone ringtone","Only powerboats need sound"],answer:0,why:"Small vessels need an efficient sound-producing device for signals and warnings."},
+{id:"expired-flares",topic:"Distress signals",prompt:"The only pyrotechnic flares aboard are expired. What should the skipper do?",choices:["Replace or supplement with approved in-date signals before counting them","Count them normally","Throw them away underway","Assume daytime sailing never needs signals"],answer:0,why:"Expired flares may be extra equipment but should not be counted toward requirements."},
+{id:"fire-access",topic:"Fire extinguisher",prompt:"The required extinguisher is behind a loaded locker and nobody knows where it is. What is wrong?",choices:["It is not readily useful in an emergency","It is safer because it cannot move","Only instructors need to know","Fire extinguishers are decorative"],answer:0,why:"Required gear must be accessible and ready for immediate use."},
+{id:"lights-fog",topic:"Navigation lights",prompt:"It is daytime but dense fog rolls in. What is the conservative beginner habit?",choices:["Use proper lights in restricted visibility and slow down","Lights are only decorative before sunset","Speed up to finish faster","Send lookout below"],answer:0,why:"Navigation lights and lookout matter in restricted visibility, not only after dark."},
+{id:"float-plan",topic:"Float plan",prompt:"You change destination and return time after leaving the dock. What should happen?",choices:["Update the shore contact if possible","Keep the old float plan because one exists","Tell only the newest crew member","Delete the plan"],answer:0,why:"A useful float plan reflects the real route and return window."},
+{id:"cob-first",topic:"Crew overboard",prompt:"A crew member falls overboard during a tack. What happens immediately?",choices:["Shout, throw flotation, and assign a pointer","Finish the tack silently","Go below for the radio first","Start packing sails"],answer:0,why:"Alert, flotation, and continuous pointing happen in the first seconds."},
+{id:"weather-no-go",topic:"Weather",prompt:"A beginner crew faces building gusts, cold water, and a lee shore. What is the safety-biased decision?",choices:["Reef, shorten, turn back, or stay docked before margins disappear","Keep full sail for practice","Wait until someone is scared","Sail closer to the lee shore"],answer:0,why:"The best beginner safety move is often not leaving or turning back early."},
+{id:"crew-brief",topic:"Crew briefing",prompt:"A guest does not know where to sit during docking and reaches for a piling with a foot. What failed?",choices:["The crew briefing and role assignment","The chart scale","The anchor type","The sail number"],answer:0,why:"Brief docking roles and body safety before the close-quarters phase."}
+];
+function loadJson(key,fallback){try{const raw=JSON.parse(localStorage.getItem(key)||"null");return raw==null?fallback:raw}catch(err){return fallback}}
+function saveSafetyState(){try{localStorage.setItem(SAFETY_KEY,JSON.stringify(safetyState))}catch(err){}}
+function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function renderSafetyChecklist(){const checked=safetyState.checked&&typeof safetyState.checked==="object"?safetyState.checked:{};document.getElementById("safetyChecklist").innerHTML=SAFETY_CHECKS.map(function(item){return"<label class='choice' style='cursor:pointer'><input type='checkbox' "+(checked[item[0]]?"checked":"")+" onchange='toggleSafetyCheck(\""+item[0]+"\",this.checked)'> <strong>"+item[1]+"</strong><br><span class='mini'>"+item[2]+"</span></label>"}).join("")}
+function toggleSafetyCheck(id,value){safetyState.checked=safetyState.checked&&typeof safetyState.checked==="object"?safetyState.checked:{};if(value)safetyState.checked[id]=true;else delete safetyState.checked[id];saveSafetyState();renderSafetyStats()}
+function shuffle(list){return list.map(function(item){return{item,sort:Math.random()}}).sort(function(a,b){return a.sort-b.sort}).map(function(row){return row.item})}
+function startSafetyDrill(mode){let pool=SAFETY_Q.slice();if(mode==="weak"){const weakIds=safetyState.misses&&typeof safetyState.misses==="object"?Object.keys(safetyState.misses):[];pool=SAFETY_Q.filter(function(q){return weakIds.includes(q.id)});if(!pool.length)pool=SAFETY_Q.slice()}safetySession={mode:mode,order:shuffle(pool),index:0,correct:0,total:0,answers:[]};if(window.va)window.va("event","safety_drill_started",{mode:mode,questions:safetySession.order.length});renderSafetyQuestion()}
+function renderSafetyQuestion(){if(!safetySession)return;document.getElementById("safetyStage").dataset.active="true";if(safetySession.index>=safetySession.order.length){finishSafetyDrill();return}const q=safetySession.order[safetySession.index];document.getElementById("safetyStage").innerHTML="<p class='mini'>"+esc(q.topic)+" - "+(safetySession.index+1)+"/"+safetySession.order.length+"</p><h2 style='margin-top:0'>"+esc(q.prompt)+"</h2>"+q.choices.map(function(choice,i){return"<button class='choice' onclick='answerSafety("+i+")'>"+esc(choice)+"</button>"}).join("")}
+function answerSafety(i){if(!safetySession)return;const q=safetySession.order[safetySession.index],ok=i===q.answer;safetySession.total++;if(ok)safetySession.correct++;safetySession.answers.push({id:q.id,topic:q.topic,prompt:q.prompt,ok:ok});Array.from(document.querySelectorAll("#safetyStage .choice")).forEach(function(button,j){if(j===q.answer)button.classList.add("ok");else if(j===i)button.classList.add("no");button.disabled=true});const fb=document.createElement("div");fb.className="callout";fb.textContent=(ok?"Correct. ":"Review this. ")+q.why;document.getElementById("safetyStage").appendChild(fb);const next=document.createElement("button");next.className="btn";next.textContent=safetySession.index+1>=safetySession.order.length?"Save report":"Next safety question";next.onclick=function(){safetySession.index++;renderSafetyQuestion()};document.getElementById("safetyStage").appendChild(next)}
+function finishSafetyDrill(){const pct=Math.round(safetySession.correct/safetySession.total*100);safetySession.answers.forEach(function(answer){if(answer.ok){if(safetyState.misses&&safetyState.misses[answer.id])delete safetyState.misses[answer.id]}else{safetyState.misses=safetyState.misses&&typeof safetyState.misses==="object"?safetyState.misses:{};const existing=safetyState.misses[answer.id]||{};safetyState.misses[answer.id]={topic:answer.topic,prompt:answer.prompt,count:(Number(existing.count)||0)+1,lastMiss:new Date().toISOString()}}});const run={date:new Date().toISOString(),mode:safetySession.mode,correct:safetySession.correct,total:safetySession.total,pct:pct,topics:[...new Set(safetySession.answers.map(function(answer){return answer.topic}))],misses:safetySession.answers.filter(function(answer){return !answer.ok}).map(function(answer){return answer.id})};safetyState.runs=Array.isArray(safetyState.runs)?safetyState.runs:[];safetyState.runs.unshift(run);safetyState.runs=safetyState.runs.slice(0,12);saveSafetyState();document.getElementById("safetyStage").innerHTML="<div class='callout'><strong>Safety drill saved: "+pct+"%.</strong> You answered "+run.correct+" of "+run.total+" correctly. "+(run.misses.length?run.misses.length+" weak safety calls were saved.":"No misses were saved.")+"</div><p><button class='btn' onclick='startSafetyDrill(\"mixed\")'>Run another mixed drill</button><button class='btn secondary' onclick='startSafetyDrill(\"weak\")'>Review weak calls</button><button class='btn secondary' onclick='saveSafetyRunToLogbook()'>Save latest to logbook</button></p>";if(window.va)window.va("event","safety_drill_saved",{mode:run.mode,pct:pct,misses:run.misses.length});safetySession=null;renderSafetyStats()}
+function renderSafetyStats(){const checked=safetyState.checked&&typeof safetyState.checked==="object"?Object.keys(safetyState.checked).length:0;const runs=Array.isArray(safetyState.runs)?safetyState.runs:[];const best=runs.reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0);const weak=safetyState.misses&&typeof safetyState.misses==="object"?Object.values(safetyState.misses):[];document.getElementById("safetyCheckBox").textContent=checked+"/"+SAFETY_CHECKS.length;document.getElementById("safetyRunBox").textContent=runs.length;document.getElementById("safetyBestBox").textContent=best+"%";document.getElementById("safetyWeakBox").textContent=weak.length;document.getElementById("safetyHistory").innerHTML="<div class='card'><h3 style='margin-top:0'>Recent runs</h3>"+(runs.length?runs.slice(0,4).map(function(run){return"<p><strong>"+run.pct+"%</strong> "+esc(run.mode)+" - "+run.correct+"/"+run.total+" on "+esc((run.date||'').slice(0,10))+"</p>"}).join(""):"<p>No saved safety runs yet.</p>")+"</div><div class='card'><h3 style='margin-top:0'>Weak safety calls</h3>"+(weak.length?weak.sort(function(a,b){return b.count-a.count}).slice(0,5).map(function(item){return"<p><strong>"+esc(item.topic)+"</strong>: "+esc(item.prompt)+"</p>"}).join(""):"<p>No weak safety calls saved.</p>")+"</div>"}
+function saveSafetyRunToLogbook(){const run=Array.isArray(safetyState.runs)?safetyState.runs[0]:null;if(!run){document.getElementById("safetyStage").insertAdjacentHTML("beforeend","<p class='callout'>Finish a safety drill first.</p>");return}let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Safety trainer",location:"Browser safety drill",hours:0,weather:"",confidence:run.pct>=85?4:run.pct>=70?3:2,skills:["safety gear","PFDs","float plan","crew overboard","pre-departure check"],notes:"Safety "+run.mode+" drill: "+run.pct+"% ("+run.correct+"/"+run.total+"). Topics: "+run.topics.join(", ")+".",next:run.misses.length?"Review weak safety calls and repeat the drill.":"Walk through the saved pre-departure safety checklist on a real boat."});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("safetyStage").insertAdjacentHTML("beforeend","<p class='callout'><strong>Saved latest safety run to local logbook.</strong></p>");if(window.va)window.va("event","safety_saved_to_logbook",{pct:run.pct});}catch(err){document.getElementById("safetyStage").insertAdjacentHTML("beforeend","<p class='callout'>Could not save to logbook in this browser.</p>")}}
+document.getElementById("safetyStage").innerHTML="<div class='callout'><strong>Start a mixed safety drill.</strong> It covers PFD fit, throwable devices, sound gear, VDS, fire extinguishers, lights, float plans, weather limits, crew briefing, and crew overboard.</div>";
+renderSafetyChecklist();
+renderSafetyStats();
+</script>
 <!-- Offline support -->
 <script>
 if ("serviceWorker" in navigator) {
