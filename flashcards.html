@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ASA 101 Flashcards - Sailing Terms, Rules, Safety, Weather, Knots</title>
-<meta name="description" content="Free ASA 101 flashcards with spaced review for sailing terms, boat parts, points of sail, right-of-way rules, navigation aids, safety gear, weather, and knots.">
+<meta name="description" content="Free ASA 101 flashcards with spaced review, category mastery, due forecast, hard/good/easy grading, sailing terms, rules, navigation, safety, weather, docking, anchoring, VHF, and knots.">
 <link rel="canonical" href="https://sailingtrainer.com/flashcards">
 <meta property="og:title" content="ASA 101 Flashcards">
-<meta property="og:description" content="Spaced-review sailing flashcards for ASA 101 terms, rules, aids, safety, weather, and knots.">
+<meta property="og:description" content="Spaced-review sailing flashcards with category mastery for ASA 101 terms, rules, aids, safety, weather, docking, anchoring, VHF, and knots.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ASA 101 Flashcards">
-<meta name="twitter:description" content="Spaced-review sailing flashcards for ASA 101 terms, rules, aids, safety, weather, and knots.">
+<meta name="twitter:description" content="Spaced-review sailing flashcards with hard/good/easy grading and category mastery.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -32,7 +32,7 @@
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/flashcards#learning-resource","url":"https://sailingtrainer.com/flashcards","name":"ASA 101 Flashcards - Sailing Terms, Rules, Safety, Weather, Knots","headline":"ASA 101 Flashcards - Sailing Terms, Rules, Safety, Weather, Knots","description":"Free ASA 101 flashcards with spaced review for sailing terms, boat parts, points of sail, right-of-way rules, navigation aids, safety gear, weather, and knots.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Flashcards","about":[{"@type":"Thing","name":"ASA 101 flashcards"},{"@type":"Thing","name":"basic keelboat sailing"},{"@type":"Thing","name":"sailing terminology"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/flashcards#learning-resource","url":"https://sailingtrainer.com/flashcards","name":"ASA 101 Flashcards - Sailing Terms, Rules, Safety, Weather, Knots","headline":"ASA 101 Flashcards - Sailing Terms, Rules, Safety, Weather, Knots","description":"Free ASA 101 flashcards with spaced review, category mastery, due forecast, hard/good/easy grading, sailing terms, boat parts, points of sail, right-of-way rules, navigation aids, safety gear, weather, docking, anchoring, VHF, and knots.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Flashcards","about":[{"@type":"Thing","name":"ASA 101 flashcards"},{"@type":"Thing","name":"basic keelboat sailing"},{"@type":"Thing","name":"sailing terminology"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -64,6 +64,8 @@
   <div class="stat"><span class="mini">Deck</span><b id="deckCount">0</b></div>
   <div class="stat"><span class="mini">Due now</span><b id="dueCount">0</b></div>
   <div class="stat"><span class="mini">Known</span><b id="knownCount">0</b></div>
+  <div class="stat"><span class="mini">Mature</span><b id="matureCount">0</b></div>
+  <div class="stat"><span class="mini">Due 24h</span><b id="soonCount">0</b></div>
   <div class="stat"><span class="mini">Session</span><b id="sessionCount">0/0</b></div>
 </div>
 
@@ -79,6 +81,11 @@
 </section>
 
 <section id="cardStage" class="card" aria-live="polite"></section>
+
+<section class="card">
+  <h2 style="margin-top:0">Category mastery</h2>
+  <div id="categoryMap" class="grid"></div>
+</section>
 
 <h2>How to use this deck</h2>
 <div class="grid">
@@ -164,26 +171,53 @@ const CARDS=[
 ["Knots","Cleat hitch","Secures a line to a cleat.","Dock line essential."],
 ["Knots","Clove hitch","A fast temporary hitch around a post, rail, or piling; back it up if important.","Temporary hitch."],
 ["Knots","Round turn and two half hitches","A secure hitch around a ring, rail, or piling.","Round turn adds friction."],
-["Knots","Square knot","Joins two similar light lines briefly; not for critical loads.","Can capsize under poor loading."]
+["Knots","Square knot","Joins two similar light lines briefly; not for critical loads.","Can capsize under poor loading."],
+["Docking","Slow docking rule","Approach no faster than you are willing to touch the dock.","Slow gives time to correct."],
+["Docking","Go-around","Abort a docking approach while there is still room, then reset and try again.","A go-around is good seamanship."],
+["Docking","Fenders first","Rig fenders before entering the tight docking space.","Prepare before workload rises."],
+["Docking","Spring line","A dockline led forward or aft to limit fore-and-aft motion or help pivot the boat.","Springs control lengthwise movement."],
+["Docking","Crew docking rule","Crew step off only when safe; never jump or fend with hands or feet.","Crew bodies are not fenders."],
+["Docking","Wind off the dock","Wind pushing away from the dock may require a slightly steeper controlled approach or quick line handling.","Name the force before approaching."],
+["Anchoring","Scope","Rode length compared with total bow-to-bottom height.","Depth plus bow height plus tide allowance."],
+["Anchoring","5:1 scope","A common lunch-stop or moderate-condition starting point when local conditions allow.","More scope gives a flatter pull."],
+["Anchoring","Swing room","The clear circle the boat may occupy as wind/current shifts.","Check other boats and hazards."],
+["Anchoring","Drag check","Use shore transits, depth, GPS/anchor alarm, and nearby spacing to tell whether the anchor is holding.","Setting is not the final check."],
+["Anchoring","Bow anchoring","Anchor from the bow in normal situations so the boat points into wind/current.","Avoid ordinary stern anchoring."],
+["Mooring","Mooring pickup approach","Approach slowly into the stronger force with the buoy near the bow.","Keep the pendant away from prop and keel."],
+["VHF","Channel 16","Distress, safety, and calling channel.","Switch to a working channel for routine traffic."],
+["VHF","Mayday","Grave and imminent danger requiring immediate help.","Position and problem come early."],
+["VHF","Pan-Pan","Urgent situation that is not immediately life-threatening.","Say it three times at the start."],
+["VHF","Securite","Safety information such as navigation or weather hazard.","For important safety broadcasts."],
+["VHF","Radio check","Use local guidance and avoid routine checks on Channel 16 where discouraged.","Keep it short and appropriate."],
+["Checkride","Rubric answer","A strong oral answer states the rule, the risk, the action, and the margin.","Short and skipper-like beats rambling."],
+["Checkride","Practical readiness","You can explain it, perform it calmly, recognize common misses, and repeat it safely.","Recognition is not mastery."],
+["Checkride","Personal limits","Beginner skippers set limits for wind, gusts, visibility, daylight, crew, and local waters.","Passing a class is not a blank check."],
+["Checkride","Final review loop","Run checkride prompts, practical drills, simulator missions, and a full practice test.","Mix knowledge and action."],
+["Seamanship","Boat closeout","Secure sails, halyards, sheets, lines, fenders, hatches, power, trash, and logbook notes.","Leave the boat better than you found it."],
+["Seamanship","Loaded line hazard","A loaded line can injure hands, feet, or crew in the bight.","Stay out of bights and pinch zones."],
+["Seamanship","Lookout role","A proper lookout uses sight, hearing, and all available means.","Everyone can help watch."],
+["Seamanship","Local knowledge","Charts, notices, harbor rules, instructors, and locals help identify hazards the test cannot teach.","Do not guess in unfamiliar water."]
 ];
 const KEY="asa101.flashcards.v1";
-const intervals=[0,4*60*60*1000,24*60*60*1000,3*24*60*60*1000,7*24*60*60*1000,14*24*60*60*1000];
+const intervals=[5*60*1000,4*60*60*1000,24*60*60*1000,3*24*60*60*1000,7*24*60*60*1000,14*24*60*60*1000,30*24*60*60*1000,60*24*60*60*1000];
 let memory={};
-let session=[], pos=0, shown=false, mode="due";
+let session=[], pos=0, shown=false, mode="due", sessionStats={again:0,hard:0,good:0,easy:0};
 try{memory=JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch(err){memory={};}
 const idOf=c=>c[0]+"::"+c[1];
 const esc=s=>String(s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]));
 const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
 function save(){try{localStorage.setItem(KEY,JSON.stringify(memory));}catch(err){}}
-function record(card){return memory[idOf(card)]||{stage:0,right:0,wrong:0,due:0};}
+function record(card){return memory[idOf(card)]||{stage:0,right:0,wrong:0,due:0,last:0,lastGrade:"new"};}
 function categories(){return ["All"].concat([...new Set(CARDS.map(c=>c[0]))].sort());}
 function setupCategories(){document.getElementById("category").innerHTML=categories().map(c=>"<option>"+esc(c)+"</option>").join("");}
 function filtered(){const cat=document.getElementById("category").value;return cat==="All"?CARDS:CARDS.filter(c=>c[0]===cat);}
-function newSession(nextMode){mode=nextMode||mode;const now=Date.now();let deck=filtered();if(mode==="due")deck=deck.filter(c=>record(c).due<=now);if(!deck.length)deck=filtered();session=shuf(deck);pos=0;shown=false;paint();}
-function score(known){if(!session.length)return;const card=session[pos], id=idOf(card), rec=record(card);if(known){rec.stage=Math.min(5,rec.stage+1);rec.right++;}else{rec.stage=0;rec.wrong++;}rec.due=Date.now()+intervals[rec.stage];memory[id]=rec;save();pos++;shown=false;paint();}
+function newSession(nextMode){mode=nextMode||mode;const now=Date.now();let deck=filtered();if(mode==="due")deck=deck.filter(c=>record(c).due<=now);if(!deck.length)deck=filtered();session=shuf(deck);pos=0;shown=false;sessionStats={again:0,hard:0,good:0,easy:0};paint();}
+function score(known){gradeCard(known?"good":"again")}
+function gradeCard(quality){if(!session.length)return;const card=session[pos], id=idOf(card), rec=record(card), now=Date.now();sessionStats[quality]=(sessionStats[quality]||0)+1;if(quality==="again"){rec.stage=0;rec.wrong++;rec.due=now+intervals[0];}else if(quality==="hard"){rec.stage=Math.max(1,Math.min(2,rec.stage));rec.right++;rec.due=now+intervals[1];}else if(quality==="easy"){rec.stage=Math.min(intervals.length-1,rec.stage+3);rec.right++;rec.due=now+intervals[rec.stage];}else{rec.stage=Math.min(intervals.length-1,rec.stage+1);rec.right++;rec.due=now+intervals[rec.stage];}rec.last=now;rec.lastGrade=quality;memory[id]=rec;save();pos++;shown=false;paint()}
 function resetCards(){if(!confirm("Reset flashcard progress stored in this browser?"))return;memory={};save();newSession("cram");}
-function paintStats(){const now=Date.now(), deck=filtered();const known=deck.filter(c=>record(c).stage>=3).length;const due=deck.filter(c=>record(c).due<=now).length;document.getElementById("deckCount").textContent=deck.length;document.getElementById("dueCount").textContent=due;document.getElementById("knownCount").textContent=known;document.getElementById("sessionCount").textContent=session.length?Math.min(pos+1,session.length)+"/"+session.length:"0/0";}
-function paint(){paintStats();const stage=document.getElementById("cardStage");if(!session.length){stage.innerHTML="<p>Pick a deck to begin.</p>";return;}if(pos>=session.length){stage.innerHTML="<div class='callout'><strong>Session complete.</strong> Due cards now wait until their next review interval. Start another due session or cram all cards.</div><p><button class='btn' onclick='newSession(\"due\")'>Review due cards</button><button class='btn secondary' onclick='newSession(\"cram\")'>Cram again</button></p>";paintStats();return;}const card=session[pos], rec=record(card);stage.innerHTML="<p class='mini'>"+esc(card[0])+" · card "+(pos+1)+" of "+session.length+" · level "+rec.stage+"</p><h2 style='margin-top:0'>"+esc(card[1])+"</h2>"+(shown?"<div class='callout'><strong>Answer:</strong> "+esc(card[2])+"</div><p class='mini'>Hint: "+esc(card[3])+"</p><p><button class='btn secondary' onclick='score(false)'>Need practice</button><button class='btn' onclick='score(true)'>Know it</button></p>":"<p class='mini'>Try to answer out loud before revealing.</p><p><button class='btn' onclick='shown=true;paint()'>Reveal answer</button><button class='btn secondary' onclick='score(false)'>I missed it</button></p>");}
+function paintStats(){const now=Date.now(), soon=now+24*60*60*1000, deck=filtered();const known=deck.filter(c=>record(c).stage>=3).length;const mature=deck.filter(c=>record(c).stage>=5).length;const due=deck.filter(c=>record(c).due<=now).length;const dueSoon=deck.filter(c=>{const dueAt=record(c).due;return dueAt>now&&dueAt<=soon}).length;document.getElementById("deckCount").textContent=deck.length;document.getElementById("dueCount").textContent=due;document.getElementById("knownCount").textContent=known;document.getElementById("matureCount").textContent=mature;document.getElementById("soonCount").textContent=dueSoon;document.getElementById("sessionCount").textContent=session.length?Math.min(pos+1,session.length)+"/"+session.length:"0/0";}
+function renderCategoryMap(){const now=Date.now();document.getElementById("categoryMap").innerHTML=categories().filter(c=>c!=="All").map(cat=>{const deck=CARDS.filter(c=>c[0]===cat);const known=deck.filter(c=>record(c).stage>=3).length;const mature=deck.filter(c=>record(c).stage>=5).length;const due=deck.filter(c=>record(c).due<=now).length;const pct=Math.round(known/deck.length*100);return"<div class='stat'><span class='mini'>"+esc(cat)+" · "+due+" due</span><b>"+pct+"%</b><div class='meter'><span style='width:"+pct+"%'></span></div><p class='mini'>"+known+"/"+deck.length+" known · "+mature+" mature</p></div>"}).join("");}
+function paint(){paintStats();renderCategoryMap();const stage=document.getElementById("cardStage");if(!session.length){stage.innerHTML="<p>Pick a deck to begin.</p>";return;}if(pos>=session.length){const reviewed=sessionStats.again+sessionStats.hard+sessionStats.good+sessionStats.easy;stage.innerHTML="<div class='callout'><strong>Session complete.</strong> Reviewed "+reviewed+" cards: "+sessionStats.again+" again, "+sessionStats.hard+" hard, "+sessionStats.good+" good, "+sessionStats.easy+" easy. Due cards now wait until their next review interval.</div><p><button class='btn' onclick='newSession(\"due\")'>Review due cards</button><button class='btn secondary' onclick='newSession(\"cram\")'>Cram again</button></p>";paintStats();renderCategoryMap();return;}const card=session[pos], rec=record(card);stage.innerHTML="<p class='mini'>"+esc(card[0])+" · card "+(pos+1)+" of "+session.length+" · level "+rec.stage+" · last "+esc(rec.lastGrade||"new")+"</p><h2 style='margin-top:0'>"+esc(card[1])+"</h2>"+(shown?"<div class='callout'><strong>Answer:</strong> "+esc(card[2])+"</div><p class='mini'>Hint: "+esc(card[3])+"</p><p><button class='btn secondary' onclick='gradeCard(\"again\")'>Again</button><button class='btn secondary' onclick='gradeCard(\"hard\")'>Hard</button><button class='btn' onclick='gradeCard(\"good\")'>Good</button><button class='btn' onclick='gradeCard(\"easy\")'>Easy</button></p>":"<p class='mini'>Try to answer out loud before revealing.</p><p><button class='btn' onclick='shown=true;paint()'>Reveal answer</button><button class='btn secondary' onclick='gradeCard(\"again\")'>I missed it</button></p>");}
 setupCategories();
 newSession("due");
 </script>

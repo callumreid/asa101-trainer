@@ -25,6 +25,7 @@ Core interactive practice:
 - **Rules of the road game** — mixed right-of-way, navigation lights, sound signals, fog, and traffic scenarios
 - **Docking and anchoring trainer** — wind/current approach lab, spring-line decisions, mooring pickup, anchor scope, swing room, and drag checks
 - **Gear and community planners** — saved class-kit finder, packing checklist, school/crew finder queue, podcasts, forums, and boat marketplace links
+- **Flashcards** — expanded spaced-review deck with hard/good/easy grading, category mastery, and due forecast
 - **Sail trim, sound, VHF, and float plan tools** — telltale practice, horn/whistle signals, radio calls, and a printable safety plan
 - **Installable/offline support** — PWA manifest, app icons, and a service worker cache for dockside or onboard study with weak signal
 

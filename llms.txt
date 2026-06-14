@@ -25,7 +25,7 @@ Sitemap: https://sailingtrainer.com/sitemap.xml
 - https://sailingtrainer.com/checkride - oral and practical ASA 101 checkride simulator with rubrics, self-grading, missed-prompt review, and logbook export.
 - https://sailingtrainer.com/practice-tests - 141-question randomized practice tests, category drills, practical-skills review, and weak-area review.
 - https://sailingtrainer.com/practical-skills - practical drills for dockside prep, departure, tacking, jibing, reefing, heaving-to, rules, crew overboard, docking, anchoring, and securing the boat.
-- https://sailingtrainer.com/flashcards - spaced flashcards.
+- https://sailingtrainer.com/flashcards - expanded spaced flashcards with hard/good/easy grading, category mastery, due forecast, and practical sailing recall cards.
 - https://sailingtrainer.com/sail-trim - telltale and sail trim trainer.
 - https://sailingtrainer.com/rules-road-game - mixed rules-of-the-road scenarios.
 - https://sailingtrainer.com/chartwork - chartwork, ETA, bearing, buoyage, and anchor-scope trainer.
