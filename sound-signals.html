@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Saved Sound Signals Trainer - ASA 101 Horn, Whistle, and Fog Practice</title>
-<meta name="description" content="Practice and save ASA 101 navigation sound-signal mastery: one short, two short, three short, five short danger signal, prolonged blasts, fog signals, anchor signals, and builder drills.">
+<title>Saved Sound Signals Trainer - ASA 101 Horn Listening and Fog Practice</title>
+<meta name="description" content="Practice and save ASA 101 navigation sound-signal mastery with visual cards, an ear-first horn listening lab, one short, two short, three short, five short danger signal, prolonged blasts, fog signals, anchor signals, and builder drills.">
 <link rel="canonical" href="https://sailingtrainer.com/sound-signals">
 <meta property="og:title" content="Sound Signals Trainer">
 <meta property="og:description" content="Saved horn, whistle, maneuvering, danger, fog, and anchor signal practice for beginner sailors.">
@@ -43,7 +43,7 @@
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/sound-signals#learning-resource","url":"https://sailingtrainer.com/sound-signals","name":"Saved Sound Signals Trainer - ASA 101 Horn, Whistle, and Fog Practice","headline":"Saved Sound Signals Trainer - ASA 101 Horn, Whistle, and Fog Practice","description":"Practice and save ASA 101 navigation sound-signal mastery: one short, two short, three short, five short danger signal, prolonged blasts, fog signals, anchor signals, and builder drills.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Simulation","about":[{"@type":"Thing","name":"navigation sound signals"},{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"COLREGS Rule 34"},{"@type":"Thing","name":"COLREGS Rule 35"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/sound-signals#learning-resource","url":"https://sailingtrainer.com/sound-signals","name":"Saved Sound Signals Trainer - ASA 101 Horn Listening and Fog Practice","headline":"Saved Sound Signals Trainer - ASA 101 Horn Listening and Fog Practice","description":"Practice and save ASA 101 navigation sound-signal mastery with visual cards, an ear-first horn listening lab, one short, two short, three short, five short danger signal, prolonged blasts, fog signals, anchor signals, and builder drills.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Simulation","Practice activity"],"about":[{"@type":"Thing","name":"navigation sound signals"},{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"COLREGS Rule 34"},{"@type":"Thing","name":"COLREGS Rule 35"}],"teaches":["maneuvering sound signals","danger signal","restricted visibility fog signals","anchor sound signals","horn pattern recognition"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -77,6 +77,7 @@
   <div class="stat"><span class="mini">Quiz card</span><b id="cardBox">1/12</b></div>
   <div class="stat"><span class="mini">Score</span><b id="scoreBox">0</b></div>
   <div class="stat"><span class="mini">Saved runs</span><b id="savedBox">0</b></div>
+  <div class="stat"><span class="mini">Listening reps</span><b id="listenBox">0</b></div>
   <div class="stat"><span class="mini">Best saved</span><b id="bestBox">-</b></div>
   <div class="stat"><span class="mini">Exact builds</span><b id="buildBox">0/0</b></div>
   <div class="stat"><span class="mini">Short blast</span><b>about 1 sec</b></div>
@@ -91,6 +92,20 @@
   <h2 style="margin-top:0">Saved signal mastery</h2>
   <div id="signalReview" class="grid"></div>
   <p class="mini">Saved locally in <code>asa101.soundSignals.v1</code>. Export it from <a href="/progress">Progress backup</a> with the rest of your trainer data.</p>
+</section>
+
+<h2>Listen by ear</h2>
+<section class="card" id="listen-lab" aria-live="polite">
+  <p class="mini">Hear the horn first, then identify the signal from context. Browser audio starts after pressing Play.</p>
+  <div class="statbar">
+    <div class="stat"><span class="mini">Listening card</span><b id="listenCardBox">1/8</b></div>
+    <div class="stat"><span class="mini">Best listening</span><b id="listenBestBox">0%</b></div>
+    <div class="stat"><span class="mini">Weak signals</span><b id="listenWeakBox">0</b></div>
+  </div>
+  <div id="listenPrompt" class="callout"></div>
+  <p><button class="btn" onclick="playListenSignal()">Play hidden signal</button><button class="btn secondary" onclick="nextListenSignal()">Next listening card</button><button class="btn secondary" onclick="saveListenToLogbook()">Save latest listening rep to logbook</button></p>
+  <div id="listenChoices"></div>
+  <div id="listenFeedback"></div>
 </section>
 
 <h2>Build the signal</h2>
@@ -165,18 +180,31 @@ const BUILD=[
  {topic:"Restricted visibility",prompt:"Build the fog signal for a power-driven vessel stopped and making no way.",pattern:["P","P"],answer:"Two prolonged blasts."},
  {topic:"Docking",prompt:"Build the signal for leaving a dock or berth.",pattern:["P"],answer:"One prolonged blast."}
 ];
+const LISTEN=[
+ {id:"heard-one-short",topic:"Maneuvering in sight",pattern:["S"],prompt:"A vessel in sight sounds this maneuvering signal. What did you hear?",answer:0,weakTitle:"Heard one short blast",choices:["One short: altering course to starboard","Two short: altering course to port","Three short: astern propulsion","Five short: danger or doubt"],why:"One short blast means the vessel is altering course to starboard."},
+ {id:"heard-two-short",topic:"Maneuvering in sight",pattern:["S","S"],prompt:"A vessel in sight sounds this maneuvering signal. What did you hear?",answer:1,weakTitle:"Heard two short blasts",choices:["One short: altering course to starboard","Two short: altering course to port","One prolonged: leaving a dock","Rapid bell: anchored in fog"],why:"Two short blasts means altering course to port."},
+ {id:"heard-three-short",topic:"Close-quarters maneuvering",pattern:["S","S","S"],prompt:"A vessel gives this signal while maneuvering nearby. What should you expect?",answer:2,weakTitle:"Heard three short blasts",choices:["Danger or doubt","Power vessel making way in fog","Three short: operating astern propulsion","Sailing vessel in fog"],why:"Three short blasts means the vessel is operating astern propulsion."},
+ {id:"heard-five-short",topic:"Danger or doubt",pattern:["S","S","S","S","S"],prompt:"You hear this in a close-quarters situation. What is the meaning?",answer:3,weakTitle:"Heard danger or doubt signal",choices:["Permission to pass","Anchored vessel warning","Power vessel stopped in fog","Five or more short: danger or doubt"],why:"Five or more short blasts is the danger or doubt signal."},
+ {id:"heard-one-prolonged",topic:"Dock or blind bend warning",pattern:["P"],prompt:"You are near a fairway bend or marina exit and hear this warning signal. What is it?",answer:0,weakTitle:"Heard one prolonged warning",choices:["One prolonged blast","Two short blasts","One prolonged plus two short","Rapid bell"],why:"One prolonged blast is used as a warning when leaving a dock or berth and at certain blind bends."},
+ {id:"heard-power-stopped-fog",topic:"Restricted visibility",pattern:["P","P"],prompt:"In fog, this repeats at intervals of not more than two minutes. What vessel state fits?",answer:1,weakTitle:"Heard two prolonged fog signal",choices:["Sailing vessel underway","Power-driven vessel stopped and making no way","Danger or doubt","Vessel at anchor"],why:"Two prolonged blasts identify a power-driven vessel underway but stopped and making no way."},
+ {id:"heard-sail-fog",topic:"Restricted visibility",pattern:["P","S","S"],prompt:"In fog, this repeats at intervals of not more than two minutes. What vessel type can it identify?",answer:2,weakTitle:"Heard sailing-vessel fog signal",choices:["Power-driven vessel making way","Power-driven vessel stopped","Sailing vessel underway","One vessel overtaking another"],why:"A sailing vessel underway in restricted visibility sounds one prolonged followed by two short blasts."},
+ {id:"heard-anchor-bell",topic:"Restricted visibility anchoring",pattern:["BELL"],prompt:"You hear this rapid ringing in fog near an anchorage. What is the likely meaning?",answer:0,weakTitle:"Heard anchor bell",choices:["A vessel at anchor","A vessel altering course to port","A vessel operating astern propulsion","A vessel asking for a radio check"],why:"A vessel at anchor commonly rings the bell rapidly for about five seconds at intervals under the Navigation Rules."}
+];
 const SIGNAL_KEY="asa101.soundSignals.v1", LOG_KEY="asa101.logbook.v1";
 const label=t=>t==="P"?"prolonged":t==="S"?"short":"bell";
 const tokenClass=t=>t==="P"?"prolonged":t==="S"?"short":"bell";
 const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
-let order=[], idx=0, score=0, answered=false, recorded=false, buildIdx=0, built=[], audioCtx=null;
+let order=[], idx=0, score=0, answered=false, recorded=false, buildIdx=0, built=[], listenIdx=0, listenPicked=null, audioCtx=null;
 let signalStore=loadSignals();
-function loadSignals(){try{const saved=JSON.parse(localStorage.getItem(SIGNAL_KEY)||"{}");return saved&&typeof saved==="object"?Object.assign({runs:[],builder:{attempts:0,exact:0},latest:null},saved):{runs:[],builder:{attempts:0,exact:0},latest:null}}catch(err){return{runs:[],builder:{attempts:0,exact:0},latest:null}}}
+function loadSignals(){try{const saved=JSON.parse(localStorage.getItem(SIGNAL_KEY)||"{}");return saved&&typeof saved==="object"?Object.assign({runs:[],listenRuns:[],misses:{},builder:{attempts:0,exact:0},latest:null,latestListen:null},saved):{runs:[],listenRuns:[],misses:{},builder:{attempts:0,exact:0},latest:null,latestListen:null}}catch(err){return{runs:[],listenRuns:[],misses:{},builder:{attempts:0,exact:0},latest:null,latestListen:null}}}
 function saveSignals(){try{localStorage.setItem(SIGNAL_KEY,JSON.stringify(signalStore))}catch(err){}}
-function bestSignalRun(){return (signalStore.runs||[]).reduce((max,run)=>Math.max(max,Number(run.pct)||0),0)}
-function renderSavedSignals(){const runs=Array.isArray(signalStore.runs)?signalStore.runs:[], best=bestSignalRun(), builder=signalStore.builder||{attempts:0,exact:0};document.getElementById("savedBox").textContent=runs.length;document.getElementById("bestBox").textContent=runs.length?best+"%":"-";document.getElementById("buildBox").textContent=(Number(builder.exact)||0)+"/"+(Number(builder.attempts)||0);document.getElementById("signalReview").innerHTML=[
+function bestSignalRun(){const runs=Array.isArray(signalStore.runs)?signalStore.runs:[], listen=Array.isArray(signalStore.listenRuns)?signalStore.listenRuns:[];return runs.concat(listen).reduce((max,run)=>Math.max(max,Number(run.pct)||0),0)}
+function bestListenRun(){return (Array.isArray(signalStore.listenRuns)?signalStore.listenRuns:[]).reduce((max,run)=>Math.max(max,Number(run.pct)||0),0)}
+function renderSavedSignals(){const runs=Array.isArray(signalStore.runs)?signalStore.runs:[], listen=Array.isArray(signalStore.listenRuns)?signalStore.listenRuns:[], best=bestSignalRun(), builder=signalStore.builder||{attempts:0,exact:0}, weak=signalStore.misses&&typeof signalStore.misses==="object"?Object.keys(signalStore.misses).length:0;document.getElementById("savedBox").textContent=runs.length+listen.length;document.getElementById("listenBox").textContent=listen.length;document.getElementById("bestBox").textContent=(runs.length||listen.length)?best+"%":"-";document.getElementById("buildBox").textContent=(Number(builder.exact)||0)+"/"+(Number(builder.attempts)||0);document.getElementById("signalReview").innerHTML=[
  ["Latest run",runs[0]?runs[0].score+"/"+runs[0].total+" ("+runs[0].pct+"%)":"No saved runs yet"],
- ["Best saved",runs.length?best+"%":"-"],
+ ["Listening reps",listen.length?(listen[0].pct+"% latest; "+bestListenRun()+"% best"):"No listening reps yet"],
+ ["Best saved",(runs.length||listen.length)?best+"%":"-"],
+ ["Weak heard signals",weak?weak+" saved":"None saved"],
  ["Builder accuracy",builder.attempts?Math.round((Number(builder.exact)||0)/(Number(builder.attempts)||1)*100)+"% exact":"No builder attempts yet"]
 ].map(function(item){return"<div class='card'><h3 style='margin-top:0'>"+item[0]+"</h3><p>"+item[1]+"</p></div>"}).join("")}
 function recordSignalRun(){if(recorded||!order.length)return;recorded=true;const pct=Math.round(score/SIGNALS.length*100), session={date:new Date().toISOString(),mode:"sound-signal quiz",score,total:SIGNALS.length,pct};signalStore.runs=[session].concat(Array.isArray(signalStore.runs)?signalStore.runs:[]).slice(0,20);signalStore.latest=session;saveSignals();renderSavedSignals();if(window.va)window.va("event","sound_signals_recorded",{pct})}
@@ -191,6 +219,12 @@ function ensureAudio(){if(!window.AudioContext&&!window.webkitAudioContext)retur
 function beepAt(ctx,start,duration,freq,type){const osc=ctx.createOscillator();const gain=ctx.createGain();osc.type=type||"sine";osc.frequency.value=freq;gain.gain.setValueAtTime(0.0001,start);gain.gain.exponentialRampToValueAtTime(0.18,start+0.02);gain.gain.exponentialRampToValueAtTime(0.0001,start+duration);osc.connect(gain).connect(ctx.destination);osc.start(start);osc.stop(start+duration+0.03);}
 function playPattern(pattern){const ctx=ensureAudio();if(!ctx)return;let t=ctx.currentTime+0.05;pattern.forEach(token=>{if(token==="BELL"){for(let i=0;i<7;i++){beepAt(ctx,t+i*0.13,0.06,980,"triangle");}t+=1.05;}else{const dur=token==="P"?0.9:0.25;beepAt(ctx,t,dur,440,"sine");t+=dur+0.22;}});}
 function playCurrent(){playPattern(current().pattern);}
+function currentListen(){return LISTEN[listenIdx];}
+function renderListenLab(){const card=currentListen(), runs=Array.isArray(signalStore.listenRuns)?signalStore.listenRuns:[], weak=signalStore.misses&&typeof signalStore.misses==="object"?Object.keys(signalStore.misses).length:0;document.getElementById("listenCardBox").textContent=(listenIdx+1)+"/"+LISTEN.length;document.getElementById("listenBestBox").textContent=bestListenRun()+"%";document.getElementById("listenWeakBox").textContent=weak;document.getElementById("listenPrompt").innerHTML="<strong>"+card.topic+"</strong><br>"+card.prompt;document.getElementById("listenChoices").innerHTML=card.choices.map(function(choice,i){let cls="choice";if(listenPicked!==null){if(i===card.answer)cls+=" ok";else if(i===listenPicked)cls+=" no"}return"<button class='"+cls+"' "+(listenPicked!==null?"disabled":"")+" onclick='chooseListen("+i+")'>"+choice+"</button>"}).join("");document.getElementById("listenFeedback").innerHTML=listenPicked===null?"<div class='callout'><strong>Play the hidden signal.</strong> Identify the horn pattern before looking at the visual answer.</div>":"<div class='callout'><strong>"+(listenPicked===card.answer?"Correct.":"Review this signal.")+"</strong> "+card.why+renderPattern(card.pattern)+"</div>"}
+function playListenSignal(){playPattern(currentListen().pattern);}
+function chooseListen(index){if(listenPicked!==null)return;const card=currentListen(), ok=index===card.answer, missKey="listen-"+card.id;listenPicked=index;if(ok){if(signalStore.misses&&signalStore.misses[missKey])delete signalStore.misses[missKey]}else{signalStore.misses=signalStore.misses&&typeof signalStore.misses==="object"?signalStore.misses:{};const existing=signalStore.misses[missKey]||{};signalStore.misses[missKey]={title:card.weakTitle,choice:card.choices[index],answer:card.choices[card.answer],count:(Number(existing.count)||0)+1,lastMiss:new Date().toISOString()}}const run={date:new Date().toISOString(),mode:"listening",id:card.id,title:card.weakTitle,topic:card.topic,pct:ok?100:40,correct:ok,choice:card.choices[index],answer:card.choices[card.answer],misses:ok?[]:[missKey]};signalStore.listenRuns=Array.isArray(signalStore.listenRuns)?signalStore.listenRuns:[];signalStore.listenRuns.unshift(run);signalStore.listenRuns=signalStore.listenRuns.slice(0,20);signalStore.latestListen=run;saveSignals();renderSavedSignals();renderListenLab();if(window.va)window.va("event","sound_signals_listen_saved",{pct:run.pct,signal:card.id})}
+function nextListenSignal(){listenIdx=(listenIdx+1)%LISTEN.length;listenPicked=null;renderListenLab();}
+function saveListenToLogbook(){const run=signalStore.latestListen;const feedback=document.getElementById("listenFeedback");if(!run){feedback.innerHTML="<div class='callout'>Complete a listening card first, then save it to your logbook.</div>";return;}let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Sound signals listening lab",location:"Browser horn recognition practice",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round(run.pct/20))),skills:["sound signals","horn recognition","navigation rules"],notes:"Sound-signals listening rep "+run.pct+"%: "+run.title+". Chose "+run.choice+".",next:run.correct?"Repeat listening cards until one/two/three/five short and fog signals are automatic.":"Replay the hidden signal, compare it with the visual pattern, then repeat weak heard signals."});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));feedback.insertAdjacentHTML("beforeend","<div class='callout'>Saved latest listening rep to local logbook.</div>");if(window.va)window.va("event","sound_signals_listen_saved_to_logbook",{pct:run.pct});}catch(err){feedback.insertAdjacentHTML("beforeend","<div class='callout'>Could not save to logbook in this browser.</div>")}}
 function paintBuild(){const item=BUILD[buildIdx];document.getElementById("buildTopic").textContent=item.topic;document.getElementById("buildPrompt").textContent=item.prompt;document.getElementById("builtSignal").innerHTML=built.length?"<div class='signal-row'>"+built.map(t=>"<span class='blast "+tokenClass(t)+"'>"+label(t)+"</span>").join("")+"</div>":"<p class='score-note'>No blasts added yet.</p>";document.getElementById("buildFeedback").style.display="none";}
 function addToken(token){built.push(token);paintBuild();}
 function clearBuild(){built=[];paintBuild();}
@@ -198,6 +232,7 @@ function samePattern(a,b){return a.length===b.length&&a.every((v,i)=>v===b[i]);}
 function checkBuild(){const item=BUILD[buildIdx];const ok=samePattern(built,item.pattern);signalStore.builder=signalStore.builder||{attempts:0,exact:0};signalStore.builder.attempts=(Number(signalStore.builder.attempts)||0)+1;if(ok)signalStore.builder.exact=(Number(signalStore.builder.exact)||0)+1;saveSignals();renderSavedSignals();const fb=document.getElementById("buildFeedback");fb.style.display="block";fb.innerHTML="<strong>"+(ok?"Correct.":"Not yet.")+"</strong> "+item.answer+" "+renderPattern(item.pattern);if(ok)playPattern(item.pattern);}
 function nextBuild(){buildIdx=(buildIdx+1)%BUILD.length;built=[];paintBuild();}
 restart();
+renderListenLab();
 paintBuild();
 </script>
 <!-- Offline support -->
