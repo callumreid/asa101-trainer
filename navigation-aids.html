@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aids to Navigation for ASA 101 - Buoys, Markers, Lights, Red Right Returning</title>
-<meta name="description" content="Learn the aids to navigation on ASA 101: red right returning, green cans, red nuns, preferred channels, safe water marks, regulatory markers, and navigation lights.">
+<title>Saved Aids to Navigation Trainer - ASA 101 Buoys and Markers</title>
+<meta name="description" content="Learn and practice ASA 101 aids to navigation with a saved buoyage trainer for red right returning, green cans, red nuns, preferred channels, safe-water marks, special marks, regulatory markers, weak review, and logbook export.">
 <link rel="canonical" href="https://sailingtrainer.com/navigation-aids">
-<meta property="og:title" content="Aids to Navigation for ASA 101">
-<meta property="og:description" content="Red right returning, lateral marks, preferred channels, safe water marks, regulatory markers, and navigation lights.">
+<meta property="og:title" content="Saved Aids to Navigation Trainer">
+<meta property="og:description" content="Practice red right returning, lateral marks, safe-water marks, preferred channels, special marks, and regulatory markers.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -20,8 +20,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Aids to Navigation for ASA 101">
-<meta name="twitter:description" content="Red right returning, lateral marks, preferred channels, safe water marks, regulatory markers, and navigation lights.">
+<meta name="twitter:title" content="Saved Aids to Navigation Trainer">
+<meta name="twitter:description" content="Saved ASA 101 buoyage practice with weak review and logbook export.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -32,7 +32,7 @@
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/navigation-aids#learning-resource","url":"https://sailingtrainer.com/navigation-aids","name":"Aids to Navigation for ASA 101 - Buoys, Markers, Lights, Red Right Returning","headline":"Aids to Navigation for ASA 101 - Buoys, Markers, Lights, Red Right Returning","description":"Learn the aids to navigation on ASA 101: red right returning, green cans, red nuns, preferred channels, safe water marks, regulatory markers, and navigation lights.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Study guide","about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"basic keelboat sailing"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/navigation-aids#learning-resource","url":"https://sailingtrainer.com/navigation-aids","name":"Saved Aids to Navigation Trainer - ASA 101 Buoys and Markers","headline":"Saved Aids to Navigation Trainer - ASA 101 Buoys and Markers","description":"Learn and practice ASA 101 aids to navigation with a saved buoyage trainer for red right returning, green cans, red nuns, preferred channels, safe-water marks, special marks, regulatory markers, weak review, and logbook export.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Study guide","Interactive tool","Practice activity"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"basic keelboat sailing"},{"@type":"Thing","name":"aids to navigation"},{"@type":"Thing","name":"buoyage"}],"teaches":["red right returning","lateral marks","green cans","red nuns","preferred channels","safe-water marks","special marks","regulatory markers"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -59,6 +59,26 @@
 <main>
 <h1>Aids to navigation</h1>
 <p class="lead">Buoys and daymarks are road signs on the water. ASA 101 expects you to identify color, shape, numbering, and purpose.</p>
+
+<section class="card" id="aid-trainer">
+  <h2 style="margin-top:0">Saved buoyage trainer</h2>
+  <p class="mini">Saved locally in <code>asa101.navigationAids.v1</code>. It backs up from <a href="/progress">Progress backup</a> and feeds <a href="/readiness">Readiness</a> and <a href="/exam-cram">Exam cram</a>.</p>
+  <div class="statbar">
+    <div class="stat"><span class="mini">Saved runs</span><b id="aidRunBox">0</b></div>
+    <div class="stat"><span class="mini">Best score</span><b id="aidBestBox">0%</b></div>
+    <div class="stat"><span class="mini">Weak marks</span><b id="aidWeakBox">0</b></div>
+  </div>
+  <div class="split">
+    <div id="aidVisual" aria-live="polite"></div>
+    <div>
+      <div id="aidPrompt" class="callout"></div>
+      <div id="aidChoices"></div>
+      <p><button class="btn" onclick="startAidRun('mixed')">Start buoyage run</button><button class="btn secondary" onclick="startAidRun('weak')">Weak review</button><button class="btn secondary" onclick="saveAidRunToLogbook()">Save latest to logbook</button></p>
+    </div>
+  </div>
+  <div id="aidFeedback"></div>
+  <div id="aidHistory"></div>
+</section>
 
 <h2>Red, right, returning</h2>
 <p>In the U.S. lateral system, when returning from sea or traveling upstream, red even-numbered marks stay on your starboard side and green odd-numbered marks stay on your port side. The numbers generally increase as you return from sea.</p>
@@ -96,14 +116,53 @@
 <h2>Commercial traffic</h2>
 <p>A 25-foot sailboat is maneuverable compared with a ship in a channel. Never impede traffic that can safely navigate only inside the channel. Cross behind, stay predictable, and communicate early if your intentions are unclear.</p>
 
+<h2>Sources</h2>
+<ul class="source-list">
+  <li><a href="https://boatus.org/study-guide/navigation-maneuvering/aids-to-navigation/">BoatUS Foundation Aids to Navigation</a> - lateral marks, red right returning, numbering, and channel-marker basics.</li>
+  <li><a href="https://nauticalcharts.noaa.gov/publications/portrayal-of-ais-aids-to-navigation.html">NOAA Nautical Charts AIS Aids to Navigation portrayal</a> - chart and real-world buoy symbol examples.</li>
+  <li><a href="https://repository.library.noaa.gov/view/noaa/2719/noaa_2719_DS1.pdf">NOAA U.S. Chart No. 1</a> - official chart-symbol reference for lateral, safe-water, special, and regulatory marks.</li>
+</ul>
+
 <div class="callout">Exam shortcut: if the question says "returning from sea," think red-right-returning. If it says "narrow channel" or "large commercial vessel," stop thinking sail-over-power and think "do not impede."</div>
 
-<p><a class="btn" href="/#nav">Practice aids drill</a><a class="btn secondary" href="/navigation-lights">Lights trainer</a><a class="btn secondary" href="/sound-signals">Sound signals trainer</a><a class="btn secondary" href="/right-of-way">Study right of way</a></p>
+<p><a class="btn" href="#aid-trainer">Practice buoyage</a><a class="btn secondary" href="/navigation-lights">Lights trainer</a><a class="btn secondary" href="/sound-signals">Sound signals trainer</a><a class="btn secondary" href="/right-of-way">Study right of way</a></p>
 </main>
 <footer>
   <p>A free practice aid for the ASA 101 basic keelboat written exam. Not affiliated with or endorsed by the American Sailing Association. Some links on this site may be affiliate links; as an Amazon Associate this site earns from qualifying purchases.</p>
   <p><a href="/">Trainer</a> · <a href="/simulator">Simulator</a> · <a href="/practice-tests">Practice tests</a> · <a href="/flashcards">Flashcards</a> · <a href="/gear">Gear</a> · <a href="/community">Community</a> · <a href="/checklist">Checklist</a> · <a href="/resources">Resources</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/callumreid/asa101-trainer">GitHub</a></p>
 </footer>
+<script>
+const AID_KEY="asa101.navigationAids.v1", LOG_KEY="asa101.logbook.v1";
+const AID_CHOICES=["Keep it to starboard when returning","Keep it to port when returning","Safe water all around","Special or regulatory mark: slow down and read the chart/sign"];
+const AID_PROMPTS=[
+ {id:"red-nun-return",kind:"red-nun",title:"Red nun buoy, even number",prompt:"You are returning from sea in U.S. waters. What is the correct action?",answer:0,why:"In IALA Region B, red even-numbered marks are kept to starboard when returning."},
+ {id:"green-can-return",kind:"green-can",title:"Green can buoy, odd number",prompt:"You are returning from sea. Which side should this mark stay on?",answer:1,why:"Green odd-numbered marks are kept to port when returning."},
+ {id:"red-nun-outbound",kind:"red-nun",title:"Red nun buoy outbound",prompt:"You are heading seaward, leaving the harbor. Where should the red mark usually be?",answer:1,why:"Red right returning reverses when leaving: red is generally to port outbound."},
+ {id:"preferred-red-top",kind:"preferred-red",title:"Red-over-green preferred-channel mark",prompt:"Returning from sea and following the preferred channel, what does the top color tell you?",answer:0,why:"Treat the top color as the preferred-channel side. Red top is kept to starboard when returning."},
+ {id:"preferred-green-top",kind:"preferred-green",title:"Green-over-red preferred-channel mark",prompt:"Returning from sea and following the preferred channel, what does the top color tell you?",answer:1,why:"Green top marks the preferred-channel side to keep to port when returning."},
+ {id:"safe-water",kind:"safe-water",title:"Red and white vertical stripes",prompt:"What does this mark generally indicate?",answer:2,why:"A safe-water mark indicates navigable water all around, often near a fairway or approach."},
+ {id:"yellow-special",kind:"special",title:"Yellow special-purpose mark",prompt:"What is the beginner-safe interpretation?",answer:3,why:"Yellow special marks show a special area or feature. Read the chart for the exact meaning."},
+ {id:"regulatory-danger",kind:"regulatory",title:"White mark with orange diamond",prompt:"What should you do with this kind of mark?",answer:3,why:"White/orange regulatory marks warn, control, exclude, or identify hazards. Slow down and read the symbol/sign."},
+ {id:"green-daymark",kind:"green-day",title:"Green square daymark, odd number",prompt:"Returning from sea, which side should this fixed mark stay on?",answer:1,why:"Green square daymarks follow the same lateral idea: port side when returning."},
+ {id:"red-daymark",kind:"red-day",title:"Red triangle daymark, even number",prompt:"Returning from sea, which side should this fixed mark stay on?",answer:0,why:"Red triangular daymarks are starboard-side marks when returning."}
+];
+let aidState=loadAidState(), aidRun=null, aidPicked=false;
+function loadAidState(){try{const raw=JSON.parse(localStorage.getItem(AID_KEY)||"{}");return raw&&typeof raw==="object"?raw:{}}catch(err){return{}}}
+function saveAidState(){try{localStorage.setItem(AID_KEY,JSON.stringify(aidState))}catch(err){}renderAidStats()}
+function escAid(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function shuffleAid(list){return list.map(function(item){return{item,sort:Math.random()}}).sort(function(a,b){return a.sort-b.sort}).map(function(row){return row.item})}
+function aidSvg(kind){const shapes={};shapes["red-nun"]="<polygon points='130,70 170,70 190,190 110,190' fill='#b9413b'/><text x='150' y='138' text-anchor='middle' fill='#fff' font-size='24' font-weight='700'>6</text>";shapes["green-can"]="<rect x='105' y='75' width='90' height='118' rx='8' fill='#2f7d57'/><text x='150' y='142' text-anchor='middle' fill='#fff' font-size='24' font-weight='700'>5</text>";shapes["preferred-red"]="<rect x='105' y='70' width='90' height='45' fill='#b9413b'/><rect x='105' y='115' width='90' height='85' fill='#2f7d57'/><text x='150' y='150' text-anchor='middle' fill='#fff' font-size='18' font-weight='700'>RG</text>";shapes["preferred-green"]="<rect x='105' y='70' width='90' height='45' fill='#2f7d57'/><rect x='105' y='115' width='90' height='85' fill='#b9413b'/><text x='150' y='150' text-anchor='middle' fill='#fff' font-size='18' font-weight='700'>GR</text>";shapes["safe-water"]="<rect x='102' y='70' width='96' height='126' fill='#fff'/><rect x='102' y='70' width='24' height='126' fill='#b9413b'/><rect x='150' y='70' width='24' height='126' fill='#b9413b'/><rect x='198' y='70' width='0' height='126' fill='#b9413b'/><circle cx='150' cy='55' r='12' fill='#b9413b'/>";shapes["special"]="<rect x='108' y='78' width='84' height='112' rx='10' fill='#d8ae2f'/><text x='150' y='143' text-anchor='middle' fill='#20313b' font-size='22' font-weight='700'>Y</text>";shapes["regulatory"]="<rect x='96' y='76' width='108' height='118' rx='10' fill='#fff' stroke='#20313b' stroke-width='3'/><path d='M150 92 L188 134 L150 176 L112 134 Z' fill='none' stroke='#d76a2f' stroke-width='8'/>";shapes["green-day"]="<rect x='95' y='75' width='110' height='110' fill='#2f7d57'/><text x='150' y='142' text-anchor='middle' fill='#fff' font-size='24' font-weight='700'>7</text>";shapes["red-day"]="<polygon points='150,58 214,186 86,186' fill='#b9413b'/><text x='150' y='150' text-anchor='middle' fill='#fff' font-size='24' font-weight='700'>8</text>";return"<svg width='100%' viewBox='0 0 300 250' role='img' aria-label='Aids to navigation mark' style='max-width:320px;display:block;margin:0 auto'><rect x='0' y='0' width='300' height='250' rx='16' fill='var(--sea)'/><path d='M0 196 C70 178 110 214 170 195 C220 180 250 191 300 180 L300 250 L0 250 Z' fill='rgba(255,255,255,.18)'/>"+(shapes[kind]||shapes["red-nun"])+"<line x1='150' y1='196' x2='150' y2='226' stroke='#20313b' stroke-width='4'/></svg>"}
+function drawAid(prompt){const p=prompt||AID_PROMPTS[0];document.getElementById("aidVisual").innerHTML=aidSvg(p.kind)+"<p class='mini' style='text-align:center'>"+escAid(p.title)+"</p>"}
+function renderAidIntro(){drawAid();document.getElementById("aidPrompt").innerHTML="<strong>Start a buoyage run.</strong> Decide what the mark means and what side to keep it on when returning or leaving.";document.getElementById("aidChoices").innerHTML="";document.getElementById("aidFeedback").innerHTML=""}
+function startAidRun(mode){let pool=AID_PROMPTS.slice();if(mode==="weak"){const weak=aidState.misses&&typeof aidState.misses==="object"?Object.keys(aidState.misses):[];pool=pool.filter(function(p){return weak.includes(p.id)});if(!pool.length)pool=AID_PROMPTS.slice()}aidRun={mode:mode,order:shuffleAid(pool),index:0,correct:0,total:0,answers:[]};aidPicked=false;if(window.va)window.va("event","navigation_aids_started",{mode:mode});paintAidRun()}
+function paintAidRun(){if(!aidRun){renderAidIntro();return}if(aidRun.index>=aidRun.order.length){finishAidRun();return}const p=aidRun.order[aidRun.index];drawAid(p);document.getElementById("aidPrompt").innerHTML="<strong>Question "+(aidRun.index+1)+" of "+aidRun.order.length+"</strong><br>"+escAid(p.prompt);document.getElementById("aidChoices").innerHTML=AID_CHOICES.map(function(choice,i){return"<button class='choice' onclick='chooseAid("+i+")'>"+escAid(choice)+"</button>"}).join("");document.getElementById("aidFeedback").innerHTML=""}
+function chooseAid(index){if(aidPicked||!aidRun)return;aidPicked=true;const p=aidRun.order[aidRun.index], ok=index===p.answer;aidRun.total++;if(ok)aidRun.correct++;aidRun.answers.push({id:p.id,title:p.title,ok:ok,choice:AID_CHOICES[index],answer:AID_CHOICES[p.answer]});[...document.querySelectorAll("#aidChoices .choice")].forEach(function(button,i){if(i===p.answer)button.classList.add("ok");else if(i===index)button.classList.add("no");button.disabled=true});document.getElementById("aidFeedback").innerHTML="<div class='callout'><strong>"+(ok?"Correct.":"Review this.")+"</strong> "+escAid(p.why)+"</div><p><button class='btn' onclick='nextAid()'>"+(aidRun.index+1>=aidRun.order.length?"Save run":"Next mark")+"</button></p>"}
+function nextAid(){if(!aidRun)return;aidRun.index++;aidPicked=false;paintAidRun()}
+function finishAidRun(){const pct=Math.round(aidRun.correct/aidRun.total*100);aidRun.answers.forEach(function(answer){if(answer.ok){if(aidState.misses&&aidState.misses[answer.id])delete aidState.misses[answer.id]}else{aidState.misses=aidState.misses&&typeof aidState.misses==="object"?aidState.misses:{};const existing=aidState.misses[answer.id]||{};aidState.misses[answer.id]={title:answer.title,choice:answer.choice,answer:answer.answer,count:(Number(existing.count)||0)+1,lastMiss:new Date().toISOString()}}});const run={date:new Date().toISOString(),mode:aidRun.mode,correct:aidRun.correct,total:aidRun.total,pct:pct,misses:aidRun.answers.filter(function(answer){return !answer.ok}).map(function(answer){return answer.id})};aidState.runs=Array.isArray(aidState.runs)?aidState.runs:[];aidState.runs.unshift(run);aidState.runs=aidState.runs.slice(0,12);aidState.latest=run;aidRun=null;saveAidState();document.getElementById("aidPrompt").innerHTML="<strong>Buoyage run saved: "+pct+"%.</strong><br>"+run.correct+"/"+run.total+" marks correct. "+(run.misses.length?run.misses.length+" weak marks saved for review.":"No weak marks saved.");document.getElementById("aidChoices").innerHTML="";document.getElementById("aidFeedback").innerHTML="<p><button class='btn' onclick='startAidRun(\"mixed\")'>Run another</button><button class='btn secondary' onclick='startAidRun(\"weak\")'>Weak review</button><button class='btn secondary' onclick='saveAidRunToLogbook()'>Save latest to logbook</button></p>";if(window.va)window.va("event","navigation_aids_saved",{pct:pct,misses:run.misses.length})}
+function renderAidStats(){const runs=Array.isArray(aidState.runs)?aidState.runs:[], best=runs.reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0), weak=aidState.misses&&typeof aidState.misses==="object"?Object.values(aidState.misses):[];document.getElementById("aidRunBox").textContent=runs.length;document.getElementById("aidBestBox").textContent=best+"%";document.getElementById("aidWeakBox").textContent=weak.length;document.getElementById("aidHistory").innerHTML="<div class='callout'><strong>Recent runs:</strong> "+(runs.length?runs.slice(0,4).map(function(run){return run.pct+"% "+run.mode+" ("+run.correct+"/"+run.total+") on "+(run.date||'').slice(0,10)}).join("; "):"no saved buoyage runs yet.")+"</div><div class='callout'><strong>Weak marks:</strong> "+(weak.length?weak.sort(function(a,b){return b.count-a.count}).slice(0,5).map(function(item){return escAid(item.title)}).join("; "):"none saved.")+"</div>"}
+function saveAidRunToLogbook(){const run=Array.isArray(aidState.runs)?aidState.runs[0]:null;let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Navigation aids trainer",location:"Browser buoyage lab",hours:0,weather:"",confidence:run?Math.max(1,Math.min(5,Math.round(run.pct/20))):3,skills:["aids to navigation","red right returning","buoyage","navigation rules"],notes:run?"Aids-to-navigation run "+run.pct+"% ("+run.correct+"/"+run.total+").":"Aids-to-navigation study session saved before a scored run.",next:run&&run.misses.length?"Repeat weak marks, then practice lights and sound signals.":"Review chart symbols and practice navigation lights next."});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("aidFeedback").insertAdjacentHTML("beforeend","<p class='callout'><strong>Saved navigation-aids practice to local logbook.</strong></p>");if(window.va)window.va("event","navigation_aids_saved_to_logbook",{pct:run?run.pct:null});}catch(err){document.getElementById("aidFeedback").insertAdjacentHTML("beforeend","<p class='callout'><strong>Could not save to logbook in this browser.</strong></p>")}}
+renderAidIntro();renderAidStats();
+</script>
 <!-- Offline support -->
 <script>
 if ("serviceWorker" in navigator) {
