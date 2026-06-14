@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sailing Crew Briefing Builder - ASA 101 Safety and Skipper Script</title>
-<meta name="description" content="Build a printable sailing crew briefing for ASA 101 practice: PFDs, movement, boom awareness, lines, docking roles, crew overboard, VHF, weather, and return plan.">
+<title>Saved Sailing Crew Briefing Builder - ASA 101 Skipper Script</title>
+<meta name="description" content="Build, rehearse, save, and export a sailing crew briefing for ASA 101 practice: PFDs, movement, boom awareness, lines, docking roles, crew overboard, VHF, weather, return plan, weak review, and logbook export.">
 <link rel="canonical" href="https://sailingtrainer.com/crew-briefing">
 <meta property="og:title" content="Sailing Crew Briefing Builder">
-<meta property="og:description" content="Create a practical pre-departure crew briefing for beginner sailing and ASA 101 practice.">
+<meta property="og:description" content="Create and rehearse a saved pre-departure crew briefing for beginner sailing and ASA 101 practice.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sailing Crew Briefing Builder">
-<meta name="twitter:description" content="Build a saved pre-departure safety briefing for crew, docking, VHF, and crew-overboard roles.">
+<meta name="twitter:description" content="Build a saved pre-departure safety briefing with rehearsal, weak review, and logbook export.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -32,7 +32,7 @@
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/crew-briefing#learning-resource","url":"https://sailingtrainer.com/crew-briefing","name":"Sailing Crew Briefing Builder - ASA 101 Safety and Skipper Script","headline":"Sailing Crew Briefing Builder - ASA 101 Safety and Skipper Script","description":"Build a printable sailing crew briefing for ASA 101 practice: PFDs, movement, boom awareness, lines, docking roles, crew overboard, VHF, weather, and return plan.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Worksheet","about":[{"@type":"Thing","name":"sailing safety briefing"},{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"crew overboard"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/crew-briefing#learning-resource","url":"https://sailingtrainer.com/crew-briefing","name":"Saved Sailing Crew Briefing Builder - ASA 101 Skipper Script","headline":"Saved Sailing Crew Briefing Builder - ASA 101 Skipper Script","description":"Build, rehearse, save, and export a sailing crew briefing for ASA 101 practice: PFDs, movement, boom awareness, lines, docking roles, crew overboard, VHF, weather, return plan, weak review, and logbook export.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Worksheet","Practice activity"],"about":[{"@type":"Thing","name":"sailing safety briefing"},{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"crew overboard"},{"@type":"Thing","name":"pre-departure checklist"}],"teaches":["crew briefing","pre-departure safety","crew overboard roles","docking roles","weather limits","VHF basics"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -65,13 +65,13 @@
     <label class="mini" for="skipperName">Skipper</label>
     <input id="skipperName" value="the skipper" oninput="saveBrief()" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit">
     <label class="mini" for="routePlan">Route or practice area</label>
-    <input id="routePlan" value="harbor practice area and return to the same dock" oninput="saveBrief()" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit">
+    <textarea id="routePlan" rows="2" oninput="saveBrief()" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit">harbor practice area and return to the same dock</textarea>
     <label class="mini" for="weatherPlan">Weather limit</label>
-    <input id="weatherPlan" value="reef or return if gusts build, lightning appears, fog closes in, or anyone feels unsafe" oninput="saveBrief()" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit">
+    <textarea id="weatherPlan" rows="3" oninput="saveBrief()" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit">reef or return if gusts build, lightning appears, fog closes in, or anyone feels unsafe</textarea>
     <label class="mini" for="returnTime">Expected return time</label>
     <input id="returnTime" value="before sunset" oninput="saveBrief()" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit">
     <label class="mini" for="workingChannel">Working VHF channel</label>
-    <input id="workingChannel" value="local working channel after hailing, Channel 16 for distress/safety/calling" oninput="saveBrief()" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit">
+    <textarea id="workingChannel" rows="2" oninput="saveBrief()" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit">local working channel after hailing, Channel 16 for distress/safety/calling</textarea>
   </section>
 
   <aside class="card">
@@ -93,13 +93,21 @@
 <section class="card">
   <h2 style="margin-top:0">Generated skipper script</h2>
   <textarea id="briefOutput" readonly rows="16" style="width:100%;padding:12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit"></textarea>
-  <p><button class="btn" onclick="copyBrief()">Copy briefing</button><button class="btn secondary" onclick="window.print()">Print</button><a class="btn secondary" href="/float-plan">Build float plan</a></p>
+  <p><button class="btn" onclick="copyBrief()">Copy briefing</button><button class="btn secondary" onclick="saveBriefToLogbook()">Save briefing to logbook</button><button class="btn secondary" onclick="window.print()">Print</button><a class="btn secondary" href="/float-plan">Build float plan</a></p>
   <p class="mini" id="copyStatus"></p>
 </section>
 
 <section class="card">
-  <h2 style="margin-top:0">Briefing knowledge check</h2>
+  <h2 style="margin-top:0">Saved briefing rehearsal</h2>
+  <p class="mini">Saved locally in <code>asa101.crewBrief.v1</code>. Export it from <a href="/progress">Progress backup</a> with the rest of your trainer data.</p>
+  <div class="statbar">
+    <div class="stat"><span class="mini">Saved checks</span><b id="briefRunBox">0</b></div>
+    <div class="stat"><span class="mini">Best score</span><b id="briefBestBox">0%</b></div>
+    <div class="stat"><span class="mini">Weak prompts</span><b id="briefWeakBox">0</b></div>
+  </div>
+  <p><button class="btn" onclick="startBriefQuiz('mixed')">Start briefing check</button><button class="btn secondary" onclick="startBriefQuiz('weak')">Weak review</button><button class="btn secondary" onclick="saveBriefToLogbook()">Save latest to logbook</button></p>
   <div id="quizStage"></div>
+  <div id="briefHistory" class="grid"></div>
 </section>
 
 <h2>Sources</h2>
@@ -117,7 +125,7 @@
   <p><a href="/">Trainer</a> · <a href="/crew-briefing">Crew briefing</a> · <a href="/logbook">Logbook</a> · <a href="/float-plan">Float plan</a> · <a href="/resources">Resources</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/callumreid/asa101-trainer">GitHub</a></p>
 </footer>
 <script>
-const briefKey="asa101.crewBrief.v1";
+const briefKey="asa101.crewBrief.v1", LOG_KEY="asa101.logbook.v1";
 const items=[
 ["PFDs and throwable","Point out life jackets, fit, throwable device, and when to wear PFDs."],
 ["Moving aboard","One hand for the boat, low center of gravity, no running, stay inside lifelines."],
@@ -133,22 +141,33 @@ const items=[
 ["Lookout","Assign a lookout and explain traffic calls: vessel type, direction, range, and risk."]
 ];
 const quiz=[
-["A new guest asks where the life jackets are after departure. Best habit?",["Show PFDs and throwable before departure","Wait until someone is cold","Assume adults will find them","Only mention them offshore"],0,"Passengers should know where safety gear is before it is needed."],
-["During docking, what instruction belongs in the briefing?",["Step off only when safe; never jump","Catch the dock with a foot","Stand outside the lifelines","Hold loaded lines with bare hands"],0,"Crew bodies are not fenders."],
-["Crew overboard first actions are:",["Shout, throw, point","Drop anchor first","Start a long VHF debate","Send everyone below"],0,"Shout to alert, throw flotation, and point continuously."],
-["Why brief weather limits?",["So everyone knows when the plan changes conservatively","So the forecast never changes","So crew can ignore clouds","So reefing is never needed"],0,"Shared limits reduce hesitation when conditions build."]
+{id:"pfd-location",topic:"Safety gear",prompt:"A new guest asks where the life jackets are after departure. Best habit?",choices:["Show PFDs and throwable before departure","Wait until someone is cold","Assume adults will find them","Only mention them offshore"],answer:0,why:"Passengers should know where safety gear is before it is needed."},
+{id:"docking-body",topic:"Docking",prompt:"During docking, what instruction belongs in the briefing?",choices:["Step off only when safe; never jump","Catch the dock with a foot","Stand outside the lifelines","Hold loaded lines with bare hands"],answer:0,why:"Crew bodies are not fenders. Brief safe movement before close quarters."},
+{id:"cob-first",topic:"Crew overboard",prompt:"Crew overboard first actions are:",choices:["Shout, throw, point","Drop anchor first","Start a long VHF debate","Send everyone below"],answer:0,why:"Shout to alert, throw flotation, and point continuously."},
+{id:"weather-limit",topic:"Weather limit",prompt:"Why brief weather limits?",choices:["So everyone knows when the plan changes conservatively","So the forecast never changes","So crew can ignore clouds","So reefing is never needed"],answer:0,why:"Shared limits reduce hesitation when conditions build."},
+{id:"loaded-lines",topic:"Line safety",prompt:"A crew member reaches into a loaded jib sheet wrap on a winch. What should have been briefed?",choices:["Keep hands, hair, and loose clothing clear of loaded lines and winches","Loaded lines are safe if the boat is small","Only the skipper needs line-safety rules","Pull harder before checking the lead"],answer:0,why:"Loaded lines can injure quickly. The briefing should cover winches, sheets, traveler, and boom danger."},
+{id:"lookout",topic:"Lookout",prompt:"What is the lookout's useful call?",choices:["Vessel type, direction, range, and whether risk is increasing","Only pretty scenery","A long rule lecture during a tack","Nothing until collision is certain"],answer:0,why:"Lookout calls should be concise and actionable for the helm."},
+{id:"vhf",topic:"Communications",prompt:"What VHF point belongs in a beginner crew brief?",choices:["Where the radio is and Channel 16 use for distress, safety, and calling","Channel 16 is for casual chatter","Only the marina can use the radio","Turn it off to save battery"],answer:0,why:"Crew should know where the radio is and the emergency/calling channel basics."},
+{id:"change-plan",topic:"Float plan",prompt:"The route or return time changes underway. What does the briefing prepare the crew to do?",choices:["Update the shore contact if possible","Keep the old plan because it was printed","Wait until overdue","Delete the return time"],answer:0,why:"A float plan should track the real route and return window."}
 ];
-let state=loadBrief(), qi=0, picked=false;
+let state=loadBrief(), briefQuiz=null, picked=false;
 function loadBrief(){try{const raw=JSON.parse(localStorage.getItem(briefKey)||"{}");return raw&&typeof raw==="object"?raw:{checked:{}}}catch(err){return{checked:{}}}}
-function saveBrief(){["boatName","skipperName","routePlan","weatherPlan","returnTime","workingChannel"].forEach(id=>state[id]=document.getElementById(id).value);try{localStorage.setItem(briefKey,JSON.stringify(state))}catch(err){}renderScript()}
+function saveBrief(){["boatName","skipperName","routePlan","weatherPlan","returnTime","workingChannel"].forEach(id=>state[id]=document.getElementById(id).value);try{localStorage.setItem(briefKey,JSON.stringify(state))}catch(err){}renderScript();renderBriefStats()}
 function resetBrief(){if(!confirm("Clear saved crew briefing?"))return;state={checked:{}};try{localStorage.removeItem(briefKey)}catch(err){};location.reload()}
 function renderItems(){document.getElementById("briefItems").innerHTML=items.map((it,i)=>"<label class='choice' style='cursor:pointer'><input type='checkbox' "+(state.checked&&state.checked[i]?"checked":"")+" onchange='toggleItem("+i+",this.checked)'> <strong>"+it[0]+"</strong><br><span class='mini'>"+it[1]+"</span></label>").join("");renderScript()}
 function toggleItem(i,val){state.checked=state.checked||{};if(val)state.checked[i]=true;else delete state.checked[i];saveBrief();renderItems()}
 function renderScript(){["boatName","skipperName","routePlan","weatherPlan","returnTime","workingChannel"].forEach(id=>{if(state[id])document.getElementById(id).value=state[id]});const checked=items.filter((_,i)=>state.checked&&state.checked[i]);document.getElementById("checkedBox").textContent=checked.length+"/"+items.length;const lines=["Crew briefing for "+document.getElementById("boatName").value,"Skipper: "+document.getElementById("skipperName").value,"Plan: We are sailing in "+document.getElementById("routePlan").value+". Expected return is "+document.getElementById("returnTime").value+".","Weather limit: We will "+document.getElementById("weatherPlan").value+".","Communications: "+document.getElementById("workingChannel").value+".","","Before we cast off:"];checked.forEach((it,i)=>lines.push((i+1)+". "+it[1]));if(!checked.length)lines.push("Check at least eight briefing topics above, then read this aloud before departure.");lines.push("If anyone is unsure or uncomfortable, say so early. The safest plan is the one we can all execute calmly.");document.getElementById("briefOutput").value=lines.join("\\n")}
 function copyBrief(){navigator.clipboard&&navigator.clipboard.writeText(document.getElementById("briefOutput").value).then(()=>document.getElementById("copyStatus").textContent="Copied.").catch(()=>document.getElementById("copyStatus").textContent="Select the text and copy manually.")}
-function paintQuiz(){const q=quiz[qi];document.getElementById("quizStage").innerHTML="<p class='mini'>Question "+(qi+1)+" of "+quiz.length+"</p><h3>"+q[0]+"</h3>"+q[1].map((o,i)=>"<button class='choice' onclick='pick("+i+")'>"+o+"</button>").join("")}
-function pick(i){if(picked)return;picked=true;const q=quiz[qi],ok=i===q[2];[...document.querySelectorAll(".choice")].forEach((b,j)=>{if(j===q[2])b.classList.add("ok");else if(j===i)b.classList.add("no");b.disabled=true});const fb=document.createElement("div");fb.className="callout";fb.textContent=(ok?"Correct. ":"Review this. ")+q[3];document.getElementById("quizStage").appendChild(fb);const next=document.createElement("button");next.className="btn";next.textContent=qi+1>=quiz.length?"Restart check":"Next";next.onclick=()=>{qi=(qi+1)%quiz.length;picked=false;paintQuiz()};document.getElementById("quizStage").appendChild(next)}
-renderItems();paintQuiz();
+function shuffle(list){return list.map(function(item){return{item,sort:Math.random()}}).sort(function(a,b){return a.sort-b.sort}).map(function(row){return row.item})}
+function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function startBriefQuiz(mode){let pool=quiz.slice();if(mode==="weak"){const weak=state.misses&&typeof state.misses==="object"?Object.keys(state.misses):[];pool=pool.filter(q=>weak.includes(q.id));if(!pool.length)pool=quiz.slice()}briefQuiz={mode:mode,order:shuffle(pool),index:0,correct:0,total:0,answers:[]};picked=false;if(window.va)window.va("event","crew_brief_quiz_started",{mode:mode});paintQuiz()}
+function showQuizIntro(){document.getElementById("quizStage").innerHTML="<div class='callout'><strong>Start a briefing check.</strong> It tests PFDs, docking body safety, crew-overboard roles, VHF basics, weather limits, lookout calls, and float-plan changes.</div>"}
+function paintQuiz(){if(!briefQuiz){showQuizIntro();return}if(briefQuiz.index>=briefQuiz.order.length){finishBriefQuiz();return}const q=briefQuiz.order[briefQuiz.index];document.getElementById("quizStage").innerHTML="<p class='mini'>Question "+(briefQuiz.index+1)+" of "+briefQuiz.order.length+"</p><h3>"+esc(q.prompt)+"</h3>"+q.choices.map((o,i)=>"<button class='choice' onclick='pick("+i+")'>"+esc(o)+"</button>").join("")}
+function pick(i){if(picked||!briefQuiz)return;picked=true;const q=briefQuiz.order[briefQuiz.index],ok=i===q.answer;briefQuiz.total++;if(ok)briefQuiz.correct++;briefQuiz.answers.push({id:q.id,topic:q.topic,prompt:q.prompt,ok:ok});[...document.querySelectorAll("#quizStage .choice")].forEach((b,j)=>{if(j===q.answer)b.classList.add("ok");else if(j===i)b.classList.add("no");b.disabled=true});const fb=document.createElement("div");fb.className="callout";fb.textContent=(ok?"Correct. ":"Review this. ")+q.why;document.getElementById("quizStage").appendChild(fb);const next=document.createElement("button");next.className="btn";next.textContent=briefQuiz.index+1>=briefQuiz.order.length?"Save report":"Next";next.onclick=()=>{briefQuiz.index++;picked=false;paintQuiz()};document.getElementById("quizStage").appendChild(next)}
+function finishBriefQuiz(){const pct=Math.round(briefQuiz.correct/briefQuiz.total*100);briefQuiz.answers.forEach(function(answer){if(answer.ok){if(state.misses&&state.misses[answer.id])delete state.misses[answer.id]}else{state.misses=state.misses&&typeof state.misses==="object"?state.misses:{};const existing=state.misses[answer.id]||{};state.misses[answer.id]={topic:answer.topic,prompt:answer.prompt,count:(Number(existing.count)||0)+1,lastMiss:new Date().toISOString()}}});const run={date:new Date().toISOString(),mode:briefQuiz.mode,correct:briefQuiz.correct,total:briefQuiz.total,pct:pct,misses:briefQuiz.answers.filter(a=>!a.ok).map(a=>a.id),topics:[...new Set(briefQuiz.answers.map(a=>a.topic))]};state.runs=Array.isArray(state.runs)?state.runs:[];state.runs.unshift(run);state.runs=state.runs.slice(0,12);state.latest=run;saveBrief();briefQuiz=null;document.getElementById("quizStage").innerHTML="<div class='callout'><strong>Briefing check saved: "+pct+"%.</strong> "+run.correct+"/"+run.total+" prompts correct. "+(run.misses.length?run.misses.length+" weak prompts were saved.":"No misses were saved.")+"</div><p><button class='btn' onclick='startBriefQuiz(\"mixed\")'>Run another check</button><button class='btn secondary' onclick='startBriefQuiz(\"weak\")'>Weak review</button><button class='btn secondary' onclick='saveBriefToLogbook()'>Save latest to logbook</button></p>";if(window.va)window.va("event","crew_brief_quiz_saved",{pct:pct,misses:run.misses.length});renderBriefStats()}
+function renderBriefStats(){const runs=Array.isArray(state.runs)?state.runs:[], best=runs.reduce((max,run)=>Math.max(max,Number(run.pct)||0),0), weak=state.misses&&typeof state.misses==="object"?Object.values(state.misses):[];document.getElementById("briefRunBox").textContent=runs.length;document.getElementById("briefBestBox").textContent=best+"%";document.getElementById("briefWeakBox").textContent=weak.length;document.getElementById("briefHistory").innerHTML="<div class='card'><h3 style='margin-top:0'>Recent checks</h3>"+(runs.length?runs.slice(0,4).map(run=>"<p><strong>"+run.pct+"%</strong> "+esc(run.mode)+" - "+run.correct+"/"+run.total+" on "+esc((run.date||'').slice(0,10))+"</p>").join(""):"<p>No saved briefing checks yet.</p>")+"</div><div class='card'><h3 style='margin-top:0'>Weak prompts</h3>"+(weak.length?weak.sort((a,b)=>b.count-a.count).slice(0,5).map(item=>"<p><strong>"+esc(item.topic)+"</strong>: "+esc(item.prompt)+"</p>").join(""):"<p>No weak briefing prompts saved.</p>")+"</div>"}
+function saveBriefToLogbook(){const checked=items.filter((_,i)=>state.checked&&state.checked[i]).length, run=Array.isArray(state.runs)?state.runs[0]:null;let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:document.getElementById("boatName").value||"Crew briefing",location:document.getElementById("routePlan").value||"Browser crew briefing",hours:0,weather:document.getElementById("weatherPlan").value||"",confidence:run?Math.max(1,Math.min(5,Math.round(run.pct/20))):(checked>=8?4:3),skills:["crew briefing","safety gear","crew overboard","docking","VHF radio","float plan"],notes:"Crew briefing saved with "+checked+"/"+items.length+" topics checked"+(run?"; latest rehearsal "+run.pct+"% ("+run.correct+"/"+run.total+").":".")+" Return: "+document.getElementById("returnTime").value+".",next:run&&run.misses.length?"Review weak briefing prompts and rehearse aloud before departure.":"Read the briefing aloud before casting off and update the float plan if the route changes."});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("copyStatus").textContent="Saved briefing to local logbook.";document.getElementById("quizStage").insertAdjacentHTML("beforeend","<p class='callout'><strong>Saved briefing to local logbook.</strong></p>");if(window.va)window.va("event","crew_brief_saved_to_logbook",{checked:checked,pct:run?run.pct:null});}catch(err){document.getElementById("copyStatus").textContent="Could not save to logbook in this browser."}}
+renderItems();showQuizIntro();renderBriefStats();
 </script>
 <!-- Offline support -->
 <script>

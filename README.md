@@ -19,7 +19,7 @@ Core interactive practice:
 - **Boat-parts trainer** — saved clickable sloop diagram and function quiz for hull, rigging, sails, deck hardware, control lines, weak review, and logbook export
 - **Practical skills coach** — on-water checkride-style drills for dockside prep, departure, sail handling, rules, crew overboard, docking, anchoring, maneuvers, and securing the boat
 - **Learning plan** — saved weekend, one-week, and four-week study roadmaps
-- **Crew briefing builder** — pre-departure skipper script for safety gear, movement, docking roles, weather limits, VHF, and crew overboard
+- **Crew briefing builder** — saved pre-departure skipper script with topic coverage, rehearsal check, weak review, and logbook export for safety gear, movement, docking roles, weather limits, VHF, lookout, and crew overboard
 - **Float plan and day-sail planner** — saved shore-contact plan, weather/tide/current/route checklist, go/no-go planning drill, weak review, and logbook export
 - **Practice logbook** — saved browser log for sailing hours, conditions, skills practiced, confidence, weak spots, skill analytics, stale gaps, next-drill queue, and CSV export
 - **Progress backup** — export, import, review, and clear saved browser progress across the trainer
