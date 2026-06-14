@@ -229,6 +229,7 @@ function collectSimulatorWeak(map){
   collectWeakObject(map,saved.decisionWeak||{},"Simulator decisions","assessment","/simulator","simulator-decision");
   collectWeakObject(map,saved.debriefWeak||{},"Simulator debrief checks","assessment","/simulator","simulator-debrief");
   collectWeakObject(map,saved.maneuverWeak||{},"Simulator maneuver reps","handling","/simulator","simulator-maneuver");
+  collectWeakObject(map,saved.customWeak||{},"Custom simulator challenges","handling","/simulator","simulator-custom");
 }
 function collectSafetyWeak(map){
   const saved=readJson("asa101.safety.v1",{});
@@ -250,6 +251,7 @@ function collectSimulatorRuns(map){
   const saved=readJson("asa101.simulator.v1",{});
   collectRunArray(map,"simulator-missions",saved.simRuns,"Simulator missions","assessment","/simulator");
   collectRunArray(map,"simulator-maneuvers",saved.maneuverRuns,"Simulator maneuver reps","handling","/simulator");
+  collectRunArray(map,"simulator-custom",saved.customRuns,"Custom simulator challenges","handling","/simulator");
 }
 function collectPractical(map){
   const practical=readJson("asa101.practicalSkills.v1",{});
