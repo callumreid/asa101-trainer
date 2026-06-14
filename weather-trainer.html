@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sailing Weather Decision Trainer - ASA 101 Forecast Decoder</title>
-<meta name="description" content="Practice beginner sailing weather decisions and forecast decoding: go, reef, shorten the plan, turn back, or stay at the dock based on wind, gusts, waves, visibility, advisories, storms, and daylight.">
+<title>Sailing Weather Decision Trainer - ASA 101 Forecast Decoder and Sky Watch</title>
+<meta name="description" content="Practice beginner sailing weather decisions, forecast decoding, and sky-water watch calls: go, reef, shorten, turn back, or stay docked based on wind, gusts, waves, visibility, advisories, storms, cold water, lee shores, and daylight.">
 <link rel="canonical" href="https://sailingtrainer.com/weather-trainer">
 <meta property="og:title" content="Sailing Weather Decision Trainer">
 <meta property="og:description" content="Go/no-go weather practice and forecast decoder games for ASA 101 sailors: wind, gusts, waves, fog, advisories, storms, and daylight.">
@@ -34,11 +34,13 @@
 .hazard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:10px 0}
 .hazard-grid label{display:block;border:1px solid var(--border);border-radius:8px;padding:9px;background:var(--card)}
 .weather-review{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+.weather-watch-art{width:100%;max-width:720px;aspect-ratio:13/8;display:block;margin:12px auto;border:1px solid var(--border);border-radius:8px;background:#d7eef5}
+.watch-choices{display:grid;gap:8px;margin-top:10px}
 </style>
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/weather-trainer#learning-resource","url":"https://sailingtrainer.com/weather-trainer","name":"Sailing Weather Decision Trainer - ASA 101 Forecast Decoder","headline":"Sailing Weather Decision Trainer - ASA 101 Forecast Decoder","description":"Practice beginner sailing weather decisions and forecast decoding: go, reef, shorten the plan, turn back, or stay at the dock based on wind, gusts, waves, visibility, advisories, storms, and daylight.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Simulation","about":[{"@type":"Thing","name":"marine weather"},{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"sailing safety"},{"@type":"Thing","name":"marine forecast"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/weather-trainer#learning-resource","url":"https://sailingtrainer.com/weather-trainer","name":"Sailing Weather Decision Trainer - ASA 101 Forecast Decoder and Sky Watch","headline":"Sailing Weather Decision Trainer - ASA 101 Forecast Decoder and Sky Watch","description":"Practice beginner sailing weather decisions, forecast decoding, and sky-water watch calls: go, reef, shorten, turn back, or stay docked based on wind, gusts, waves, visibility, advisories, storms, cold water, lee shores, and daylight.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Simulation","Practice activity"],"about":[{"@type":"Thing","name":"marine weather"},{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"sailing safety"},{"@type":"Thing","name":"marine forecast"}],"teaches":["marine forecast decoding","sailing go/no-go decisions","squall recognition","fog decisions","wind against current","cold water planning"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -71,6 +73,7 @@
   <div class="stat"><span class="mini">Score</span><b id="scoreBox">0</b></div>
   <div class="stat"><span class="mini">Streak</span><b id="streakBox">0</b></div>
   <div class="stat"><span class="mini">Saved reps</span><b id="savedBox">0</b></div>
+  <div class="stat"><span class="mini">Sky watch</span><b id="watchBox">0</b></div>
   <div class="stat"><span class="mini">Best saved</span><b id="bestBox">-</b></div>
   <div class="stat"><span class="mini">Decoder accuracy</span><b id="decodeBox">-</b></div>
   <div class="stat"><span class="mini">Beginner envelope</span><b>daylight / moderate</b></div>
@@ -90,6 +93,21 @@
   <p class="mini">Read a marine-forecast-style brief, mark every cue that affects a beginner ASA 101 plan, then choose the conservative skipper action.</p>
   <div id="decoderStage"></div>
   <p><button class="btn" onclick="nextForecast()">Next forecast</button><button class="btn secondary" onclick="resetWeatherProgress()">Reset weather progress</button></p>
+</section>
+
+<section class="card" id="weather-watch">
+  <h2 style="margin-top:0">Sky and water watch simulator</h2>
+  <p class="mini">Read the visual cue, compare it to the forecast context, and make the conservative skipper call before the weather owns the plan.</p>
+  <div class="statbar">
+    <div class="stat"><span class="mini">Watch scene</span><b id="watchSceneBox">1/6</b></div>
+    <div class="stat"><span class="mini">Best watch</span><b id="watchBestBox">0%</b></div>
+    <div class="stat"><span class="mini">Weak weather cues</span><b id="watchWeakBox">0</b></div>
+  </div>
+  <div id="watchVisual" aria-live="polite"></div>
+  <div id="watchPrompt" class="callout"></div>
+  <div id="watchChoices"></div>
+  <div id="watchFeedback"></div>
+  <p><button class="btn" onclick="nextWatchScene()">Next sky watch</button><button class="btn secondary" onclick="saveWatchToLogbook()">Save latest watch to logbook</button></p>
 </section>
 
 <section class="card">
@@ -162,20 +180,35 @@ const DECODERS=[
  {name:"Late start",forecast:"EVENING\nW winds 7 to 10 kt. Sunset 1930. Current turns foul at 1845.",setting:"It is 1715 and the planned route normally takes two hours in fair current.",hazards:["daylight"],action:"shorten",why:"Daylight and current are part of weather planning. Pick a shorter loop or stay at the dock."},
  {name:"Thunder window",forecast:"MORNING\nSW winds 5 to 8 kt. Thunderstorms possible after 1500. Hot and humid.",setting:"You can be back by 1230 with a short route or 1600 with the full route.",hazards:["thunder","daylight"],action:"shorten",why:"A short early sail can be reasonable; stretching toward the thunderstorm window is the mistake."}
 ];
+const WATCH_SCENES=[
+ {id:"dark-gust-line",title:"Dark gust line approaching",cue:"A dark line is moving across the water, the air just cooled, and the wind shifted hard right.",forecast:"Scattered showers possible after 1500; you are 15 minutes from the harbor entrance.",answer:0,weakTitle:"Squall and gust-line return cue",coach:"Dark water, cool outflow, and a fast wind shift are return-now cues. Reef or reduce sail before the first hard gust reaches the boat.",sky:"squall",choices:[{label:"Shorten sail, organize crew, and head in now",score:100},{label:"Continue the drill until rain starts",score:35},{label:"Sail away from harbor to keep speed",score:20}]},
+ {id:"fog-bank",title:"Fog bank at the harbor mouth",cue:"The shoreline is fading, traffic is still moving, and visibility is dropping faster than the forecast suggested.",forecast:"Light wind, patchy fog this morning, improving early afternoon.",answer:1,weakTitle:"Fog and traffic delay cue",coach:"Fog changes lookout, navigation, sound signals, and traffic risk. Delay, return, or stay in protected water until visibility fits your skills.",sky:"fog",choices:[{label:"Proceed because wind is light",score:35},{label:"Delay or return before visibility closes in",score:100},{label:"Keep going but rely on sail-over-power rules",score:25}]},
+ {id:"wind-against-current",title:"Steep chop at the inlet",cue:"Whitecaps are stacked close together at the channel mouth even though wind is only moderate.",forecast:"E wind 14 kt against a strong ebb current.",answer:2,weakTitle:"Wind against current chop cue",coach:"Wind against current can create steep, tiring chop. For beginner practice, choose protected water or postpone the exposed inlet.",sky:"chop",choices:[{label:"Treat it like a normal 14 kt day",score:45},{label:"Power out and decide outside",score:30},{label:"Stay inside protected water or postpone",score:100}]},
+ {id:"cold-water-warm-air",title:"Warm air, cold water",cue:"Crew wants light layers because the air feels warm, but the water is cold and recovery time would be short.",forecast:"Air 72 F, water 49 F, W wind 8 kt, sunny.",answer:0,weakTitle:"Cold-water consequence cue",coach:"Cold water is a weather hazard even when the air is warm. Dress for immersion, wear PFDs, and keep the route conservative.",sky:"cold",choices:[{label:"Dress for cold water, wear PFDs, keep the route short",score:100},{label:"Use picnic clothes because the air is warm",score:25},{label:"Plan a swim stop after practice",score:10}]},
+ {id:"lee-shore-build",title:"Offshore wind building toward a lee shore",cue:"The breeze is pushing the boat away from the dockside shore and toward limited landing options.",forecast:"N wind 8 to 12 kt increasing to 18 kt late; N is offshore here.",answer:1,weakTitle:"Lee shore and hard-return cue",coach:"Offshore wind can make the return harder and push trouble away from help. Keep an upwind escape, reef early, or stay docked.",sky:"lee",choices:[{label:"Sail to the far lee shore first",score:25},{label:"Stay near the upwind shore or postpone",score:100},{label:"Ignore direction because the sky is clear",score:35}]},
+ {id:"thunder-window",title:"Thunderstorm window vs short morning route",cue:"The morning is calm enough, but the clouds are building inland and the long route would finish inside the thunder window.",forecast:"SW 5 to 8 kt. Thunderstorms possible after 1500.",answer:2,weakTitle:"Thunderstorm timing cue",coach:"A small early route can fit the window; a long route that returns during thunderstorm risk is poor planning.",sky:"thunder",choices:[{label:"Start the full route and watch the sky later",score:30},{label:"Cancel all sailing even though an early return is easy",score:70},{label:"Choose a short early route with a hard return time",score:100}]}
+];
 let order=[], idx=0, score=0, streak=0, answered=false, runRecorded=false;
-let decoderOrder=[], decoderIdx=0, decoderAnswered=false;
+let decoderOrder=[], decoderIdx=0, decoderAnswered=false, watchIdx=0, watchPicked=null;
 const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
 function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
-function loadWeather(){try{const saved=JSON.parse(localStorage.getItem(WEATHER_KEY)||"{}");return saved&&typeof saved==="object"?Object.assign({runs:[],decoder:{attempts:0,exact:0,totalScore:0},latest:null},saved):{runs:[],decoder:{attempts:0,exact:0,totalScore:0},latest:null}}catch(err){return{runs:[],decoder:{attempts:0,exact:0,totalScore:0},latest:null}}}
+function defaultWeatherStore(){return{runs:[],skyRuns:[],misses:{},decoder:{attempts:0,exact:0,totalScore:0},latest:null,latestSky:null}}
+function loadWeather(){try{const saved=JSON.parse(localStorage.getItem(WEATHER_KEY)||"{}");return saved&&typeof saved==="object"?Object.assign(defaultWeatherStore(),saved):defaultWeatherStore()}catch(err){return defaultWeatherStore()}}
 let weatherStore=loadWeather();
 function saveWeather(){try{localStorage.setItem(WEATHER_KEY,JSON.stringify(weatherStore))}catch(err){}}
+function weatherRuns(){return Array.isArray(weatherStore.runs)?weatherStore.runs:[]}
+function skyRuns(){return Array.isArray(weatherStore.skyRuns)?weatherStore.skyRuns:[]}
+function bestPct(runs){return(Array.isArray(runs)?runs:[]).reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0)}
+function weakWeatherCount(){return weatherStore.misses&&typeof weatherStore.misses==="object"?Object.keys(weatherStore.misses).length:0}
 function recordWeatherRun(mode,points,total,label,notes){const pct=Math.round(points/Math.max(1,total)*100);const run={mode,points,total,pct,label,notes,date:new Date().toISOString()};weatherStore.runs=[run].concat(Array.isArray(weatherStore.runs)?weatherStore.runs:[]).slice(0,20);weatherStore.latest=run;saveWeather();renderSavedWeather();if(window.va)window.va("event","weather_trainer_recorded",{mode,pct});return run}
-function renderSavedWeather(){const runs=Array.isArray(weatherStore.runs)?weatherStore.runs:[];const best=runs.reduce((max,run)=>Math.max(max,Number(run.pct)||0),0);const decoder=weatherStore.decoder||{attempts:0,totalScore:0,exact:0};document.getElementById("savedBox").textContent=runs.length;document.getElementById("bestBox").textContent=runs.length?best+"%":"-";document.getElementById("decodeBox").textContent=decoder.attempts?Math.round(decoder.totalScore/decoder.attempts)+"%":"-";document.getElementById("weatherReview").innerHTML=[
-  ["Latest run",runs[0]?esc(runs[0].label)+" - "+runs[0].pct+"%":"No saved weather run yet"],
+function renderSavedWeather(){const runs=weatherRuns(), sky=skyRuns();const best=Math.max(bestPct(runs),bestPct(sky));const decoder=weatherStore.decoder||{attempts:0,totalScore:0,exact:0};document.getElementById("savedBox").textContent=runs.length+sky.length;document.getElementById("watchBox").textContent=sky.length;document.getElementById("bestBox").textContent=(runs.length||sky.length)?best+"%":"-";document.getElementById("decodeBox").textContent=decoder.attempts?Math.round(decoder.totalScore/decoder.attempts)+"%":"-";const watchBest=bestPct(sky);document.getElementById("watchBestBox").textContent=sky.length?watchBest+"%":"0%";document.getElementById("watchWeakBox").textContent=weakWeatherCount();document.getElementById("weatherReview").innerHTML=[
+  ["Latest run",runs[0]?esc(runs[0].label)+" - "+runs[0].pct+"%":"No saved forecast drill yet"],
+  ["Sky watch",sky[0]?esc(sky[0].title)+" - "+sky[0].pct+"%, "+sky.length+" rep"+(sky.length===1?"":"s"):"No sky-watch run yet"],
   ["Forecast decoder",decoder.attempts?decoder.attempts+" attempts, "+decoder.exact+" exact calls":"No decoder attempts yet"],
-  ["Best score",runs.length?best+"%":"-"]
+  ["Weak weather cues",weakWeatherCount()?weakWeatherCount()+" cue"+(weakWeatherCount()===1?"":"s")+" to repair":"No saved cue misses"],
+  ["Best score",(runs.length||sky.length)?best+"%":"-"]
 ].map(item=>"<div class='card'><h3 style='margin-top:0'>"+item[0]+"</h3><p>"+item[1]+"</p></div>").join("")}
-function resetWeatherProgress(){if(!confirm("Clear saved weather trainer progress in this browser?"))return;weatherStore={runs:[],decoder:{attempts:0,exact:0,totalScore:0},latest:null};saveWeather();renderSavedWeather();paintDecoder();}
+function resetWeatherProgress(){if(!confirm("Clear saved weather trainer progress in this browser?"))return;weatherStore=defaultWeatherStore();watchPicked=null;watchIdx=0;saveWeather();renderSavedWeather();paintDecoder();renderWatchScene();}
 function restart(){order=shuf(SCENARIOS.map((_,i)=>i));idx=0;score=0;streak=0;answered=false;runRecorded=false;paint();}
 function finishDecisionDrill(){if(!runRecorded){recordWeatherRun("decision",score,SCENARIOS.length,"Weather decision drill",score+"/"+SCENARIOS.length+" go/no-go calls correct");runRecorded=true;}document.getElementById("stage").innerHTML="<div class='callout'><strong>Drill complete.</strong> Final score: "+score+"/"+SCENARIOS.length+". Retake it until conservative weather calls feel automatic, then run the forecast decoder.</div>";}
 function nextScenario(){if(idx<order.length-1){idx++;answered=false;paint();}else{finishDecisionDrill();}}
@@ -185,9 +218,49 @@ function currentDecoder(){return DECODERS[decoderOrder[decoderIdx]]}
 function nextForecast(){if(!decoderOrder.length)decoderOrder=shuf(DECODERS.map((_,i)=>i));if(decoderIdx<decoderOrder.length-1)decoderIdx++;else{decoderOrder=shuf(DECODERS.map((_,i)=>i));decoderIdx=0;}decoderAnswered=false;paintDecoder();}
 function submitDecoder(){if(decoderAnswered)return;decoderAnswered=true;const d=currentDecoder();const selected=HAZARDS.filter(h=>document.getElementById("haz_"+h.id).checked).map(h=>h.id);const action=(document.querySelector("input[name='decoderAction']:checked")||{}).value||"";const missing=d.hazards.filter(h=>!selected.includes(h));const extra=selected.filter(h=>!d.hazards.includes(h));const hazardScore=Math.max(0,HAZARDS.length-missing.length-extra.length)/HAZARDS.length;const actionOk=action===d.action;const pct=Math.round(hazardScore*55+(actionOk?45:0));const exact=missing.length===0&&extra.length===0&&actionOk;weatherStore.decoder=weatherStore.decoder||{attempts:0,exact:0,totalScore:0};weatherStore.decoder.attempts++;weatherStore.decoder.totalScore+=pct;if(exact)weatherStore.decoder.exact++;recordWeatherRun("decoder",pct,100,d.name,(exact?"Exact forecast decode. ":"Forecast decode practice. ")+d.why);paintDecoder({selected,action,missing,extra,pct,exact,actionOk});}
 function paintDecoder(result){if(!decoderOrder.length)decoderOrder=shuf(DECODERS.map((_,i)=>i));const d=currentDecoder();const hazards=HAZARDS.map(h=>"<label><input id='haz_"+h.id+"' type='checkbox' "+(result&&result.selected.includes(h.id)?"checked":"")+" "+(decoderAnswered?"disabled":"")+"> "+h.label+"</label>").join("");const actions=ACTIONS.map(a=>"<label class='choice' style='cursor:pointer'><input type='radio' name='decoderAction' value='"+a.id+"' "+(result&&result.action===a.id?"checked":"")+" "+(decoderAnswered?"disabled":"")+"> "+a.label+"</label>").join("");let feedback="";if(result){const missing=result.missing.map(id=>HAZARDS.find(h=>h.id===id).label);const extra=result.extra.map(id=>HAZARDS.find(h=>h.id===id).label);const actionLabel=(ACTIONS.find(a=>a.id===d.action)||{}).label||d.action;feedback="<div class='callout'><strong>"+(result.exact?"Exact decode.":"Decoder score "+result.pct+"%.")+"</strong> Best action: "+esc(actionLabel)+". "+esc(d.why)+"</div>";if(missing.length||extra.length){feedback+="<p class='mini'>Missed: "+(missing.length?esc(missing.join(", ")):"none")+". Extra: "+(extra.length?esc(extra.join(", ")):"none")+".</p>";}}document.getElementById("decoderStage").innerHTML="<p class='mini'>"+esc(d.name)+"</p><div class='forecast-text'>"+esc(d.forecast)+"</div><p><strong>Setting:</strong> "+esc(d.setting)+"</p><h3>Risk cues</h3><div class='hazard-grid'>"+hazards+"</div><h3>Skipper action</h3>"+actions+"<p><button class='btn' onclick='submitDecoder()' "+(decoderAnswered?"disabled":"")+">Check forecast read</button></p>"+feedback;renderSavedWeather();}
+function weatherWatchSvg(scene,picked){
+  const pickedScore=picked==null?"":(scene.choices[picked]&&scene.choices[picked].score)+"%";
+  const boat="<g transform='translate(250 198)'><path d='M-70 35h150c-16 27-105 31-150 0z' fill='#f7f3e8' stroke='#314b59' stroke-width='3'/><path d='M0 -88v120' stroke='#314b59' stroke-width='4'/><path d='M5 -76l72 104H5z' fill='#fff7d6' stroke='#314b59' stroke-width='3'/><path d='M-5 -55l-62 83h62z' fill='#ffffff' stroke='#314b59' stroke-width='3'/></g>";
+  let sky="", water="", marks="";
+  if(scene.sky==="squall"){sky="<path d='M0 58c65-35 130-30 190-10 58 19 110 12 170-13 76-31 142-25 220 5v75H0z' fill='#283744'/><path d='M33 142h210' stroke='#23313d' stroke-width='10'/><path d='M20 238c120-28 246-28 480 0' stroke='#143b4d' stroke-width='9' opacity='.55'/><g stroke='#f7f3e8' stroke-width='5'><path d='M61 168h75l-24-18'/><path d='M394 155h76l-26-18'/><path d='M320 126h88l-31-19'/></g>";water="<path d='M0 218c60-24 110 20 170 0s110 20 170 0 110 18 180 0v102H0z' fill='#29708c'/>";marks="<text x='28' y='45' fill='#102b3a' font-size='19' font-weight='700'>cool outflow + wind shift</text>";}
+  else if(scene.sky==="fog"){sky="<rect x='0' y='0' width='520' height='230' fill='#dce5e7'/><g stroke='#ffffff' stroke-width='18' opacity='.8'><path d='M8 70h506'/><path d='M-15 118h560'/><path d='M30 166h440'/></g><g opacity='.28'><rect x='362' y='92' width='80' height='72' fill='#6d7b7f'/><rect x='80' y='110' width='104' height='54' fill='#6d7b7f'/></g>";water="<rect x='0' y='210' width='520' height='110' fill='#93b8c2'/>";marks="<text x='28' y='45' fill='#34474d' font-size='19' font-weight='700'>shoreline disappearing</text>";}
+  else if(scene.sky==="chop"){sky="<rect x='0' y='0' width='520' height='210' fill='#b9d9ec'/><g stroke='#355e6f' stroke-width='4'><path d='M84 95h80l-24-17'/><path d='M348 82h93l-28-18'/></g>";water="<rect x='0' y='205' width='520' height='115' fill='#236b84'/><g stroke='#f8fafc' stroke-width='4' opacity='.9'><path d='M0 228c21-15 43-15 64 0s43 15 64 0 43-15 64 0 43 15 64 0 43-15 64 0 43 15 64 0 43-15 64 0 43 15 64 0'/><path d='M8 260c18-13 36-13 54 0s36 13 54 0 36-13 54 0 36 13 54 0 36-13 54 0 36 13 54 0 36-13 54 0 36 13 54 0'/></g>";marks="<text x='28' y='45' fill='#102b3a' font-size='19' font-weight='700'>wind against ebb current</text>";}
+  else if(scene.sky==="cold"){sky="<rect x='0' y='0' width='520' height='210' fill='#bbe2f2'/><circle cx='450' cy='58' r='34' fill='#ffd06b'/><g fill='#ffffff' opacity='.8'><ellipse cx='125' cy='58' rx='55' ry='20'/><ellipse cx='170' cy='66' rx='62' ry='22'/></g>";water="<rect x='0' y='210' width='520' height='110' fill='#2a7893'/><g stroke='#d7f3ff' stroke-width='3' opacity='.8'><path d='M0 240h520'/><path d='M0 278h520'/></g>";marks="<g transform='translate(36 92)'><rect x='0' y='0' width='92' height='62' rx='8' fill='#ffffff' stroke='#314b59' stroke-width='3'/><text x='13' y='25' fill='#102b3a' font-size='18' font-weight='700'>Water</text><text x='14' y='50' fill='#102b3a' font-size='22' font-weight='700'>49F</text></g>";}
+  else if(scene.sky==="lee"){sky="<rect x='0' y='0' width='520' height='210' fill='#c8e5f1'/><path d='M0 78c65 18 103 18 162 0s108-17 164 0 113 21 194-2v60H0z' fill='#d8c48f'/><g fill='#5f8d5c'><path d='M39 75l22-45 22 45z'/><path d='M420 70l25-48 25 48z'/></g><g stroke='#315f6d' stroke-width='4'><path d='M78 165h105l-32-21'/><path d='M292 154h120l-36-22'/></g>";water="<rect x='0' y='205' width='520' height='115' fill='#27758b'/>";marks="<text x='32' y='188' fill='#102b3a' font-size='17' font-weight='700'>wind pushing toward far lee shore</text>";}
+  else {sky="<rect x='0' y='0' width='520' height='210' fill='#b7ddea'/><g fill='#ffffff'><ellipse cx='175' cy='78' rx='54' ry='29'/><ellipse cx='218' cy='85' rx='72' ry='34'/><ellipse cx='278' cy='78' rx='62' ry='31'/></g><path d='M240 108l-22 52h35l-18 50 55-70h-34l19-32z' fill='#f0b43c' stroke='#8a5a00' stroke-width='2'/><circle cx='438' cy='55' r='30' fill='#ffd06b' opacity='.75'/>";water="<rect x='0' y='210' width='520' height='110' fill='#2b7992'/>";marks="<text x='26' y='45' fill='#102b3a' font-size='19' font-weight='700'>long route ends in storm window</text>";}
+  const scoreLabel=pickedScore?"<text x='390' y='301' fill='#102b3a' font-size='18' font-weight='700'>choice "+pickedScore+"</text>":"";
+  return "<svg class='weather-watch-art' viewBox='0 0 520 320' role='img' aria-label='"+esc(scene.title)+" visual weather cue'>"+sky+water+boat+marks+scoreLabel+"</svg>";
+}
+function renderWatchScene(){
+  const scene=WATCH_SCENES[watchIdx%WATCH_SCENES.length];
+  document.getElementById("watchSceneBox").textContent=(watchIdx%WATCH_SCENES.length+1)+"/"+WATCH_SCENES.length;
+  document.getElementById("watchVisual").innerHTML=weatherWatchSvg(scene,watchPicked);
+  document.getElementById("watchPrompt").innerHTML="<strong>"+esc(scene.title)+"</strong><br>"+esc(scene.cue)+"<br><span class='mini'>Forecast context: "+esc(scene.forecast)+"</span>";
+  document.getElementById("watchChoices").className="watch-choices";
+  document.getElementById("watchChoices").innerHTML=scene.choices.map(function(choice,i){let cls="choice";if(watchPicked!=null){if(i===scene.answer)cls+=" ok";else if(i===watchPicked)cls+=" no";}return"<button class='"+cls+"' onclick='chooseWatchScene("+i+")' "+(watchPicked!=null?"disabled":"")+">"+esc(choice.label)+"</button>"}).join("");
+  document.getElementById("watchFeedback").innerHTML=watchPicked==null?"":"<div class='callout'><strong>"+(watchPicked===scene.answer?"Good weather call.":"Better call: "+esc(scene.choices[scene.answer].label)+".")+"</strong> "+esc(scene.coach)+"</div>";
+  renderSavedWeather();
+}
+function chooseWatchScene(index){
+  if(watchPicked!=null)return;
+  const scene=WATCH_SCENES[watchIdx%WATCH_SCENES.length], choice=scene.choices[index]||scene.choices[0], ok=index===scene.answer, pct=Number(choice.score)||0, missKey="watch-"+scene.id;
+  watchPicked=index;
+  weatherStore.misses=weatherStore.misses&&typeof weatherStore.misses==="object"?weatherStore.misses:{};
+  if(ok)delete weatherStore.misses[missKey];
+  else weatherStore.misses[missKey]={title:scene.weakTitle,choice:choice.label,answer:scene.choices[scene.answer].label,count:(weatherStore.misses[missKey]?Number(weatherStore.misses[missKey].count)||0:0)+1,lastMiss:new Date().toISOString()};
+  const run={date:new Date().toISOString(),mode:"sky-watch",id:scene.id,title:scene.title,pct,correct:ok,choice:choice.label,answer:scene.choices[scene.answer].label,misses:ok?[]:[scene.weakTitle]};
+  weatherStore.skyRuns=[run].concat(skyRuns()).slice(0,20);
+  weatherStore.latestSky=run;
+  saveWeather();
+  if(window.va)window.va("event","weather_watch_recorded",{scene:scene.id,pct,correct:ok});
+  renderWatchScene();
+}
+function nextWatchScene(){watchIdx=(watchIdx+1)%WATCH_SCENES.length;watchPicked=null;renderWatchScene();}
 function saveWeatherToLogbook(){const latest=weatherStore.latest;if(!latest){document.getElementById("stage").insertAdjacentHTML("beforeend","<div class='callout'>Finish a weather drill or forecast decode first, then save it to your logbook.</div>");return;}let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Weather trainer",location:"Browser forecast practice",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round(latest.pct/20))),skills:["weather","reefing","go/no-go planning"],notes:latest.label+": "+latest.notes,next:latest.pct>=80?"Run a live marine forecast briefing before your next sail.":"Repeat the forecast decoder and identify every risk cue before choosing a plan."});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("stage").insertAdjacentHTML("beforeend","<div class='callout'>Saved latest weather practice to local logbook.</div>");if(window.va)window.va("event","weather_saved_to_logbook",{pct:latest.pct});}catch(err){document.getElementById("stage").insertAdjacentHTML("beforeend","<div class='callout'>Could not save to logbook in this browser.</div>");}}
+function saveWatchToLogbook(){const latest=weatherStore.latestSky;if(!latest){document.getElementById("watchFeedback").innerHTML="<div class='callout'>Complete a sky-watch scene first, then save it to your logbook.</div>";return;}let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Weather trainer",location:"Browser sky-watch practice",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round(latest.pct/20))),skills:["weather watch","go/no-go planning","reefing"],notes:"Sky watch: "+latest.title+" - "+latest.pct+"%. Chose: "+latest.choice+".",next:latest.correct?"Run a live marine forecast briefing and compare it to sky/water cues before your next sail.":"Repair cue: "+(latest.misses[0]||"weather cue")+". Rerun sky watch before retesting."});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("watchFeedback").insertAdjacentHTML("beforeend","<div class='callout'>Saved latest sky-watch practice to local logbook.</div>");if(window.va)window.va("event","weather_watch_saved_to_logbook",{pct:latest.pct});}catch(err){document.getElementById("watchFeedback").insertAdjacentHTML("beforeend","<div class='callout'>Could not save to logbook in this browser.</div>");}}
 restart();
 paintDecoder();
+renderWatchScene();
 renderSavedWeather();
 </script>
 <!-- Offline support -->

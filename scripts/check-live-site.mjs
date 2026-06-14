@@ -50,7 +50,7 @@ const pageChecks = [
   ["/navigation-lights", ["Saved light mastery", "Night watch simulator", "asa101.navLights.v1", "watchRunBox", "Save watch run", "Save latest to logbook"]],
   ["/sound-signals", ["Saved signal mastery", "Listen by ear", "asa101.soundSignals.v1", "Save latest listening rep to logbook"]],
   ["/weather", ["Forecast briefing worksheet", "asa101.weather.v1", "Build skipper brief"]],
-  ["/weather-trainer", ["Forecast decoder lab", "asa101.weather.v1", "Save latest to logbook"]],
+  ["/weather-trainer", ["Forecast decoder lab", "Sky and water watch simulator", "asa101.weather.v1", "Save latest watch to logbook"]],
   ["/tides-currents", ["Saved tide-window planner", "asa101.tidesCurrents.v1", "Calculate current", "Save latest to logbook"]],
   ["/vhf-radio", ["Typed VHF call challenge", "Call-order rehearsal", "asa101.vhf.v1", "Save latest typed call to logbook"]],
   ["/resources", ["Resource finder", "Resource quest", "asa101.resourceQuest.v1", "Save quest", "Save to logbook", "YachtWorld sailboats", "Official ASA material", "ASA 101 standards PDF", "USCG Auxiliary vessel safety checks"]],
@@ -142,7 +142,7 @@ for (const route of sitemapRoutes) {
 }
 
 const serviceWorker = await textGet("/service-worker.js");
-for (const marker of ["pwa102", "/simulator", "/checkride", "/standards-audit", "/instructor-packet", "/weak-areas", "/final-sail", "/practical-skills", "/drill-library", "/practice-session", "/crew-roles", "/study-guide", "/certification-path", "/learning-map", "/mistake-clinic", "/vessel-check", "/practice-tests", "/flashcards", "/points-of-sail", "/right-of-way", "/boat-parts", "/rigging-sail-handling", "/sail-trim", "/reefing-heavy-weather", "/maneuvers", "/knots", "/docking-anchoring", "/auxiliary-power", "/boat-systems", "/safety", "/float-plan", "/crew-briefing", "/helm-commands", "/progress", "/logbook", "/gear", "/community", "/boat-buying", "/chartwork", "/weather", "/weather-trainer", "/tides-currents", "/vhf-radio", "/navigation-aids", "/navigation-lights", "/sound-signals", "/rules-road-game", "/crew-overboard", "/resources", "/sailing-terms"]) {
+for (const marker of ["pwa103", "/simulator", "/checkride", "/standards-audit", "/instructor-packet", "/weak-areas", "/final-sail", "/practical-skills", "/drill-library", "/practice-session", "/crew-roles", "/study-guide", "/certification-path", "/learning-map", "/mistake-clinic", "/vessel-check", "/practice-tests", "/flashcards", "/points-of-sail", "/right-of-way", "/boat-parts", "/rigging-sail-handling", "/sail-trim", "/reefing-heavy-weather", "/maneuvers", "/knots", "/docking-anchoring", "/auxiliary-power", "/boat-systems", "/safety", "/float-plan", "/crew-briefing", "/helm-commands", "/progress", "/logbook", "/gear", "/community", "/boat-buying", "/chartwork", "/weather", "/weather-trainer", "/tides-currents", "/vhf-radio", "/navigation-aids", "/navigation-lights", "/sound-signals", "/rules-road-game", "/crew-overboard", "/resources", "/sailing-terms"]) {
   if (!serviceWorker.includes(marker)) failures.push(`service-worker missing ${marker}`);
 }
 
