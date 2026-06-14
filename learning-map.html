@@ -96,7 +96,7 @@ function genericStatus(key){
   if(saved==null)return status("untouched","empty",0,"No saved progress yet.");
   if(Array.isArray(saved)){return saved.length?status(saved.length>=3?"solid":"started",saved.length>=3?"solid":"started",Math.min(100,saved.length*34),saved.length+" saved items"):status("untouched","empty",0,"No saved items yet.")}
   if(typeof saved!=="object")return status("started","started",30,"Saved value exists.");
-  const runs=[saved.runs,saved.sessions,saved.lineRuns,saved.decisionRuns,saved.labRuns,saved.controlRuns,saved.sequenceRuns,saved.skillRuns,saved.simRuns,saved.harborRuns,saved.mooringRuns,saved.anchorRuns,saved.routeRuns,saved.watchRuns,saved.skyRuns,saved.recoveryRuns,saved.faultRuns,saved.callRuns,saved.hotspotRuns,saved.composeRuns,saved.listenRuns,saved.tacticRuns,saved.emergencyRuns,saved.shiftRuns,saved.diagnosticRuns].filter(Array.isArray).flat();
+  const runs=[saved.runs,saved.sessions,saved.lineRuns,saved.decisionRuns,saved.labRuns,saved.controlRuns,saved.sequenceRuns,saved.skillRuns,saved.simRuns,saved.harborRuns,saved.mooringRuns,saved.anchorRuns,saved.routeRuns,saved.watchRuns,saved.skyRuns,saved.briefRuns,saved.recoveryRuns,saved.faultRuns,saved.callRuns,saved.hotspotRuns,saved.composeRuns,saved.listenRuns,saved.tacticRuns,saved.emergencyRuns,saved.shiftRuns,saved.diagnosticRuns].filter(Array.isArray).flat();
   const best=bestPct(runs);
   const checked=countObject(saved.checked);
   const fields=Object.keys(saved).length;
@@ -206,8 +206,8 @@ const AREAS=[
     {title:"Drill library",href:"/drill-library",kind:"drillLibrary",why:"Saved on-water drill queue for tacks, jibes, trim, docking, rules, safety, systems, and checkride reps."},
     {title:"Practice session builder",href:"/practice-session",kind:"practiceSession",why:"Dock-to-dock on-water drill plan with safety gates, proof tasks, debrief, and logbook export."},
     {title:"Float plan",href:"/float-plan",key:"asa101.floatplan.v1",why:"Route-risk simulator, return time, shore contact, emergency contacts, weather, current, and comms."},
-    {title:"Weather guide",href:"/weather",key:"asa101.weather.v1",why:"Forecast worksheet, go/no-go red flags, reefing and route margins."},
-    {title:"Weather trainer",href:"/weather-trainer",key:"asa101.weather.v1",why:"Forecast decoder, sky-water watch, and weather decision practice."},
+    {title:"Weather guide",href:"/weather",key:"asa101.weather.v1",why:"Scored live forecast briefing worksheet, source links, go/no-go red flags, reefing and route margins."},
+    {title:"Weather trainer",href:"/weather-trainer",key:"asa101.weather.v1",why:"Forecast decoder, sky-water watch, live-brief history, and weather decision practice."},
     {title:"VHF radio",href:"/vhf-radio",key:"asa101.vhf.v1",why:"Mayday, Pan-Pan, Securite, typed call challenges, radio checks, hailing, and DSC habits."}
   ]},
   {name:"Assessment and next steps",filter:"next",goal:"Prove readiness, keep records, then decide what comes next.",modules:[

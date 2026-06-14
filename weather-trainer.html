@@ -73,6 +73,7 @@
   <div class="stat"><span class="mini">Score</span><b id="scoreBox">0</b></div>
   <div class="stat"><span class="mini">Streak</span><b id="streakBox">0</b></div>
   <div class="stat"><span class="mini">Saved reps</span><b id="savedBox">0</b></div>
+  <div class="stat"><span class="mini">Live briefs</span><b id="briefBox">0</b></div>
   <div class="stat"><span class="mini">Sky watch</span><b id="watchBox">0</b></div>
   <div class="stat"><span class="mini">Best saved</span><b id="bestBox">-</b></div>
   <div class="stat"><span class="mini">Decoder accuracy</span><b id="decodeBox">-</b></div>
@@ -192,17 +193,19 @@ let order=[], idx=0, score=0, streak=0, answered=false, runRecorded=false;
 let decoderOrder=[], decoderIdx=0, decoderAnswered=false, watchIdx=0, watchPicked=null;
 const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
 function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
-function defaultWeatherStore(){return{runs:[],skyRuns:[],misses:{},decoder:{attempts:0,exact:0,totalScore:0},latest:null,latestSky:null}}
+function defaultWeatherStore(){return{runs:[],skyRuns:[],briefRuns:[],misses:{},decoder:{attempts:0,exact:0,totalScore:0},latest:null,latestSky:null}}
 function loadWeather(){try{const saved=JSON.parse(localStorage.getItem(WEATHER_KEY)||"{}");return saved&&typeof saved==="object"?Object.assign(defaultWeatherStore(),saved):defaultWeatherStore()}catch(err){return defaultWeatherStore()}}
 let weatherStore=loadWeather();
 function saveWeather(){try{localStorage.setItem(WEATHER_KEY,JSON.stringify(weatherStore))}catch(err){}}
 function weatherRuns(){return Array.isArray(weatherStore.runs)?weatherStore.runs:[]}
 function skyRuns(){return Array.isArray(weatherStore.skyRuns)?weatherStore.skyRuns:[]}
+function briefRuns(){return Array.isArray(weatherStore.briefRuns)?weatherStore.briefRuns:[]}
 function bestPct(runs){return(Array.isArray(runs)?runs:[]).reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0)}
 function weakWeatherCount(){return weatherStore.misses&&typeof weatherStore.misses==="object"?Object.keys(weatherStore.misses).length:0}
 function recordWeatherRun(mode,points,total,label,notes){const pct=Math.round(points/Math.max(1,total)*100);const run={mode,points,total,pct,label,notes,date:new Date().toISOString()};weatherStore.runs=[run].concat(Array.isArray(weatherStore.runs)?weatherStore.runs:[]).slice(0,20);weatherStore.latest=run;saveWeather();renderSavedWeather();if(window.va)window.va("event","weather_trainer_recorded",{mode,pct});return run}
-function renderSavedWeather(){const runs=weatherRuns(), sky=skyRuns();const best=Math.max(bestPct(runs),bestPct(sky));const decoder=weatherStore.decoder||{attempts:0,totalScore:0,exact:0};document.getElementById("savedBox").textContent=runs.length+sky.length;document.getElementById("watchBox").textContent=sky.length;document.getElementById("bestBox").textContent=(runs.length||sky.length)?best+"%":"-";document.getElementById("decodeBox").textContent=decoder.attempts?Math.round(decoder.totalScore/decoder.attempts)+"%":"-";const watchBest=bestPct(sky);document.getElementById("watchBestBox").textContent=sky.length?watchBest+"%":"0%";document.getElementById("watchWeakBox").textContent=weakWeatherCount();document.getElementById("weatherReview").innerHTML=[
+function renderSavedWeather(){const runs=weatherRuns(), sky=skyRuns(), briefs=briefRuns();const best=Math.max(bestPct(runs),bestPct(sky),bestPct(briefs));const decoder=weatherStore.decoder||{attempts:0,totalScore:0,exact:0};document.getElementById("savedBox").textContent=runs.length+sky.length+briefs.length;document.getElementById("briefBox").textContent=briefs.length;document.getElementById("watchBox").textContent=sky.length;document.getElementById("bestBox").textContent=(runs.length||sky.length||briefs.length)?best+"%":"-";document.getElementById("decodeBox").textContent=decoder.attempts?Math.round(decoder.totalScore/decoder.attempts)+"%":"-";const watchBest=bestPct(sky);document.getElementById("watchBestBox").textContent=sky.length?watchBest+"%":"0%";document.getElementById("watchWeakBox").textContent=weakWeatherCount();document.getElementById("weatherReview").innerHTML=[
   ["Latest run",runs[0]?esc(runs[0].label)+" - "+runs[0].pct+"%":"No saved forecast drill yet"],
+  ["Live forecast brief",briefs[0]?briefs[0].pct+"% brief quality, "+briefs.length+" saved brief"+(briefs.length===1?"":"s"):"No live forecast brief yet"],
   ["Sky watch",sky[0]?esc(sky[0].title)+" - "+sky[0].pct+"%, "+sky.length+" rep"+(sky.length===1?"":"s"):"No sky-watch run yet"],
   ["Forecast decoder",decoder.attempts?decoder.attempts+" attempts, "+decoder.exact+" exact calls":"No decoder attempts yet"],
   ["Weak weather cues",weakWeatherCount()?weakWeatherCount()+" cue"+(weakWeatherCount()===1?"":"s")+" to repair":"No saved cue misses"],
