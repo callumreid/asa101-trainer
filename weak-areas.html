@@ -196,7 +196,7 @@ function collectWeakMap(map,key,source,area,href){
 }
 function collectRuns(map,key,source,area,href){
   const saved=readJson(key,{});
-  const runs=[saved.runs,saved.sessions,saved.lineRuns,saved.decisionRuns,saved.labRuns,saved.controlRuns,saved.sequenceRuns,saved.skillRuns,saved.simRuns,saved.harborRuns,saved.anchorRuns,saved.routeRuns,saved.watchRuns,saved.skyRuns,saved.composeRuns,saved.listenRuns,saved.tacticRuns,saved.emergencyRuns,saved.shiftRuns].filter(Array.isArray).flat();
+  const runs=[saved.runs,saved.sessions,saved.lineRuns,saved.decisionRuns,saved.labRuns,saved.controlRuns,saved.sequenceRuns,saved.skillRuns,saved.simRuns,saved.harborRuns,saved.anchorRuns,saved.routeRuns,saved.watchRuns,saved.skyRuns,saved.recoveryRuns,saved.composeRuns,saved.listenRuns,saved.tacticRuns,saved.emergencyRuns,saved.shiftRuns].filter(Array.isArray).flat();
   const best=bestPct(runs);
   if(runs.length&&best<80)addRepair(map,baseRepair(key+"-below-80",source+" below 80%",area,source,5,source+" best saved score is "+best+"%; repeat after targeted review.",href));
 }
@@ -244,6 +244,7 @@ function collectAllRepairs(){
   collectRuns(map,"asa101.pointsOfSail.v1","Points-of-sail trainer","handling","/points-of-sail");
   collectRuns(map,"asa101.sailTrim.v1","Sail-trim trainer","handling","/sail-trim");
   collectRuns(map,"asa101.rulesGame.v1","Rules game","rules","/rules-road-game");
+  collectRuns(map,"asa101.cob.v1","Crew overboard trainer","safety","/crew-overboard");
   collectRuns(map,"asa101.maneuvers.v1","Maneuver trainer","handling","/maneuvers");
   collectRuns(map,"asa101.dockingAnchoring.v1","Docking and anchoring","handling","/docking-anchoring");
   collectRuns(map,"asa101.reefingHeavy.v1","Reefing and heavy weather","handling","/reefing-heavy-weather");
