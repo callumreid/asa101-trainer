@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ASA 101 Practice Tests - Full Question Bank and Review Mode</title>
-<meta name="description" content="Generate ASA 101 practice tests from a 140+ question bank. Choose 25, 50, full-bank, weak-area, category, or practical-skills review and study every missed answer with explanations.">
+<meta name="description" content="Generate saved ASA 101 practice tests from a 140+ question bank. Choose 25, 50, full-bank, weak-area, category, or practical-skills review, track category mastery, and save results to your logbook.">
 <link rel="canonical" href="https://sailingtrainer.com/practice-tests">
 <meta property="og:title" content="ASA 101 Practice Tests">
-<meta property="og:description" content="Randomized 25, 50, full-bank, weak-area, category, and practical-skills Basic Keelboat practice tests with answer review.">
+<meta property="og:description" content="Saved randomized 25, 50, full-bank, weak-area, category, and practical-skills Basic Keelboat practice tests with answer review.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ASA 101 Practice Tests">
-<meta name="twitter:description" content="Randomized 25, 50, full-bank, weak-area, category, and practical-skills Basic Keelboat practice tests with answer review.">
+<meta name="twitter:description" content="Saved randomized 25, 50, full-bank, weak-area, category, and practical-skills Basic Keelboat practice tests with answer review.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -32,7 +32,7 @@
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/practice-tests#learning-resource","url":"https://sailingtrainer.com/practice-tests","name":"ASA 101 Practice Tests - Full Question Bank and Review Mode","headline":"ASA 101 Practice Tests - Full Question Bank and Review Mode","description":"Generate ASA 101 practice tests from a 140+ question bank. Choose 25, 50, full-bank, weak-area, category, or practical-skills review and study every missed answer with explanations.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Practice test","about":[{"@type":"Thing","name":"ASA 101 practice test"},{"@type":"Thing","name":"basic keelboat quiz"},{"@type":"Thing","name":"sailing test questions"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/practice-tests#learning-resource","url":"https://sailingtrainer.com/practice-tests","name":"ASA 101 Practice Tests - Full Question Bank and Review Mode","headline":"ASA 101 Practice Tests - Full Question Bank and Review Mode","description":"Generate saved ASA 101 practice tests from a 140+ question bank. Choose 25, 50, full-bank, weak-area, category, or practical-skills review, track category mastery, and save results to your logbook.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Practice test","about":[{"@type":"Thing","name":"ASA 101 practice test"},{"@type":"Thing","name":"basic keelboat quiz"},{"@type":"Thing","name":"sailing test questions"},{"@type":"Thing","name":"test preparation"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -64,6 +64,9 @@
   <div class="stat"><span class="mini">Bank size</span><b id="bankSize">0</b></div>
   <div class="stat"><span class="mini">Current score</span><b id="scoreBox">-</b></div>
   <div class="stat"><span class="mini">Question</span><b id="qBox">-</b></div>
+  <div class="stat"><span class="mini">Saved tests</span><b id="savedBox">0</b></div>
+  <div class="stat"><span class="mini">Best saved</span><b id="bestBox">-</b></div>
+  <div class="stat"><span class="mini">Weak category</span><b id="weakCatBox">-</b></div>
   <div class="stat"><span class="mini">Pass line</span><b>80%</b></div>
 </div>
 
@@ -74,11 +77,18 @@
   <button class="btn secondary" onclick="startWeak()">Weak-area review</button>
   <select id="categorySelect" style="padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit"><option>Boat</option><option>Wind</option><option>Rules</option><option>Aids</option><option>Safety</option><option>Knots</option><option>Seamanship</option><option>Practical</option></select>
   <button class="btn secondary" onclick="startCategory()">Category drill</button>
+  <button class="btn secondary" onclick="saveTestToLogbook()">Save latest to logbook</button>
   <a class="btn secondary" href="/flashcards">Review flashcards</a>
   <a class="btn secondary" href="/exam-cram">Cram sheet</a>
 </div>
 
 <section id="testStage" class="card"></section>
+
+<section class="card">
+  <h2 style="margin-top:0">Saved test performance</h2>
+  <div id="testReview" class="grid"></div>
+  <p class="mini">Saved locally in <code>asa101.testSessions.v1</code>. Export it from <a href="/progress">Progress backup</a> with the rest of your trainer data.</p>
+</section>
 
 <h2>Categories covered</h2>
 <div class="grid">
@@ -237,19 +247,33 @@ const BANK=[
 ["Practical","A practical skill is truly ready when you can:",["Explain it, perform it calmly, recognize the common miss, and repeat it safely","Define it once from memory","Click the right answer by luck","Do it only if the instructor talks through every step"],0,"Practical readiness means calm repeatable performance, not just vocabulary."],
 ["Practical","If a drill conflicts with traffic, weather, or crew safety, the skipper should:",["Pause or stop the drill and make the safe boat-handling call","Finish the drill no matter what","Ask crew to ignore the hazard","Close their eyes and trust right of way"],0,"Training never overrides collision avoidance, weather judgment, or crew safety."]
 ];
+const TEST_KEY="asa101.testSessions.v1", LOG_KEY="asa101.logbook.v1";
 const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
-let T={order:[],i:0,right:0,missed:[],picked:false};
+let T={order:[],i:0,right:0,missed:[],picked:false,mode:"practice",recorded:false};
+let testStore=loadTests();
 document.getElementById("bankSize").textContent=BANK.length;
+function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function loadTests(){try{const saved=JSON.parse(localStorage.getItem(TEST_KEY)||"{}");return saved&&typeof saved==="object"?Object.assign({sessions:[],categories:{},latest:null},saved):{sessions:[],categories:{},latest:null}}catch(err){return{sessions:[],categories:{},latest:null}}}
+function saveTests(){try{localStorage.setItem(TEST_KEY,JSON.stringify(testStore))}catch(err){}}
+function topWeakCategory(){return Object.entries(testStore.categories||{}).map(([cat,s])=>({cat,seen:Number(s.seen)||0,correct:Number(s.correct)||0,missed:Number(s.missed)||0,acc:(Number(s.seen)||0)?Math.round((Number(s.correct)||0)/(Number(s.seen)||1)*100):0})).filter(c=>c.seen>0).sort((a,b)=>b.missed-a.missed||a.acc-b.acc)[0]}
+function bestTest(){return (testStore.sessions||[]).reduce((max,run)=>Math.max(max,Number(run.pct)||0),0)}
+function renderSavedTests(){const sessions=Array.isArray(testStore.sessions)?testStore.sessions:[], best=bestTest(), weak=topWeakCategory();document.getElementById("savedBox").textContent=sessions.length;document.getElementById("bestBox").textContent=sessions.length?best+"%":"-";document.getElementById("weakCatBox").textContent=weak?weak.cat:"-";document.getElementById("testReview").innerHTML=[
+  ["Latest saved",sessions[0]?sessions[0].mode+": "+sessions[0].right+"/"+sessions[0].total+" ("+sessions[0].pct+"%)":"No saved tests yet"],
+  ["Weak category",weak?esc(weak.cat)+" - "+weak.missed+" misses, "+weak.acc+"%":"No category misses yet"],
+  ["Best score",sessions.length?best+"%":"-"]
+].map(item=>"<div class='card'><h3 style='margin-top:0'>"+item[0]+"</h3><p>"+item[1]+"</p></div>").join("")}
 function buildItems(n){return shuf(BANK).slice(0,Math.min(n,BANK.length)).map(q=>{const idx=shuf([0,1,2,3]);return{cat:q[0],q:q[1],o:idx.map(i=>q[2][i]),a:idx.indexOf(q[3]),why:q[4]}})}
-function startTest(n){T={order:buildItems(n),i:0,right:0,missed:[],picked:false};paint()}
+function startTest(n){T={order:buildItems(n),i:0,right:0,missed:[],picked:false,mode:n>=BANK.length?"full bank":n+" question",recorded:false};paint()}
 function weakList(){try{const v=JSON.parse(localStorage.getItem("asa101.weak.v1")||"[]");return Array.isArray(v)?v:[]}catch(err){return[]}}
-function startWeak(){const weak=weakList();const pool=weak.length?BANK.filter((_,i)=>weak.includes(i)):BANK.filter(q=>["Rules","Aids","Safety","Knots","Practical"].includes(q[0]));T={order:buildItemsFrom(pool,Math.min(30,pool.length)),i:0,right:0,missed:[],picked:false};paint()}
-function startCategory(){const cat=document.getElementById("categorySelect").value;const pool=BANK.filter(q=>q[0]===cat);T={order:buildItemsFrom(pool,Math.min(25,pool.length)),i:0,right:0,missed:[],picked:false};paint()}
+function startWeak(){const weak=weakList();const pool=weak.length?BANK.filter((_,i)=>weak.includes(i)):BANK.filter(q=>["Rules","Aids","Safety","Knots","Practical"].includes(q[0]));T={order:buildItemsFrom(pool,Math.min(30,pool.length)),i:0,right:0,missed:[],picked:false,mode:"weak-area review",recorded:false};paint()}
+function startCategory(){const cat=document.getElementById("categorySelect").value;const pool=BANK.filter(q=>q[0]===cat);T={order:buildItemsFrom(pool,Math.min(25,pool.length)),i:0,right:0,missed:[],picked:false,mode:cat+" category",recorded:false};paint()}
 function buildItemsFrom(pool,n){return shuf(pool).slice(0,n).map(q=>{const idx=shuf([0,1,2,3]);return{cat:q[0],q:q[1],o:idx.map(i=>q[2][i]),a:idx.indexOf(q[3]),why:q[4],raw:BANK.indexOf(q)}})}
+function recordTest(){if(T.recorded||!T.order.length)return;T.recorded=true;const pct=Math.round(T.right/T.order.length*100), missedByCat={};T.missed.forEach(m=>missedByCat[m.cat]=(missedByCat[m.cat]||0)+1);T.order.forEach(item=>{const cat=testStore.categories[item.cat]||{seen:0,correct:0,missed:0};cat.seen++;if(T.missed.some(m=>m.q===item.q))cat.missed++;else cat.correct++;testStore.categories[item.cat]=cat});const session={date:new Date().toISOString(),mode:T.mode,right:T.right,total:T.order.length,pct,missed:T.missed.length,missedByCat};testStore.sessions=[session].concat(Array.isArray(testStore.sessions)?testStore.sessions:[]).slice(0,20);testStore.latest=session;saveTests();renderSavedTests();if(window.va)window.va("event","practice_test_recorded",{mode:T.mode,pct,missed:T.missed.length})}
+function saveTestToLogbook(){const latest=testStore.latest;if(!latest){document.getElementById("testStage").insertAdjacentHTML("beforeend","<div class='callout'>Finish a practice test first, then save it to your logbook.</div>");return;}let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}const weak=topWeakCategory();logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Practice tests",location:"Browser written prep",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round(latest.pct/20))),skills:["written exam","ASA 101 knowledge","test review"],notes:"Practice test "+latest.mode+": "+latest.right+"/"+latest.total+" ("+latest.pct+"%). Weak category: "+(weak?weak.cat:"none saved")+".",next:latest.pct>=80?"Run a 50-question or full-bank test and explain misses aloud.":"Review missed categories, then run weak-area review."});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("testStage").insertAdjacentHTML("beforeend","<div class='callout'>Saved latest practice test to local logbook.</div>");if(window.va)window.va("event","practice_test_saved_to_logbook",{pct:latest.pct});}catch(err){document.getElementById("testStage").insertAdjacentHTML("beforeend","<div class='callout'>Could not save to logbook in this browser.</div>")}}
 function paint(){const stage=document.getElementById("testStage");document.getElementById("scoreBox").textContent=T.order.length?`${T.right}/${T.i}`:"-";document.getElementById("qBox").textContent=T.order.length?`${Math.min(T.i+1,T.order.length)}/${T.order.length}`:"-";
- if(!T.order.length){stage.innerHTML="<p>Choose a test length, weak-area review, or category drill to begin. Every run randomizes both questions and answer order.</p>";return}
- if(T.i>=T.order.length){const pct=Math.round(T.right/T.order.length*100);let byCat={};T.missed.forEach(m=>byCat[m.cat]=(byCat[m.cat]||0)+1);stage.innerHTML="<div class='callout'><strong>Finished: "+T.right+"/"+T.order.length+" ("+pct+"%).</strong> "+(pct>=80?"That clears the pass line.":"Below the 80% pass line - review misses and retest.")+"</div><h2>Missed questions</h2>"+(T.missed.length?T.missed.map(m=>"<div class='card'><span class='pill'>"+m.cat+"</span><p><strong>"+m.q+"</strong></p><p>Answer: "+m.correct+"</p><p class='mini'>"+m.why+"</p></div>").join(""):"<p>No misses.</p>")+"<h2>Weak categories</h2><p>"+Object.entries(byCat).map(([k,v])=>k+': '+v).join(' · ')+"</p>";return}
- const it=T.order[T.i];stage.innerHTML="<p class='mini'>"+it.cat+" · Question "+(T.i+1)+" of "+T.order.length+"</p><h2 style='margin-top:0'>"+it.q+"</h2>"+it.o.map((o,i)=>"<button class='choice' onclick='answer("+i+")'>"+o+"</button>").join("")}
+ renderSavedTests();if(!T.order.length){stage.innerHTML="<p>Choose a test length, weak-area review, or category drill to begin. Every run randomizes both questions and answer order.</p>";return}
+ if(T.i>=T.order.length){recordTest();const pct=Math.round(T.right/T.order.length*100);let byCat={};T.missed.forEach(m=>byCat[m.cat]=(byCat[m.cat]||0)+1);stage.innerHTML="<div class='callout'><strong>Finished: "+T.right+"/"+T.order.length+" ("+pct+"%).</strong> "+(pct>=80?"That clears the pass line.":"Below the 80% pass line - review misses and retest.")+"</div><p><button class='btn' onclick='saveTestToLogbook()'>Save latest to logbook</button></p><h2>Missed questions</h2>"+(T.missed.length?T.missed.map(m=>"<div class='card'><span class='pill'>"+esc(m.cat)+"</span><p><strong>"+esc(m.q)+"</strong></p><p>Answer: "+esc(m.correct)+"</p><p class='mini'>"+esc(m.why)+"</p></div>").join(""):"<p>No misses.</p>")+"<h2>Weak categories</h2><p>"+(Object.entries(byCat).map(([k,v])=>esc(k)+': '+v).join(' · ')||"No misses.")+"</p>";return}
+ const it=T.order[T.i];stage.innerHTML="<p class='mini'>"+esc(it.cat)+" · Question "+(T.i+1)+" of "+T.order.length+"</p><h2 style='margin-top:0'>"+esc(it.q)+"</h2>"+it.o.map((o,i)=>"<button class='choice' onclick='answer("+i+")'>"+esc(o)+"</button>").join("")}
 function answer(i){if(T.picked)return;T.picked=true;const it=T.order[T.i], ok=i===it.a;if(ok)T.right++;else T.missed.push({cat:it.cat,q:it.q,correct:it.o[it.a],why:it.why});[...document.querySelectorAll(".choice")].forEach((b,j)=>{if(j===it.a)b.classList.add("ok");else if(j===i)b.classList.add("no");b.disabled=true});const raw=BANK.findIndex(q=>q[1]===it.q);if(!ok&&raw>=0){const weak=new Set(weakList());weak.add(raw);localStorage.setItem("asa101.weak.v1",JSON.stringify([...weak].slice(0,80)));}const next=document.createElement("button");next.className="btn";next.textContent=T.i+1>=T.order.length?"Finish and review":"Next question";next.onclick=()=>{T.i++;T.picked=false;paint()};document.getElementById("testStage").appendChild(next);document.getElementById("scoreBox").textContent=`${T.right}/${T.i+1}`}
 paint();
 </script>

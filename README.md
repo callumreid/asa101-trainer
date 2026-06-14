@@ -15,7 +15,7 @@ Core interactive practice:
 - **Written quiz** — comprehensive test-style questions scored against the 80% pass mark
 - **Sailing simulator** — mission-based steering, trim, reefing, wind shifts, current set, traffic, decision cards, saved bests, five-mission assessment mode, and logbook debriefs
 - **Checkride simulator** — instructor-style oral and practical prompts with rubrics, self-grading, missed-prompt review, and logbook export
-- **Practice tests** — 141-question bank with randomized 25-question, 50-question, full-bank, weak-area, category, and practical-skills review modes
+- **Practice tests** — 141-question bank with saved 25-question, 50-question, full-bank, weak-area, category, practical-skills review, category mastery, and logbook export
 - **Readiness dashboard** — saved progress score and next actions from checklist, plan, logbook, quiz stats, weak areas, and self-check gates
 - **Practical skills coach** — on-water checkride-style drills for dockside prep, departure, sail handling, rules, crew overboard, docking, anchoring, and securing the boat
 - **Learning plan** — saved weekend, one-week, and four-week study roadmaps
