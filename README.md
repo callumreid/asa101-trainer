@@ -17,7 +17,7 @@ Core interactive practice:
 - **Checkride simulator** — instructor-style oral and practical prompts with rubrics, self-grading, missed-prompt review, and logbook export
 - **Practice tests** — 141-question bank with saved 25-question, 50-question, full-bank, weak-area, category, practical-skills review, category mastery, and logbook export
 - **Readiness dashboard** — saved progress score and next actions from checklist, plan, logbook, quiz stats, weak areas, and self-check gates
-- **Practical skills coach** — on-water checkride-style drills for dockside prep, departure, sail handling, rules, crew overboard, docking, anchoring, and securing the boat
+- **Practical skills coach** — on-water checkride-style drills for dockside prep, departure, sail handling, rules, crew overboard, docking, anchoring, maneuvers, and securing the boat
 - **Learning plan** — saved weekend, one-week, and four-week study roadmaps
 - **Crew briefing builder** — pre-departure skipper script for safety gear, movement, docking roles, weather limits, VHF, and crew overboard
 - **Practice logbook** — saved browser log for sailing hours, conditions, skills practiced, confidence, weak spots, skill analytics, stale gaps, next-drill queue, and CSV export

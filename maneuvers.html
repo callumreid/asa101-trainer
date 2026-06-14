@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sailing Maneuvers for ASA 101 - Tack, Jibe, Dock, Anchor, Crew Overboard</title>
-<meta name="description" content="ASA 101 maneuver guide: heading up, bearing away, tacking, jibing, getting out of irons, crew overboard, docking, anchoring, reefing, and command sequences.">
+<title>Sailing Maneuvers Trainer for ASA 101 - Tack, Jibe, Reef, Recover</title>
+<meta name="description" content="Saved ASA 101 maneuver trainer and guide for heading up, bearing away, tacking, jibing, irons recovery, reefing, heaving-to, crew overboard, docking, anchoring, commands, weak review, and logbook export.">
 <link rel="canonical" href="https://sailingtrainer.com/maneuvers">
 <meta property="og:title" content="Sailing Maneuvers for ASA 101">
-<meta property="og:description" content="Tack, jibe, recover crew overboard, dock, anchor, reef, and use clear helm commands.">
+<meta property="og:description" content="Saved maneuver practice for tacks, jibes, irons recovery, reefing, crew overboard, docking, anchoring, and helm commands.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sailing Maneuvers for ASA 101">
-<meta name="twitter:description" content="Tack, jibe, recover crew overboard, dock, anchor, reef, and use clear helm commands.">
+<meta name="twitter:description" content="Practice saved ASA 101 maneuvers: tack, jibe, reef, recover, dock, anchor, commands, weak review, and logbook export.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -32,7 +32,7 @@
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/maneuvers#learning-resource","url":"https://sailingtrainer.com/maneuvers","name":"Sailing Maneuvers for ASA 101 - Tack, Jibe, Dock, Anchor, Crew Overboard","headline":"Sailing Maneuvers for ASA 101 - Tack, Jibe, Dock, Anchor, Crew Overboard","description":"ASA 101 maneuver guide: heading up, bearing away, tacking, jibing, getting out of irons, crew overboard, docking, anchoring, reefing, and command sequences.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Study guide","about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"basic keelboat sailing"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/maneuvers#learning-resource","url":"https://sailingtrainer.com/maneuvers","name":"Sailing Maneuvers Trainer for ASA 101 - Tack, Jibe, Reef, Recover","headline":"Sailing Maneuvers Trainer for ASA 101 - Tack, Jibe, Reef, Recover","description":"Saved ASA 101 maneuver trainer and guide for heading up, bearing away, tacking, jibing, irons recovery, reefing, heaving-to, crew overboard, docking, anchoring, commands, weak review, and logbook export.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Study guide","Practice activity"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"basic keelboat sailing"},{"@type":"Thing","name":"sailing maneuvers"},{"@type":"Thing","name":"tacking"},{"@type":"Thing","name":"jibing"}],"teaches":["heading up","bearing away","tacking commands","jibing control","irons recovery","reefing","heaving-to","crew overboard recovery"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -59,6 +59,25 @@
 <main>
 <h1>Sailing maneuvers, made practical</h1>
 <p class="lead">ASA 101 is not just naming things. You need to steer, trim, talk to crew, recover mistakes, and bring the boat home under control.</p>
+
+<div class="statbar">
+  <div class="stat"><span class="mini">Saved runs</span><b id="maneuverRunBox">0</b></div>
+  <div class="stat"><span class="mini">Best score</span><b id="maneuverBestBox">0%</b></div>
+  <div class="stat"><span class="mini">Weak moves</span><b id="maneuverWeakBox">0</b></div>
+  <div class="stat"><span class="mini">Session</span><b id="maneuverScoreBox">0/0</b></div>
+</div>
+
+<section class="card">
+  <h2 style="margin-top:0">Saved maneuver decision drill</h2>
+  <p class="mini">Practice the skipper call before reading the guide. Scores and weak moves are saved in this browser as <code>asa101.maneuvers.v1</code>.</p>
+  <p>
+    <button class="btn" onclick="startManeuverDrill('mixed')">Start mixed drill</button>
+    <button class="btn secondary" onclick="startManeuverDrill('weak')">Weak review</button>
+    <button class="btn secondary" onclick="saveManeuverRunToLogbook()">Save latest to logbook</button>
+  </p>
+  <div id="maneuverStage" aria-live="polite"></div>
+  <div id="maneuverHistory" class="grid"></div>
+</section>
 
 <h2>The two steering words</h2>
 <div class="grid">
@@ -137,6 +156,38 @@
   <p>A free practice aid for the ASA 101 basic keelboat written exam. Not affiliated with or endorsed by the American Sailing Association. Some links on this site may be affiliate links; as an Amazon Associate this site earns from qualifying purchases.</p>
   <p><a href="/">Trainer</a> · <a href="/simulator">Simulator</a> · <a href="/practice-tests">Practice tests</a> · <a href="/flashcards">Flashcards</a> · <a href="/gear">Gear</a> · <a href="/community">Community</a> · <a href="/checklist">Checklist</a> · <a href="/resources">Resources</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/callumreid/asa101-trainer">GitHub</a></p>
 </footer>
+<script>
+const MANEUVER_KEY="asa101.maneuvers.v1";
+const LOG_KEY="asa101.logbook.v1";
+let maneuverState=loadJson(MANEUVER_KEY,{runs:[],misses:{}});
+let maneuverSession=null;
+function loadJson(key,fallback){try{const raw=JSON.parse(localStorage.getItem(key)||"null");return raw==null?fallback:raw}catch(err){return fallback}}
+function saveManeuverState(){try{localStorage.setItem(MANEUVER_KEY,JSON.stringify(maneuverState))}catch(err){}}
+function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+const MANEUVER_Q=[
+ {id:"heading-up",topic:"Steering words",prompt:"The skipper says, 'Head up.' What should the helm do?",choices:["Turn the bow toward the wind","Turn the bow away from the wind","Release the anchor","Trim the jib only"],answer:0,why:"Heading up means turning toward the wind. Sails usually need to come in as the boat heads up."},
+ {id:"bearing-away",topic:"Steering words",prompt:"The skipper says, 'Bear away.' What usually happens to the sails?",choices:["They are eased as the wind moves aft","They are trimmed in hard","They are lowered immediately","Nothing changes on any boat"],answer:0,why:"Bearing away turns away from the wind, so sheets usually ease."},
+ {id:"tack-command",topic:"Tacking",prompt:"Which command sequence best fits a normal tack?",choices:["Ready about? Ready. Helm's alee.","Jibe-ho first, ready about second.","Mayday, ready, anchor down.","Trim on, then ask traffic later."],answer:0,why:"The tack command gives crew warning, confirms readiness, then announces the turn."},
+ {id:"tack-jib",topic:"Tacking",prompt:"During a tack, when should the old jib sheet be released?",choices:["As the bow crosses the wind and the old sail starts to back/luff","Before the skipper checks traffic","After anchoring","Never; both sheets stay cleated"],answer:0,why:"Release the old sheet as the bow crosses, then trim the new sheet as the jib fills on the new side."},
+ {id:"jibe-control",topic:"Jibing",prompt:"Before a planned jibe, what beginner habit reduces boom danger?",choices:["Trim/control the mainsheet and keep heads low","Let the boom fly free","Ask crew to stand by the traveler","Turn faster so it is over quickly"],answer:0,why:"A controlled jibe manages the boom. Heads stay low and the mainsheet is controlled."},
+ {id:"accidental-jibe",topic:"Downwind safety",prompt:"On a run, the boom starts to wobble and the boat is sailing by the lee. What should the skipper do?",choices:["Steer back to a safer broad reach or prepare/control the jibe","Ignore it until the boom crosses","Send crew to hold the boom by hand","Sheet in both sails tight"],answer:0,why:"By-the-lee sailing can lead to an accidental jibe. Correct course or control the jibe early."},
+ {id:"irons",topic:"Irons recovery",prompt:"The boat is in irons with sails flogging and little steerage. What helps rotate the bow off the wind?",choices:["Back the jib or push the boom out to one side","Trim both sheets as tight as possible","Tell crew to jump forward","Drop the anchor immediately"],answer:0,why:"Backing a sail can push the bow off the wind so water starts moving over the rudder again."},
+ {id:"speed-before-tack",topic:"Tacking",prompt:"A tack keeps failing because the boat stops head-to-wind. What should improve the next attempt?",choices:["Build speed first, turn positively, and coordinate the jib","Start slower","Release both sails long before turning","Turn halfway and wait"],answer:0,why:"A tack needs momentum, a positive turn, and coordinated jib handling."},
+ {id:"reef-early",topic:"Reefing",prompt:"Heel and weather helm keep building and the crew is tense. What is the conservative skipper call?",choices:["Reef or shorten sail early","Carry full sail for pride","Stand everyone on the rail without briefing","Sail closer to a lee shore"],answer:0,why:"Reef before the boat feels out of control. Comfort and control are safety decisions."},
+ {id:"heave-to",topic:"Heaving-to",prompt:"Why might an instructor teach heaving-to?",choices:["To stop or slow the boat in a controlled, stable attitude","To make the boat plane faster","To dock without lines","To replace a PFD"],answer:0,why:"Heaving-to is a seamanship tool for pausing, reefing, resting, or managing a situation."},
+ {id:"cob-first",topic:"Crew overboard",prompt:"A crew member falls overboard. What happens first?",choices:["Shout crew overboard, throw flotation, assign a pointer","Finish trimming before telling anyone","Start the engine and leave the sails unmanaged","Go below for the throw cushion"],answer:0,why:"The first seconds matter: alert, flotation, and a dedicated pointer."},
+ {id:"cob-approach",topic:"Crew overboard",prompt:"Why is a close-reach final approach common in crew-overboard drills?",choices:["It lets the skipper luff to slow or trim for power","It is always the fastest point of sail","It avoids needing a lookout","It guarantees no waves"],answer:0,why:"A close reach gives control: luff to depower, trim to power up, and arrive under control."}
+];
+function shuffle(list){return list.map(function(item){return{item,sort:Math.random()}}).sort(function(a,b){return a.sort-b.sort}).map(function(row){return row.item})}
+function startManeuverDrill(mode){let pool=MANEUVER_Q.slice();if(mode==="weak"){const weakIds=maneuverState.misses&&typeof maneuverState.misses==="object"?Object.keys(maneuverState.misses):[];pool=MANEUVER_Q.filter(function(q){return weakIds.includes(q.id)});if(!pool.length)pool=MANEUVER_Q.slice()}maneuverSession={mode:mode,order:shuffle(pool),index:0,correct:0,total:0,answers:[]};if(window.va)window.va("event","maneuver_drill_started",{mode:mode,questions:maneuverSession.order.length});renderManeuverQuestion()}
+function renderManeuverQuestion(){if(!maneuverSession)return;document.getElementById("maneuverScoreBox").textContent=maneuverSession.correct+"/"+maneuverSession.total;if(maneuverSession.index>=maneuverSession.order.length){finishManeuverDrill();return}const q=maneuverSession.order[maneuverSession.index];document.getElementById("maneuverStage").innerHTML="<p class='mini'>"+esc(q.topic)+" - "+(maneuverSession.index+1)+"/"+maneuverSession.order.length+"</p><h2 style='margin-top:0'>"+esc(q.prompt)+"</h2>"+q.choices.map(function(choice,i){return"<button class='choice' onclick='answerManeuver("+i+")'>"+esc(choice)+"</button>"}).join("")}
+function answerManeuver(i){if(!maneuverSession)return;const q=maneuverSession.order[maneuverSession.index],ok=i===q.answer;maneuverSession.total++;if(ok)maneuverSession.correct++;maneuverSession.answers.push({id:q.id,topic:q.topic,prompt:q.prompt,ok:ok});Array.from(document.querySelectorAll("#maneuverStage .choice")).forEach(function(button,j){if(j===q.answer)button.classList.add("ok");else if(j===i)button.classList.add("no");button.disabled=true});const fb=document.createElement("div");fb.className="callout";fb.textContent=(ok?"Correct. ":"Review this. ")+q.why;document.getElementById("maneuverStage").appendChild(fb);const next=document.createElement("button");next.className="btn";next.textContent=maneuverSession.index+1>=maneuverSession.order.length?"Save report":"Next maneuver";next.onclick=function(){maneuverSession.index++;renderManeuverQuestion()};document.getElementById("maneuverStage").appendChild(next);document.getElementById("maneuverScoreBox").textContent=maneuverSession.correct+"/"+maneuverSession.total}
+function finishManeuverDrill(){const pct=Math.round(maneuverSession.correct/maneuverSession.total*100);maneuverSession.answers.forEach(function(answer){if(answer.ok){if(maneuverState.misses&&maneuverState.misses[answer.id])delete maneuverState.misses[answer.id]}else{maneuverState.misses=maneuverState.misses&&typeof maneuverState.misses==="object"?maneuverState.misses:{};const existing=maneuverState.misses[answer.id]||{};maneuverState.misses[answer.id]={topic:answer.topic,prompt:answer.prompt,count:(Number(existing.count)||0)+1,lastMiss:new Date().toISOString()}}});const run={date:new Date().toISOString(),mode:maneuverSession.mode,correct:maneuverSession.correct,total:maneuverSession.total,pct:pct,topics:[...new Set(maneuverSession.answers.map(function(answer){return answer.topic}))],misses:maneuverSession.answers.filter(function(answer){return !answer.ok}).map(function(answer){return answer.id})};maneuverState.runs=Array.isArray(maneuverState.runs)?maneuverState.runs:[];maneuverState.runs.unshift(run);maneuverState.runs=maneuverState.runs.slice(0,12);saveManeuverState();document.getElementById("maneuverStage").innerHTML="<div class='callout'><strong>Maneuver drill saved: "+pct+"%.</strong> You answered "+run.correct+" of "+run.total+" correctly. "+(run.misses.length?run.misses.length+" weak moves were saved.":"No misses were saved.")+"</div><p><button class='btn' onclick='startManeuverDrill(\"mixed\")'>Run another mixed drill</button><button class='btn secondary' onclick='startManeuverDrill(\"weak\")'>Review weak moves</button><button class='btn secondary' onclick='saveManeuverRunToLogbook()'>Save latest to logbook</button></p>";if(window.va)window.va("event","maneuver_drill_saved",{mode:run.mode,pct:pct,misses:run.misses.length});maneuverSession=null;renderManeuverStats()}
+function renderManeuverStats(){const runs=Array.isArray(maneuverState.runs)?maneuverState.runs:[];const best=runs.reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0);const weak=maneuverState.misses&&typeof maneuverState.misses==="object"?Object.values(maneuverState.misses):[];document.getElementById("maneuverRunBox").textContent=runs.length;document.getElementById("maneuverBestBox").textContent=best+"%";document.getElementById("maneuverWeakBox").textContent=weak.length;document.getElementById("maneuverHistory").innerHTML="<div class='card'><h3 style='margin-top:0'>Recent runs</h3>"+(runs.length?runs.slice(0,4).map(function(run){return"<p><strong>"+run.pct+"%</strong> "+esc(run.mode)+" - "+run.correct+"/"+run.total+" on "+esc((run.date||'').slice(0,10))+"</p>"}).join(""):"<p>No saved maneuver runs yet.</p>")+"</div><div class='card'><h3 style='margin-top:0'>Weak moves</h3>"+(weak.length?weak.sort(function(a,b){return b.count-a.count}).slice(0,5).map(function(item){return"<p><strong>"+esc(item.topic)+"</strong>: "+esc(item.prompt)+"</p>"}).join(""):"<p>No weak maneuver moves saved.</p>")+"</div>"}
+function saveManeuverRunToLogbook(){const run=Array.isArray(maneuverState.runs)?maneuverState.runs[0]:null;if(!run){document.getElementById("maneuverStage").insertAdjacentHTML("beforeend","<p class='callout'>Finish a maneuver drill first.</p>");return}let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Maneuver trainer",location:"Browser maneuver drill",hours:0,weather:"",confidence:run.pct>=85?4:run.pct>=70?3:2,skills:["maneuvers","tacking","jibing","reefing","crew overboard"],notes:"Maneuver "+run.mode+" drill: "+run.pct+"% ("+run.correct+"/"+run.total+"). Topics: "+run.topics.join(", ")+".",next:run.misses.length?"Review weak maneuver moves and repeat the drill.":"Practice the same commands aloud during the next on-water session."});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("maneuverStage").insertAdjacentHTML("beforeend","<p class='callout'><strong>Saved latest maneuver run to local logbook.</strong></p>");if(window.va)window.va("event","maneuver_saved_to_logbook",{pct:run.pct});}catch(err){document.getElementById("maneuverStage").insertAdjacentHTML("beforeend","<p class='callout'>Could not save to logbook in this browser.</p>")}}
+document.getElementById("maneuverStage").innerHTML="<div class='callout'><strong>Start a mixed maneuver drill.</strong> It covers steering words, tacking, jibing, irons recovery, reefing, heaving-to, and crew-overboard recovery.</div>";
+renderManeuverStats();
+</script>
 <!-- Offline support -->
 <script>
 if ("serviceWorker" in navigator) {
