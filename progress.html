@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sailing Trainer Progress Backup - Export and Restore ASA 101 Practice</title>
-<meta name="description" content="Export, import, and review saved Sailing Trainer progress from this browser: Start Here placement, lesson book, skipper challenge, standards audit, instructor packet, weak-area coach, drill library, logbook, readiness, tests, mistake clinic, vessel check, checkride, simulator, flashcards, gear, resource quest, boat systems, certification path, and course plan.">
+<meta name="description" content="Export, import, and review saved Sailing Trainer progress from this browser: Start Here placement, go/no-go skipper decisions, lesson book, skipper challenge, standards audit, instructor packet, weak-area coach, drill library, logbook, readiness, tests, mistake clinic, vessel check, checkride, simulator, flashcards, gear, resource quest, boat systems, certification path, and course plan.">
 <link rel="canonical" href="https://sailingtrainer.com/progress">
 <meta property="og:title" content="Sailing Trainer Progress Backup">
 <meta property="og:description" content="Export and restore saved ASA 101 trainer progress, including weak-area coach plans stored in your browser.">
@@ -32,15 +32,16 @@
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","@id":"https://sailingtrainer.com/progress#app","url":"https://sailingtrainer.com/progress","name":"Sailing Trainer Progress Backup","description":"Export, import, and review saved Sailing Trainer progress from this browser: Start Here placement, lesson book, skipper challenge, standards audit, instructor packet, weak-area coach, drill library, logbook, readiness, tests, mistake clinic, vessel check, checkride, simulator, flashcards, gear, resource quest, boat systems, certification path, and course plan.","applicationCategory":"EducationalApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"inLanguage":"en-US","isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","@id":"https://sailingtrainer.com/progress#app","url":"https://sailingtrainer.com/progress","name":"Sailing Trainer Progress Backup","description":"Export, import, and review saved Sailing Trainer progress from this browser: Start Here placement, go/no-go skipper decisions, lesson book, skipper challenge, standards audit, instructor packet, weak-area coach, drill library, logbook, readiness, tests, mistake clinic, vessel check, checkride, simulator, flashcards, gear, resource quest, boat systems, certification path, and course plan.","applicationCategory":"EducationalApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"inLanguage":"en-US","isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
 <header class="nav">
   <a class="brand" href="/">⛵ ASA 101 Skipper Trainer</a>
-  <a href="/progress" class="on">Progress</a>
-  <a href="/start-here">Start</a>
-  <a href="/readiness">Readiness</a>
+	  <a href="/progress" class="on">Progress</a>
+	  <a href="/start-here">Start</a>
+	  <a href="/go-no-go">Go/no-go</a>
+	  <a href="/readiness">Readiness</a>
   <a href="/standards-audit">Standards</a>
   <a href="/instructor-packet">Packet</a>
   <a href="/weak-areas">Weak coach</a>
@@ -85,13 +86,14 @@
 </main>
 <footer>
   <p>A free practice aid for the ASA 101 basic keelboat written exam. Not affiliated with or endorsed by the American Sailing Association. Some links on this site may be affiliate links; as an Amazon Associate this site earns from qualifying purchases.</p>
-  <p><a href="/">Trainer</a> · <a href="/start-here">Start here</a> · <a href="/progress">Progress backup</a> · <a href="/instructor-packet">Instructor packet</a> · <a href="/weak-areas">Weak-area coach</a> · <a href="/readiness">Readiness</a> · <a href="/logbook">Logbook</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/callumreid/asa101-trainer">GitHub</a></p>
+  <p><a href="/">Trainer</a> · <a href="/start-here">Start here</a> · <a href="/go-no-go">Go/no-go</a> · <a href="/progress">Progress backup</a> · <a href="/instructor-packet">Instructor packet</a> · <a href="/weak-areas">Weak-area coach</a> · <a href="/readiness">Readiness</a> · <a href="/logbook">Logbook</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/callumreid/asa101-trainer">GitHub</a></p>
 </footer>
 <script>
 const PROGRESS_KEYS=[
-  ["asa101.stats.v1","Trainer quiz stats","/"],
-  ["asa101.startHere.v1","Start Here placement","/start-here"],
-  ["asa101.weak.v1","Weak question queue","/practice-tests"],
+	  ["asa101.stats.v1","Trainer quiz stats","/"],
+	  ["asa101.startHere.v1","Start Here placement","/start-here"],
+	  ["asa101.goNoGo.v1","Go/no-go skipper decisions","/go-no-go"],
+	  ["asa101.weak.v1","Weak question queue","/practice-tests"],
   ["asa101.testSessions.v1","Practice test sessions","/practice-tests"],
   ["asa101.checklist.v1","Checklist","/checklist"],
   ["asa101.pointsOfSail.v1","Points-of-sail practice","/points-of-sail"],

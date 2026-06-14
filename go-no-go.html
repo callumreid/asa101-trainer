@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASA 101 Go/No-Go Skipper Lab - Sailing Trainer</title>
+<meta name="description" content="Practice ASA 101 go/no-go skipper decisions with scored day-sail scenarios for weather, vessel safety, crew readiness, route risk, current, daylight, reefing, fix-first calls, turn-back calls, and stay-docked decisions.">
+<link rel="canonical" href="https://sailingtrainer.com/go-no-go">
+<meta property="og:title" content="ASA 101 Go/No-Go Skipper Lab">
+<meta property="og:description" content="Scenario-based go/no-go decision practice for beginner keelboat sailors: weather, boat condition, crew, route/current, daylight, reefing, fix-first, and stay-docked calls.">
+<meta property="og:type" content="article">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#146a8c">
+<meta property="og:site_name" content="ASA 101 Skipper Trainer">
+<meta property="og:url" content="https://sailingtrainer.com/go-no-go">
+<meta property="og:image" content="https://sailingtrainer.com/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ASA 101 Go/No-Go Skipper Lab">
+<meta name="twitter:description" content="Practice conservative beginner skipper decisions before leaving the dock.">
+<meta name="twitter:image" content="https://sailingtrainer.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Sailing Trainer">
+<link rel="stylesheet" href="/site.css">
+<meta name="google-adsense-account" content="ca-pub-1188658046265173">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["LearningResource","WebApplication"],"@id":"https://sailingtrainer.com/go-no-go#app","url":"https://sailingtrainer.com/go-no-go","name":"ASA 101 Go/No-Go Skipper Lab","headline":"ASA 101 Go/No-Go Skipper Lab","description":"Practice ASA 101 go/no-go skipper decisions with scored day-sail scenarios for weather, vessel safety, crew readiness, route risk, current, daylight, reefing, fix-first calls, turn-back calls, and stay-docked decisions.","applicationCategory":"EducationalApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Simulation","Scenario-based practice","Assessment"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"go/no-go sailing decisions"},{"@type":"Thing","name":"basic keelboat sailing"},{"@type":"Thing","name":"marine weather"},{"@type":"Thing","name":"vessel safety check"},{"@type":"Thing","name":"float plan"},{"@type":"Thing","name":"reefing"},{"@type":"Thing","name":"skipper judgment"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<style>
+.decision-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:16px;align-items:start}
+.fact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.fact{border:1px solid var(--border);border-radius:8px;padding:10px;background:rgba(255,255,255,.04)}
+.fact b{display:block;margin-bottom:4px}
+.decision-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.decision-buttons button{width:100%;justify-content:center}
+.decision-buttons button.selected{border-color:var(--accent);box-shadow:0 0 0 2px rgba(20,106,140,.18)}
+.feedback{border:1px solid var(--border);border-radius:8px;padding:12px;margin:12px 0}
+.feedback.ok{border-color:rgba(50,130,92,.5);background:rgba(50,130,92,.1)}
+.feedback.no{border-color:rgba(175,75,75,.5);background:rgba(175,75,75,.1)}
+.gate-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:10px}
+.gate{border:1px solid var(--border);border-radius:8px;padding:10px;background:rgba(255,255,255,.04);min-height:92px}
+.harbor-visual{min-height:250px;border:1px solid var(--border);border-radius:8px;background:linear-gradient(180deg,rgba(112,169,189,.18),rgba(20,106,140,.13));padding:16px;position:relative;overflow:hidden}
+.harbor-visual:before{content:"";position:absolute;left:-5%;right:-5%;bottom:-36px;height:92px;background:rgba(216,203,162,.36);transform:rotate(-2deg)}
+.route-line{position:absolute;left:18%;right:18%;top:47%;height:3px;background:rgba(255,255,255,.72);transform:rotate(-9deg)}
+.route-line:before,.route-line:after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:#fff;top:-6px}
+.route-line:before{left:0}.route-line:after{right:0}
+.boat-mark{position:absolute;width:54px;height:82px;left:45%;top:32%;transform:rotate(-8deg)}
+.boat-mark:before{content:"";position:absolute;left:17px;top:0;border-left:10px solid transparent;border-right:10px solid transparent;border-bottom:62px solid #f2eee2}
+.boat-mark:after{content:"";position:absolute;left:9px;bottom:0;width:36px;height:26px;border-radius:0 0 18px 18px;background:#123847}
+.wind-tag{position:absolute;right:18px;top:18px;border:1px solid var(--border);border-radius:999px;padding:6px 10px;background:rgba(255,255,255,.76);color:#123847;font-weight:700}
+.source-list a{display:inline-block;margin:4px 8px 4px 0}
+@media(max-width:820px){.decision-grid{grid-template-columns:1fr}.fact-grid,.decision-buttons,.gate-list{grid-template-columns:1fr}.harbor-visual{min-height:190px}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/">⛵ ASA 101 Skipper Trainer</a>
+  <a href="/start-here">Start</a>
+  <a href="/go-no-go" class="on">Go/no-go</a>
+  <a href="/vessel-check">Vessel</a>
+  <a href="/weather">Weather</a>
+  <a href="/float-plan">Float plan</a>
+  <a href="/crew-briefing">Briefing</a>
+  <a href="/safety">Safety</a>
+  <a href="/simulator">Simulator</a>
+  <a href="/readiness">Readiness</a>
+  <a href="/course-plan">Plan</a>
+  <a href="/progress">Progress</a>
+  <a href="/resources">Resources</a>
+</header>
+<main>
+<h1>ASA 101 go/no-go skipper lab</h1>
+<p class="lead">Practice the conservative skipper call before the boat leaves the dock. Each scenario asks you to weigh weather, vessel condition, crew, route/current, and daylight against the beginner-keelboat envelope.</p>
+
+<div class="statbar">
+  <div class="stat"><span class="mini">Runs</span><b id="runBox">0</b></div>
+  <div class="stat"><span class="mini">Best</span><b id="bestBox">0%</b></div>
+  <div class="stat"><span class="mini">Latest</span><b id="latestBox">none</b></div>
+  <div class="stat"><span class="mini">Weak calls</span><b id="weakBox">0</b></div>
+  <div class="stat"><span class="mini">Storage</span><b><code>asa101.goNoGo.v1</code></b></div>
+</div>
+
+<section class="card">
+  <div class="decision-grid">
+    <div>
+      <h2 style="margin-top:0">Decision framework</h2>
+      <p>ASA 101 is a beginner skipper standard. The practical habit is not proving toughness; it is setting limits early and keeping the boat, crew, and route inside them.</p>
+      <div class="gate-list">
+        <div class="gate"><b>Weather</b><span class="mini">Daylight, visibility, warnings, gusts, waves, thunderstorms, cold water.</span></div>
+        <div class="gate"><b>Vessel</b><span class="mini">Required gear, fuel smell, cooling water, bilge, lights, anchor, lines.</span></div>
+        <div class="gate"><b>Crew</b><span class="mini">PFD fit, briefing, roles, experience, fatigue, clothing, sobriety.</span></div>
+        <div class="gate"><b>Route</b><span class="mini">Familiar water, escape options, current, traffic, lee shore, shoal margin.</span></div>
+        <div class="gate"><b>Time</b><span class="mini">Return trigger, daylight reserve, tide/current window, debrief margin.</span></div>
+      </div>
+    </div>
+    <div class="harbor-visual" aria-label="Protected day-sail route visual">
+      <div class="wind-tag">check first</div>
+      <div class="route-line"></div>
+      <div class="boat-mark"></div>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="lab">
+  <h2 style="margin-top:0">Scenario run</h2>
+  <div class="tool-grid">
+    <label class="choice">Mode
+      <select id="modeSelect" style="width:100%;margin-top:6px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit">
+        <option value="class">Class prep</option>
+        <option value="day">Casual day sail</option>
+        <option value="checkride">Checkride oral</option>
+        <option value="weather">Weather pressure</option>
+      </select>
+    </label>
+    <label class="choice">Length
+      <select id="lengthSelect" style="width:100%;margin-top:6px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit">
+        <option value="6">6 scenarios</option>
+        <option value="10">10 scenarios</option>
+        <option value="all">All scenarios</option>
+      </select>
+    </label>
+  </div>
+  <p class="toolbar"><button class="btn" onclick="startDecisionLab()">Start decision lab</button><button class="btn secondary" onclick="queueWeakDecisions()">Queue weak decisions</button><button class="btn secondary" onclick="saveLatestToLogbook()">Save latest to logbook</button></p>
+  <div id="labStatus" class="mini"></div>
+  <div id="scenarioStage" aria-live="polite"></div>
+</section>
+
+<section class="card">
+  <h2 style="margin-top:0">Weak decision review</h2>
+  <div id="weakStage" class="grid"></div>
+</section>
+
+<section class="card source-list">
+  <h2 style="margin-top:0">Source-backed limits</h2>
+  <p class="mini">The lab uses conservative beginner-sailing limits based on the official ASA 101 standard, comparable US Sailing beginner-keelboat outcomes, NOAA/NWS marine-warning language, and USCG carriage requirements. Always defer to your instructor, local law, and the actual conditions.</p>
+  <a class="pill" href="https://americansailing.com/wp-content/uploads/2025/01/Certification-ASA-101-Standards.pdf">American Sailing ASA 101 certification standards PDF</a>
+  <a class="pill" href="https://www.ussailing.org/education/adult/certification-courses-endorsements/basic-keelboat/">US Sailing Basic Keelboat</a>
+  <a class="pill" href="https://marinenavigation.noaa.gov/weather-warnings.html">NOAA marine weather warnings</a>
+  <a class="pill" href="https://www.uscgboating.org/assets/1/AssetManager/Boaters-Guide-to-Federal-Requirements-for-Receational-Boats-20231108.pdf">USCG federal recreational boat requirements</a>
+</section>
+
+<p><a class="btn" href="/vessel-check">Run vessel safety check</a><a class="btn secondary" href="/weather">Build weather brief</a><a class="btn secondary" href="/float-plan">Build float plan</a><a class="btn secondary" href="/drill-library">Open drill library</a></p>
+</main>
+<footer>
+  <p>A free practice aid for the ASA 101 basic keelboat written exam. Not affiliated with or endorsed by the American Sailing Association. Some links on this site may be affiliate links; as an Amazon Associate this site earns from qualifying purchases.</p>
+  <p><a href="/">Trainer</a> · <a href="/start-here">Start here</a> · <a href="/go-no-go">Go/no-go</a> · <a href="/vessel-check">Vessel check</a> · <a href="/weather">Weather</a> · <a href="/float-plan">Float plan</a> · <a href="/readiness">Readiness</a> · <a href="/course-plan">Learning plan</a> · <a href="/progress">Progress</a> · <a href="/resources">Resources</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/callumreid/asa101-trainer">GitHub</a></p>
+</footer>
+<script>
+const STORE_KEY="asa101.goNoGo.v1", DRILL_KEY="asa101.drillLibrary.v1", LOG_KEY="asa101.logbook.v1";
+const CHOICES=[
+  {id:"go",label:"Go"},
+  {id:"reef",label:"Go with reef"},
+  {id:"shorten",label:"Shorten route"},
+  {id:"stay",label:"Stay docked"},
+  {id:"fix",label:"Fix first"},
+  {id:"turn",label:"Turn back"}
+];
+const SCENARIOS=[
+  {id:"protected-morning",modes:["class","day","checkride"],title:"Protected-bay morning class",summary:"A 24 ft keelboat, daylight, familiar water, and a short instructor-supervised loop.",weather:"Forecast 7-11 kt, gusts 14, good visibility, no warnings.",vessel:"PFDs fit everyone, throwable aboard, VDS current, bilge dry, no fuel smell.",crew:"Two beginners briefed on boom, PFDs, lookout, tack calls, and COB first actions.",route:"Protected bay triangle with two bailout docks and no narrow-channel crossing.",time:"Depart 0930, planned return 1130, sunset after 2000.",answer:"go",weak:"baseline",skill:"balanced green-light call",why:"This stays inside the beginner envelope: daylight, familiar protected water, light-to-moderate wind, ready boat, briefed crew, and clear return margin.",drill:"Name the five green-light gates out loud before casting off."},
+  {id:"building-gusts",modes:["class","day","weather"],title:"Breezy class with an early reef option",summary:"The morning is usable, but the forecast trend is building.",weather:"Now 11 kt, gusts 16. Forecast builds toward 15 kt with gusts near 20 after lunch.",vessel:"Single reef is rigged and led correctly. Engine and safety gear check clean.",crew:"Instructor aboard, crew has practiced reef roles dockside.",route:"Stay inside the breakwater and avoid the afternoon slot.",time:"Two-hour morning sail with a noon hard return.",answer:"reef",weak:"reefing",skill:"reef-before-overpowered call",why:"The safe call is not a full-strength sail plan. Reef early, keep the route short, and preserve a hard return trigger before gusts exceed the beginner target.",drill:"Rehearse the exact reef command sequence and identify the return trigger."},
+  {id:"small-craft",modes:["checkride","weather","day"],title:"Small Craft Advisory outside the harbor",summary:"A casual practice sail is planned, but the marine forecast has escalated.",weather:"Small Craft Advisory, 20-25 kt with higher gusts and steep chop at the harbor mouth.",vessel:"Boat is sound, but reefing gear is basic and the outboard is unreliable in chop.",crew:"One crew member is new and does not own foul-weather gear.",route:"Only route leaves through an exposed inlet with wind against ebb current.",time:"Enough daylight, but no protected alternative for the planned sail.",answer:"stay",weak:"weather",skill:"stay-docked weather limit",why:"A beginner day sail should not test an advisory, an exposed inlet, unreliable auxiliary power, and unprepared crew. Stay docked and convert the day to dockside drills.",drill:"Read the marine warning first, then name the local condition that makes it worse."},
+  {id:"fuel-smell",modes:["class","checkride","day"],title:"Fuel odor before engine start",summary:"The boat is almost ready, but the cockpit locker smells like gasoline.",weather:"9 kt and clear.",vessel:"Gasoline odor around the portable tank locker; blower is not relevant on this outboard setup, but the source is not found.",crew:"Crew is briefed and wearing PFDs.",route:"Short protected route.",time:"Plenty of daylight.",answer:"fix",weak:"vessel",skill:"fix-first fuel call",why:"Fuel vapor is a fix-first no-go item. Find and correct the leak or tank problem before starting the engine or leaving the dock.",drill:"Practice saying the no-start fuel-vapor call and who you notify at the dock."},
+  {id:"missing-throwable",modes:["class","checkride","day"],title:"Missing throwable device",summary:"A 25 ft training boat has wearable PFDs, but the Type IV throwable cannot be found.",weather:"8-12 kt, good visibility.",vessel:"Wearable PFDs fit each person, extinguisher accessible, but no throwable is aboard.",crew:"Crew is briefed and sober.",route:"Protected water.",time:"Two-hour route.",answer:"fix",weak:"required gear",skill:"required-equipment gate",why:"For this size of boat, the missing throwable is not a discussion item. Fix the equipment gap before departure.",drill:"Run a required-gear scan and point to each item before untying."},
+  {id:"thunderstorm-watch",modes:["weather","day","checkride"],title:"Thunderstorm watch with guests",summary:"A guest sail looks tempting, but storms are possible during the return window.",weather:"Warm, humid, 10 kt now. Thunderstorm watch covers the afternoon; radar shows cells building inland.",vessel:"Boat checks out.",crew:"Two guests have never sailed and one is nervous about heeling.",route:"Out-and-back route with limited shelter once committed.",time:"Return would overlap the watch period.",answer:"stay",weak:"weather",skill:"thunderstorm no-go call",why:"For beginners and guests, a thunderstorm watch during the return window is enough to stay docked or reschedule. Do not make the crew learn in deteriorating weather.",drill:"Name the weather source, the return window, and the earliest cancel trigger."},
+  {id:"ebb-against-wind",modes:["class","day","weather"],title:"Wind against ebb at the harbor entrance",summary:"The bay is moderate, but the planned route crosses the entrance at max ebb.",weather:"13 kt sea breeze, gusts 17.",vessel:"Boat and engine are ready.",crew:"Crew has basic trim and lookout roles.",route:"Original plan exits through a narrow entrance at max ebb against wind; an inside-bay loop is available.",time:"Plenty of daylight for either route.",answer:"shorten",weak:"current",skill:"route-current adjustment",why:"Do not turn a moderate day into steep chop and traffic pressure. Shorten to the protected inside route and revisit the entrance near slack with an instructor.",drill:"Find the current window and write a protected alternate route."},
+  {id:"fog-lights",modes:["checkride","weather","day"],title:"Fog bank and marginal visibility",summary:"A fog bank sits across the return channel.",weather:"Light wind, visibility dropping below one mile near the channel.",vessel:"Navigation lights work, sound signal aboard, but no one has practiced restricted-visibility procedures.",crew:"Beginner crew has not rehearsed lookout, sound signals, or return bearings.",route:"Return route crosses ferry traffic.",time:"Daylight remains, but visibility is the risk.",answer:"stay",weak:"visibility",skill:"restricted-visibility no-go",why:"ASA 101 students should know lights and signals, but this is not a good beginner practice environment. Stay docked or train inside a clearly protected basin.",drill:"Practice fog signals and lookout roles before choosing a real restricted-visibility sail."},
+  {id:"late-start",modes:["class","day","checkride"],title:"Late start with sunset pressure",summary:"A long triangle course is planned, but rigging delays eat the safety margin.",weather:"10-14 kt and stable.",vessel:"Boat is ready after a slow rigging fix.",crew:"Crew is briefed, but one person must be back on time.",route:"Original route is 9 nm. A 3 nm protected loop stays close to home.",time:"Sunset in 2.5 hours; original route returns near dusk.",answer:"shorten",weak:"daylight",skill:"daylight-margin call",why:"Keep the sail in daylight with margin. Shorten the route, set a hard turn-back time, and log the rigging delay as the lesson.",drill:"Calculate a conservative turn-back time before leaving."},
+  {id:"cold-water-pfds",modes:["class","weather","day"],title:"Cold water and poor PFD fit",summary:"The wind is manageable, but one crew member's life jacket rides up and the water is cold.",weather:"9 kt, 49 F water, cool air, no warnings.",vessel:"Boat is ready.",crew:"One PFD is too large for a small adult; spare sizes are not aboard.",route:"Protected water, but recovery would be cold and slow.",time:"Short sail possible.",answer:"fix",weak:"crew",skill:"PFD-fit gate",why:"A wearable PFD must fit the person wearing it. Cold water raises the consequence of a bad fit, so fix the crew-equipment gap first.",drill:"Have every crew member fit and adjust a PFD before boarding."},
+  {id:"crew-fatigue-gust",modes:["day","weather","checkride"],title:"Crew fatigue after a squally leg",summary:"You are already sailing. Gusts arrived early and the crew is tired.",weather:"Gusts are now 20 kt and another dark line is approaching.",vessel:"Reef is in, boat is under control.",crew:"Crew is quiet, cold, and late on trim calls.",route:"Home dock is downwind and reachable now; continuing adds another upwind leg.",time:"Enough daylight, but fatigue is rising.",answer:"turn",weak:"crew",skill:"early return call",why:"The good skipper call underway is to turn back while the boat is controlled and the return is easy. Do not spend the crew's last focus on an optional leg.",drill:"Practice stating a turn-back trigger before the first leg."},
+  {id:"cooling-water",modes:["class","checkride","day"],title:"No cooling-water stream",summary:"The outboard starts, but no cooling water appears.",weather:"Calm enough to sail, but docking area is busy.",vessel:"No cooling-water telltale after engine start.",crew:"Crew is ready but has limited docking experience.",route:"Departure requires a powered fairway exit before sails go up.",time:"Plenty of daylight.",answer:"fix",weak:"auxiliary",skill:"engine-cooling no-go",why:"Do not leave with an engine cooling problem when the departure and return depend on auxiliary power. Shut down, troubleshoot, and get help.",drill:"Run the neutral, cooling-water, and shut-down diagnostic sequence."},
+  {id:"commercial-traffic",modes:["day","checkride"],title:"Commercial traffic in the narrow channel",summary:"The planned loop uses a narrow channel during a busy traffic window.",weather:"8-12 kt, clear.",vessel:"Boat is ready.",crew:"Beginner helm has not practiced five-blast danger situations or early course changes.",route:"A dredge and ferry traffic are working the channel. A protected practice area is open outside the channel.",time:"No schedule pressure.",answer:"shorten",weak:"traffic",skill:"avoid traffic pressure",why:"A skipper can choose not to put beginners into narrow-channel commercial traffic. Shorten to the practice area and keep the rules drill dry or simulator-based today.",drill:"Review lookout, early action, and danger-signal responses before entering the channel."},
+  {id:"reef-clean-early",modes:["class","weather","day"],title:"Clean reef and protected reach",summary:"Wind is near the top of your comfort range, but all controls and crew roles are ready.",weather:"12-15 kt, no warnings, flat protected water.",vessel:"Reef lines, halyards, sheets, and traveler are checked. Engine starts cleanly.",crew:"Crew has practiced reef commands and knows to move low and slow.",route:"Short beam-reach loop with immediate return option.",time:"Morning sail with a hard one-hour review point.",answer:"reef",weak:"reefing",skill:"controlled reefed sail",why:"This is a reasonable training sail only with the reef plan already active, a short protected route, and a hard review point. Reef before leaving or immediately after hoist.",drill:"Tie the reefing plan to a specific wind, heel, or crew-comfort trigger."}
+];
+const MODE_ORDERS={
+  class:["protected-morning","missing-throwable","building-gusts","ebb-against-wind","late-start","fuel-smell","reef-clean-early","cold-water-pfds","fog-lights","commercial-traffic"],
+  day:["protected-morning","reef-clean-early","late-start","thunderstorm-watch","cold-water-pfds","crew-fatigue-gust","small-craft","commercial-traffic","ebb-against-wind","fuel-smell"],
+  checkride:["protected-morning","fuel-smell","missing-throwable","small-craft","late-start","commercial-traffic","cooling-water","fog-lights","building-gusts","crew-fatigue-gust"],
+  weather:["building-gusts","small-craft","thunderstorm-watch","ebb-against-wind","fog-lights","cold-water-pfds","crew-fatigue-gust","reef-clean-early","late-start","protected-morning"]
+};
+window.GO_NOGO_SCENARIOS=SCENARIOS;
+let store=readJson(STORE_KEY,{runs:[],weak:{}});
+let active={ids:[],index:0,answers:[],completed:false,mode:"class"};
+function $(id){return document.getElementById(id)}
+function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function readJson(key,fallback){try{const raw=JSON.parse(localStorage.getItem(key)||"null");return raw==null?fallback:raw}catch(err){return fallback}}
+function writeJson(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(err){return false}}
+function todayKey(){return new Date().toISOString().slice(0,10)}
+function choiceLabel(id){const item=CHOICES.find(function(choice){return choice.id===id});return item?item.label:id}
+function scenarioById(id){return SCENARIOS.find(function(item){return item.id===id})}
+function bestPct(runs){return(Array.isArray(runs)?runs:[]).reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0)}
+function weakRows(){const weak=store.weak&&typeof store.weak==="object"?store.weak:{};return Object.keys(weak).map(function(key){return Object.assign({id:key},weak[key])}).sort(function(a,b){return (Number(b.count)||0)-(Number(a.count)||0)||String(b.last||"").localeCompare(String(a.last||""))})}
+function renderStats(){const runs=Array.isArray(store.runs)?store.runs:[], latest=runs[0]||store.latest||null;$("runBox").textContent=runs.length;$("bestBox").textContent=bestPct(runs)+"%";$("latestBox").textContent=latest?latest.pct+"%":"none";$("weakBox").textContent=weakRows().length}
+function chooseIds(mode,length){const order=MODE_ORDERS[mode]||MODE_ORDERS.class, ordered=order.map(scenarioById).filter(Boolean), extras=SCENARIOS.filter(function(item){return !order.includes(item.id)});const pool=ordered.concat(extras);const limit=length==="all"?pool.length:Math.min(pool.length,Number(length)||6);return pool.slice(0,limit).map(function(item){return item.id})}
+function startDecisionLab(){const mode=$("modeSelect").value, length=$("lengthSelect").value;active={ids:chooseIds(mode,length),index:0,answers:[],completed:false,mode:mode};$("labStatus").textContent="Run started: "+active.ids.length+" scenario"+(active.ids.length===1?"":"s")+".";renderScenario();if(window.va)window.va("event","go_no_go_run_started",{mode:mode,count:active.ids.length})}
+function currentScenario(){return scenarioById(active.ids[active.index])}
+function currentAnswer(){const sc=currentScenario();return sc?active.answers.find(function(answer){return answer.id===sc.id})||null:null}
+function chooseDecision(choice){const sc=currentScenario();if(!sc||active.completed)return;active.answers=active.answers.filter(function(answer){return answer.id!==sc.id});active.answers.push({id:sc.id,title:sc.title,choice:choice,answer:sc.answer,weak:sc.weak,skill:sc.skill,correct:choice===sc.answer});renderScenario()}
+function nextScenario(){const sc=currentScenario();if(!sc)return;const answer=currentAnswer();if(!answer){$("labStatus").textContent="Choose a skipper call before moving on.";return}if(active.index>=active.ids.length-1){finishRun();return}active.index++;$("labStatus").textContent="Scenario "+(active.index+1)+" of "+active.ids.length+".";renderScenario()}
+function finishRun(){if(active.completed)return;active.completed=true;const answers=active.ids.map(function(id){const sc=scenarioById(id);return active.answers.find(function(answer){return answer.id===id})||{id:id,title:sc.title,choice:"",answer:sc.answer,weak:sc.weak,skill:sc.skill,correct:false}});const correct=answers.filter(function(answer){return answer.correct}).length, total=answers.length, pct=Math.round(correct/total*100), misses=answers.filter(function(answer){return !answer.correct});const run={id:"go-no-go-"+Date.now(),date:new Date().toISOString(),mode:active.mode,correct:correct,total:total,pct:pct,answers:answers,misses:misses};store.runs=[run].concat(Array.isArray(store.runs)?store.runs:[]).slice(0,20);store.latest=run;const weak=store.weak&&typeof store.weak==="object"?store.weak:{};misses.forEach(function(miss){const key=miss.weak||miss.id;const old=weak[key]||{};weak[key]={topic:miss.weak,skill:miss.skill,count:(Number(old.count)||0)+1,last:run.date,lastTitle:miss.title,chosen:miss.choice,answer:miss.answer}});store.weak=weak;writeJson(STORE_KEY,store);renderStats();renderScenario();renderWeak();$("labStatus").textContent="Saved run: "+pct+"% ("+correct+"/"+total+").";if(window.va)window.va("event","go_no_go_run_completed",{mode:active.mode,pct:pct,misses:misses.length})}
+function answerFeedback(sc,answer){if(!answer)return"";const ok=answer.correct;return"<div class='feedback "+(ok?"ok":"no")+"'><b>"+(ok?"Good skipper call.":"Better call: "+esc(choiceLabel(sc.answer))+".")+"</b><p>"+esc(sc.why)+"</p><p class='mini'><strong>Drill:</strong> "+esc(sc.drill)+"</p></div>"}
+function renderScenario(){
+  const host=$("scenarioStage");
+  if(!active.ids.length){host.innerHTML="<div class='callout'>Start a decision lab to practice six to fourteen skipper calls. The page saves runs, weak decision topics, drill handoffs, and logbook notes locally.</div>";renderStats();renderWeak();return}
+  if(active.completed){const latest=store.runs[0]||store.latest, misses=latest&&Array.isArray(latest.misses)?latest.misses:[];host.innerHTML="<div class='callout'><h3 style='margin-top:0'>Run complete: "+latest.pct+"%</h3><p>"+latest.correct+"/"+latest.total+" correct. "+(misses.length?misses.length+" weak decision"+(misses.length===1?"":"s")+" saved for review.":"No weak decisions on this run.")+"</p><p><button class='btn secondary' onclick='queueWeakDecisions()'>Queue weak decisions</button><button class='btn secondary' onclick='saveLatestToLogbook()'>Save latest to logbook</button><button class='btn secondary' onclick='startDecisionLab()'>Run another set</button></p></div>";return}
+  const sc=currentScenario(), answer=currentAnswer(), number=active.index+1;
+  host.innerHTML="<article class='card' style='margin-top:12px'><span class='pill'>Scenario "+number+" of "+active.ids.length+"</span><span class='pill'>"+esc(sc.skill)+"</span><h3>"+esc(sc.title)+"</h3><p>"+esc(sc.summary)+"</p><div class='fact-grid'>"+
+    ["Weather","Vessel","Crew","Route","Time"].map(function(label){const key=label.toLowerCase();return"<div class='fact'><b>"+label+"</b><span class='mini'>"+esc(sc[key])+"</span></div>"}).join("")+
+    "</div><div class='decision-buttons'>"+CHOICES.map(function(choice){return"<button class='btn secondary "+(answer&&answer.choice===choice.id?"selected":"")+"' data-choice='"+choice.id+"' data-correct='"+(choice.id===sc.answer?"true":"false")+"' onclick='chooseDecision(\""+choice.id+"\")'>"+esc(choice.label)+"</button>"}).join("")+"</div>"+
+    answerFeedback(sc,answer)+
+    "<p class='toolbar'><button class='btn' onclick='nextScenario()'>"+(number===active.ids.length?"Finish run":"Next scenario")+"</button><button class='btn secondary' onclick='startDecisionLab()'>Restart</button></p></article>";
+}
+function queueWeakDecisions(){const latest=(Array.isArray(store.runs)?store.runs[0]:null)||store.latest, misses=latest&&Array.isArray(latest.misses)?latest.misses:[];if(!misses.length){$("labStatus").textContent="No weak decisions in the latest run to queue.";return}const drillStore=readJson(DRILL_KEY,{}), queue=Array.isArray(drillStore.queue)?drillStore.queue:[];let filtered=queue.slice(), added=0;misses.forEach(function(miss){const sc=scenarioById(miss.id)||miss, id="go-no-go-"+miss.id;filtered=filtered.filter(function(item){return item&&item.id!==id});filtered.unshift({id:id,area:"safety",areaLabel:"Skipper judgment",level:"targeted",water:"dockside briefing or protected water",minutes:15,title:"Go/no-go repair: "+miss.title,brief:"Rehearse the "+choiceLabel(miss.answer)+" call for "+miss.title+".",setup:"Open /go-no-go, brief weather, vessel, crew, route/current, and daylight before choosing.",reps:"Explain why "+choiceLabel(miss.choice||"") +" is weaker than "+choiceLabel(miss.answer)+". Then run a fresh scenario set.",proof:"Score 80%+ in the go/no-go lab and write one no-go or turn-back trigger.",link:"/go-no-go",reason:sc.why||""});added++});drillStore.queue=filtered.slice(0,10);drillStore.updatedAt=new Date().toISOString();if(writeJson(DRILL_KEY,drillStore)){store.drillQueueSaves=(Number(store.drillQueueSaves)||0)+1;writeJson(STORE_KEY,store);$("labStatus").textContent="Queued "+added+" go/no-go repair drill"+(added===1?"":"s")+" in the drill library.";if(window.va)window.va("event","go_no_go_drills_queued",{count:added})}else{$("labStatus").textContent="Could not queue drills in this browser."}}
+function saveLatestToLogbook(){const latest=(Array.isArray(store.runs)?store.runs[0]:null)||store.latest;if(!latest){$("labStatus").textContent="Finish a decision lab before saving to logbook.";return}const logs=readJson(LOG_KEY,[]), entries=Array.isArray(logs)?logs:[], misses=Array.isArray(latest.misses)?latest.misses:[];entries.unshift({id:Date.now(),date:todayKey(),boat:"Go/no-go skipper lab",location:"Browser decision lab",hours:0.2,weather:"Scenario practice",confidence:latest.pct>=80?4:2,skills:["go/no-go decision","weather judgment","vessel safety","crew briefing","route planning"],notes:"Go/no-go lab: "+latest.pct+"% ("+latest.correct+"/"+latest.total+"). Weak decisions: "+(misses.length?misses.map(function(miss){return miss.title+" -> "+choiceLabel(miss.answer)}).join("; "):"none")+".",next:misses.length?"Queue weak decisions and rerun the lab.":"Carry the five-gate decision framework to the next practice sail."});if(writeJson(LOG_KEY,entries)){store.logbookSaves=(Number(store.logbookSaves)||0)+1;writeJson(STORE_KEY,store);$("labStatus").textContent="Saved latest go/no-go run to the logbook.";if(window.va)window.va("event","go_no_go_logbook_saved",{pct:latest.pct})}else{$("labStatus").textContent="Could not save to logbook in this browser."}}
+function renderWeak(){const rows=weakRows();$("weakStage").innerHTML=rows.length?rows.slice(0,6).map(function(row){return"<article class='card'><span class='pill'>"+esc(row.topic||row.id)+"</span><h3>"+esc(row.skill||"Decision repair")+"</h3><p>"+esc(row.lastTitle||"Weak go/no-go call")+"</p><p class='mini'>"+esc(row.count||1)+" miss"+(Number(row.count)===1?"":"es")+"; correct call: "+esc(choiceLabel(row.answer))+".</p></article>"}).join(""):"<div class='callout'>Weak go/no-go calls will appear here after a missed scenario.</div>"}
+renderStats();renderScenario();renderWeak();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("/service-worker.js").catch(function () {});
+  });
+}
+</script>
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+</body>
+</html>
