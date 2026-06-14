@@ -69,7 +69,7 @@ Sitemap: https://sailingtrainer.com/sitemap.xml
 - https://sailingtrainer.com/boat-systems - saved cruising-boat systems trainer with checklist, troubleshooting decision drill, systems brief builder, weak-fault review, and logbook export for batteries, bilge pumps, seacocks, fuel, cooling water, marine head, freshwater, galley, shore power, and steering.
 - https://sailingtrainer.com/knots - saved six-knot mastery trainer with visual tying lab, timed rope reps, knot-use runs, weak-job review, source links, and logbook export for ASA 101 knots.
 - https://sailingtrainer.com/float-plan - saved float plan and day-sail planner with route, weather, tide/current, visual route-risk simulator, checklist, planning drill, weak review, and logbook export.
-- https://sailingtrainer.com/vhf-radio - saved marine VHF trainer, call-order rehearsal, and call script builder.
+- https://sailingtrainer.com/vhf-radio - saved marine VHF trainer with typed call challenges, call-order rehearsal, and call script builder.
 
 ## Reference, Gear, and Next Steps
 
