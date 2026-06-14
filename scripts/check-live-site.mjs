@@ -2,7 +2,7 @@ const base = (process.argv[2] || "https://sailingtrainer.com").replace(/\/$/, ""
 
 const pageChecks = [
   ["/", ["routePanel", "Training cockpit", "Complete ASA 101 in balanced reps", "coachPanel", "Next best action", "Review simulator skipper calls", "Vessel safety check", "/vessel-check", "Simulator", "/_vercel/insights/script.js", "/_vercel/speed-insights/script.js"]],
-  ["/simulator", ["Assessment", "asa101.simulator.v1", "Telltales", "VMG", "Leeway", "Gates", "Course gates", "Crab for current", "Sandbox controls", "Reset trail", "Auto sail", "keyboard controls", "Decision review", "decisionWeak", "Review weak simulator decisions", "Save to logbook"]],
+  ["/simulator", ["Assessment", "asa101.simulator.v1", "Telltales", "VMG", "Leeway", "Gates", "Traffic", "moving traffic contacts", "closest-point", "Course gates", "Crab for current", "Sandbox controls", "Reset trail", "Auto sail", "keyboard controls", "Decision review", "decisionWeak", "Review weak simulator decisions", "Save to logbook"]],
   ["/checkride", ["Checkride", "asa101.checkride.v1", "Save to logbook"]],
   ["/final-sail", ["Integrated skipper scenario", "asa101.finalSail.v1", "Save latest to logbook"]],
   ["/practical-skills", ["ASA 101 practical skills coach", "asa101.practicalSkills.v1", "Got it"]],
@@ -119,7 +119,7 @@ for (const route of sitemapRoutes) {
 }
 
 const serviceWorker = await textGet("/service-worker.js");
-for (const marker of ["pwa73", "/simulator", "/checkride", "/final-sail", "/practical-skills", "/certification-path", "/learning-map", "/mistake-clinic", "/vessel-check", "/practice-tests", "/flashcards", "/points-of-sail", "/right-of-way", "/boat-parts", "/rigging-sail-handling", "/sail-trim", "/reefing-heavy-weather", "/maneuvers", "/knots", "/docking-anchoring", "/auxiliary-power", "/boat-systems", "/safety", "/float-plan", "/crew-briefing", "/helm-commands", "/progress", "/logbook", "/gear", "/community", "/boat-buying", "/chartwork", "/weather", "/weather-trainer", "/tides-currents", "/vhf-radio", "/navigation-aids", "/navigation-lights", "/sound-signals", "/rules-road-game", "/crew-overboard", "/resources", "/sailing-terms"]) {
+for (const marker of ["pwa74", "/simulator", "/checkride", "/final-sail", "/practical-skills", "/certification-path", "/learning-map", "/mistake-clinic", "/vessel-check", "/practice-tests", "/flashcards", "/points-of-sail", "/right-of-way", "/boat-parts", "/rigging-sail-handling", "/sail-trim", "/reefing-heavy-weather", "/maneuvers", "/knots", "/docking-anchoring", "/auxiliary-power", "/boat-systems", "/safety", "/float-plan", "/crew-briefing", "/helm-commands", "/progress", "/logbook", "/gear", "/community", "/boat-buying", "/chartwork", "/weather", "/weather-trainer", "/tides-currents", "/vhf-radio", "/navigation-aids", "/navigation-lights", "/sound-signals", "/rules-road-game", "/crew-overboard", "/resources", "/sailing-terms"]) {
   if (!serviceWorker.includes(marker)) failures.push(`service-worker missing ${marker}`);
 }
 
