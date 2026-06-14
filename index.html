@@ -61,6 +61,18 @@ svg [data-part]{cursor:pointer}
 .home button,.home a.card{text-align:left;padding:14px 16px;border-radius:8px;text-decoration:none;color:var(--text)}
 .hT{font-weight:600;font-size:15px;margin-bottom:4px}
 .hD{font-size:13px;color:var(--muted)}
+.coachTop{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(250px,.75fr);gap:16px;align-items:start}
+.coachTitle{font-size:20px;font-weight:600;margin:2px 0 4px}
+.coachText{font-size:14px;color:var(--muted);margin:0 0 10px}
+.coachBtn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;border-radius:8px;padding:9px 14px;font-size:14px;margin:4px 8px 4px 0}
+.coachLink{display:inline-block;color:var(--accent);text-decoration:none;font-size:14px;margin:4px 8px 4px 0}
+.coachMetrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}
+.coachMetric{border:1px solid var(--border);border-radius:8px;padding:8px 10px;background:var(--midbg)}
+.coachMetric b{display:block;font-size:17px}
+.coachActions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.coachActions a{border:1px solid var(--border);border-radius:8px;padding:8px 10px;text-decoration:none;color:var(--text);font-size:14px;background:var(--card)}
+.coachActions a:hover{border-color:var(--accent)}
+@media(max-width:700px){.coachTop{grid-template-columns:1fr}}
 @media(max-width:520px){h1{font-size:22px}.val{font-size:19px}}
 </style>
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
@@ -115,6 +127,10 @@ svg [data-part]{cursor:pointer}
     <div class="card"><div class="lbl">Streak</div><div class="val" id="streakV">0</div></div>
     <div class="card"><div class="lbl">Accuracy</div><div class="val" id="accV">&mdash;</div></div>
   </div>
+  <section id="coachPanel" class="card" aria-live="polite">
+    <div class="hT">Your next best action</div>
+    <p class="hD">Saved progress will appear here as you use the trainer, practical skills coach, practice tests, learning plan, and logbook.</p>
+  </section>
   <nav id="tabs" aria-label="Practice stations"></nav>
   <div id="stage" style="min-height:360px;"></div>
   <section style="margin-top:40px;border-top:1px solid var(--border);padding-top:18px;">
@@ -141,7 +157,11 @@ try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v.score==="number
 function saveS(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(err){}}
 function resetStats(){if(!confirm("Wipe your saved score and streak?"))return;S={score:0,streak:0,best:0,hits:0,tries:0};saveS();paintHeader();}
 function award(ok,pts){S.tries++;if(ok){S.score+=pts+Math.min(S.streak,5)*2;S.hits++;S.streak++;S.best=Math.max(S.best,S.streak);}else{S.streak=0;}saveS();paintHeader();}
-function paintHeader(){$("scoreV").textContent=S.score;$("streakV").textContent=S.streak+(S.best>0?" (best "+S.best+")":"");$("accV").textContent=S.tries?Math.round(S.hits/S.tries*100)+"%":"—";}
+function paintHeader(){$("scoreV").textContent=S.score;$("streakV").textContent=S.streak+(S.best>0?" (best "+S.best+")":"");$("accV").textContent=S.tries?Math.round(S.hits/S.tries*100)+"%":"—";renderCoachPanel();}
+function loadSavedJson(key,fallback){try{const value=JSON.parse(localStorage.getItem(key)||"null");return value==null?fallback:value}catch(err){return fallback}}
+function progressSnapshot(){const practical=loadSavedJson("asa101.practicalSkills.v1",{});const practicalRatings=practical&&practical.ratings?Object.values(practical.ratings):[];const plan=loadSavedJson("asa101.coursePlan.v1",{});const logs=loadSavedJson("asa101.logbook.v1",[]);const weak=loadSavedJson("asa101.weak.v1",[]);const checklist=loadSavedJson("asa101.checklist.v1",[]);const hours=Array.isArray(logs)?logs.reduce((sum,entry)=>sum+(Number(entry.hours)||0),0):0;return{accuracy:S.tries?Math.round(S.hits/S.tries*100):0,tries:S.tries,practicalDone:practicalRatings.filter(v=>v==="done").length,practicalReps:practicalRatings.filter(v=>v==="rep").length,practicalTotal:Number(practical.total)||33,planDone:Object.keys(plan||{}).length,logHours:hours,weakCount:Array.isArray(weak)?weak.length:0,checklistDone:Array.isArray(checklist)?checklist.length:0};}
+function nextActionsFromProgress(p){const actions=[];if(p.practicalDone<6)actions.push({title:"Rehearse on-water skills",body:"Start the practical skills coach before your next lesson so dockside prep, tacks, jibes, crew overboard, anchoring, docking, and closeout have a visible practice loop.",href:"/practical-skills",label:"Open practical coach"});if(p.tries<25)actions.push({title:"Get a written baseline",body:"Take a short practice test so the site can separate what you know from what only feels familiar.",href:"/practice-tests",label:"Start practice test"});if(p.tries>=25&&p.accuracy<80)actions.push({title:"Push written accuracy over 80%",body:"Use practice tests and weak-area review until rules, aids, safety, weather, and knots stop repeating as misses.",href:"/practice-tests",label:"Review weak areas"});if(p.planDone<8)actions.push({title:"Follow the learning plan",body:"Work the next saved roadmap step instead of jumping randomly between topics.",href:"/course-plan",label:"Open plan"});if(p.checklistDone<25)actions.push({title:"Close checklist gaps",body:"Mark the standards you can explain and flag anything you want an instructor to demonstrate aboard.",href:"/checklist",label:"Open checklist"});if(p.logHours<2)actions.push({title:"Log real or simulated reps",body:"Record conditions, skills practiced, confidence, weak spots, and one next drill after each sail or simulator run.",href:"/logbook",label:"Open logbook"});actions.push({title:"Check total readiness",body:"Combine written results, practical drills, plan progress, checklist coverage, and logbook hours into one readiness score.",href:"/readiness",label:"Open readiness"});return actions;}
+function renderCoachPanel(){const host=$("coachPanel");if(!host)return;const p=progressSnapshot();const actions=nextActionsFromProgress(p);const primary=actions[0];const secondary=actions.slice(1,4);const accuracyText=p.tries?p.accuracy+"% over "+p.tries+" tries":"no quiz reps";const practicalText=p.practicalDone+"/"+p.practicalTotal+" done"+(p.practicalReps?", "+p.practicalReps+" needs reps":"");host.innerHTML='<div class="coachTop"><div><div class="lbl">Next best action</div><div class="coachTitle">'+primary.title+'</div><p class="coachText">'+primary.body+'</p><a class="coachBtn" href="'+primary.href+'">'+primary.label+'</a><a class="coachLink" href="/search">Find a topic</a></div><div class="coachMetrics"><div class="coachMetric"><span class="lbl">Written accuracy</span><b>'+accuracyText+'</b></div><div class="coachMetric"><span class="lbl">Practical skills</span><b>'+practicalText+'</b></div><div class="coachMetric"><span class="lbl">Plan / logbook</span><b>'+p.planDone+' tasks · '+(p.logHours?p.logHours.toFixed(p.logHours%1?1:0):"0")+' hr</b></div></div></div><div class="coachActions">'+secondary.map(a=>'<a href="'+a.href+'">'+a.title+'</a>').join("")+'</div>';}
 const PTS=[
  {k:"irons",n:"In irons (no-go zone)",lo:5,hi:30},
  {k:"ch",n:"Close-hauled",lo:40,hi:50},
