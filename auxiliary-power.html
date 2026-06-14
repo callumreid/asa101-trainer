@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Auxiliary Power Trainer - Engine Diagnostics, Fueling, and Docking Under Power</title>
-<meta name="description" content="Saved beginner auxiliary power trainer for sailboats: engine-start checklist, visual engine diagnostic simulator, neutral/shift habits, cooling-water checks, fueling safety, spring-line departures, go-arounds, weak review, and logbook export.">
+<meta name="description" content="Saved beginner auxiliary power trainer for sailboats: engine-start checklist, fueling sequence checkoff, visual engine diagnostic simulator, neutral/shift habits, cooling-water checks, spring-line departures, go-arounds, weak review, and logbook export.">
 <link rel="canonical" href="https://sailingtrainer.com/auxiliary-power">
 <meta property="og:title" content="Auxiliary Power Trainer">
-<meta property="og:description" content="Practice sailboat engine starts, fuel-vapor no-start calls, cooling-water diagnosis, prop awareness, shift/throttle habits, spring-line departures, go-arounds, and docking under power.">
+<meta property="og:description" content="Practice sailboat engine starts, refueling sequence order, fuel-vapor no-start calls, cooling-water diagnosis, prop awareness, shift/throttle habits, spring-line departures, go-arounds, and docking under power.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Auxiliary Power Trainer">
-<meta name="twitter:description" content="Saved engine diagnostics, fueling, shift/throttle, spring-line, and docking-under-power practice for beginner keelboat sailors.">
+<meta name="twitter:description" content="Saved engine diagnostics, fueling sequence checkoffs, shift/throttle, spring-line, and docking-under-power practice for beginner keelboat sailors.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -33,11 +33,15 @@
 .diagnostic-board svg{width:100%;display:block}
 .diagnostic-status{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}
 .diagnostic-status span{border:1px solid var(--border);border-radius:8px;padding:8px 10px;background:var(--midbg);font-size:14px}
+.fueling-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.fueling-grid label{display:block;border:1px solid var(--border);border-radius:8px;padding:10px;background:var(--card);font-weight:500}
+.fueling-grid label.ok{border-color:var(--accent2);background:rgba(47,125,87,.12)}
+.fueling-grid label.no{border-color:#a94343;background:rgba(169,67,67,.12)}
 </style>
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/auxiliary-power#learning-resource","url":"https://sailingtrainer.com/auxiliary-power","name":"Auxiliary Power Trainer - Engine Diagnostics, Fueling, and Docking Under Power","headline":"Auxiliary Power Trainer - Engine Diagnostics, Fueling, and Docking Under Power","description":"Saved beginner auxiliary power trainer for sailboats: engine-start checklist, visual engine diagnostic simulator, neutral/shift habits, cooling-water checks, fueling safety, spring-line departures, go-arounds, weak review, and logbook export.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Practice activity","Simulation","Checklist"],"about":[{"@type":"Thing","name":"sailboat auxiliary power"},{"@type":"Thing","name":"boat fueling safety"},{"@type":"Thing","name":"engine diagnostics"},{"@type":"Thing","name":"cooling water"},{"@type":"Thing","name":"docking under power"},{"@type":"Thing","name":"spring lines"}],"teaches":["engine-start checklist","fuel-vapor no-start decisions","fueling safety","engine diagnostic triage","neutral and shift habits","cooling-water checks","prop awareness","spring-line departures","go-around decisions"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/auxiliary-power#learning-resource","url":"https://sailingtrainer.com/auxiliary-power","name":"Auxiliary Power Trainer - Engine Diagnostics, Fueling, and Docking Under Power","headline":"Auxiliary Power Trainer - Engine Diagnostics, Fueling, and Docking Under Power","description":"Saved beginner auxiliary power trainer for sailboats: engine-start checklist, fueling sequence checkoff, visual engine diagnostic simulator, neutral/shift habits, cooling-water checks, spring-line departures, go-arounds, weak review, and logbook export.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Practice activity","Simulation","Checklist"],"about":[{"@type":"Thing","name":"sailboat auxiliary power"},{"@type":"Thing","name":"boat fueling safety"},{"@type":"Thing","name":"engine diagnostics"},{"@type":"Thing","name":"cooling water"},{"@type":"Thing","name":"docking under power"},{"@type":"Thing","name":"spring lines"}],"teaches":["engine-start checklist","fuel-vapor no-start decisions","fueling sequence checkoff","engine diagnostic triage","neutral and shift habits","cooling-water checks","prop awareness","spring-line departures","go-around decisions"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -67,6 +71,7 @@
   <div class="stat"><span class="mini">Shift sim best</span><b id="auxShiftBox">0%</b></div>
   <div class="stat"><span class="mini">Diag runs</span><b id="auxDiagBox">0</b></div>
   <div class="stat"><span class="mini">Best diag</span><b id="auxDiagBestBox">0%</b></div>
+  <div class="stat"><span class="mini">Fueling runs</span><b id="auxFuelingBox">0</b></div>
 </div>
 
 <section class="card">
@@ -88,6 +93,24 @@
   <div id="auxChoices"></div>
   <div id="auxFeedback"></div>
   <p><button class="btn secondary" onclick="startAuxDrill('mixed')">Restart mixed</button><button class="btn secondary" onclick="startAuxDrill('weak')">Weak review</button><button class="btn secondary" onclick="saveAuxToLogbook()">Save latest to logbook</button></p>
+</section>
+
+<h2>Fueling sequence checkoff</h2>
+<section class="card" id="fuelingCheckoff">
+  <p class="mini">Run this before a real fuel dock visit. Pick the scenario, talk through each step, then mark only the steps you could actually perform or explain. Fueling checkoffs save under <code>asa101.auxPower.v1.fuelingRuns</code>.</p>
+  <div class="split">
+    <div>
+      <label class="mini" for="fuelingScenario">Fueling scenario</label>
+      <select id="fuelingScenario" onchange="renderFuelingCheckoff()" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit;margin:6px 0 12px"></select>
+      <div class="statbar">
+        <div class="stat"><span class="mini">Best fueling</span><b id="fuelingBestBox">0%</b></div>
+        <div class="stat"><span class="mini">Latest fueling</span><b id="fuelingLatestBox">-</b></div>
+      </div>
+    </div>
+    <div class="callout" id="fuelingBrief"></div>
+  </div>
+  <div id="fuelingStage" class="fueling-grid"></div>
+  <p><button class="btn" onclick="finishFuelingCheckoff()">Save fueling checkoff</button><button class="btn secondary" onclick="markFuelingClean()">Mark clean practice run</button><button class="btn secondary" onclick="saveAuxToLogbook()">Save latest to logbook</button></p>
 </section>
 
 <h2>Engine diagnostic simulator</h2>
@@ -133,7 +156,7 @@
   <li><a href="https://americansailing.com/certifications/asa-101-keelboat-sailing-1/">American Sailing ASA 101 Keelboat Sailing 1</a> - public course scope notes auxiliary power operation as an added bonus.</li>
   <li><a href="https://www.ussailing.org/education/adult/certification-courses-endorsements/basic-keelboat/">US Sailing Basic Keelboat</a> - beginner keelboat outcomes and responsible skipper/crew framing.</li>
   <li><a href="https://www.uscgboating.org/assets/1/AssetManager/Boaters-Guide-to-Federal-Requirements-for-Receational-Boats-20231108.pdf">U.S. Coast Guard - Boater's Guide to Federal Requirements</a> - ventilation, blower, sniff-test, fuel vapor, and recreational vessel safety requirements.</li>
-  <li><a href="https://boatus.org/preserving-clean-water/fueling/tips/">BoatUS Foundation - Fueling Tips</a> - portable container grounding, nozzle contact, absorbent pads, and clean-water fueling habits.</li>
+  <li><a href="https://boatus.org/preserving-clean-water/fueling/basics/">BoatUS Foundation - Fueling Basics</a> - nozzle contact, no topping off, spill cleanup, and portable container habits.</li>
   <li><a href="https://www.boat-ed.com/indiana/studyGuide/After-Fueling-Your-Boat/10101602_35141/">Boat Ed - After Fueling Your Boat</a> - sniff-test and continued ventilation guidance before starting.</li>
   <li><a href="https://boatus.org/study-guide/boating-equipment/required-equipment/">BoatUS Foundation - Required Equipment</a> - ventilation/blower context, PFDs, fire extinguishers, and safety equipment.</li>
   <li><a href="https://safeboatingcampaign.com/news/boat-fueling-safety-tips-2/">Safe Boating Campaign - Boat Fueling Safety Tips</a> - portable tank, spill, reporting, and no-start safety reminders.</li>
@@ -150,7 +173,7 @@
 <script>
 const AUX_KEY="asa101.auxPower.v1";
 const LOG_KEY="asa101.logbook.v1";
-let auxState=loadJson(AUX_KEY,{checked:{},runs:[],misses:{},shiftRuns:[],diagnosticRuns:[]});
+let auxState=loadJson(AUX_KEY,{checked:{},runs:[],misses:{},shiftRuns:[],diagnosticRuns:[],fuelingRuns:[]});
 let auxSession={mode:"mixed",order:[],index:0,score:0,answers:[],answered:false,done:false};
 let shiftSession=null;
 let diagnosticSession=null;
@@ -159,6 +182,8 @@ function saveAuxState(){try{localStorage.setItem(AUX_KEY,JSON.stringify(auxState
 function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
 function shuf(arr){return arr.map(function(v){return[Math.random(),v]}).sort(function(a,b){return a[0]-b[0]}).map(function(v){return v[1]})}
 function bestPct(runs){return(Array.isArray(runs)?runs:[]).reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0)}
+function fuelingRuns(){return Array.isArray(auxState.fuelingRuns)?auxState.fuelingRuns:[]}
+function fuelingBest(){return bestPct(fuelingRuns())}
 
 const AUX_CHECKS=[
   ["fuel","Fuel level checked; portable tank vent open only as directed."],
@@ -185,6 +210,45 @@ const AUX_DRILL=[
   {id:"spring-depart",topic:"Spring line",prompt:"Wind is pinning the boat onto the dock and you have a spring line rigged.",best:1,choices:["Release every line and throttle up","Use gentle engine thrust against the spring to pivot as briefed, with fenders and hands clear","Have the strongest crew push the hull off by hand","Motor hard astern with the bow line still tied"],why:"A spring line can turn the boat under control. Use gentle power and clear communication."},
   {id:"engine-stall",topic:"Stall recovery",prompt:"The engine stalls in the fairway after sails are down. You still have steerage and room.",best:3,choices:["Panic-start in gear","Tell crew to stand on the bow","Drop anchor immediately without checking traffic","Stay neutral, maintain lookout, restart calmly, and prepare sail/anchor/tow options if needed"],why:"Keep control first: lookout, neutral, restart steps, and backup options."},
   {id:"outboard-vent",topic:"Outboard fuel vent",prompt:"A small outboard runs for a minute then dies. The portable tank vent is closed.",best:2,choices:["Open throttle fully and crank longer","Assume the spark plug failed","Open the vent as directed, restart from neutral, and monitor the engine","Shake the tank while in gear"],why:"Portable tanks need proper venting during use. Restart from neutral and monitor for recurrence."}
+];
+const FUELING_SCENARIOS=[
+  {id:"gas-inboard",title:"Gasoline inboard at fuel dock",brief:"Highest-consequence beginner fueling case: gasoline vapors can settle low in enclosed spaces, so the sequence must prevent fumes, sparks, spills, and no-start mistakes.",checks:[
+    {id:"secure",phase:"Before",text:"Secure the boat with lines and fenders before anyone handles the nozzle.",critical:true},
+    {id:"shutdown",phase:"Before",text:"Shut down engine, electrical gear, fans, flames, smoking, and unnecessary ignition sources.",critical:true},
+    {id:"crew",phase:"Before",text:"Keep passengers off or safely away as local fuel-dock policy allows; brief one focused fuel handler.",critical:false},
+    {id:"close",phase:"Before",text:"Close hatches, ports, doors, and openings so gasoline fumes do not enter the cabin or bilge.",critical:true},
+    {id:"extinguisher",phase:"Before",text:"Confirm the fire extinguisher and absorbent pads are immediately reachable.",critical:true},
+    {id:"right-fill",phase:"During",text:"Confirm the correct fuel, correct deck fill, and estimated amount before pumping.",critical:true},
+    {id:"nozzle",phase:"During",text:"Keep the nozzle in contact with the fill and attend it continuously.",critical:true},
+    {id:"no-topoff",phase:"During",text:"Fill slowly, leave expansion room, and do not top off.",critical:true},
+    {id:"spill",phase:"During",text:"Stop for any spill, clean with oil-only absorbent, and report or contain as required.",critical:true},
+    {id:"cap",phase:"After",text:"Replace the fuel cap tightly and check for drips or odor.",critical:true},
+    {id:"ventilate",phase:"After",text:"Open up and ventilate; run the required blower or ventilation procedure before starting.",critical:true},
+    {id:"sniff",phase:"After",text:"Sniff bilge and engine space; do not start until there is no fuel vapor odor.",critical:true}
+  ]},
+  {id:"portable-outboard",title:"Portable outboard tank",brief:"Portable tanks remove the enclosed-bilge blower problem, but static, spills, wrong vent habits, and cockpit fueling still matter.",checks:[
+    {id:"secure",phase:"Before",text:"Secure the boat and move the portable tank to a safe grounded dock or pavement surface if it is removable.",critical:true},
+    {id:"shutdown",phase:"Before",text:"Shut down the engine, stop smoking/flames, and keep distractions away from the fueling area.",critical:true},
+    {id:"right-fill",phase:"Before",text:"Confirm correct fuel and expected amount before pumping.",critical:true},
+    {id:"nozzle",phase:"During",text:"Keep the nozzle in contact with the tank opening; never use hands-free clips.",critical:true},
+    {id:"no-topoff",phase:"During",text:"Do not top off; leave expansion room.",critical:true},
+    {id:"spill",phase:"During",text:"Use absorbent pads and clean or report any spill immediately.",critical:true},
+    {id:"cap",phase:"After",text:"Replace cap tightly and stow the tank upright in its proper ventilated location.",critical:true},
+    {id:"vent",phase:"After",text:"Set the portable tank vent only as directed for use or storage.",critical:true},
+    {id:"sniff",phase:"After",text:"Check for fuel smell before reconnecting or restarting.",critical:true}
+  ]},
+  {id:"diesel-inboard",title:"Diesel inboard fuel stop",brief:"Diesel is less volatile than gasoline, but spills, wrong-fill errors, open flames, environmental cleanup, and post-fuel checks still matter.",checks:[
+    {id:"secure",phase:"Before",text:"Secure the boat at the fuel dock with lines, fenders, and a clear crew plan.",critical:true},
+    {id:"shutdown",phase:"Before",text:"Shut down engine, flames, smoking, and unnecessary electrical loads.",critical:true},
+    {id:"right-fill",phase:"Before",text:"Confirm diesel, the correct deck fill, and expected gallons before pumping.",critical:true},
+    {id:"absorbent",phase:"Before",text:"Place absorbent pad or fuel bib around the deck fill.",critical:true},
+    {id:"nozzle",phase:"During",text:"Attend the nozzle continuously and keep control of the fill rate.",critical:true},
+    {id:"no-topoff",phase:"During",text:"Do not top off; leave expansion room and avoid vent overflow.",critical:true},
+    {id:"spill",phase:"During",text:"Stop for any sheen or spill; contain, report, and dispose of absorbents properly.",critical:true},
+    {id:"cap",phase:"After",text:"Replace cap tightly and wipe/check the deck fill and vent area.",critical:true},
+    {id:"sniff",phase:"After",text:"Check for fuel odor or leaks before engine start.",critical:true},
+    {id:"crew",phase:"After",text:"Reload crew only after the fueling area is clean and the skipper is ready to depart.",critical:false}
+  ]}
 ];
 const SHIFT_ACTIONS={
   prep:"Brief crew; lines and hands clear",
@@ -264,14 +328,16 @@ function renderStats(){
   const runs=Array.isArray(auxState.runs)?auxState.runs:[];
   const shiftRuns=Array.isArray(auxState.shiftRuns)?auxState.shiftRuns:[];
   const diagnosticRuns=Array.isArray(auxState.diagnosticRuns)?auxState.diagnosticRuns:[];
+  const fueling=fuelingRuns();
   const weak=auxState.misses&&typeof auxState.misses==="object"?Object.keys(auxState.misses).length:0;
   document.getElementById("auxCheckBox").textContent=checked+"/"+AUX_CHECKS.length;
   document.getElementById("auxRunBox").textContent=runs.length;
-  document.getElementById("auxBestBox").textContent=Math.max(bestPct(runs),bestPct(shiftRuns),bestPct(diagnosticRuns))+"%";
+  document.getElementById("auxBestBox").textContent=Math.max(bestPct(runs),bestPct(shiftRuns),bestPct(diagnosticRuns),bestPct(fueling))+"%";
   document.getElementById("auxWeakBox").textContent=weak;
   document.getElementById("auxShiftBox").textContent=bestPct(shiftRuns)+"%";
   document.getElementById("auxDiagBox").textContent=diagnosticRuns.length;
   document.getElementById("auxDiagBestBox").textContent=bestPct(diagnosticRuns)+"%";
+  document.getElementById("auxFuelingBox").textContent=fueling.length;
 }
 function startAuxDrill(mode){
   const weakIds=auxState.misses&&typeof auxState.misses==="object"?Object.keys(auxState.misses):[];
@@ -327,6 +393,46 @@ function finishAuxDrill(){
   document.getElementById("auxFeedback").innerHTML="<div class='callout'><strong>Auxiliary-power rule:</strong> slow down early, shift at idle, check for fuel and cooling problems, keep crew clear, and use lines as control tools.</div>";
   renderStats();
   if(window.va)window.va("event","aux_power_drill_saved",{pct:pct,misses:run.misses.length});
+}
+
+function renderFuelingSelect(){document.getElementById("fuelingScenario").innerHTML=FUELING_SCENARIOS.map(function(s){return"<option value='"+s.id+"'>"+esc(s.title)+"</option>"}).join("")}
+function fuelingById(id){return FUELING_SCENARIOS.find(function(s){return s.id===id})||FUELING_SCENARIOS[0]}
+function currentFueling(){return fuelingById(document.getElementById("fuelingScenario").value)}
+function renderFuelingCheckoff(result){
+  const scenario=currentFueling(), latest=fuelingRuns()[0]||null;
+  document.getElementById("fuelingBestBox").textContent=fuelingBest()+"%";
+  document.getElementById("fuelingLatestBox").textContent=latest?latest.pct+"%":"-";
+  document.getElementById("fuelingBrief").innerHTML="<strong>"+esc(scenario.title)+"</strong><br>"+esc(scenario.brief);
+  document.getElementById("fuelingStage").innerHTML=scenario.checks.map(function(check){
+    const hit=result?result.clean.includes(check.id):false;
+    const miss=result?result.misses.includes(check.id):false;
+    return "<label class='"+(result?(hit?"ok":miss?"no":""):"")+"'><input id='fuel_"+check.id+"' type='checkbox' "+(hit?"checked":"")+" "+(result?"disabled":"")+"> <span class='pill'>"+esc(check.phase)+(check.critical?" critical":"")+"</span><br>"+esc(check.text)+"</label>";
+  }).join("");
+  if(result){
+    const critical=result.criticalMisses.map(function(id){const item=scenario.checks.find(function(c){return c.id===id});return item?item.text:id});
+    document.getElementById("fuelingStage").insertAdjacentHTML("beforeend","<label class='"+(result.pct>=80&&!critical.length?"ok":"no")+"'><strong>"+(result.pct>=80&&!critical.length?"Fueling checkoff passed.":"Fueling checkoff "+result.pct+"%.")+"</strong> "+(critical.length?"Critical misses: "+esc(critical.join("; "))+".":"No critical misses.")+"</label>");
+  }
+}
+function markFuelingClean(){currentFueling().checks.forEach(function(check){const box=document.getElementById("fuel_"+check.id);if(box)box.checked=true})}
+function finishFuelingCheckoff(){
+  const scenario=currentFueling(), clean=scenario.checks.filter(function(check){const box=document.getElementById("fuel_"+check.id);return box&&box.checked}).map(function(check){return check.id});
+  const misses=scenario.checks.filter(function(check){return !clean.includes(check.id)}).map(function(check){return check.id});
+  const criticalMisses=scenario.checks.filter(function(check){return check.critical&&!clean.includes(check.id)}).map(function(check){return check.id});
+  const pct=Math.round(clean.length/scenario.checks.length*100);
+  const run={date:new Date().toISOString(),mode:"fueling-checkoff",kind:"fueling-checkoff",id:scenario.id,title:scenario.title,pct:pct,score:clean.length,total:scenario.checks.length,clean:clean,misses:misses,criticalMisses:criticalMisses,topics:["Fueling safety checkoff","Auxiliary power"],notes:scenario.title+": "+pct+"% ("+clean.length+"/"+scenario.checks.length+"). Misses: "+(misses.join(", ")||"none")};
+  auxState.fuelingRuns=[run].concat(fuelingRuns()).slice(0,12);
+  auxState.latest={type:"fueling",run:run};
+  auxState.misses=auxState.misses&&typeof auxState.misses==="object"?auxState.misses:{};
+  scenario.checks.forEach(function(check){
+    const key="fueling-"+check.id;
+    if(clean.includes(check.id)){delete auxState.misses[key];return}
+    const old=auxState.misses[key]||{};
+    auxState.misses[key]={topic:"Fueling sequence checkoff",title:"Fueling: "+check.text,prompt:scenario.title,count:(Number(old.count)||0)+1,lastMiss:new Date().toISOString()};
+  });
+  saveAuxState();
+  renderStats();
+  renderFuelingCheckoff({clean:clean,misses:misses,criticalMisses:criticalMisses,pct:pct});
+  if(window.va)window.va("event","aux_fueling_checkoff_saved",{id:scenario.id,pct:pct,criticalMisses:criticalMisses.length});
 }
 
 function renderDiagnosticSelect(){document.getElementById("diagnosticScenario").innerHTML=DIAG_SCENARIOS.map(function(s){return"<option value='"+s.id+"'>"+esc(s.title)+"</option>"}).join("")}
@@ -439,18 +545,20 @@ function finishShiftLab(){
 }
 function saveAuxToLogbook(){
   const latest=auxState.latest&&auxState.latest.run?auxState.latest:null;
-  const target=latest||(Array.isArray(auxState.diagnosticRuns)&&auxState.diagnosticRuns[0]?{type:"diagnostic",run:auxState.diagnosticRuns[0]}:Array.isArray(auxState.runs)&&auxState.runs[0]?{type:"decision",run:auxState.runs[0]}:Array.isArray(auxState.shiftRuns)&&auxState.shiftRuns[0]?{type:"shift",run:auxState.shiftRuns[0]}:null);
+  const target=latest||(fuelingRuns()[0]?{type:"fueling",run:fuelingRuns()[0]}:Array.isArray(auxState.diagnosticRuns)&&auxState.diagnosticRuns[0]?{type:"diagnostic",run:auxState.diagnosticRuns[0]}:Array.isArray(auxState.runs)&&auxState.runs[0]?{type:"decision",run:auxState.runs[0]}:Array.isArray(auxState.shiftRuns)&&auxState.shiftRuns[0]?{type:"shift",run:auxState.shiftRuns[0]}:null);
   if(!target){document.getElementById("auxFeedback").insertAdjacentHTML("beforeend","<p class='callout'>Finish a decision drill or shift sequence first.</p>");return}
   let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}
   const run=target.run;
-  const label=target.type==="shift"?"Shift sequence":target.type==="diagnostic"?"Engine diagnostic simulator":"Auxiliary-power decision drill";
-  logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Auxiliary power trainer",location:"Browser engine and docking-under-power practice",hours:0,weather:"",confidence:run.pct>=85?4:run.pct>=70?3:2,skills:["auxiliary power","engine start","fueling safety","engine diagnostics","shift and throttle","spring lines"],notes:label+": "+run.pct+"%.",next:run.pct>=85?"Practice the checklist aloud on a real boat with an instructor.":"Repeat the weak engine, fueling, diagnostic, or shift/throttle checkpoints."});
-  try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));const host=target.type==="shift"?document.getElementById("shiftStage"):target.type==="diagnostic"?document.getElementById("diagnosticStage"):document.getElementById("auxFeedback");host.insertAdjacentHTML("beforeend","<p class='callout'><strong>Saved auxiliary-power practice to local logbook.</strong></p>");if(window.va)window.va("event","aux_power_saved_to_logbook",{type:target.type,pct:run.pct});}catch(err){document.getElementById("auxFeedback").insertAdjacentHTML("beforeend","<p class='callout'>Could not save to logbook in this browser.</p>")}
+  const label=target.type==="fueling"?"Fueling sequence checkoff":target.type==="shift"?"Shift sequence":target.type==="diagnostic"?"Engine diagnostic simulator":"Auxiliary-power decision drill";
+  logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Auxiliary power trainer",location:"Browser engine and docking-under-power practice",hours:0,weather:"",confidence:run.pct>=85?4:run.pct>=70?3:2,skills:["auxiliary power","engine start","fueling safety","fueling sequence checkoff","engine diagnostics","shift and throttle","spring lines"],notes:label+": "+run.pct+"%."+(run.misses&&run.misses.length?" Misses: "+run.misses.join(", ")+".":""),next:run.pct>=85?"Practice the checklist aloud on a real boat with an instructor.":"Repeat the weak engine, fueling, diagnostic, or shift/throttle checkpoints."});
+  try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));const host=target.type==="fueling"?document.getElementById("fuelingStage"):target.type==="shift"?document.getElementById("shiftStage"):target.type==="diagnostic"?document.getElementById("diagnosticStage"):document.getElementById("auxFeedback");host.insertAdjacentHTML("beforeend","<p class='callout'><strong>Saved auxiliary-power practice to local logbook.</strong></p>");if(window.va)window.va("event","aux_power_saved_to_logbook",{type:target.type,pct:run.pct});}catch(err){document.getElementById("auxFeedback").insertAdjacentHTML("beforeend","<p class='callout'>Could not save to logbook in this browser.</p>")}
 }
 
 renderChecklist();
 renderStats();
 startAuxDrill("mixed");
+renderFuelingSelect();
+renderFuelingCheckoff();
 renderDiagnosticSelect();
 startDiagnosticSim();
 renderShiftSelect();
