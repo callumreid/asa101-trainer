@@ -100,7 +100,7 @@ function genericStatus(key){
   if(saved==null)return status("untouched","empty",0,"No saved progress yet.");
   if(Array.isArray(saved)){return saved.length?status(saved.length>=3?"solid":"started",saved.length>=3?"solid":"started",Math.min(100,saved.length*34),saved.length+" saved items"):status("untouched","empty",0,"No saved items yet.")}
   if(typeof saved!=="object")return status("started","started",30,"Saved value exists.");
-  const runs=[saved.runs,saved.sessions,saved.lineRuns,saved.handlingRuns,saved.decisionRuns,saved.labRuns,saved.controlRuns,saved.sequenceRuns,saved.timelineRuns,saved.skillRuns,saved.checkoffRuns,saved.simRuns,saved.instructorRuns,saved.maneuverRuns,saved.customRuns,saved.secureRuns,saved.harborRuns,saved.mooringRuns,saved.anchorRuns,saved.routeRuns,saved.watchRuns,saved.skyRuns,saved.briefRuns,saved.methodRuns,saved.recoveryRuns,saved.faultRuns,saved.callRuns,saved.hotspotRuns,saved.composeRuns,saved.listenRuns,saved.tacticRuns,saved.emergencyRuns,saved.shiftRuns,saved.diagnosticRuns,saved.fuelingRuns,saved.propRuns].filter(Array.isArray).flat();
+  const runs=[saved.runs,saved.sessions,saved.lineRuns,saved.handlingRuns,saved.decisionRuns,saved.labRuns,saved.controlRuns,saved.sequenceRuns,saved.timelineRuns,saved.skillRuns,saved.checkoffRuns,saved.simRuns,saved.instructorRuns,saved.maneuverRuns,saved.customRuns,saved.secureRuns,saved.harborRuns,saved.mooringRuns,saved.anchorRuns,saved.routeRuns,saved.watchRuns,saved.skyRuns,saved.briefRuns,saved.methodRuns,saved.recoveryRuns,saved.faultRuns,saved.callRuns,saved.hotspotRuns,saved.composeRuns,saved.listenRuns,saved.tacticRuns,saved.emergencyRuns,saved.vdsRuns,saved.shiftRuns,saved.diagnosticRuns,saved.fuelingRuns,saved.propRuns].filter(Array.isArray).flat();
   const best=bestPct(runs);
   const checked=countObject(saved.checked);
   const fields=Object.keys(saved).length;
@@ -208,7 +208,7 @@ const AREAS=[
     {title:"Tides and currents",href:"/tides-currents",key:"asa101.tidesCurrents.v1",why:"Tide windows, visual current-window simulator, depth margin, flood/ebb/slack, current set and drift."}
   ]},
 	  {name:"Safety, planning, weather, and crew",filter:"planning",goal:"Plan conservatively, brief clearly, and respond early.",modules:[
-	    {title:"Safety trainer",href:"/safety",key:"asa101.safety.v1",why:"PFDs, fire, flooding, grounding, squalls, lee shores, and safety gear."},
+	    {title:"Safety trainer",href:"/safety",key:"asa101.safety.v1",why:"PFDs, visual distress signals, fire, flooding, grounding, squalls, lee shores, and safety gear."},
 		    {title:"Vessel safety check",href:"/vessel-check",key:"asa101.vesselCheck.v1",why:"Dockside pre-departure inspection and PFD/required-gear checkoff for PFDs, throwable, VDS, extinguisher, lights, fuel smell, anchor backup, weather, float plan, and crew briefing."},
 		    {title:"Go/no-go skipper lab",href:"/go-no-go",key:"asa101.goNoGo.v1",why:"Saved scenario practice for weather, vessel, crew, route/current, daylight, reef, fix-first, turn-back, and stay-docked decisions."},
 		    {title:"Crew overboard",href:"/crew-overboard",key:"asa101.cob.v1",why:"Shout, throw, point, mark, choose quick-stop/figure-8/engine-assisted priorities, return under control, and pick a safe final approach."},

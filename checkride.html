@@ -95,6 +95,7 @@
     <div class="stat"><span class="mini">Best mock</span><b id="mockBestBox">0%</b></div>
     <div class="stat"><span class="mini">Weak stations</span><b id="mockWeakBox">0</b></div>
     <div class="stat"><span class="mini">Current station</span><b id="mockStationBox">ready</b></div>
+    <div class="stat"><span class="mini">VDS proof</span><b id="vdsEvidenceBox">0%</b></div>
   </div>
   <div class="toolbar">
     <button onclick="startMockCheckride('balanced')">Build balanced mock</button>
@@ -300,7 +301,10 @@ function evidenceSnapshot(){
     maneuverWeak:countObject(maneuvers.misses),
     rulesBest:Math.max(bestPct(rules.runs),bestPct(rules.watchRuns),bestPct(right.runs),bestPct(aids.runs),bestPct(aids.harborRuns)),
     rulesWeak:countObject(rules.misses)+countObject(right.misses)+countObject(aids.misses),
-    safetyBest:Math.max(bestPct(safety.runs),bestPct(safety.emergencyRuns)),
+    safetyBest:Math.max(bestPct(safety.runs),bestPct(safety.emergencyRuns),bestPct(safety.vdsRuns)),
+    vdsRuns:Array.isArray(safety.vdsRuns)?safety.vdsRuns.length:0,
+    vdsBest:bestPct(safety.vdsRuns),
+    vdsWeak:countObject(safety.vdsWeak),
     safetyChecks:countObject(safety.checked),
     cobBest:Math.max(bestPct(cob.runs),bestPct(cob.recoveryRuns)),
     cobWeak:countObject(cob.misses),
@@ -321,7 +325,7 @@ function stationEvidence(station,snap){
   if(station.id==="sail-trim-course")return base.concat(["Wind and trim best: "+(snap.windBest?snap.windBest+"%":"not started"),"Wind/trim weak topics: "+snap.windWeak,"Guided timed practice blocks: "+snap.guidedTimed]);
   if(station.id==="maneuver-commands")return base.concat(["Maneuver best: "+(snap.maneuverBest?snap.maneuverBest+"%":"not started"),"Practical skills done: "+snap.practicalDone,"Guided practice latest: "+(snap.guidedRuns?snap.guidedPct+"%":"not started")]);
   if(station.id==="rules-traffic")return base.concat(["Rules/navigation best: "+(snap.rulesBest?snap.rulesBest+"%":"not started"),"Rules/navigation weak topics: "+snap.rulesWeak,"Skipper challenge best: "+(snap.skipperBest?snap.skipperBest+"%":"not started")]);
-  if(station.id==="emergency-cob")return base.concat(["Safety/emergency best: "+(snap.safetyBest?snap.safetyBest+"%":"not started"),"COB best: "+(snap.cobBest?snap.cobBest+"%":"not started"),"Safety checks: "+snap.safetyChecks]);
+  if(station.id==="emergency-cob")return base.concat(["Safety/emergency/VDS best: "+(snap.safetyBest?snap.safetyBest+"%":"not started"),"COB best: "+(snap.cobBest?snap.cobBest+"%":"not started"),"Safety checks: "+snap.safetyChecks]);
   if(station.id==="close-quarters")return base.concat(["Docking/anchoring best: "+(snap.closeBest?snap.closeBest+"%":"not started"),"Close-quarters weak topics: "+snap.closeWeak,"Simulator best: "+(snap.simulatorBest?snap.simulatorBest+"%":"not started")]);
   return base.concat(["Drills queued: "+snap.drillQueued,"Drill types practiced: "+snap.drillPracticed,"Logbook entries: "+snap.logEntries]);
 }
@@ -437,6 +441,7 @@ function renderMockCheckride(){
   $("mockBestBox").textContent=best+"%";
   $("mockWeakBox").textContent=latest&&Array.isArray(latest.weakStations)?latest.weakStations.length:MOCK_STATIONS.filter(function(item){return stationWeakness(item,snap)>=3}).length;
   $("mockStationBox").textContent=active&&station?(active.i+1)+"/"+active.stations.length:"ready";
+  $("vdsEvidenceBox").textContent=snap.vdsRuns?snap.vdsBest+"%":"0%";
   if(active&&station){
     const prompt=byId[station.promptId];
     $("mockStage").innerHTML="<article class='mock-station'><span class='pill'>"+esc(station.phase)+" station</span><h3>"+esc(station.title)+"</h3><p>"+esc(station.task)+"</p><p class='mini'><strong>Instructor prompt:</strong> "+esc(prompt?prompt.prompt:"")+"</p><ul class='mock-evidence'>"+stationEvidence(station,snap).map(function(line){return"<li>"+esc(line)+"</li>"}).join("")+"</ul><div class='callout'><strong>Pass criteria</strong><ul>"+station.criteria.map(function(item){return"<li>"+esc(item)+"</li>"}).join("")+"</ul></div><label>Station notes<br><textarea id='mockStationNotes' class='textarea' rows='4' placeholder='What you said, performed, or still need to ask an instructor.'></textarea></label><div class='score-buttons'><button onclick='gradeMockStation(3)'><strong>3 - ready</strong><br><span class='mini'>Repeatable under checkride pressure.</span></button><button onclick='gradeMockStation(2)'><strong>2 - usable</strong><br><span class='mini'>Mostly safe, minor coaching needed.</span></button><button onclick='gradeMockStation(1)'><strong>1 - needs coach</strong><br><span class='mini'>Can describe pieces, not yet skipper-ready.</span></button><button onclick='gradeMockStation(0)'><strong>0 - missed</strong><br><span class='mini'>Unsafe, blank, or wrong priority.</span></button></div><p><a class='btn secondary' href='"+esc(station.link)+"'>Open linked trainer</a></p></article>";

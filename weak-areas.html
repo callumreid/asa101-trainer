@@ -241,10 +241,11 @@ function collectSafetyWeak(map){
   collectWeakObject(map,saved.misses||{},"Safety trainer","safety","/safety","safety-decision");
   collectWeakObject(map,saved.legalWeak||{},"Safety legal readiness","safety","/safety","safety-legal");
   collectWeakObject(map,saved.emergencyWeak||{},"Safety emergencies","safety","/safety","safety-emergency");
+  collectWeakObject(map,saved.vdsWeak||{},"Visual distress signals","safety","/safety","safety-vds");
 }
 function collectRuns(map,key,source,area,href){
   const saved=readJson(key,{});
-  const runs=[saved.runs,saved.sessions,saved.lineRuns,saved.handlingRuns,saved.decisionRuns,saved.labRuns,saved.controlRuns,saved.sequenceRuns,saved.skillRuns,saved.checkoffRuns,saved.simRuns,saved.maneuverRuns,saved.secureRuns,saved.harborRuns,saved.mooringRuns,saved.anchorRuns,saved.routeRuns,saved.watchRuns,saved.skyRuns,saved.briefRuns,saved.methodRuns,saved.recoveryRuns,saved.faultRuns,saved.callRuns,saved.hotspotRuns,saved.composeRuns,saved.listenRuns,saved.tacticRuns,saved.legalRuns,saved.emergencyRuns,saved.shiftRuns,saved.diagnosticRuns,saved.fuelingRuns,saved.propRuns].filter(Array.isArray).flat();
+  const runs=[saved.runs,saved.sessions,saved.lineRuns,saved.handlingRuns,saved.decisionRuns,saved.labRuns,saved.controlRuns,saved.sequenceRuns,saved.skillRuns,saved.checkoffRuns,saved.simRuns,saved.maneuverRuns,saved.secureRuns,saved.harborRuns,saved.mooringRuns,saved.anchorRuns,saved.routeRuns,saved.watchRuns,saved.skyRuns,saved.briefRuns,saved.methodRuns,saved.recoveryRuns,saved.faultRuns,saved.callRuns,saved.hotspotRuns,saved.composeRuns,saved.listenRuns,saved.tacticRuns,saved.legalRuns,saved.emergencyRuns,saved.vdsRuns,saved.shiftRuns,saved.diagnosticRuns,saved.fuelingRuns,saved.propRuns].filter(Array.isArray).flat();
   collectRunArray(map,key,runs,source,area,href);
 }
 function collectRunArray(map,idPrefix,runs,source,area,href){
