@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ASA 101 Practical Skills Coach - On-Water Checkride Drills</title>
-<meta name="description" content="Practice the on-water ASA 101 basic keelboat skills with checkride-style drills, scoring, weak-area tracking, and logbook-ready debrief notes.">
+<meta name="description" content="Practice the on-water ASA 101 basic keelboat skills with checkride-style drills, a practical skill passport, weak-area tracking, drill-library handoff, and logbook-ready debrief notes.">
 <link rel="canonical" href="https://sailingtrainer.com/practical-skills">
 <meta property="og:title" content="ASA 101 Practical Skills Coach">
-<meta property="og:description" content="Interactive on-water drills for docking, sail handling, crew overboard, anchoring, reefing, rules, and skipper briefings.">
+<meta property="og:description" content="Interactive on-water drills, skill passport, drill handoff, and debrief notes for practical ASA 101 prep.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ASA 101 Practical Skills Coach">
-<meta name="twitter:description" content="Checkride-style drills for the practical side of basic keelboat sailing.">
+<meta name="twitter:description" content="Checkride-style drills and a practical skill passport for the practical side of basic keelboat sailing.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -32,7 +32,7 @@
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/practical-skills#learning-resource","url":"https://sailingtrainer.com/practical-skills","name":"ASA 101 Practical Skills Coach - On-Water Checkride Drills","headline":"ASA 101 Practical Skills Coach - On-Water Checkride Drills","description":"Practice the on-water ASA 101 basic keelboat skills with checkride-style drills, scoring, weak-area tracking, and logbook-ready debrief notes.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Interactive tool","Practice activity","Assessment"],"about":[{"@type":"Thing","name":"ASA 101 practical skills"},{"@type":"Thing","name":"basic keelboat sailing"},{"@type":"Thing","name":"on-water sailing drills"}],"teaches":["predeparture checks","crew briefing","sail handling","tacking","jibing","reefing","heaving-to","crew overboard recovery","docking","anchoring","navigation rules","boat securing"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/practical-skills#learning-resource","url":"https://sailingtrainer.com/practical-skills","name":"ASA 101 Practical Skills Coach - On-Water Checkride Drills","headline":"ASA 101 Practical Skills Coach - On-Water Checkride Drills","description":"Practice the on-water ASA 101 basic keelboat skills with checkride-style drills, a practical skill passport, weak-area tracking, drill-library handoff, and logbook-ready debrief notes.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Interactive tool","Practice activity","Assessment"],"about":[{"@type":"Thing","name":"ASA 101 practical skills"},{"@type":"Thing","name":"basic keelboat sailing"},{"@type":"Thing","name":"on-water sailing drills"},{"@type":"Thing","name":"practical sailing checkride"}],"teaches":["predeparture checks","crew briefing","sail handling","tacking","jibing","reefing","heaving-to","crew overboard recovery","docking","anchoring","navigation rules","boat securing"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -62,12 +62,24 @@
   <div class="stat"><span class="mini">Needs reps</span><b id="repBox">0</b></div>
   <div class="stat"><span class="mini">Confidence</span><b id="confidenceBox">0%</b></div>
   <div class="stat"><span class="mini">Current phase</span><b id="phaseBox">start</b></div>
+  <div class="stat"><span class="mini">Passport</span><b id="passportBox">open</b></div>
 </div>
 
 <section class="card">
   <div class="meter" aria-label="Practical skill completion"><span id="meterBar"></span></div>
   <div id="modeBar" class="toolbar" aria-label="Practical skill drill filters"></div>
   <p class="mini">Saved in this browser under <code>asa101.practicalSkills.v1</code>. The <a href="/readiness">readiness dashboard</a> uses this progress with your tests, checklist, plan, and logbook.</p>
+</section>
+
+<section class="card">
+  <h2 style="margin-top:0">Practical skill passport</h2>
+  <div id="passportStage"></div>
+  <div class="toolbar">
+    <button class="btn" onclick="startWeakestPhase()">Start weakest phase</button>
+    <button class="btn secondary" onclick="sendNeedsRepsToDrills()">Send needs-reps to drill library</button>
+    <button class="btn secondary" onclick="savePassportToLogbook()">Save passport to logbook</button>
+  </div>
+  <p class="mini" id="passportStatus"></p>
 </section>
 
 <section id="stage"></section>
@@ -112,6 +124,7 @@
 <script>
 const STORE_KEY="asa101.practicalSkills.v1";
 const LOG_KEY="asa101.logbook.v1";
+const DRILL_KEY="asa101.drillLibrary.v1";
 const MODES=[
   {id:"all",label:"All drills"},
   {id:"dockside",label:"Dockside"},
@@ -159,16 +172,24 @@ const DRILLS=[
 let state=loadState();
 function $(id){return document.getElementById(id)}
 function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
-function loadState(){try{const raw=JSON.parse(localStorage.getItem(STORE_KEY)||"{}");return raw&&typeof raw==="object"?{ratings:raw.ratings||{},notes:raw.notes||"",mode:raw.mode||"all",currentId:raw.currentId||null,updatedAt:raw.updatedAt||null}:{ratings:{},notes:"",mode:"all",currentId:null,updatedAt:null}}catch(err){return{ratings:{},notes:"",mode:"all",currentId:null,updatedAt:null}}}
+function loadState(){try{const raw=JSON.parse(localStorage.getItem(STORE_KEY)||"{}");return raw&&typeof raw==="object"?{ratings:raw.ratings||{},notes:raw.notes||"",mode:raw.mode||"all",currentId:raw.currentId||null,updatedAt:raw.updatedAt||null,passports:Array.isArray(raw.passports)?raw.passports:[]}:{ratings:{},notes:"",mode:"all",currentId:null,updatedAt:null,passports:[]}}catch(err){return{ratings:{},notes:"",mode:"all",currentId:null,updatedAt:null,passports:[]}}}
 function saveState(){state.updatedAt=new Date().toISOString();state.total=DRILLS.length;try{localStorage.setItem(STORE_KEY,JSON.stringify(state))}catch(err){}}
 function filtered(){return DRILLS.filter(function(d){return state.mode==="all"||d.phase===state.mode})}
 function labelForPhase(phase){const found=MODES.find(function(m){return m.id===phase});return found?found.label:phase}
 function currentDrill(){const list=filtered();let drill=list.find(function(d){return d.id===state.currentId});if(drill)return drill;drill=list.find(function(d){return state.ratings[d.id]==="rep"})||list.find(function(d){return !state.ratings[d.id]})||list[0];state.currentId=drill?drill.id:null;return drill}
-function stats(){const done=DRILLS.filter(function(d){return state.ratings[d.id]==="done"}).length;const reps=DRILLS.filter(function(d){return state.ratings[d.id]==="rep"}).length;return{done:done,reps:reps,total:DRILLS.length,confidence:Math.round(done/DRILLS.length*100)}}
-function render(){const s=stats();$("doneBox").textContent=s.done+"/"+s.total;$("repBox").textContent=s.reps;$("confidenceBox").textContent=s.confidence+"%";$("meterBar").style.width=s.confidence+"%";$("phaseBox").textContent=labelForPhase(state.mode).replace(" drills","");renderModes();renderStage();renderQueue();if(document.activeElement!==$("sessionNotes"))$("sessionNotes").value=state.notes||""}
+function stats(){const done=DRILLS.filter(function(d){return state.ratings[d.id]==="done"}).length;const reps=DRILLS.filter(function(d){return state.ratings[d.id]==="rep"}).length;return{done:done,reps:reps,total:DRILLS.length,confidence:Math.round(done/DRILLS.length*100),passports:Array.isArray(state.passports)?state.passports.length:0}}
+function render(){const s=stats();$("doneBox").textContent=s.done+"/"+s.total;$("repBox").textContent=s.reps;$("confidenceBox").textContent=s.confidence+"%";$("meterBar").style.width=s.confidence+"%";$("phaseBox").textContent=labelForPhase(state.mode).replace(" drills","");$("passportBox").textContent=s.passports?s.passports+" saved":"open";renderModes();renderPassport();renderStage();renderQueue();if(document.activeElement!==$("sessionNotes"))$("sessionNotes").value=state.notes||""}
 function renderModes(){$("modeBar").innerHTML=MODES.map(function(mode){const count=mode.id==="all"?DRILLS.length:DRILLS.filter(function(d){return d.phase===mode.id}).length;return "<button class='"+(state.mode===mode.id?"on":"")+"' onclick='setMode(\""+mode.id+"\")'>"+esc(mode.label)+" <span class='mini'>"+count+"</span></button>"}).join("")}
 function renderStage(){const d=currentDrill();if(!d){$("stage").innerHTML="<div class='callout'>No drills found.</div>";return}const status=state.ratings[d.id]||"open";$("stage").innerHTML="<article class='coach-card'><div class='drill-status'><span>"+esc(labelForPhase(d.phase))+"</span><span class='"+(status==="done"?"done":status==="rep"?"rep":"")+"'>"+esc(status)+"</span></div><h2>"+esc(d.title)+"</h2><p class='lead' style='font-size:17px'>"+esc(d.scenario)+"</p><div class='grid'><div><h3>Objective</h3><p>"+esc(d.goal)+"</p></div><div><h3>What good looks like</h3><p>"+esc(d.good)+"</p></div><div><h3>Common miss</h3><p>"+esc(d.miss)+"</p></div><div><h3>Instructor question</h3><p>"+esc(d.test)+"</p></div></div><div class='toolbar'><button onclick='markDrill(\""+d.id+"\",\"done\")'>Got it</button><button onclick='markDrill(\""+d.id+"\",\"rep\")'>Needs reps</button><button onclick='clearDrill(\""+d.id+"\")'>Clear rating</button><button onclick='stepDrill(-1)'>Previous</button><button onclick='stepDrill(1)'>Next</button><a class='btn secondary' href='"+esc(d.link)+"'>Open related drill</a></div></article>"}
 function renderQueue(){const byPhase=MODES.filter(function(m){return m.id!=="all"}).map(function(mode){const list=DRILLS.filter(function(d){return d.phase===mode.id});const done=list.filter(function(d){return state.ratings[d.id]==="done"}).length;const reps=list.filter(function(d){return state.ratings[d.id]==="rep"}).length;const next=list.find(function(d){return state.ratings[d.id]==="rep"})||list.find(function(d){return !state.ratings[d.id]})||list[0];return "<div class='card'><span class='pill'>"+done+"/"+list.length+" done</span><h3>"+esc(mode.label)+"</h3><p class='mini'>"+reps+" needs reps</p><p>Next: "+esc(next?next.title:"complete")+"</p><button class='btn secondary' onclick='jumpTo(\""+(next?next.id:list[0].id)+"\")'>Open phase</button></div>"}).join("");$("queue").innerHTML=byPhase}
+function phaseSummary(){return MODES.filter(function(m){return m.id!=="all"}).map(function(mode){const list=DRILLS.filter(function(d){return d.phase===mode.id});const done=list.filter(function(d){return state.ratings[d.id]==="done"});const reps=list.filter(function(d){return state.ratings[d.id]==="rep"});const open=list.filter(function(d){return !state.ratings[d.id]});const next=reps[0]||open[0]||list[0];const pct=Math.round(done.length/list.length*100);return{id:mode.id,label:mode.label,total:list.length,done:done.length,reps:reps.length,open:open.length,pct:pct,next:next,status:done.length===list.length?"ready":(done.length||reps.length?"practice":"not tried")}})}
+function passportSnapshot(){const phases=phaseSummary();const ready=phases.filter(function(row){return row.status==="ready"}).length;const practice=phases.filter(function(row){return row.status==="practice"}).length;const weakest=phases.slice().sort(function(a,b){return a.pct-b.pct||b.reps-a.reps||b.open-a.open})[0];return{date:new Date().toISOString(),ready:ready,practice:practice,total:phases.length,confidence:stats().confidence,phases:phases.map(function(row){return{phase:row.label,done:row.done,total:row.total,reps:row.reps,status:row.status,next:row.next?row.next.title:"complete"}}),weakest:weakest?weakest.label:"complete"}}
+function renderPassport(){const snap=passportSnapshot();$("passportStage").innerHTML="<ul class='checklist'>"+snap.phases.map(function(row){return"<li><strong>"+esc(row.phase)+":</strong> "+esc(row.status)+" · "+row.done+"/"+row.total+" done · "+row.reps+" needs reps<br><span class='mini'>Next proof: "+esc(row.next)+"</span></li>"}).join("")+"</ul>";$("passportStatus").textContent=snap.ready+"/"+snap.total+" phases ready · weakest: "+snap.weakest}
+function startWeakestPhase(){const weak=phaseSummary().sort(function(a,b){return a.pct-b.pct||b.reps-a.reps||b.open-a.open})[0];if(!weak||!weak.next)return;state.mode=weak.id;state.currentId=weak.next.id;saveState();render();window.scrollTo({top:0,behavior:"smooth"});if(window.va)window.va("event","practical_passport_weakest_phase",{phase:weak.id})}
+function practicalQueueItems(){let list=DRILLS.filter(function(d){return state.ratings[d.id]==="rep"});if(!list.length){const weak=phaseSummary().sort(function(a,b){return a.pct-b.pct||b.open-a.open})[0];list=DRILLS.filter(function(d){return d.phase===(weak?weak.id:"dockside")&&!state.ratings[d.id]})}return list.slice(0,6)}
+function sendNeedsRepsToDrills(){const items=practicalQueueItems();if(!items.length){$("passportStatus").textContent="All practical drills are already marked done.";return}let saved={};try{saved=JSON.parse(localStorage.getItem(DRILL_KEY)||"{}")||{}}catch(err){saved={}}saved.queue=Array.isArray(saved.queue)?saved.queue:[];const existing=new Set(saved.queue.map(function(item){return item.id}));let added=0;items.forEach(function(d){const id="practical-"+d.id;if(existing.has(id))return;saved.queue.push({id:id,title:"Practical rep: "+d.title,area:"practical",areaLabel:"Practical skills",level:"checkride",water:d.phase==="dockside"||d.phase==="return"?"dock and protected water":"underway",minutes:20,brief:d.scenario,setup:"Open /practical-skills and rehearse the phase before the next practice sail.",reps:d.goal,proof:d.good,link:"/practical-skills"});added++});try{localStorage.setItem(DRILL_KEY,JSON.stringify(saved));$("passportStatus").textContent=added+" practical skill rep"+(added===1?"":"s")+" sent to the drill library.";if(window.va)window.va("event","practical_passport_drills_sent",{count:added})}catch(err){$("passportStatus").textContent="Could not save practical reps to the drill library in this browser."}}
+function passportText(snapshot){return"ASA 101 practical skill passport\nDate: "+snapshot.date.slice(0,10)+"\nOverall: "+snapshot.confidence+"% · "+snapshot.ready+"/"+snapshot.total+" phases ready\nWeakest phase: "+snapshot.weakest+"\n"+snapshot.phases.map(function(row){return"- "+row.phase+": "+row.status+" ("+row.done+"/"+row.total+" done, "+row.reps+" needs reps). Next: "+row.next}).join("\n")}
+function savePassportToLogbook(){const snap=passportSnapshot();state.passports=Array.isArray(state.passports)?state.passports:[];state.passports.unshift(snap);state.passports=state.passports.slice(0,12);saveState();let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}const nextPhase=snap.phases.find(function(row){return row.status!=="ready"});logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Practical skill passport",location:"Dockside / simulator / on-water",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round(snap.confidence/20)||1)),skills:["practical skills","checkride prep","on-water drills"],notes:passportText(snap),next:nextPhase?nextPhase.next:"Run a full practical review"});let statusText="Saved practical skill passport to logbook.";try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));if(window.va)window.va("event","practical_passport_logbook",{confidence:snap.confidence,ready:snap.ready})}catch(err){statusText="Saved passport, but could not write to logbook in this browser."}render();$("passportStatus").textContent=statusText}
 function setMode(mode){state.mode=mode;state.currentId=null;saveState();render()}
 function jumpTo(id){const drill=DRILLS.find(function(d){return d.id===id});if(drill){state.mode=drill.phase;state.currentId=id;saveState();render();window.scrollTo({top:0,behavior:"smooth"})}}
 function markDrill(id,value){state.ratings[id]=value;saveState();if(window.va)window.va("event",{name:"practical skill marked",data:{skill:id,status:value}});stepDrill(1)}
@@ -178,7 +199,7 @@ $("sessionNotes").addEventListener("input",function(){state.notes=this.value;sav
 function summaryText(){const s=stats();const reps=DRILLS.filter(function(d){return state.ratings[d.id]==="rep"}).map(function(d){return d.title}).join("; ")||"none";const done=DRILLS.filter(function(d){return state.ratings[d.id]==="done"}).map(function(d){return d.title}).slice(-8).join("; ")||"none";return "ASA 101 practical skills session\\nDate: "+new Date().toISOString().slice(0,10)+"\\nCompleted: "+s.done+"/"+s.total+" ("+s.confidence+"%)\\nNeeds reps: "+reps+"\\nRecent completed drills: "+done+"\\nNotes: "+(state.notes||"none")}
 function copyDebrief(){const text=summaryText();if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){$("copyStatus").textContent="Debrief copied."}).catch(function(){$("copyStatus").textContent=text})}else{$("copyStatus").textContent=text}}
 function saveToLogbook(){let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}const s=stats();const reps=DRILLS.filter(function(d){return state.ratings[d.id]==="rep"}).map(function(d){return d.title});logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Practical skills coach",location:"Dockside / simulator / on-water",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round(s.confidence/20)||1)),skills:["crew briefing","tacking","jibing","reefing","crew overboard","docking","anchoring"].filter(function(skill){return summaryText().toLowerCase().includes(skill.split(" ")[0])}),notes:summaryText(),next:reps.slice(0,3).join("; ")||"Run a full practical review"}) ;try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));$("copyStatus").textContent="Saved to local logbook."}catch(err){$("copyStatus").textContent="Could not save to logbook in this browser."}}
-function resetProgress(){if(!confirm("Clear practical skills progress and notes?"))return;state={ratings:{},notes:"",mode:"all",currentId:null,updatedAt:null};saveState();render()}
+function resetProgress(){if(!confirm("Clear practical skills progress and notes?"))return;state={ratings:{},notes:"",mode:"all",currentId:null,updatedAt:null,passports:[]};saveState();render()}
 render();
 </script>
 <!-- Offline support -->
