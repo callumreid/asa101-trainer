@@ -2,7 +2,7 @@ const base = (process.argv[2] || "https://sailingtrainer.com").replace(/\/$/, ""
 
 const pageChecks = [
   ["/", ["coachPanel", "Next best action", "/_vercel/insights/script.js", "/_vercel/speed-insights/script.js"]],
-  ["/simulator", ["Assessment", "asa101.simulator.v1", "Current", "Crab for current", "Save to logbook"]],
+  ["/simulator", ["Assessment", "asa101.simulator.v1", "Telltales", "VMG", "Leeway", "Crab for current", "Save to logbook"]],
   ["/checkride", ["Checkride", "asa101.checkride.v1", "Save to logbook"]],
   ["/practical-skills", ["ASA 101 practical skills coach", "asa101.practicalSkills.v1", "Got it"]],
   ["/practice-tests", ["Bank size", "140+ question", "Practical", "asa101.weak.v1", "asa101.testSessions.v1", "Save latest to logbook"]],
@@ -93,7 +93,7 @@ for (const route of sitemapRoutes) {
 }
 
 const serviceWorker = await textGet("/service-worker.js");
-for (const marker of ["pwa39", "/simulator", "/checkride", "/practical-skills", "/practice-tests", "/flashcards", "/points-of-sail", "/right-of-way", "/boat-parts", "/sail-trim", "/maneuvers", "/knots", "/docking-anchoring", "/safety", "/float-plan", "/crew-briefing", "/progress", "/logbook", "/gear", "/community", "/chartwork", "/weather", "/weather-trainer", "/vhf-radio", "/navigation-aids", "/navigation-lights", "/sound-signals", "/rules-road-game", "/crew-overboard", "/resources", "/sailing-terms"]) {
+for (const marker of ["pwa40", "/simulator", "/checkride", "/practical-skills", "/practice-tests", "/flashcards", "/points-of-sail", "/right-of-way", "/boat-parts", "/sail-trim", "/maneuvers", "/knots", "/docking-anchoring", "/safety", "/float-plan", "/crew-briefing", "/progress", "/logbook", "/gear", "/community", "/chartwork", "/weather", "/weather-trainer", "/vhf-radio", "/navigation-aids", "/navigation-lights", "/sound-signals", "/rules-road-game", "/crew-overboard", "/resources", "/sailing-terms"]) {
   if (!serviceWorker.includes(marker)) failures.push(`service-worker missing ${marker}`);
 }
 

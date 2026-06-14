@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Interactive Sailing Simulator - Wind, Current, ASA 101 Missions</title>
-<meta name="description" content="A free browser sailing simulator for ASA 101 practice: steer, trim, tack, reef, read wind shifts and current, avoid hazards, answer skipper decision cards, run a five-mission assessment, and save debriefs.">
+<title>Interactive Sailing Simulator - Wind, Current, Telltales, ASA 101 Missions</title>
+<meta name="description" content="A free browser sailing simulator for ASA 101 practice: steer, trim by telltales, tack, reef, read wind shifts and current, track VMG and leeway, answer skipper decision cards, run a five-mission assessment, and save debriefs.">
 <link rel="canonical" href="https://sailingtrainer.com/simulator">
 <meta property="og:title" content="Interactive Sailing Simulator for ASA 101">
-<meta property="og:description" content="Steer, trim, tack, reef, read wind shifts and current, answer decision cards, save mission bests, and test your sailing knowledge in a five-mission skipper assessment.">
+<meta property="og:description" content="Steer, trim by telltales, tack, reef, read wind shifts and current, track VMG/leeway, answer decision cards, and save mission debriefs.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Interactive Sailing Simulator for ASA 101">
-<meta name="twitter:description" content="Steer, trim, tack, reef, read wind shifts and current, answer decision cards, save mission bests, and test your sailing knowledge in a five-mission skipper assessment.">
+<meta name="twitter:description" content="Steer, trim by telltales, tack, reef, read wind shifts and current, track VMG/leeway, answer decision cards, and save mission debriefs.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -43,7 +43,7 @@
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/simulator#learning-resource","url":"https://sailingtrainer.com/simulator","name":"Interactive Sailing Simulator - Wind, Current, ASA 101 Missions","headline":"Interactive Sailing Simulator - Wind, Current, ASA 101 Missions","description":"A free browser sailing simulator for ASA 101 practice: steer, trim, tack, reef, read wind shifts and current, avoid hazards, answer skipper decision cards, run a five-mission assessment, and save debriefs.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Simulation","about":[{"@type":"Thing","name":"sailing simulator"},{"@type":"Thing","name":"ASA 101 simulator"},{"@type":"Thing","name":"sailing decision practice"},{"@type":"Thing","name":"points of sail"},{"@type":"Thing","name":"sail trim"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/simulator#learning-resource","url":"https://sailingtrainer.com/simulator","name":"Interactive Sailing Simulator - Wind, Current, Telltales, ASA 101 Missions","headline":"Interactive Sailing Simulator - Wind, Current, Telltales, ASA 101 Missions","description":"A free browser sailing simulator for ASA 101 practice: steer, trim by telltales, tack, reef, read wind shifts and current, track VMG and leeway, answer skipper decision cards, run a five-mission assessment, and save debriefs.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Simulation","about":[{"@type":"Thing","name":"sailing simulator"},{"@type":"Thing","name":"ASA 101 simulator"},{"@type":"Thing","name":"sailing decision practice"},{"@type":"Thing","name":"points of sail"},{"@type":"Thing","name":"sail trim"},{"@type":"Thing","name":"telltales"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -108,6 +108,9 @@
       <div class="stat"><span class="mini">Wind</span><b id="windV"></b></div>
       <div class="stat"><span class="mini">Current</span><b id="currentV"></b></div>
       <div class="stat"><span class="mini">Load</span><b id="loadV"></b></div>
+      <div class="stat"><span class="mini">Telltales</span><b id="tellV"></b></div>
+      <div class="stat"><span class="mini">VMG</span><b id="vmgV"></b></div>
+      <div class="stat"><span class="mini">Leeway</span><b id="leewayV"></b></div>
     </div>
     <div id="coachBox" class="coach-list"></div>
     <div id="simReport" class="mini"></div>
@@ -124,7 +127,7 @@
 <h2>How the simulator scores you</h2>
 <ul>
 <li><strong>Boat speed:</strong> best on reaches, slower close-hauled, slow on a run, stopped in the no-go zone.</li>
-<li><strong>Trim:</strong> match boom angle to point of sail. Over-trim stalls; under-trim luffs.</li>
+<li><strong>Trim:</strong> match boom angle to point of sail. Over-trim stalls; under-trim luffs. Use the telltale readout like a beginner cockpit habit.</li>
 <li><strong>Reefing:</strong> when gusts build, reef before the penalty hits.</li>
 <li><strong>Wind and current:</strong> wind shifts change the no-go zone; current set pushes the boat sideways and rewards early margin.</li>
 <li><strong>Rules:</strong> decision cards are part of the mission. Wrong answers cost score and explain the rule.</li>
@@ -135,6 +138,8 @@
 <ul class="source-list">
   <li><a href="https://americansailing.com/certifications/asa-101-keelboat-sailing-1/">American Sailing - ASA 101 Keelboat Sailing 1</a></li>
   <li><a href="https://americansailing.com/wp-content/uploads/2025/01/Certification-ASA-101-Standards.pdf">American Sailing - ASA 101 Standards PDF</a></li>
+  <li><a href="https://americansailing.com/articles/points-of-sail/">American Sailing - Points of Sail</a></li>
+  <li><a href="https://www.ussailing.org/news/jib-and-mainsail-trim-how-telltales-work/">US Sailing - Jib and Mainsail Trim: How Telltales Work</a></li>
   <li><a href="https://www.ussailing.org/news/five-basic-navigation-rules-for-sailing-situations/">US Sailing - Five Basic Navigation Rules for Sailing Situations</a></li>
   <li><a href="https://www.ussailing.org/news/quick-stop-rescue/">US Sailing - Quick-Stop Rescue</a></li>
   <li><a href="https://boatus.org/study-guide/navigation-maneuvering/rules-of-the-road/">BoatUS Foundation - Rules of the Road</a></li>
@@ -194,6 +199,10 @@ function formatCurrent(c){return c&&c.speed?Math.round(c.set)+"° / "+c.speed.to
 function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
 function heelLoad(){const m=missions[mi], rel=angDiff(S.heading,S.wind), powered=m.gust*(S.reef?.55:1)*(rel>35&&rel<150?1:.45), miss=Math.abs(S.trim-ideal(rel));return Math.max(0,Math.min(30,Math.round(powered/2-miss/18)))}
 function loadLabel(n){return n>=18?"heavy":n>=10?"moderate":n>0?"light":"stalled"}
+function trimState(rel){const target=ideal(rel), miss=S.trim-target;if(rel<35)return{code:"luff",label:"luffing",hint:"Bear away until the sail fills."};if(miss>16)return{code:"stall",label:"stalled",hint:"Ease out until the leeward telltale streams."};if(miss<-16)return{code:"luff",label:"luffing",hint:"Trim in until the windward telltale streams."};return{code:"flow",label:"streaming",hint:"Telltales are flowing. Make small corrections."}}
+function vmgToMark(sp){const m=missions[mi], brg=bearingTo(S.x,S.y,m.mark[0],m.mark[1]), diff=angDiff(S.heading,brg);return sp*Math.cos(diff*Math.PI/180)}
+function leewayAmount(load){const c=missions[mi].current||{};return Math.max(0,load/6+(c.speed||0)*1.3)}
+function telltaleMarkup(info){const windward=info.code==="luff"?"M-5,-12 q-12,-10 -24,-2":"M-5,-12 q-16,0 -28,2";const leeward=info.code==="stall"?"M5,-12 q14,-12 25,-2":"M5,-12 q16,0 28,2";return "<path d='"+windward+"' fill='none' stroke='#ffd166' stroke-width='2' stroke-linecap='round'/><path d='"+leeward+"' fill='none' stroke='#9ee4ff' stroke-width='2' stroke-linecap='round'/>"}
 function coachLines(){const m=missions[mi], rel=angDiff(S.heading,S.wind), target=ideal(rel), miss=Math.round(S.trim-target), dist=Math.round(Math.hypot(S.x-m.mark[0],S.y-m.mark[1])), brg=bearingTo(S.x,S.y,m.mark[0],m.mark[1]), markAngle=angDiff(brg,S.wind), c=m.current||{};const lines=[];if(rel<35)lines.push(["Bear away now","You are inside the no-sail zone. Fall off until the sail fills, then build speed before tacking."]);else if(Math.abs(miss)>12)lines.push([miss>0?"Ease sheets":"Trim in","Target trim is about "+target+"° on this "+point(rel).toLowerCase()+"."]);else lines.push(["Trim looks close",point(rel)+" target is about "+target+"°. Keep telltales streaming."]);if(m.gust>18&&!S.reef)lines.push(["Reef early","Gusts are "+m.gust+" kt. Reef before the boat loads up and decision quality drops."]);else if(S.reef&&m.gust<14)lines.push(["Shake out when settled","Light air with a reef costs speed; shake it out once crew and traffic are organized."]);if(markAngle<35)lines.push(["Plan a tack ladder","The mark is upwind. Sail close-hauled lanes; do not point straight into the no-go zone."]);else lines.push(["Aim with margin","Bearing to mark "+Math.round(brg)+"°, distance "+dist+"."]);if(c.speed)lines.push(["Crab for current",formatCurrent(c)+" set. Start correction early instead of at the mark."]);return lines.slice(0,4)}
 function renderCoach(){coachBox.innerHTML=coachLines().map(item=>"<div><b>"+esc(item[0])+"</b><span class='mini'>"+esc(item[1])+"</span></div>").join("")}
 function msg(t){S.log.unshift(t);S.log=S.log.slice(0,9);logBox.innerHTML=S.log.map(x=>"<p>"+x+"</p>").join("")}
@@ -224,9 +233,9 @@ function step(note){if(S.done)return;if(note)msg(note);const m=missions[mi];S.ti
  paint()}
 function showCard(){const m=missions[mi], card=cards[m.cards[S.card%m.cards.length]];S.card++;decision.hidden=false;decision.innerHTML="<h3 style='margin-top:0'>Skipper decision</h3><p>"+card.q+"</p>"+card.o.map((o,i)=>"<button class='choice' onclick='answerCard("+i+","+(S.card-1)+")'>"+o+"</button>").join("")}
 function answerCard(i,idx){const card=cards[missions[mi].cards[idx%missions[mi].cards.length]], ok=i===card.a;S.cardsAnswered++;if(ok)S.correct++;else S.penalties++;S.score+=ok?8:-10;decision.innerHTML="<div class='callout'><strong>"+(ok?"Correct.":"Not quite.")+"</strong> "+card.why+"</div>";msg((ok?"Correct decision: ":"Decision corrected: ")+card.why);paint()}
-function paint(){const m=missions[mi], rel=angDiff(S.heading,S.wind), sp=speed(), load=heelLoad(), current=m.current||{};
- document.getElementById("hdgV").textContent=Math.round(S.heading)+"°";document.getElementById("pointV").textContent=point(rel);document.getElementById("trimV").textContent=Math.round(S.trim)+"°"+(S.reef?" reefed":"");document.getElementById("scoreV").textContent=Math.max(0,Math.round(S.score));document.getElementById("timeV").textContent=S.time+"/"+m.limit;document.getElementById("windV").textContent=Math.round(S.wind)+"° / "+m.gust+" kt";document.getElementById("currentV").textContent=formatCurrent(current);document.getElementById("loadV").textContent=load+"° "+loadLabel(load);renderCoach();
- const boat='<g transform="translate('+S.x+','+S.y+') rotate('+S.heading+')"><path d="M0,-22 L13,18 L0,10 L-13,18 Z" fill="#fff" stroke="#20313b" stroke-width="2"/><line x1="0" y1="0" x2="'+(Math.sin(S.trim*Math.PI/180)*26)+'" y2="'+(-Math.cos(S.trim*Math.PI/180)*26)+'" stroke="#20313b" stroke-width="3"/></g>';
+function paint(){const m=missions[mi], rel=angDiff(S.heading,S.wind), sp=speed(), load=heelLoad(), current=m.current||{}, trimInfo=trimState(rel), vmg=vmgToMark(sp), leeway=leewayAmount(load);
+ document.getElementById("hdgV").textContent=Math.round(S.heading)+"°";document.getElementById("pointV").textContent=point(rel);document.getElementById("trimV").textContent=Math.round(S.trim)+"°"+(S.reef?" reefed":"");document.getElementById("scoreV").textContent=Math.max(0,Math.round(S.score));document.getElementById("timeV").textContent=S.time+"/"+m.limit;document.getElementById("windV").textContent=Math.round(S.wind)+"° / "+m.gust+" kt";document.getElementById("currentV").textContent=formatCurrent(current);document.getElementById("loadV").textContent=load+"° "+loadLabel(load);document.getElementById("tellV").textContent=trimInfo.label;document.getElementById("vmgV").textContent=vmg.toFixed(1)+" kt";document.getElementById("leewayV").textContent=leeway.toFixed(1)+" kt";renderCoach();
+ const boat='<g transform="translate('+S.x+','+S.y+') rotate('+S.heading+')"><path d="M0,-22 L13,18 L0,10 L-13,18 Z" fill="#fff" stroke="#20313b" stroke-width="2"/><line x1="0" y1="0" x2="'+(Math.sin(S.trim*Math.PI/180)*26)+'" y2="'+(-Math.cos(S.trim*Math.PI/180)*26)+'" stroke="#20313b" stroke-width="3"/>'+telltaleMarkup(trimInfo)+'</g>';
  const mark='<circle cx="'+m.mark[0]+'" cy="'+m.mark[1]+'" r="18" fill="#f2a12b" stroke="#603a00" stroke-width="2"/><text x="'+m.mark[0]+'" y="'+(m.mark[1]+5)+'" text-anchor="middle" font-size="13" font-weight="700">GO</text>';
  const noGoA=vectorFor(S.wind-35,95), noGoB=vectorFor(S.wind+35,95);
  const noGo='<line x1="'+S.x+'" y1="'+S.y+'" x2="'+(S.x+noGoA.x)+'" y2="'+(S.y+noGoA.y)+'" stroke="rgba(255,255,255,.45)" stroke-width="2" stroke-dasharray="5 5"/><line x1="'+S.x+'" y1="'+S.y+'" x2="'+(S.x+noGoB.x)+'" y2="'+(S.y+noGoB.y)+'" stroke="rgba(255,255,255,.45)" stroke-width="2" stroke-dasharray="5 5"/>';
@@ -237,7 +246,7 @@ function paint(){const m=missions[mi], rel=angDiff(S.heading,S.wind), sp=speed()
  const dock=mi===3?'<rect x="570" y="250" width="80" height="150" fill="#786a55" stroke="#3d3327" stroke-width="2"/><line x1="570" y1="270" x2="650" y2="270" stroke="#3d3327" stroke-width="2"/><line x1="570" y1="310" x2="650" y2="310" stroke="#3d3327" stroke-width="2"/><circle cx="455" cy="322" r="13" fill="#f4f0dc" stroke="#333" stroke-width="2"/><text x="455" y="350" fill="#fff" font-size="12" text-anchor="middle">mooring</text><path d="M540,372 l18,24 l18,-24 z" fill="#444" stroke="#111"/><text x="558" y="420" fill="#fff" font-size="12" text-anchor="middle">anchor</text>':"";
  const night=mi===4?'<circle cx="300" cy="160" r="8" fill="#de3434"/><circle cx="324" cy="160" r="8" fill="#2db66d"/><circle cx="312" cy="135" r="8" fill="#f4f0dc"/><text x="312" y="190" fill="#fff" font-size="12" text-anchor="middle">traffic</text><circle cx="470" cy="280" r="9" fill="#f4f0dc"/><text x="470" y="306" fill="#fff" font-size="12" text-anchor="middle">anchor light?</text>':"";
  const mob=mi===2&&S.time>9?'<circle cx="390" cy="250" r="14" fill="#ffdf58" stroke="#805d00" stroke-width="2"/><text x="390" y="278" fill="#fff" font-size="12" text-anchor="middle">crew</text>':"";
- sea.innerHTML='<rect width="680" height="460" fill="'+(mi===4?"#102033":"#2B6E91")+'"/><path d="M0,380 C150,350 260,420 410,382 S610,350 680,390 V460 H0 Z" fill="rgba(255,255,255,.08)"/>'+channel+dock+night+wind+currentArrow+mark+mob+noGo+boat+'<text x="18" y="438" fill="#fff" font-size="13">speed '+sp.toFixed(1)+' kt equivalent · '+point(rel)+' · trim target '+ideal(rel)+'° · load '+loadLabel(load)+'</text>';renderSimReport()}
+ sea.innerHTML='<rect width="680" height="460" fill="'+(mi===4?"#102033":"#2B6E91")+'"/><path d="M0,380 C150,350 260,420 410,382 S610,350 680,390 V460 H0 Z" fill="rgba(255,255,255,.08)"/>'+channel+dock+night+wind+currentArrow+mark+mob+noGo+boat+'<text x="18" y="438" fill="#fff" font-size="13">speed '+sp.toFixed(1)+' kt · VMG '+vmg.toFixed(1)+' kt · telltales '+trimInfo.label+' · leeway '+leeway.toFixed(1)+' kt</text>';renderSimReport()}
 loadMission(0);
 </script>
 <!-- Offline support -->
