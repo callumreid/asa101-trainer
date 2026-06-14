@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On-Water Sailing Practice Session Builder - ASA 101 Drill Plan</title>
+<meta name="description" content="Build a saved dock-to-dock ASA 101 on-water practice session with safety gates, drill blocks, crew roles, conditions, debrief prompts, and logbook export.">
+<link rel="canonical" href="https://sailingtrainer.com/practice-session">
+<meta property="og:title" content="On-Water Sailing Practice Session Builder">
+<meta property="og:description" content="Turn ASA 101 study into a real dock-to-dock practice sail with saved drill plans and logbook export.">
+<meta property="og:type" content="article">
+<!-- SEO enhancements -->
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#146a8c">
+<meta property="og:site_name" content="ASA 101 Skipper Trainer">
+<meta property="og:url" content="https://sailingtrainer.com/practice-session">
+<meta property="og:image" content="https://sailingtrainer.com/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="On-Water Sailing Practice Session Builder">
+<meta name="twitter:description" content="Saved dock-to-dock ASA 101 practice sail plans, safety gates, drill blocks, and logbook export.">
+<meta name="twitter:image" content="https://sailingtrainer.com/og.png">
+<!-- /SEO enhancements -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Sailing Trainer">
+<link rel="stylesheet" href="/site.css">
+<style>
+label{display:block;font-weight:600;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit}
+textarea{min-height:78px;resize:vertical}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.session-plan{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+.block-list{counter-reset:block}
+.block-list article{position:relative}
+.block-list article:before{counter-increment:block;content:counter(block);position:absolute;right:12px;top:12px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font-weight:700}
+.check-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:12px}
+.check-grid label{font-weight:400;margin:0}
+@media print{.nav,.no-print,footer,.source-list{display:none}main{max-width:100%;padding:0}.card{border:0;padding:0}.session-plan{font-size:12px}}
+</style>
+<meta name="google-adsense-account" content="ca-pub-1188658046265173">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
+<!-- Structured data -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/practice-session#learning-resource","url":"https://sailingtrainer.com/practice-session","name":"On-Water Sailing Practice Session Builder - ASA 101 Drill Plan","headline":"On-Water Sailing Practice Session Builder - ASA 101 Drill Plan","description":"Build a saved dock-to-dock ASA 101 on-water practice session with safety gates, drill blocks, crew roles, conditions, debrief prompts, and logbook export.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Practice activity","Worksheet"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"on-water sailing practice"},{"@type":"Thing","name":"basic keelboat sailing"},{"@type":"Thing","name":"sailing drills"}],"teaches":["practice sail planning","crew briefing","sailing drills","on-water skills assessment","debriefing"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<!-- /Structured data -->
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/">⛵ ASA 101 Skipper Trainer</a>
+  <a href="/learning-map">Map</a>
+  <a href="/course-plan">Plan</a>
+  <a href="/practice-session" class="on">Practice sail</a>
+  <a href="/simulator">Simulator</a>
+  <a href="/practical-skills">Practical</a>
+  <a href="/readiness">Readiness</a>
+  <a href="/logbook">Logbook</a>
+  <a href="/resources">Resources</a>
+</header>
+<main>
+<h1>On-water practice session builder</h1>
+<p class="lead">Turn dryland study into a real dock-to-dock practice sail. Choose the time, conditions, crew, and focus, then save a session plan with safety gates, drill blocks, proof tasks, and debrief prompts.</p>
+
+<div class="callout"><strong>Why this matters:</strong> ASA 101 and Basic Keelboat pathways require knowledge plus demonstrated boat handling. This planner bridges the site’s lessons and the sail where you prove them.</div>
+
+<div class="statbar">
+  <div class="stat"><span class="mini">Saved plans</span><b id="planCountBox">0</b></div>
+  <div class="stat"><span class="mini">Completed sessions</span><b id="sessionCountBox">0</b></div>
+  <div class="stat"><span class="mini">Safety gates</span><b id="gateBox">0/0</b></div>
+  <div class="stat"><span class="mini">Last focus</span><b id="lastFocusBox">none</b></div>
+</div>
+
+<section class="card">
+  <h2 style="margin-top:0">Build the practice sail</h2>
+  <div class="form-grid" id="sessionForm">
+    <div><label for="duration">Session length</label><select id="duration" onchange="renderSession()"><option value="60">60 minutes</option><option value="90" selected>90 minutes</option><option value="120">2 hours</option><option value="180">3 hours</option></select></div>
+    <div><label for="focus">Primary focus</label><select id="focus" onchange="renderSession()"><option value="fundamentals">Fundamentals and trim</option><option value="maneuvers">Tacks, jibes, and control</option><option value="rules">Rules, traffic, and navigation</option><option value="safety">Safety and crew overboard</option><option value="docking">Docking and anchoring</option><option value="assessment">Checkride assessment mix</option></select></div>
+    <div><label for="wind">Expected conditions</label><select id="wind" onchange="renderSession()"><option>0-5 kt: light-air patience</option><option selected>6-12 kt: ideal beginner practice</option><option>13-15 kt: reef-ready upper ASA 101 range</option><option>16+ kt or storms: reschedule or instructor-only</option></select></div>
+    <div><label for="crew">Crew size</label><select id="crew" onchange="renderSession()"><option>solo with instructor aboard</option><option selected>2 students + instructor</option><option>3-4 students rotating roles</option><option>family/guest practice crew</option></select></div>
+    <div><label for="boat">Boat / venue</label><input id="boat" placeholder="e.g. J/24, Catalina 22, school boat" oninput="renderSession()"></div>
+    <div><label for="water">Practice water</label><input id="water" placeholder="e.g. protected bay, lake, river, harbor" oninput="renderSession()"></div>
+  </div>
+  <p class="no-print"><button class="btn" onclick="saveSessionPlan()">Save session plan</button><button class="btn secondary" onclick="copySessionPlan()">Copy plan</button><button class="btn secondary" onclick="window.print()">Print</button></p>
+  <p id="saveStatus" class="mini"></p>
+</section>
+
+<section>
+  <h2>Generated drill blocks</h2>
+  <div id="blockStage" class="grid block-list"></div>
+</section>
+
+<section class="card">
+  <h2 style="margin-top:0">Dock-to-dock safety gates</h2>
+  <p class="mini">Check these only when they are true for the real session. The gates save under <code>asa101.practiceSession.v1</code>.</p>
+  <div id="gateStage" class="check-grid"></div>
+  <p class="no-print"><button class="btn secondary" onclick="completeSession()">Mark session complete</button><button class="btn secondary" onclick="saveSessionToLogbook()">Save to logbook</button><button class="btn secondary" onclick="clearSessionPlanner()">Clear saved session data</button></p>
+</section>
+
+<section class="card">
+  <h2 style="margin-top:0">Generated session brief</h2>
+  <div id="sessionOutput" class="session-plan"></div>
+</section>
+
+<section>
+  <h2>Linked prep</h2>
+  <div id="prepLinks" class="grid"></div>
+</section>
+
+<h2>Sources</h2>
+<ul class="source-list">
+  <li><a href="https://americansailing.com/learn-to-sail/certifications/asa-101-keelboat-sailing-1/">American Sailing - ASA 101 Keelboat Sailing 1</a></li>
+  <li><a href="https://www.ussailing.org/education/adult/certification-courses-endorsements/basic-keelboat/">US Sailing - Basic Keelboat</a></li>
+  <li><a href="https://www.boaterexam.com/sailing/basickeelboat/">US Sailing Basic Keelboat Online Course</a></li>
+  <li><a href="https://www.weather.gov/safety/safeboating-marine">National Weather Service - Safe Boating Marine Forecasts</a></li>
+  <li><a href="https://uscgboating.org/recreational-boaters/floating-plan.php">USCG Boating Safety - Float Plans</a></li>
+</ul>
+</main>
+<footer>
+  <p>A free practice aid for the ASA 101 basic keelboat written exam. Not affiliated with or endorsed by the American Sailing Association. Some links on this site may be affiliate links; as an Amazon Associate this site earns from qualifying purchases.</p>
+  <p><a href="/">Trainer</a> · <a href="/practice-session">Practice session</a> · <a href="/practical-skills">Practical skills</a> · <a href="/float-plan">Float plan</a> · <a href="/logbook">Logbook</a> · <a href="/resources">Resources</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/callumreid/asa101-trainer">GitHub</a></p>
+</footer>
+<script>
+const KEY="asa101.practiceSession.v1";
+const LOG_KEY="asa101.logbook.v1";
+const GATES=[
+["weather","Weather window is inside beginner limits","Forecast, gusts, visibility, storms, daylight, tide/current, and bailout options were checked."],
+["vessel","Boat is ready to leave","PFDs, throwable, sound signal, lights, fuel smell, cooling water, bilge, battery, and dock lines were checked."],
+["crew","Crew briefing is complete","Roles, boom, lines, safe movement, lookout, VHF/cell, docking jobs, and crew-overboard first actions were briefed."],
+["float","Float plan or shore contact is set","A real shore contact has route, return time, people aboard, boat description, and overdue steps."],
+["reef","Reef/return triggers are explicit","Everyone knows the wind, heel, fatigue, cold, visibility, traffic, or time trigger that ends the drill."],
+["debrief","Debrief notes are captured","One skill improved, one weak spot, and one next drill will be written down before leaving the boat."]
+];
+const FOCUS={
+  fundamentals:{label:"Fundamentals and trim",links:[["Points of sail","/points-of-sail"],["Sail trim","/sail-trim"],["Rigging","/rigging-sail-handling"]],drills:[
+    ["Dockside rig walk","Trace halyards, sheets, winches, cleats, traveler, vang, outhaul, reefing line, and loaded-line hazards before casting off.","Proof: crew can point to every line and say what happens when it is loaded."],
+    ["Wind-angle loop","Sail close-hauled, close reach, beam reach, broad reach, and run. Call tack, sail trim, and no-go risk before each turn.","Proof: helm and trimmer agree on point of sail without instructor rescue."],
+    ["Telltale trim reps","Hold a steady course and make three ease/trim calls from luffing, overtrim, and powered-up telltales.","Proof: sail shape improves before boat speed falls off."]
+  ]},
+  maneuvers:{label:"Tacks, jibes, and control",links:[["Maneuvers","/maneuvers"],["Helm commands","/helm-commands"],["Simulator","/simulator"]],drills:[
+    ["Command sequence warmup","Run Ready about, Helm's alee, Ready to jibe, Jibe-ho, and not-ready holds at the dock before moving.","Proof: no one crosses or releases a line before the command is clear."],
+    ["Tack ladder","Run repeated tacks between two headings, with one person calling wind, one trimming, and one watching traffic.","Proof: boat exits on the new close-hauled course without getting stuck in irons."],
+    ["Control lab","Practice slowing, stopping under sail, bearing away, heading up, and heaving-to in open water.","Proof: helm can reduce speed without panic steering."],
+    ["Jibe discipline","Run controlled jibes only if conditions fit. If not, practice chicken jibes and explain why.","Proof: boom path and crew positions are managed before the turn."]
+  ]},
+  rules:{label:"Rules, traffic, and navigation",links:[["Rules game","/rules-road-game"],["Right of way","/right-of-way"],["Navigation aids","/navigation-aids"]],drills:[
+    ["Lookout rotation","Assign one crew member to call traffic, relative bearing, CPA risk, and stand-on/give-way status every five minutes.","Proof: crew says rule, risk, action, and margin, not just boat names."],
+    ["Aids and marks pass","Sail or motor near visible marks and call red/green, preferred-channel, safe-water, special, or regulatory meaning.","Proof: crew identifies the safe side and what changes when returning direction changes."],
+    ["Collision-avoidance rehearsal","Pick three real or imagined contacts and decide early action: hold, alter, slow, communicate, or avoid.","Proof: action is early, obvious, and never depends on the other boat guessing."],
+    ["Sound/light review","Before return, quiz one sound signal and one navigation-light picture from the day.","Proof: every crew member can explain the signal or light without looking it up."]
+  ]},
+  safety:{label:"Safety and crew overboard",links:[["Safety","/safety"],["Crew overboard","/crew-overboard"],["Vessel check","/vessel-check"]],drills:[
+    ["Pre-departure safety audit","Walk the vessel check as a crew: required gear, fuel smell, cooling water, bilge, weather, float plan, and no-go calls.","Proof: crew can say go, fix before leaving, no-go, or ask instructor for each issue."],
+    ["Crew-overboard first minute","Practice shout, throw, point, mark, return under control, and recovery discussion before any full maneuver.","Proof: first three actions happen immediately without debate."],
+    ["Emergency what-if cards","Discuss one fire, flooding, grounding, lee shore, squall, or cold-water recovery response while sailing conservatively.","Proof: crew knows first action, communication, and when to stop training."],
+    ["Return trigger drill","At mid-session, deliberately choose whether to continue, reef, shorten, or return based on actual conditions.","Proof: skipper can defend the conservative choice."]
+  ]},
+  docking:{label:"Docking and anchoring",links:[["Docking and anchoring","/docking-anchoring"],["Auxiliary power","/auxiliary-power"],["Float plan","/float-plan"]],drills:[
+    ["Dockline roles","Assign bow, stern, spring, fender, and roaming safety roles. Rehearse commands before the approach.","Proof: no hands or feet go between boat and dock."],
+    ["Slow approach reps","In open water, practice neutral, short bursts, steerageway, stop distance, and go-around language before the dock.","Proof: helm chooses go-around before speed or angle becomes unsafe."],
+    ["Wind/current approach talk-through","Stand off and narrate wind, current, escape route, spring-line plan, and abort point.","Proof: crew can explain the plan before entering the slip or dock lane."],
+    ["Anchoring scope rehearsal","If anchoring is available, calculate scope, pick swing room, set, back down gently, and monitor references.","Proof: crew can identify dragging signs and recovery steps."]
+  ]},
+  assessment:{label:"Checkride assessment mix",links:[["Practical skills","/practical-skills"],["Checkride","/checkride"],["Final sail","/final-sail"]],drills:[
+    ["Oral prompt afloat","Before departure, answer three checkride prompts aloud: weather, safety gear, and a rule situation.","Proof: answer includes rule, risk, action, and margin."],
+    ["Mixed handling loop","Run a short sail with one tack, one jibe or chicken jibe, one trim change, one traffic call, and one reef/return decision.","Proof: skipper keeps the boat under control while explaining decisions."],
+    ["Crew-overboard talk-through","Run first-minute actions and a conservative recovery plan appropriate to the boat and instructor limits.","Proof: no one treats COB as only a memorized acronym."],
+    ["Secure and debrief","Return, flake/secure lines, close the boat, and debrief score: what improved, what was weak, and the next drill.","Proof: next session has one clear target."]
+  ]}
+};
+let store=loadStore();
+function loadStore(){try{const parsed=JSON.parse(localStorage.getItem(KEY)||"{}");return parsed&&typeof parsed==="object"?parsed:{}}catch(err){return{}}}
+function writeStore(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(err){}}
+function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function field(id){return document.getElementById(id)}
+function formState(){return{duration:Number(field("duration").value)||90,focus:field("focus").value,wind:field("wind").value,crew:field("crew").value,boat:field("boat").value.trim(),water:field("water").value.trim()}}
+function chosenBlocks(state){const focus=FOCUS[state.focus]||FOCUS.fundamentals;const blocks=[["Safety gate and brief","Use vessel check, weather limit, crew roles, float plan, PFDs, boom/line hazards, and return triggers before leaving.","Proof: no one leaves the dock without knowing stop conditions."]].concat(focus.drills);if(state.duration>=120)blocks.push(["Assessment lap","Repeat the hardest drill with a different helm/trimmer pair, then ask for rule, risk, action, and margin.","Proof: second repetition improves without extra prompting."]);if(state.duration>=180)blocks.push(["Independent skipper lap","Let the student skipper choose the route, call traffic, manage trim, and decide when to return inside the agreed limits.","Proof: instructor can stay quiet for several minutes."]);blocks.push(["Return, secure, and debrief","Return early enough to dock slowly, secure sails/lines, note weak spots, and choose the next drill.","Proof: debrief names one improved skill, one weak spot, and one next session target."]);return blocks}
+function minutesFor(index,total,duration){if(index===0)return 10;if(index===total-1)return 12;const available=Math.max(30,duration-22);return Math.max(10,Math.round(available/(total-2)))}
+function sessionText(){const state=formState(), focus=FOCUS[state.focus]||FOCUS.fundamentals, blocks=chosenBlocks(state);return `ASA 101 ON-WATER PRACTICE SESSION
+
+Boat / venue: ${state.boat||"[not set]"}
+Practice water: ${state.water||"[not set]"}
+Session length: ${state.duration} minutes
+Primary focus: ${focus.label}
+Expected conditions: ${state.wind}
+Crew: ${state.crew}
+
+Dock-to-dock rule
+If weather, gear, crew readiness, visibility, current, traffic, or daylight moves outside the beginner plan, shorten, reef, return, or stop the drill.
+
+Drill blocks
+${blocks.map(function(block,i){return `${i+1}. ${block[0]} (${minutesFor(i,blocks.length,state.duration)} min)
+   ${block[1]}
+   ${block[2]}`}).join("\n\n")}
+
+Debrief
+- What skill improved?
+- What still needs repetitions?
+- What one thing should be practiced next?
+- What should be logged before leaving the boat?`}
+function renderSession(){const state=formState(), focus=FOCUS[state.focus]||FOCUS.fundamentals, blocks=chosenBlocks(state);document.getElementById("blockStage").innerHTML=blocks.map(function(block,i){return"<article class='card'><h3 style='margin-top:0;padding-right:38px'>"+esc(block[0])+" <span class='mini'>"+minutesFor(i,blocks.length,state.duration)+" min</span></h3><p>"+esc(block[1])+"</p><p class='mini'><strong>"+esc(block[2])+"</strong></p></article>"}).join("");document.getElementById("prepLinks").innerHTML=focus.links.map(function(link){return"<a class='card' href='"+link[1]+"' style='text-decoration:none;color:var(--text)'><h3 style='margin-top:0'>"+esc(link[0])+"</h3><p>Open this trainer before the practice sail.</p></a>"}).join("")+"<a class='card' href='/float-plan' style='text-decoration:none;color:var(--text)'><h3 style='margin-top:0'>Float plan</h3><p>Leave route, return, and shore-contact details before departure.</p></a>";document.getElementById("sessionOutput").textContent=sessionText();renderStats()}
+function renderGates(){const checked=store.checked&&typeof store.checked==="object"?store.checked:{};document.getElementById("gateStage").innerHTML=GATES.map(function(gate){return"<label class='choice' style='cursor:pointer'><input type='checkbox' "+(checked[gate[0]]?"checked":"")+" onchange='toggleGate(\""+gate[0]+"\",this.checked)'> <strong>"+esc(gate[1])+"</strong><br><span class='mini'>"+esc(gate[2])+"</span></label>"}).join("")}
+function toggleGate(id,value){store.checked=store.checked&&typeof store.checked==="object"?store.checked:{};if(value)store.checked[id]=true;else delete store.checked[id];writeStore();renderStats()}
+function saveSessionPlan(){const state=formState();store.plans=Array.isArray(store.plans)?store.plans:[];const plan={date:new Date().toISOString(),state:state,blocks:chosenBlocks(state).map(function(block){return{title:block[0],drill:block[1],proof:block[2]}}),text:sessionText()};store.latestPlan=plan;store.plans.unshift(plan);store.plans=store.plans.slice(0,10);writeStore();document.getElementById("saveStatus").textContent="Saved practice-session plan.";if(window.va)window.va("event","practice_session_plan_saved",{focus:state.focus,duration:state.duration});renderStats()}
+function completeSession(){const state=formState(), checked=store.checked&&typeof store.checked==="object"?Object.keys(store.checked).length:0;store.sessions=Array.isArray(store.sessions)?store.sessions:[];const session={date:new Date().toISOString(),state:state,checked:checked,total:GATES.length,focus:FOCUS[state.focus].label,duration:state.duration};store.sessions.unshift(session);store.sessions=store.sessions.slice(0,12);store.latestSession=session;if(!store.latestPlan)saveSessionPlan();writeStore();document.getElementById("saveStatus").textContent="Marked session complete with "+checked+"/"+GATES.length+" safety gates.";if(window.va)window.va("event","practice_session_completed",{focus:state.focus,gates:checked});renderStats()}
+function readLogs(){try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");return Array.isArray(raw)?raw:[]}catch(err){return[]}}
+function saveSessionToLogbook(){const state=formState(), focus=FOCUS[state.focus]||FOCUS.fundamentals, checked=store.checked&&typeof store.checked==="object"?Object.keys(store.checked).length:0;try{const logs=readLogs();logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:state.boat||"Practice-session plan",location:state.water||"Practice water",hours:Math.round(state.duration/6)/10,weather:state.wind,confidence:checked>=5?4:checked>=3?3:2,skills:["on-water practice",focus.label,"crew briefing","safety gates"],notes:"Practice-session plan: "+focus.label+". Safety gates checked: "+checked+"/"+GATES.length+". "+chosenBlocks(state).map(function(block){return block[0]}).join("; ")+".",next:"Debrief one improved skill, one weak spot, and one next drill after the sail."});localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("saveStatus").textContent="Saved practice session to local logbook.";if(window.va)window.va("event","practice_session_saved_to_logbook",{focus:state.focus,duration:state.duration});}catch(err){document.getElementById("saveStatus").textContent="Could not save to logbook in this browser."}}
+async function copySessionPlan(){try{await navigator.clipboard.writeText(sessionText());document.getElementById("saveStatus").textContent="Copied session plan."}catch(err){document.getElementById("saveStatus").textContent="Copy failed. Select the generated brief and copy manually."}}
+function clearSessionPlanner(){if(!confirm("Clear saved practice-session plans, sessions, and safety gates from this browser?"))return;localStorage.removeItem(KEY);store={};renderGates();renderSession();document.getElementById("saveStatus").textContent="Cleared saved practice-session data."}
+function renderStats(){const plans=Array.isArray(store.plans)?store.plans.length:0, sessions=Array.isArray(store.sessions)?store.sessions.length:0, checked=store.checked&&typeof store.checked==="object"?Object.keys(store.checked).length:0;document.getElementById("planCountBox").textContent=plans;document.getElementById("sessionCountBox").textContent=sessions;document.getElementById("gateBox").textContent=checked+"/"+GATES.length;document.getElementById("lastFocusBox").textContent=store.latestSession?store.latestSession.focus:(store.latestPlan&&store.latestPlan.state?FOCUS[store.latestPlan.state.focus].label:"none")}
+function hydrate(){const plan=store.latestPlan&&store.latestPlan.state?store.latestPlan.state:null;if(plan){field("duration").value=String(plan.duration||90);field("focus").value=plan.focus||"fundamentals";field("wind").value=plan.wind||"6-12 kt: ideal beginner practice";field("crew").value=plan.crew||"2 students + instructor";field("boat").value=plan.boat||"";field("water").value=plan.water||""}renderGates();renderSession()}
+hydrate();
+</script>
+<!-- Offline support -->
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("/service-worker.js").catch(function () {});
+  });
+}
+</script>
+<!-- /Offline support -->
+<!-- Vercel Web Analytics -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+<!-- /Vercel Web Analytics -->
+</body>
+</html>
