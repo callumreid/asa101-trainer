@@ -8,6 +8,7 @@ Sitemap: https://sailingtrainer.com/sitemap.xml
 
 ## Primary Learning Pages
 
+- https://sailingtrainer.com/today - saved daily ASA 101 training plan that generates one focused Learn, Recall, Simulate, Plan, and Prove loop from browser progress, with 20/45/90-minute windows, focus timer, drill-library handoff, readiness/course-plan integration, and logbook export via asa101.todayPlan.v1.
 - https://sailingtrainer.com/start-here - saved ASA 101 placement wizard and first-session route builder for goal, timeline, experience, water access, weak domains, starter drill queue, adaptive plan handoff, readiness handoff, and logbook export.
 - https://sailingtrainer.com/go-no-go - saved ASA 101 go/no-go skipper decision lab for weather, vessel condition, crew readiness, route/current, daylight, reef, shorten, turn-back, fix-first, and stay-docked calls, with weak-decision review, drill-library handoff, readiness/plan integration, and logbook export.
 - https://sailingtrainer.com/course-plan - step-by-step ASA 101 learning plan with saved progress, adaptive study route, daily skipper brief with logbook export, and daily review queue from saved lesson-book recall checks, go/no-go calls, tests, 100-question certification rehearsal pass/retest evidence, flashcards, safety legal-readiness and emergency practice, drill-library queues, timed practice-session reps, weak-area repair sprints, skipper challenge runs, simulator missions, custom simulator challenges, simulator maneuver reps, weak simulator decisions, and logbook gaps.
@@ -35,6 +36,7 @@ Sitemap: https://sailingtrainer.com/sitemap.xml
 ## Interactive Practice
 
 - https://sailingtrainer.com/ - main trainer with a progress-aware training cockpit, daily mixed skipper drill route, daily 10-question sail check route, weak written-topic cue, visual curriculum coverage bars, points of sail, helm and trim, right-of-way, parts, aids, safety, knots, and written quiz stations.
+- https://sailingtrainer.com/today - focused daily training loop with generated tasks, task checkoffs, focus timer, queued today-plan drills, saved Today plan history, and logbook export.
 - https://sailingtrainer.com/daily-drill - saved daily mixed skipper drill with ten short-answer retrieval prompts, weak-focus mode, streaks, weak prompt tracking, and logbook export across ASA 101 rules, commands, trim, weather, safety, VHF, docking, anchoring, knots, navigation aids, and dock-to-dock order.
 - https://sailingtrainer.com/go-no-go - saved scored decision game for marine weather warnings, vessel gear, fuel smell, PFD fit, throwable devices, thunderstorms, current windows, daylight margin, crew fatigue, route shortening, reefing, fix-first calls, turn-back calls, and stay-docked calls.
 - https://sailingtrainer.com/skipper-challenge - saved mixed visual ASA 101 skipper challenge and capstone decision game for traffic, rules, trim, weather, docking, anchoring, safety, auxiliary power, VHF, navigation aids, sound signals, crew overboard, weak-call tracking, missed-call drill-library handoff, readiness and cram integration, and logbook export.
