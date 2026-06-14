@@ -31,7 +31,9 @@
 <link rel="stylesheet" href="/site.css">
 <style>
 label{display:block;font-weight:600;margin:10px 0 4px}
-input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit}
+input,select,textarea{box-sizing:border-box;width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit}
+.tool-grid input,.tool-grid select,.tool-grid textarea{box-sizing:border-box}
+.tool-grid select{overflow:hidden;text-overflow:ellipsis}
 .money-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
 .total{font-size:28px;font-weight:700}
 </style>
