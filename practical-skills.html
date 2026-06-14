@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASA 101 Practical Skills Coach - On-Water Checkride Drills</title>
+<meta name="description" content="Practice the on-water ASA 101 basic keelboat skills with checkride-style drills, scoring, weak-area tracking, and logbook-ready debrief notes.">
+<link rel="canonical" href="https://sailingtrainer.com/practical-skills">
+<meta property="og:title" content="ASA 101 Practical Skills Coach">
+<meta property="og:description" content="Interactive on-water drills for docking, sail handling, crew overboard, anchoring, reefing, rules, and skipper briefings.">
+<meta property="og:type" content="article">
+<!-- SEO enhancements -->
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#146a8c">
+<meta property="og:site_name" content="ASA 101 Skipper Trainer">
+<meta property="og:url" content="https://sailingtrainer.com/practical-skills">
+<meta property="og:image" content="https://sailingtrainer.com/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ASA 101 Practical Skills Coach">
+<meta name="twitter:description" content="Checkride-style drills for the practical side of basic keelboat sailing.">
+<meta name="twitter:image" content="https://sailingtrainer.com/og.png">
+<!-- /SEO enhancements -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Sailing Trainer">
+<link rel="stylesheet" href="/site.css">
+<meta name="google-adsense-account" content="ca-pub-1188658046265173">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
+<!-- Structured data -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/practical-skills#learning-resource","url":"https://sailingtrainer.com/practical-skills","name":"ASA 101 Practical Skills Coach - On-Water Checkride Drills","headline":"ASA 101 Practical Skills Coach - On-Water Checkride Drills","description":"Practice the on-water ASA 101 basic keelboat skills with checkride-style drills, scoring, weak-area tracking, and logbook-ready debrief notes.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Interactive tool","Practice activity","Assessment"],"about":[{"@type":"Thing","name":"ASA 101 practical skills"},{"@type":"Thing","name":"basic keelboat sailing"},{"@type":"Thing","name":"on-water sailing drills"}],"teaches":["predeparture checks","crew briefing","sail handling","tacking","jibing","reefing","heaving-to","crew overboard recovery","docking","anchoring","navigation rules","boat securing"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<!-- /Structured data -->
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/">ASA 101 Skipper Trainer</a>
+  <a href="/practical-skills" class="on">Practical skills</a>
+  <a href="/readiness">Readiness</a>
+  <a href="/course-plan">Plan</a>
+  <a href="/simulator">Simulator</a>
+  <a href="/practice-tests">Tests</a>
+  <a href="/logbook">Logbook</a>
+  <a href="/crew-briefing">Briefing</a>
+  <a href="/docking-anchoring">Docking</a>
+  <a href="/rules-road-game">Rules game</a>
+  <a href="/chartwork">Charts</a>
+  <a href="/gear">Gear</a>
+  <a href="/resources">Resources</a>
+</header>
+<main>
+<h1>ASA 101 practical skills coach</h1>
+<p class="lead">Use this like a dockside and cockpit checkride rehearsal. It turns the on-water parts of basic keelboat sailing into short drills you can score, repeat, and debrief after lessons or simulator sessions.</p>
+
+<div class="callout">This is not an official certification record. It is a practical training loop: pick a drill, say or perform the action, compare against the standard, mark it done or needs reps, then log the next practice target.</div>
+
+<div class="statbar">
+  <div class="stat"><span class="mini">Completed</span><b id="doneBox">0/0</b></div>
+  <div class="stat"><span class="mini">Needs reps</span><b id="repBox">0</b></div>
+  <div class="stat"><span class="mini">Confidence</span><b id="confidenceBox">0%</b></div>
+  <div class="stat"><span class="mini">Current phase</span><b id="phaseBox">start</b></div>
+</div>
+
+<section class="card">
+  <div class="meter" aria-label="Practical skill completion"><span id="meterBar"></span></div>
+  <div id="modeBar" class="toolbar" aria-label="Practical skill drill filters"></div>
+  <p class="mini">Saved in this browser under <code>asa101.practicalSkills.v1</code>. The <a href="/readiness">readiness dashboard</a> uses this progress with your tests, checklist, plan, and logbook.</p>
+</section>
+
+<section id="stage"></section>
+
+<section class="card">
+  <h2 style="margin-top:0">Session debrief</h2>
+  <p class="mini">Write what happened while it is fresh. You can copy this summary or send it into the local logbook as a practice entry.</p>
+  <textarea id="sessionNotes" class="textarea" placeholder="Example: Tacks were clean in 8 kt, but jibes were rushed. Need three slow jibes with boom controlled before next class."></textarea>
+  <div class="toolbar">
+    <button onclick="copyDebrief()">Copy debrief</button>
+    <button onclick="saveToLogbook()">Save to logbook</button>
+    <button onclick="resetProgress()">Reset practical progress</button>
+    <a class="btn secondary" href="/logbook">Open logbook</a>
+  </div>
+  <p class="mini" id="copyStatus"></p>
+</section>
+
+<section>
+  <h2>Skill map</h2>
+  <div id="queue" class="grid"></div>
+</section>
+
+<section class="card">
+  <h2 style="margin-top:0">How to run a practical session</h2>
+  <ol>
+    <li>Start dockside: weather, PFDs, required gear, lines, fenders, rigging, and crew roles.</li>
+    <li>Move to low-risk water and rehearse one category at a time. Keep a lookout and pause the drill whenever traffic or weather changes.</li>
+    <li>Score harshly. "Done" means you could explain it and repeat it calmly. "Needs reps" is the useful answer when the action worked but was late, confusing, unsafe, or instructor-dependent.</li>
+    <li>End with a debrief and one next drill. Specific repetition beats vague confidence.</li>
+  </ol>
+</section>
+
+<section class="card">
+  <h2 style="margin-top:0">Related drills</h2>
+  <p><a class="btn" href="/simulator">Run simulator missions</a><a class="btn secondary" href="/crew-briefing">Build crew briefing</a><a class="btn secondary" href="/docking-anchoring">Docking trainer</a><a class="btn secondary" href="/crew-overboard">Crew overboard</a><a class="btn secondary" href="/gear">Class gear</a></p>
+</section>
+</main>
+<footer>
+  <p>A free practice aid for the ASA 101 basic keelboat written exam and on-water preparation. Not affiliated with or endorsed by the American Sailing Association. Some links on this site may be affiliate links; as an Amazon Associate this site earns from qualifying purchases.</p>
+  <p><a href="/">Trainer</a> · <a href="/practical-skills">Practical skills</a> · <a href="/readiness">Readiness</a> · <a href="/course-plan">Learning plan</a> · <a href="/simulator">Simulator</a> · <a href="/practice-tests">Practice tests</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/callumreid/asa101-trainer">GitHub</a></p>
+</footer>
+<script>
+const STORE_KEY="asa101.practicalSkills.v1";
+const LOG_KEY="asa101.logbook.v1";
+const MODES=[
+  {id:"all",label:"All drills"},
+  {id:"dockside",label:"Dockside"},
+  {id:"departure",label:"Departure"},
+  {id:"sail",label:"Under sail"},
+  {id:"rules",label:"Rules and nav"},
+  {id:"emergency",label:"Emergency"},
+  {id:"return",label:"Return and secure"}
+];
+const DRILLS=[
+  {id:"weather-limit",phase:"dockside",title:"Set a weather limit",scenario:"Before anyone boards, read the marine forecast and decide whether this is an ASA 101 practice day.",goal:"Name wind range, gust trend, visibility, thunderstorms, temperature risk, and a conservative go/no-go call.",good:"You state the limiting factor, pick a reef or protected-water plan before leaving, and name the turn-back trigger.",miss:"You say only 'looks fine' or ignore gusts, fog, lightning, cold water, or return conditions.",test:"What would make you stay tied up even if the sky is currently blue?",link:"/weather-trainer"},
+  {id:"pfd-gear",phase:"dockside",title:"PFD and required gear check",scenario:"Brief a new crew member before casting off.",goal:"Show wearable PFDs, throwable device, sound signal, fire extinguisher if required, visual distress signals where required, first aid, and nav lights.",good:"Everyone knows where safety gear is, how to put on a PFD, and what must be immediately reachable.",miss:"Throwable device or sound signal is buried, PFDs are wrong size, or nobody knows the gear location.",test:"Which item must be immediately available rather than merely onboard?",link:"/safety"},
+  {id:"crew-brief",phase:"dockside",title:"Crew briefing script",scenario:"You are skipper for a day sail with one new crew member.",goal:"Brief movement aboard, boom danger, loaded lines, PFDs, docking roles, lookout, VHF basics, float plan, and crew-overboard first actions.",good:"The briefing is calm, short, specific, and assigns one job per person.",miss:"You give a long lecture but no actual roles, or you skip boom and line-load hazards.",test:"What do you tell the person assigned as spotter during crew overboard?",link:"/crew-briefing"},
+  {id:"rig-check",phase:"dockside",title:"Rig, halyard, and sheet check",scenario:"The boat is still in the slip and you are preparing to hoist.",goal:"Trace halyards, sheets, blocks, winches, reefing lines, outhaul, vang, and furling line; confirm nothing is wrapped or led wrong.",good:"You catch twists, stopper knots, uncleated lines, and fouled sheets before they matter.",miss:"A halyard is wrapped, a sheet is under a lifeline, or a winch tail is left as a trip hazard.",test:"What line problem commonly stops a clean tack on a small keelboat?",link:"/checklist"},
+  {id:"knots-dockside",phase:"dockside",title:"Dockline knot check",scenario:"You need to secure the boat and prepare docklines for departure.",goal:"Tie and explain a cleat hitch, bowline, figure-eight stopper, clove hitch, round turn with two half hitches, and square or reef knot.",good:"You choose the knot by job and can untie it after load.",miss:"You use a square knot for a loaded dockline or make a cleat hitch with random wraps.",test:"Which knot creates a fixed loop that is usually easy to untie after loading?",link:"/knots"},
+  {id:"departure-plan",phase:"departure",title:"Departure line plan",scenario:"Wind is pressing the boat lightly onto the dock.",goal:"Decide fender placement, last line to release, crew positions, engine/sail plan, and abort option before any line comes off.",good:"The plan uses spring lines or controlled release instead of jumping, pushing hard, or rushing.",miss:"Crew steps between boat and dock, lines are dropped too early, or nobody knows the final line.",test:"What is your first option if the departure angle starts going wrong?",link:"/docking-anchoring"},
+  {id:"engine-neutral",phase:"departure",title:"Engine and neutral control",scenario:"You will leave under auxiliary power before hoisting.",goal:"Check cooling water, kill switch if fitted, neutral, throttle response, prop walk awareness, and a clear stern.",good:"You test shift gently and keep speed low enough to stop in your own boat length.",miss:"You add throttle before control, forget stern swing, or ignore crew near lines.",test:"Why do you announce neutral around docklines?",link:"/docking-anchoring"},
+  {id:"lookout-traffic",phase:"departure",title:"Lookout and traffic callouts",scenario:"Leaving the marina fairway with kayaks, moored boats, and a ferry in sight.",goal:"Assign a lookout, call traffic by clock direction, and state stand-on/give-way expectations.",good:"The helm hears concise traffic calls and never lets the drill override collision avoidance.",miss:"Everyone watches the sails while the boat drifts toward traffic or a mooring.",test:"What is the skipper's duty even when legally stand-on?",link:"/right-of-way"},
+  {id:"confined-stopping",phase:"departure",title:"Start, stop, and slow in close quarters",scenario:"In protected water, practice speed control under power or sail.",goal:"Demonstrate start, stop, coast, reverse or luffing slowdown, and a controlled turn without panic.",good:"You keep steerageway but avoid excess speed, then stop where intended.",miss:"You rely on last-second reverse, overshoot, or lose steerage without a plan.",test:"Under sail, what two controls help slow the boat?",link:"/maneuvers"},
+  {id:"hoist-sails",phase:"sail",title:"Hoist and settle sails",scenario:"In open water, head up to hoist the main and unfurl or raise the jib.",goal:"Put the boat at a safe heading, keep sheets ready to run, hoist cleanly, then bear away and trim.",good:"Crew stays clear of loaded lines and the sail is raised without flogging longer than necessary.",miss:"The boom sweeps unexpectedly, a halyard jams, or the sheet is cleated before the sail fills.",test:"Why do you keep the mainsheet ready while hoisting?",link:"/sail-trim"},
+  {id:"point-of-sail-call",phase:"sail",title:"Point-of-sail and tack call",scenario:"Instructor points at the apparent wind and asks for your current sailing mode.",goal:"Name point of sail, tack, likely sail trim, and whether you can head higher or need to bear away.",good:"You identify no-go, close-hauled, reaches, run, port/starboard tack, and by-the-lee risk.",miss:"You describe boat direction but not wind angle, tack, or trim implication.",test:"What changes when the wind crosses from port side to starboard side?",link:"/points-of-sail"},
+  {id:"trim-by-luff",phase:"sail",title:"Trim by luff and telltales",scenario:"Sails are drawing but not efficiently.",goal:"Ease until luff or telltale break, then trim just enough; repeat after each heading change.",good:"You use the sail as feedback instead of memorizing a sheet position.",miss:"You overtrim on reaches, sail with inside telltales stalled, or forget to retrim after a turn.",test:"What is the simple trim rule after changing course?",link:"/sail-trim"},
+  {id:"tack-sequence",phase:"sail",title:"Clean tack sequence",scenario:"You are close-hauled and need to tack through the wind.",goal:"Call ready to tack, confirm ready, turn smoothly, release old jib sheet, trim new sheet, settle on new close-hauled course.",good:"The boat keeps speed, crew communicates, and the jib crosses without flogging forever.",miss:"Turn is too slow and boat stalls, or too fast and crew cannot trim.",test:"What does 'hard alee' or 'helm's alee' signal?",link:"/maneuvers"},
+  {id:"jibe-sequence",phase:"sail",title:"Controlled jibe sequence",scenario:"You are on a broad reach and need to change tack downwind.",goal:"Call ready to jibe, center or control the main, turn slowly, manage the boom crossing, ease on new side, and prevent an accidental jibe.",good:"The boom crosses under control and crew heads stay low.",miss:"Main slams across or the boat rounds up after the jibe.",test:"Why is a jibe usually treated with more boom caution than a tack?",link:"/maneuvers"},
+  {id:"irons-recovery",phase:"sail",title:"Recover from irons",scenario:"The boat points too close to the wind and loses way.",goal:"Recognize luffing and stalled steerage, back the jib or push boom as taught, steer out, and regain flow.",good:"You recover before panic starts and explain why the rudder stopped helping.",miss:"You keep the tiller hard over while the boat drifts backward with no plan.",test:"Why can the rudder feel useless in irons?",link:"/maneuvers"},
+  {id:"heave-to",phase:"sail",title:"Heave-to for a pause",scenario:"You need a stable pause to reef, brief crew, or wait for traffic.",goal:"Back the jib, set rudder against the turn, ease main as needed, and observe slow drift.",good:"The boat settles quietly with reduced speed and lower workload.",miss:"You only luff up and flog sails, or the boat tacks all the way through.",test:"What two forces are balanced when hove-to?",link:"/maneuvers"},
+  {id:"reef-depower",phase:"sail",title:"Reef or depower early",scenario:"Gusts are building and the boat is overpowered.",goal:"Recognize heel, weather helm, flogging, and crew stress; reef, ease traveler/sheet, flatten or reduce sail, or return.",good:"You reduce power before control or comfort is lost.",miss:"You wait until a roundup or crew fear forces the decision.",test:"Name two signs it is time to reef or shorten sail.",link:"/weather-trainer"},
+  {id:"closed-course",phase:"sail",title:"Closed-course boat control",scenario:"Sail a triangle or box around marks or visual targets.",goal:"Hold a course, round marks safely, change points of sail, and trim through each leg.",good:"Turns are planned, crew knows next maneuver, and boat speed remains controlled.",miss:"You stare at the mark and forget wind angle, traffic, or trim.",test:"What should be announced before each rounding?",link:"/simulator"},
+  {id:"nav-aids-local",phase:"rules",title:"Local aids to navigation",scenario:"Point at marks in your sailing area and explain the safe side.",goal:"Identify red nuns, green cans, daymarks, preferred channels, safe-water marks, regulatory marks, and local hazards.",good:"You connect each mark to an action and local direction of return.",miss:"You recite colors without knowing which side to leave the mark on.",test:"What does red right returning actually depend on?",link:"/navigation-aids"},
+  {id:"rules-standon",phase:"rules",title:"Stand-on and give-way decision",scenario:"A sailboat on port tack approaches your starboard-tack close reach.",goal:"Call tack, stand-on/give-way roles, early action if needed, and collision-avoidance responsibility.",good:"You hold course only while safe and communicate or maneuver early when risk develops.",miss:"You use right of way as permission to force a close pass.",test:"When should a stand-on vessel take action?",link:"/rules-road-game"},
+  {id:"overtaking-channel",phase:"rules",title:"Overtaking and narrow-channel judgment",scenario:"A faster boat comes from abaft your beam in a channel while commercial traffic is nearby.",goal:"Recognize overtaking duties, avoid impeding constrained traffic, and choose a predictable path.",good:"You prioritize safe water, early communication, and keeping clear of vessels limited by channel.",miss:"You assume sail always beats power or make a late S-turn.",test:"Who keeps clear when overtaking?",link:"/right-of-way"},
+  {id:"lights-sounds",phase:"rules",title:"Lights and sound signals",scenario:"Visibility drops near dusk and you hear horn signals.",goal:"Identify sidelights/sternlight/anchor light and common one, two, three, five-short, prolonged, and fog signals.",good:"You can make the practical safety call even if exact exam wording varies.",miss:"You confuse danger signal with backing signal or forget that sailboats need a sound signal device.",test:"What does five or more short blasts communicate?",link:"/sound-signals"},
+  {id:"eta-scope",phase:"rules",title:"Quick chartwork math",scenario:"You need to estimate arrival and choose anchor scope.",goal:"Compute time from distance and speed, reciprocal bearing, and scope from depth plus bow height.",good:"You can do the math slowly and conservatively without a phone.",miss:"You use water depth only for scope or forget that knots are nautical miles per hour.",test:"At 4 knots, how long is 6 nautical miles?",link:"/chartwork"},
+  {id:"cob-first",phase:"emergency",title:"Crew overboard first 30 seconds",scenario:"A crew member falls overboard during a tack.",goal:"Shout crew overboard, throw flotation, assign a pointer, press MOB/mark position if available, keep visual contact, and slow the boat.",good:"The spotter never looks away and the helm starts an organized recovery.",miss:"Everyone runs around, no flotation is thrown, or the victim is lost from sight.",test:"What is the spotter's only job?",link:"/crew-overboard"},
+  {id:"cob-return",phase:"emergency",title:"Crew overboard return approach",scenario:"You have flotation in the water and need to return under control.",goal:"Use your school's method, keep sight, approach slowly on a safe heading, depower, and stop alongside without running over the person.",good:"The boat arrives controlled, with recovery equipment and crew ready.",miss:"You approach too fast, lose the person under the bow, or forget prop/sail hazards.",test:"Why is a controlled final approach more important than getting back fastest?",link:"/crew-overboard"},
+  {id:"vhf-emergency",phase:"emergency",title:"VHF urgency and distress call",scenario:"You need outside help for a medical emergency or immediate danger.",goal:"Choose Mayday, Pan-Pan, or Securite; use Channel 16; give vessel name, position, problem, people aboard, and assistance needed.",good:"The call is short, repeated if needed, and uses position early.",miss:"You start with a long story or cannot state where you are.",test:"What information should come before a detailed explanation?",link:"/vhf-radio"},
+  {id:"distress-signals",phase:"emergency",title:"Distress signals and first aid response",scenario:"A sudden injury, heat illness, hypothermia risk, or fire changes the trip.",goal:"Choose conservative response: stabilize crew, communicate, display appropriate distress signal if needed, and return or request help.",good:"You protect people first, then boat, then schedule.",miss:"You keep training because the plan said so.",test:"Name one symptom that should end a beginner training sail.",link:"/safety"},
+  {id:"docking-approach",phase:"return",title:"Docking approach plan",scenario:"Returning to a slip with crosswind.",goal:"Brief fenders, docklines, approach speed, escape route, who steps off if safe, and when to go around.",good:"The boat approaches no faster than you are willing to hit and has a clear go-around.",miss:"Crew jumps, fends with limbs, or the helm commits to a bad approach.",test:"What is the most useful command when an approach is wrong?",link:"/docking-anchoring"},
+  {id:"spring-line",phase:"return",title:"Spring line control",scenario:"You need to keep the boat from surging forward or aft alongside a dock.",goal:"Explain bow, stern, forward spring, and aft spring line jobs, then set one correctly.",good:"You can say which line resists which motion.",miss:"All lines are called docklines with no plan and the boat wanders.",test:"Which line helps stop the boat moving forward along the dock?",link:"/docking-anchoring"},
+  {id:"mooring-pickup",phase:"return",title:"Mooring pickup",scenario:"Approach a mooring ball in light wind.",goal:"Approach from downwind or down-current as appropriate, slow early, assign pickup, avoid running over the pendant, and secure calmly.",good:"The boat stops near the ball without dragging the pendant under the hull.",miss:"You approach too fast or put crew outside lifelines.",test:"Why approach slowly enough to stop before the ball?",link:"/docking-anchoring"},
+  {id:"anchor-set",phase:"return",title:"Anchor set and drag check",scenario:"You anchor for lunch in 10 feet of water with bow roller 3 feet above water.",goal:"Pick scope, confirm swing room and bottom, lower rather than throw anchor, back down gently, take bearings or GPS check.",good:"You include bow height in scope math and verify the set.",miss:"You throw the anchor, use too little rode, or never check for drag.",test:"For 7:1 scope in 10 feet plus 3 feet bow height, roughly how much rode?",link:"/chartwork"},
+  {id:"sail-secure",phase:"return",title:"Lower, furl, and secure sails",scenario:"After returning, the boat must be left ready for the next crew.",goal:"Lower or furl cleanly, flake or cover sails, coil lines, remove twists, secure halyards away from mast slap.",good:"The boat is quiet, tidy, and protected.",miss:"Loose halyards slap, sheets trail, or sails are left flogging.",test:"Why move halyards away from the mast after sailing?",link:"/checklist"},
+  {id:"systems-close",phase:"return",title:"Final boat closeout",scenario:"Before leaving the dock, make one last boat check.",goal:"Check docklines, springs, fenders, bilge/electrical setup as appropriate, hatches, lockers, shore power if used, trash, and logbook notes.",good:"You leave the boat better than you found it and capture the next training target.",miss:"You leave without checking lines after settling or forget the debrief.",test:"What should be checked again after the boat has rested against lines for a minute?",link:"/logbook"}
+];
+let state=loadState();
+function $(id){return document.getElementById(id)}
+function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function loadState(){try{const raw=JSON.parse(localStorage.getItem(STORE_KEY)||"{}");return raw&&typeof raw==="object"?{ratings:raw.ratings||{},notes:raw.notes||"",mode:raw.mode||"all",currentId:raw.currentId||null,updatedAt:raw.updatedAt||null}:{ratings:{},notes:"",mode:"all",currentId:null,updatedAt:null}}catch(err){return{ratings:{},notes:"",mode:"all",currentId:null,updatedAt:null}}}
+function saveState(){state.updatedAt=new Date().toISOString();state.total=DRILLS.length;try{localStorage.setItem(STORE_KEY,JSON.stringify(state))}catch(err){}}
+function filtered(){return DRILLS.filter(function(d){return state.mode==="all"||d.phase===state.mode})}
+function labelForPhase(phase){const found=MODES.find(function(m){return m.id===phase});return found?found.label:phase}
+function currentDrill(){const list=filtered();let drill=list.find(function(d){return d.id===state.currentId});if(drill)return drill;drill=list.find(function(d){return state.ratings[d.id]==="rep"})||list.find(function(d){return !state.ratings[d.id]})||list[0];state.currentId=drill?drill.id:null;return drill}
+function stats(){const done=DRILLS.filter(function(d){return state.ratings[d.id]==="done"}).length;const reps=DRILLS.filter(function(d){return state.ratings[d.id]==="rep"}).length;return{done:done,reps:reps,total:DRILLS.length,confidence:Math.round(done/DRILLS.length*100)}}
+function render(){const s=stats();$("doneBox").textContent=s.done+"/"+s.total;$("repBox").textContent=s.reps;$("confidenceBox").textContent=s.confidence+"%";$("meterBar").style.width=s.confidence+"%";$("phaseBox").textContent=labelForPhase(state.mode).replace(" drills","");renderModes();renderStage();renderQueue();if(document.activeElement!==$("sessionNotes"))$("sessionNotes").value=state.notes||""}
+function renderModes(){$("modeBar").innerHTML=MODES.map(function(mode){const count=mode.id==="all"?DRILLS.length:DRILLS.filter(function(d){return d.phase===mode.id}).length;return "<button class='"+(state.mode===mode.id?"on":"")+"' onclick='setMode(\""+mode.id+"\")'>"+esc(mode.label)+" <span class='mini'>"+count+"</span></button>"}).join("")}
+function renderStage(){const d=currentDrill();if(!d){$("stage").innerHTML="<div class='callout'>No drills found.</div>";return}const status=state.ratings[d.id]||"open";$("stage").innerHTML="<article class='coach-card'><div class='drill-status'><span>"+esc(labelForPhase(d.phase))+"</span><span class='"+(status==="done"?"done":status==="rep"?"rep":"")+"'>"+esc(status)+"</span></div><h2>"+esc(d.title)+"</h2><p class='lead' style='font-size:17px'>"+esc(d.scenario)+"</p><div class='grid'><div><h3>Objective</h3><p>"+esc(d.goal)+"</p></div><div><h3>What good looks like</h3><p>"+esc(d.good)+"</p></div><div><h3>Common miss</h3><p>"+esc(d.miss)+"</p></div><div><h3>Instructor question</h3><p>"+esc(d.test)+"</p></div></div><div class='toolbar'><button onclick='markDrill(\""+d.id+"\",\"done\")'>Got it</button><button onclick='markDrill(\""+d.id+"\",\"rep\")'>Needs reps</button><button onclick='clearDrill(\""+d.id+"\")'>Clear rating</button><button onclick='stepDrill(-1)'>Previous</button><button onclick='stepDrill(1)'>Next</button><a class='btn secondary' href='"+esc(d.link)+"'>Open related drill</a></div></article>"}
+function renderQueue(){const byPhase=MODES.filter(function(m){return m.id!=="all"}).map(function(mode){const list=DRILLS.filter(function(d){return d.phase===mode.id});const done=list.filter(function(d){return state.ratings[d.id]==="done"}).length;const reps=list.filter(function(d){return state.ratings[d.id]==="rep"}).length;const next=list.find(function(d){return state.ratings[d.id]==="rep"})||list.find(function(d){return !state.ratings[d.id]})||list[0];return "<div class='card'><span class='pill'>"+done+"/"+list.length+" done</span><h3>"+esc(mode.label)+"</h3><p class='mini'>"+reps+" needs reps</p><p>Next: "+esc(next?next.title:"complete")+"</p><button class='btn secondary' onclick='jumpTo(\""+(next?next.id:list[0].id)+"\")'>Open phase</button></div>"}).join("");$("queue").innerHTML=byPhase}
+function setMode(mode){state.mode=mode;state.currentId=null;saveState();render()}
+function jumpTo(id){const drill=DRILLS.find(function(d){return d.id===id});if(drill){state.mode=drill.phase;state.currentId=id;saveState();render();window.scrollTo({top:0,behavior:"smooth"})}}
+function markDrill(id,value){state.ratings[id]=value;saveState();if(window.va)window.va("event",{name:"practical skill marked",data:{skill:id,status:value}});stepDrill(1)}
+function clearDrill(id){delete state.ratings[id];saveState();render()}
+function stepDrill(direction){const list=filtered();const index=Math.max(0,list.findIndex(function(d){return d.id===state.currentId}));const next=list[(index+direction+list.length)%list.length];state.currentId=next.id;saveState();render()}
+$("sessionNotes").addEventListener("input",function(){state.notes=this.value;saveState()});
+function summaryText(){const s=stats();const reps=DRILLS.filter(function(d){return state.ratings[d.id]==="rep"}).map(function(d){return d.title}).join("; ")||"none";const done=DRILLS.filter(function(d){return state.ratings[d.id]==="done"}).map(function(d){return d.title}).slice(-8).join("; ")||"none";return "ASA 101 practical skills session\\nDate: "+new Date().toISOString().slice(0,10)+"\\nCompleted: "+s.done+"/"+s.total+" ("+s.confidence+"%)\\nNeeds reps: "+reps+"\\nRecent completed drills: "+done+"\\nNotes: "+(state.notes||"none")}
+function copyDebrief(){const text=summaryText();if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){$("copyStatus").textContent="Debrief copied."}).catch(function(){$("copyStatus").textContent=text})}else{$("copyStatus").textContent=text}}
+function saveToLogbook(){let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}const s=stats();const reps=DRILLS.filter(function(d){return state.ratings[d.id]==="rep"}).map(function(d){return d.title});logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Practical skills coach",location:"Dockside / simulator / on-water",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round(s.confidence/20)||1)),skills:["crew briefing","tacking","jibing","reefing","crew overboard","docking","anchoring"].filter(function(skill){return summaryText().toLowerCase().includes(skill.split(" ")[0])}),notes:summaryText(),next:reps.slice(0,3).join("; ")||"Run a full practical review"}) ;try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));$("copyStatus").textContent="Saved to local logbook."}catch(err){$("copyStatus").textContent="Could not save to logbook in this browser."}}
+function resetProgress(){if(!confirm("Clear practical skills progress and notes?"))return;state={ratings:{},notes:"",mode:"all",currentId:null,updatedAt:null};saveState();render()}
+render();
+</script>
+<!-- Offline support -->
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("/service-worker.js").catch(function () {});
+  });
+}
+</script>
+<!-- /Offline support -->
+<!-- Vercel Web Analytics -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+<!-- /Vercel Web Analytics -->
+</body>
+</html>

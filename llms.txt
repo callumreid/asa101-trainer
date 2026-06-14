@@ -10,6 +10,7 @@ Sitemap: https://sailingtrainer.com/sitemap.xml
 
 - https://sailingtrainer.com/course-plan - step-by-step ASA 101 learning plan with saved progress.
 - https://sailingtrainer.com/readiness - readiness dashboard and next-action recommendations from saved progress.
+- https://sailingtrainer.com/practical-skills - on-water practical skills coach with checkride-style scoring and logbook-ready debriefs.
 - https://sailingtrainer.com/crew-briefing - pre-departure crew briefing builder and safety script.
 - https://sailingtrainer.com/logbook - saved sailing practice logbook and skills tracker.
 - https://sailingtrainer.com/checklist - complete ASA 101 study and on-water skills checklist.
@@ -22,6 +23,7 @@ Sitemap: https://sailingtrainer.com/sitemap.xml
 - https://sailingtrainer.com/ - main trainer with points of sail, helm and trim, right-of-way, parts, aids, safety, knots, and written quiz stations.
 - https://sailingtrainer.com/simulator - mission-based sailing simulator.
 - https://sailingtrainer.com/practice-tests - randomized practice tests and weak-area review.
+- https://sailingtrainer.com/practical-skills - practical drills for dockside prep, departure, tacking, jibing, reefing, heaving-to, rules, crew overboard, docking, anchoring, and securing the boat.
 - https://sailingtrainer.com/flashcards - spaced flashcards.
 - https://sailingtrainer.com/sail-trim - telltale and sail trim trainer.
 - https://sailingtrainer.com/rules-road-game - mixed rules-of-the-road scenarios.

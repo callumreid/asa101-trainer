@@ -39,6 +39,7 @@
 <header class="nav">
   <a class="brand" href="/">⛵ ASA 101 Skipper Trainer</a>
   <a href="/readiness" class="on">Readiness</a>
+  <a href="/practical-skills">Practical</a>
   <a href="/course-plan">Plan</a>
   <a href="/practice-tests">Tests</a>
   <a href="/simulator">Simulator</a>
@@ -57,6 +58,7 @@
   <div class="stat"><span class="mini">Readiness score</span><b id="scoreBox">0%</b></div>
   <div class="stat"><span class="mini">Status</span><b id="statusBox">start</b></div>
   <div class="stat"><span class="mini">Logged hours</span><b id="hoursBox">0</b></div>
+  <div class="stat"><span class="mini">Practical drills</span><b id="practicalBox">0/0</b></div>
   <div class="stat"><span class="mini">Weak questions</span><b id="weakBox">0</b></div>
 </div>
 
@@ -80,7 +82,7 @@
 <h2>Final 24-hour checklist</h2>
 <ul class="checklist">
   <li>Pass a 50-question or full-bank <a href="/practice-tests">practice test</a> above 80% without repeating the same misses.</li>
-  <li>Run one <a href="/simulator">simulator</a> mission, one <a href="/rules-road-game">rules game</a>, and one <a href="/weather-trainer">weather decision</a> drill.</li>
+  <li>Run one <a href="/practical-skills">practical skills</a> review, one <a href="/simulator">simulator</a> mission, one <a href="/rules-road-game">rules game</a>, and one <a href="/weather-trainer">weather decision</a> drill.</li>
   <li>Print or save your <a href="/crew-briefing">crew briefing</a>, <a href="/float-plan">float plan</a>, and any instructor questions from the <a href="/checklist">checklist</a>.</li>
   <li>Pack class gear from the <a href="/gear">gear guide</a>: layers, gloves, shoes, sun protection, water, notebook, and foul-weather layer if needed.</li>
   <li>Sleep, hydrate, and show up early enough to rig slowly and ask questions before leaving the dock.</li>
@@ -89,11 +91,11 @@
 <h2>What readiness does not mean</h2>
 <p>ASA 101 readiness does not mean you are ready for every boat, harbor, weather pattern, or crew. It means you can explain the basics, make conservative decisions, and execute beginner keelboat skills under instructor supervision in light-to-moderate conditions.</p>
 
-<p><a class="btn" href="/practice-tests">Run a practice test</a><a class="btn secondary" href="/course-plan">Open learning plan</a><a class="btn secondary" href="/logbook">Open logbook</a></p>
+<p><a class="btn" href="/practice-tests">Run a practice test</a><a class="btn secondary" href="/practical-skills">Open practical skills</a><a class="btn secondary" href="/course-plan">Open learning plan</a><a class="btn secondary" href="/logbook">Open logbook</a></p>
 </main>
 <footer>
   <p>A free practice aid for the ASA 101 basic keelboat written exam. Not affiliated with or endorsed by the American Sailing Association. Some links on this site may be affiliate links; as an Amazon Associate this site earns from qualifying purchases.</p>
-  <p><a href="/">Trainer</a> · <a href="/readiness">Readiness</a> · <a href="/course-plan">Learning plan</a> · <a href="/practice-tests">Practice tests</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/callumreid/asa101-trainer">GitHub</a></p>
+  <p><a href="/">Trainer</a> · <a href="/readiness">Readiness</a> · <a href="/practical-skills">Practical skills</a> · <a href="/course-plan">Learning plan</a> · <a href="/practice-tests">Practice tests</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/callumreid/asa101-trainer">GitHub</a></p>
 </footer>
 <script>
 const gateKey="asa101.readiness.v1";
@@ -115,17 +117,19 @@ function trainerStats(){const s=loadJson("asa101.stats.v1",{});const tries=Numbe
 function checklistStats(){const arr=loadJson("asa101.checklist.v1",[]);return{done:Array.isArray(arr)?arr.length:0,total:40}}
 function planStats(){const plan=loadJson("asa101.coursePlan.v1",{});const done=Object.keys(plan||{}).length;return{done,total:34}}
 function logStats(){const logs=loadJson("asa101.logbook.v1",[]);const entries=Array.isArray(logs)?logs:[];const hours=entries.reduce((sum,e)=>sum+(Number(e.hours)||0),0);const skills=new Set(entries.flatMap(e=>e.skills||[]));return{entries:entries.length,hours,skills:skills.size}}
+function practicalStats(){const practical=loadJson("asa101.practicalSkills.v1",{});const ratings=practical&&practical.ratings?practical.ratings:{};const values=Object.values(ratings);const total=Number(practical.total)||33;return{done:values.filter(v=>v==="done").length,reps:values.filter(v=>v==="rep").length,total}}
 function weakStats(){const weak=loadJson("asa101.weak.v1",[]);return{count:Array.isArray(weak)?weak.length:0}}
 function renderGates(){document.getElementById("gateList").innerHTML=gates.map((g,i)=>"<label class='choice' style='cursor:pointer'><input type='checkbox' "+(gateState[i]?"checked":"")+" onchange='toggleGate("+i+",this.checked)'> <strong>"+g[0]+"</strong><br><span class='mini'>"+g[1]+"</span></label>").join("")}
 function toggleGate(i,val){if(val)gateState[i]=true;else delete gateState[i];saveGates();render()}
-function render(){const tr=trainerStats(), ck=checklistStats(), pl=planStats(), lg=logStats(), wk=weakStats();const gateDone=Object.keys(gateState).length;const parts=[Math.min(25,ck.done/ck.total*25),Math.min(20,pl.done/pl.total*20),Math.min(20,gateDone/gates.length*20),Math.min(15,tr.accuracy/80*15),Math.min(10,lg.hours/6*10),Math.min(10,Math.max(0,10-wk.count/8*10))];const score=Math.round(parts.reduce((a,b)=>a+b,0));document.getElementById("scoreBox").textContent=score+"%";document.getElementById("statusBox").textContent=score>=85?"test-ready":score>=65?"close":score>=35?"building":"start";document.getElementById("hoursBox").textContent=lg.hours.toFixed(lg.hours%1?1:0);document.getElementById("weakBox").textContent=wk.count;document.getElementById("progressGrid").innerHTML=[
+function render(){const tr=trainerStats(), ck=checklistStats(), pl=planStats(), lg=logStats(), pr=practicalStats(), wk=weakStats();const gateDone=Object.keys(gateState).length;const parts=[Math.min(20,ck.done/ck.total*20),Math.min(15,pl.done/pl.total*15),Math.min(15,gateDone/gates.length*15),Math.min(20,pr.done/pr.total*20),Math.min(15,tr.accuracy/80*15),Math.min(8,lg.hours/6*8),Math.min(7,Math.max(0,7-wk.count/8*7))];const score=Math.round(parts.reduce((a,b)=>a+b,0));document.getElementById("scoreBox").textContent=score+"%";document.getElementById("statusBox").textContent=score>=85?"test-ready":score>=65?"close":score>=35?"building":"start";document.getElementById("hoursBox").textContent=lg.hours.toFixed(lg.hours%1?1:0);document.getElementById("practicalBox").textContent=pr.done+"/"+pr.total;document.getElementById("weakBox").textContent=wk.count;document.getElementById("progressGrid").innerHTML=[
 ["Checklist",ck.done+"/"+ck.total+" items","/checklist"],
 ["Learning plan",pl.done+"/"+pl.total+" tasks","/course-plan"],
+["Practical skills",pr.done+"/"+pr.total+" done, "+pr.reps+" needs reps","/practical-skills"],
 ["Trainer accuracy",tr.tries?tr.accuracy+"% over "+tr.tries+" tries":"no reps yet","/"],
 ["Logbook",lg.entries+" entries, "+lg.skills+" skill areas","/logbook"],
 ["Self-check gates",gateDone+"/"+gates.length+" confident","/readiness"],
 ["Weak-area queue",wk.count+" saved misses","/practice-tests"]
-].map(card=>"<a class='card' href='"+card[2]+"' style='text-decoration:none;color:var(--text)'><h3 style='margin-top:0'>"+card[0]+"</h3><p>"+card[1]+"</p></a>").join("");const actions=[];if(ck.done<ck.total*.75)actions.push(["Finish checklist coverage","Open the saved checklist and mark the next unanswered knowledge or skill item.","/checklist"]);if(pl.done<10)actions.push(["Follow the learning plan","Pick weekend, one-week, or four-week pacing and work the next task.","/course-plan"]);if(tr.tries<40||tr.accuracy<80)actions.push(["Build quiz accuracy","Run a 25-question or 50-question test and review every miss.","/practice-tests"]);if(wk.count>12)actions.push(["Clear weak-area queue","Use weak-area review until repeated misses stop clustering.","/practice-tests"]);if(gateDone<gates.length)actions.push(["Finish self-check gates","Mark only the gates you can explain and perform calmly.","/readiness"]);if(lg.hours<4)actions.push(["Get real or simulated reps","Log an on-water session, simulator run, or dockside drill with notes and next action.","/logbook"]);if(!actions.length)actions.push(["Do final rehearsal","Run one full-bank test, one simulator mission, one rules game, and one weather drill.","/practice-tests"]);document.getElementById("actions").innerHTML=actions.slice(0,4).map(a=>"<div class='card'><h3>"+a[0]+"</h3><p>"+a[1]+"</p><a class='btn secondary' href='"+a[2]+"'>Open</a></div>").join("")}
+].map(card=>"<a class='card' href='"+card[2]+"' style='text-decoration:none;color:var(--text)'><h3 style='margin-top:0'>"+card[0]+"</h3><p>"+card[1]+"</p></a>").join("");const actions=[];if(ck.done<ck.total*.75)actions.push(["Finish checklist coverage","Open the saved checklist and mark the next unanswered knowledge or skill item.","/checklist"]);if(pr.done<pr.total*.5||pr.reps>0)actions.push(["Rehearse practical skills","Run checkride-style drills for dockside prep, sail handling, emergencies, docking, anchoring, and securing the boat.","/practical-skills"]);if(pl.done<10)actions.push(["Follow the learning plan","Pick weekend, one-week, or four-week pacing and work the next task.","/course-plan"]);if(tr.tries<40||tr.accuracy<80)actions.push(["Build quiz accuracy","Run a 25-question or 50-question test and review every miss.","/practice-tests"]);if(wk.count>12)actions.push(["Clear weak-area queue","Use weak-area review until repeated misses stop clustering.","/practice-tests"]);if(gateDone<gates.length)actions.push(["Finish self-check gates","Mark only the gates you can explain and perform calmly.","/readiness"]);if(lg.hours<4)actions.push(["Get real or simulated reps","Log an on-water session, simulator run, or dockside drill with notes and next action.","/logbook"]);if(!actions.length)actions.push(["Do final rehearsal","Run one practical review, one full-bank test, one simulator mission, one rules game, and one weather drill.","/practical-skills"]);document.getElementById("actions").innerHTML=actions.slice(0,4).map(a=>"<div class='card'><h3>"+a[0]+"</h3><p>"+a[1]+"</p><a class='btn secondary' href='"+a[2]+"'>Open</a></div>").join("")}
 renderGates();render();
 </script>
 <!-- Offline support -->
