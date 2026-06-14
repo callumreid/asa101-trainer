@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASA 101 Crew Role Rotation Board - Helm, Trim, Lookout, Safety</title>
+<meta name="description" content="Build a saved ASA 101 crew role rotation board for helm, main trim, jib trim, lookout, navigator, safety observer, and dockline jobs across practice drills.">
+<link rel="canonical" href="https://sailingtrainer.com/crew-roles">
+<meta property="og:title" content="ASA 101 Crew Role Rotation Board">
+<meta property="og:description" content="Assign and rotate helm, trimmer, lookout, navigator, safety, and dockline jobs across ASA 101 on-water drills.">
+<meta property="og:type" content="article">
+<!-- SEO enhancements -->
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#146a8c">
+<meta property="og:site_name" content="ASA 101 Skipper Trainer">
+<meta property="og:url" content="https://sailingtrainer.com/crew-roles">
+<meta property="og:image" content="https://sailingtrainer.com/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ASA 101 Crew Role Rotation Board">
+<meta name="twitter:description" content="Saved crew coordination practice for helm, trim, lookout, safety, dockline, and skipper command roles.">
+<meta name="twitter:image" content="https://sailingtrainer.com/og.png">
+<!-- /SEO enhancements -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Sailing Trainer">
+<link rel="stylesheet" href="/site.css">
+<style>
+label{display:block;font-weight:600;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit}
+textarea{min-height:98px;resize:vertical}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.role-table{width:100%;border-collapse:collapse;font-size:14px}
+.role-table th,.role-table td{border:1px solid var(--border);padding:8px;text-align:left;vertical-align:top}
+.role-table th{background:var(--mid)}
+.script-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.brief-box{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+@media(max-width:720px){.role-table{display:block;overflow-x:auto;white-space:nowrap}.role-table td,.role-table th{min-width:160px}}
+</style>
+<meta name="google-adsense-account" content="ca-pub-1188658046265173">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
+<!-- Structured data -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/crew-roles#learning-resource","url":"https://sailingtrainer.com/crew-roles","name":"ASA 101 Crew Role Rotation Board - Helm, Trim, Lookout, Safety","headline":"ASA 101 Crew Role Rotation Board - Helm, Trim, Lookout, Safety","description":"Build a saved ASA 101 crew role rotation board for helm, main trim, jib trim, lookout, navigator, safety observer, and dockline jobs across practice drills.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Practice activity","Worksheet"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"basic keelboat sailing"},{"@type":"Thing","name":"crew coordination"},{"@type":"Thing","name":"helm commands"}],"teaches":["crew coordination","helm commands","line handling","lookout duties","crew-overboard roles","docking roles"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<!-- /Structured data -->
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/">ASA 101 Skipper Trainer</a>
+  <a href="/learning-map">Map</a>
+  <a href="/course-plan">Plan</a>
+  <a href="/drill-library">Drills</a>
+  <a href="/practice-session">Practice sail</a>
+  <a href="/crew-roles" class="on">Crew roles</a>
+  <a href="/crew-briefing">Briefing</a>
+  <a href="/helm-commands">Commands</a>
+  <a href="/readiness">Readiness</a>
+  <a href="/logbook">Logbook</a>
+</header>
+<main>
+<h1>ASA 101 crew role rotation board</h1>
+<p class="lead">Practice like a crew, not a passenger list. Build a rotation for helm, trim, lookout, navigator, safety observer, and dockline jobs, then save it to the practice session and logbook.</p>
+
+<div class="callout"><strong>Why this matters:</strong> beginner keelboat standards expect both skipper and crew ability. Good role rotation makes every student give commands, respond correctly, trim, watch traffic, handle lines, and brief safety.</div>
+
+<div class="statbar">
+  <div class="stat"><span class="mini">Saved plans</span><b id="planCountBox">0</b></div>
+  <div class="stat"><span class="mini">Completed rotations</span><b id="completeBox">0</b></div>
+  <div class="stat"><span class="mini">Crew size</span><b id="crewBox">0</b></div>
+  <div class="stat"><span class="mini">Drills in plan</span><b id="drillBox">0</b></div>
+  <div class="stat"><span class="mini">Last focus</span><b id="focusBox">none</b></div>
+</div>
+
+<section class="card">
+  <h2 style="margin-top:0">Build role rotations</h2>
+  <div class="form-grid">
+    <div><label for="crewNames">Crew names</label><textarea id="crewNames" placeholder="One name per line, e.g.&#10;Alex&#10;Mia&#10;Sam" oninput="render()"></textarea></div>
+    <div><label for="focus">Practice focus</label><select id="focus" onchange="render()"><option value="balanced">Balanced ASA 101 practice</option><option value="maneuvers">Tacks, jibes, and trim</option><option value="docking">Docking and close quarters</option><option value="safety">Safety and crew overboard</option><option value="checkride">Checkride role rotation</option></select></div>
+    <div><label for="source">Drill source</label><select id="source" onchange="render()"><option value="library">Use saved drill-library queue when available</option><option value="default">Use default role drills</option></select></div>
+    <div><label for="interval">Rotate every</label><select id="interval" onchange="render()"><option value="drill">Every drill</option><option value="15">About 15 minutes</option><option value="30">About 30 minutes</option></select></div>
+  </div>
+  <p class="toolbar"><button class="btn" onclick="savePlan()">Save role plan</button><button class="btn secondary" onclick="sendToSession()">Send to practice session</button><button class="btn secondary" onclick="copyBrief()">Copy role brief</button><button class="btn secondary" onclick="saveToLogbook()">Save to logbook</button><button class="btn secondary" onclick="clearCrewRoles()">Clear saved role data</button></p>
+  <p id="statusBox" class="mini"></p>
+</section>
+
+<section>
+  <h2>Role rotation plan</h2>
+  <div class="card" id="rotationStage"></div>
+</section>
+
+<section>
+  <h2>Role scripts</h2>
+  <div id="scriptStage" class="script-grid"></div>
+</section>
+
+<section class="card">
+  <h2 style="margin-top:0">Copyable crew brief</h2>
+  <div id="briefStage" class="brief-box"></div>
+</section>
+
+<h2>Sources</h2>
+<ul class="source-list">
+  <li><a href="https://americansailing.com/certifications/asa-101-keelboat-sailing-1/">American Sailing - ASA 101 Keelboat Sailing 1</a></li>
+  <li><a href="https://americansailing.com/wp-content/uploads/2025/01/Certification-ASA-101-Standards.pdf">American Sailing - ASA 101 Standards PDF</a></li>
+  <li><a href="https://www.ussailing.org/education/adult/certification-courses-endorsements/basic-keelboat/">US Sailing - Basic Keelboat</a></li>
+  <li><a href="https://www.boaterexam.com/sailing/basickeelboat/">US Sailing Basic Keelboat Online Course</a></li>
+</ul>
+</main>
+<footer>
+  <p>A free practice aid for the ASA 101 basic keelboat written exam. Not affiliated with or endorsed by the American Sailing Association. Some links on this site may be affiliate links; as an Amazon Associate this site earns from qualifying purchases.</p>
+  <p><a href="/">Trainer</a> · <a href="/crew-roles">Crew roles</a> · <a href="/drill-library">Drill library</a> · <a href="/practice-session">Practice session</a> · <a href="/crew-briefing">Crew briefing</a> · <a href="/helm-commands">Helm commands</a> · <a href="/logbook">Logbook</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/callumreid/asa101-trainer">GitHub</a></p>
+</footer>
+<script>
+const KEY="asa101.crewRoles.v1";
+const DRILL_KEY="asa101.drillLibrary.v1";
+const SESSION_KEY="asa101.practiceSession.v1";
+const LOG_KEY="asa101.logbook.v1";
+const ROLE_DEFS=[
+  {id:"helm",name:"Helm / skipper",script:"Calls the plan, asks for ready responses, steers smoothly, and makes the conservative stop/reef/return call."},
+  {id:"main",name:"Main trimmer",script:"Watches telltales, boom path, heel, and mainsheet load; eases before overpowering becomes drama."},
+  {id:"jib",name:"Jib trimmer",script:"Loads the correct sheet, trims after tacks, keeps hands clear of winches, and says when a sheet is fouled."},
+  {id:"lookout",name:"Lookout / traffic",script:"Calls traffic by clock position, relative bearing, stand-on/give-way status, and CPA concern."},
+  {id:"nav",name:"Navigator / weather",script:"Tracks route, marks, depth/current/weather changes, return time, and bailout options."},
+  {id:"safety",name:"Safety / COB pointer",script:"Confirms PFDs, boom/line hazards, COB first actions, and points continuously if someone goes overboard."},
+  {id:"dock",name:"Dockline / fender",script:"Rigs fenders and lines early, names the first controlling line, and never uses hands or feet as fenders."}
+];
+const DEFAULT_DRILLS={
+  balanced:["Dockside safety and rig walk","Points-of-sail loop","Tack ladder","Lookout and rules calls","Crew-overboard first minute","Slow return and dockline setup"],
+  maneuvers:["Command rehearsal","Tack ladder","Trim after every turn","Controlled jibe or chicken jibe","Slow, stop, restart","Heave-to pause"],
+  docking:["Dockline and fender map","Neutral and short bursts","Go-around language","Wind/current approach talk-through","Mooring pickup slow pass","Secure and closeout"],
+  safety:["Vessel safety check round","Crew briefing role pass","Crew-overboard first minute","Emergency what-if card","Float-plan handoff","Return-trigger vote"],
+  checkride:["Oral prompts afloat","Mixed skipper loop","Weak-symptom repeat","Crew-overboard talk-through","Dockline role pass","Secure and closeout"]
+};
+let store=loadStore();
+function loadStore(){try{const parsed=JSON.parse(localStorage.getItem(KEY)||"{}");return parsed&&typeof parsed==="object"?parsed:{}}catch(err){return{}}}
+function writeStore(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(err){}}
+function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function names(){const raw=document.getElementById("crewNames").value.split(/\n|,/).map(function(name){return name.trim()}).filter(Boolean);return raw.length?raw:["Skipper","Crew A","Crew B"]}
+function libraryDrills(){try{const saved=JSON.parse(localStorage.getItem(DRILL_KEY)||"{}");return Array.isArray(saved.queue)?saved.queue.map(function(item){return item&&item.title?item.title:String(item)}).filter(Boolean):[]}catch(err){return[]}}
+function selectedDrills(){const focus=document.getElementById("focus").value, source=document.getElementById("source").value, lib=libraryDrills();return source==="library"&&lib.length?lib.slice(0,8):DEFAULT_DRILLS[focus].slice()}
+function rotationPlan(){const crew=names(), drills=selectedDrills();return drills.map(function(drill,index){const assignments={};ROLE_DEFS.forEach(function(role,rIndex){const person=crew[(index+rIndex)%crew.length];assignments[role.id]=person});return{index:index+1,drill,assignments,complete:!!(store.completed&&store.completed[index])}})}
+function render(){const plan=rotationPlan(), crew=names();document.getElementById("crewBox").textContent=crew.length;document.getElementById("drillBox").textContent=plan.length;document.getElementById("planCountBox").textContent=Array.isArray(store.plans)?store.plans.length:0;document.getElementById("completeBox").textContent=store.completed&&typeof store.completed==="object"?Object.keys(store.completed).length:0;document.getElementById("focusBox").textContent=document.getElementById("focus").selectedOptions[0].textContent;document.getElementById("rotationStage").innerHTML=tableHtml(plan);document.getElementById("scriptStage").innerHTML=ROLE_DEFS.map(function(role){return"<article class='card'><h3 style='margin-top:0'>"+esc(role.name)+"</h3><p>"+esc(role.script)+"</p></article>"}).join("");document.getElementById("briefStage").textContent=briefText(plan)}
+function tableHtml(plan){return"<table class='role-table'><thead><tr><th>Done</th><th>Drill</th>"+ROLE_DEFS.map(function(role){return"<th>"+esc(role.name)+"</th>"}).join("")+"</tr></thead><tbody>"+plan.map(function(row,i){return"<tr><td><input type='checkbox' "+(row.complete?"checked":"")+" onchange='toggleComplete("+i+",this.checked)'></td><td><strong>"+row.index+". "+esc(row.drill)+"</strong></td>"+ROLE_DEFS.map(function(role){return"<td>"+esc(row.assignments[role.id])+"</td>"}).join("")+"</tr>"}).join("")+"</tbody></table>"}
+function briefText(plan){const crew=names();return "ASA 101 CREW ROLE ROTATION\n\nCrew: "+crew.join(", ")+"\nFocus: "+document.getElementById("focus").selectedOptions[0].textContent+"\nRotation: "+document.getElementById("interval").selectedOptions[0].textContent+"\n\nRoles\n"+ROLE_DEFS.map(function(role){return "- "+role.name+": "+role.script}).join("\n")+"\n\nPlan\n"+plan.map(function(row){return row.index+". "+row.drill+"\n   "+ROLE_DEFS.map(function(role){return role.name+": "+row.assignments[role.id]}).join(" | ")}).join("\n\n")+"\n\nBefore departure: confirm PFDs, boom/line hazards, lookout, VHF/cell, float plan, weather limits, and return trigger.\nAfter docking: each person names one role habit that improved and one role to repeat next time."}
+function currentPlan(){return{date:new Date().toISOString(),crew:names(),focus:document.getElementById("focus").value,focusLabel:document.getElementById("focus").selectedOptions[0].textContent,interval:document.getElementById("interval").value,drills:selectedDrills(),rotations:rotationPlan(),brief:briefText(rotationPlan())}}
+function savePlan(){store.plans=Array.isArray(store.plans)?store.plans:[];const plan=currentPlan();store.latestPlan=plan;store.plans.unshift(plan);store.plans=store.plans.slice(0,10);store.updatedAt=plan.date;writeStore();setStatus("Saved crew-role plan.");if(window.va)window.va("event","crew_roles_plan_saved",{drills:plan.drills.length,crew:plan.crew.length});render()}
+function toggleComplete(index,value){store.completed=store.completed&&typeof store.completed==="object"?store.completed:{};if(value)store.completed[index]=new Date().toISOString();else delete store.completed[index];store.updatedAt=new Date().toISOString();writeStore();if(window.va)window.va("event","crew_roles_rotation_completed",{index:index});render()}
+function sendToSession(){const plan=currentPlan();let session={};try{session=JSON.parse(localStorage.getItem(SESSION_KEY)||"{}")||{}}catch(err){session={}}session.rolePlan={date:plan.date,crew:plan.crew,focus:plan.focusLabel,rotations:plan.rotations.map(function(row){return{drill:row.drill,assignments:row.assignments}})};try{localStorage.setItem(SESSION_KEY,JSON.stringify(session));setStatus("Sent crew-role plan to practice session.");if(window.va)window.va("event","crew_roles_sent_to_session",{drills:plan.drills.length});}catch(err){setStatus("Could not send role plan in this browser.")}}
+async function copyBrief(){try{await navigator.clipboard.writeText(briefText(rotationPlan()));setStatus("Copied crew-role brief.")}catch(err){setStatus("Copy failed. Select the brief and copy manually.")}}
+function readLogs(){try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");return Array.isArray(raw)?raw:[]}catch(err){return[]}}
+function saveToLogbook(){const plan=currentPlan();try{const logs=readLogs();logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Crew-role rotation",location:"Practice plan",hours:Math.round(plan.drills.length*0.2*10)/10,weather:"Not set",confidence:2,skills:["crew roles","helm commands","crew coordination","lookout","line handling"],notes:"Crew-role plan for "+plan.focusLabel+": "+plan.drills.join("; ")+". Crew: "+plan.crew.join(", ")+".",next:"Run the role rotation on the next practice sail and mark completed rotations after docking."});localStorage.setItem(LOG_KEY,JSON.stringify(logs));setStatus("Saved crew-role plan to local logbook.");if(window.va)window.va("event","crew_roles_logbook_saved",{drills:plan.drills.length});}catch(err){setStatus("Could not save to logbook in this browser.")}}
+function clearCrewRoles(){if(!confirm("Clear saved crew-role plans and completed rotations from this browser?"))return;localStorage.removeItem(KEY);store={};setStatus("Cleared saved crew-role data.");render()}
+function setStatus(text){document.getElementById("statusBox").textContent=text}
+function hydrate(){if(store.latestPlan&&Array.isArray(store.latestPlan.crew)){document.getElementById("crewNames").value=store.latestPlan.crew.join("\n");document.getElementById("focus").value=store.latestPlan.focus||"balanced";document.getElementById("interval").value=store.latestPlan.interval||"drill"}render()}
+hydrate();
+</script>
+<!-- Offline support -->
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("/service-worker.js").catch(function () {});
+  });
+}
+</script>
+<!-- /Offline support -->
+<!-- Vercel Web Analytics -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+<!-- /Vercel Web Analytics -->
+</body>
+</html>
