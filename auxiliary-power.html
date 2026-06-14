@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Auxiliary Power Trainer - Engine Diagnostics, Fueling, and Docking Under Power</title>
-<meta name="description" content="Saved beginner auxiliary power trainer for sailboats: engine-start checklist, fueling sequence checkoff, visual engine diagnostic simulator, neutral/shift habits, cooling-water checks, spring-line departures, go-arounds, weak review, and logbook export.">
+<title>Auxiliary Power Trainer - Engine Diagnostics, Fueling, Prop Safety, and Docking</title>
+<meta name="description" content="Saved beginner auxiliary power trainer for sailboats: engine-start checklist, fueling sequence checkoff, prop and engine cut-off safety checkoff, visual engine diagnostic simulator, neutral/shift habits, cooling-water checks, spring-line departures, go-arounds, weak review, and logbook export.">
 <link rel="canonical" href="https://sailingtrainer.com/auxiliary-power">
 <meta property="og:title" content="Auxiliary Power Trainer">
-<meta property="og:description" content="Practice sailboat engine starts, refueling sequence order, fuel-vapor no-start calls, cooling-water diagnosis, prop awareness, shift/throttle habits, spring-line departures, go-arounds, and docking under power.">
+<meta property="og:description" content="Practice sailboat engine starts, refueling sequence order, prop and engine cut-off safety, fuel-vapor no-start calls, cooling-water diagnosis, shift/throttle habits, spring-line departures, go-arounds, and docking under power.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Auxiliary Power Trainer">
-<meta name="twitter:description" content="Saved engine diagnostics, fueling sequence checkoffs, shift/throttle, spring-line, and docking-under-power practice for beginner keelboat sailors.">
+<meta name="twitter:description" content="Saved engine diagnostics, fueling sequence checkoffs, prop safety checkoffs, shift/throttle, spring-line, and docking-under-power practice for beginner keelboat sailors.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -41,7 +41,7 @@
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/auxiliary-power#learning-resource","url":"https://sailingtrainer.com/auxiliary-power","name":"Auxiliary Power Trainer - Engine Diagnostics, Fueling, and Docking Under Power","headline":"Auxiliary Power Trainer - Engine Diagnostics, Fueling, and Docking Under Power","description":"Saved beginner auxiliary power trainer for sailboats: engine-start checklist, fueling sequence checkoff, visual engine diagnostic simulator, neutral/shift habits, cooling-water checks, spring-line departures, go-arounds, weak review, and logbook export.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Practice activity","Simulation","Checklist"],"about":[{"@type":"Thing","name":"sailboat auxiliary power"},{"@type":"Thing","name":"boat fueling safety"},{"@type":"Thing","name":"engine diagnostics"},{"@type":"Thing","name":"cooling water"},{"@type":"Thing","name":"docking under power"},{"@type":"Thing","name":"spring lines"}],"teaches":["engine-start checklist","fuel-vapor no-start decisions","fueling sequence checkoff","engine diagnostic triage","neutral and shift habits","cooling-water checks","prop awareness","spring-line departures","go-around decisions"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/auxiliary-power#learning-resource","url":"https://sailingtrainer.com/auxiliary-power","name":"Auxiliary Power Trainer - Engine Diagnostics, Fueling, Prop Safety, and Docking","headline":"Auxiliary Power Trainer - Engine Diagnostics, Fueling, Prop Safety, and Docking","description":"Saved beginner auxiliary power trainer for sailboats: engine-start checklist, fueling sequence checkoff, prop and engine cut-off safety checkoff, visual engine diagnostic simulator, neutral/shift habits, cooling-water checks, spring-line departures, go-arounds, weak review, and logbook export.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Practice activity","Simulation","Checklist"],"about":[{"@type":"Thing","name":"sailboat auxiliary power"},{"@type":"Thing","name":"boat fueling safety"},{"@type":"Thing","name":"engine cut-off switch"},{"@type":"Thing","name":"propeller safety"},{"@type":"Thing","name":"engine diagnostics"},{"@type":"Thing","name":"cooling water"},{"@type":"Thing","name":"docking under power"},{"@type":"Thing","name":"spring lines"}],"teaches":["engine-start checklist","fuel-vapor no-start decisions","fueling sequence checkoff","propeller safety checkoff","engine cut-off switch habits","engine diagnostic triage","neutral and shift habits","cooling-water checks","spring-line departures","go-around decisions"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -72,6 +72,7 @@
   <div class="stat"><span class="mini">Diag runs</span><b id="auxDiagBox">0</b></div>
   <div class="stat"><span class="mini">Best diag</span><b id="auxDiagBestBox">0%</b></div>
   <div class="stat"><span class="mini">Fueling runs</span><b id="auxFuelingBox">0</b></div>
+  <div class="stat"><span class="mini">Prop runs</span><b id="auxPropBox">0</b></div>
 </div>
 
 <section class="card">
@@ -113,6 +114,24 @@
   <p><button class="btn" onclick="finishFuelingCheckoff()">Save fueling checkoff</button><button class="btn secondary" onclick="markFuelingClean()">Mark clean practice run</button><button class="btn secondary" onclick="saveAuxToLogbook()">Save latest to logbook</button></p>
 </section>
 
+<h2>Prop and cut-off safety checkoff</h2>
+<section class="card" id="propCheckoff">
+  <p class="mini">Use this before any engine-assisted departure, recovery, or docking drill. It turns propeller, dockline, swimmer, neutral, and engine cut-off habits into saved proof under <code>asa101.auxPower.v1.propRuns</code>.</p>
+  <div class="split">
+    <div>
+      <label class="mini" for="propScenario">Prop safety scenario</label>
+      <select id="propScenario" onchange="renderPropCheckoff()" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit;margin:6px 0 12px"></select>
+      <div class="statbar">
+        <div class="stat"><span class="mini">Best prop safety</span><b id="propBestBox">0%</b></div>
+        <div class="stat"><span class="mini">Latest prop safety</span><b id="propLatestBox">-</b></div>
+      </div>
+    </div>
+    <div class="callout" id="propBrief"></div>
+  </div>
+  <div id="propStage" class="fueling-grid"></div>
+  <p><button class="btn" onclick="finishPropCheckoff()">Save prop safety checkoff</button><button class="btn secondary" onclick="markPropClean()">Mark clean practice run</button><button class="btn secondary" onclick="saveAuxToLogbook()">Save latest to logbook</button></p>
+</section>
+
 <h2>Engine diagnostic simulator</h2>
 <section class="card" id="engineDiagnostic">
   <div class="split">
@@ -144,7 +163,7 @@
 <h2>Beginner power habits</h2>
 <div class="grid">
   <div class="card"><h3>Neutral is your friend</h3><p>Shift only at idle, pause through neutral, and let the boat coast while you think. Do not solve uncertainty with throttle.</p></div>
-  <div class="card"><h3>Look before shifting</h3><p>Check crew, dock lines, swimmers, mooring pendants, floating debris, and the prop area before going ahead or astern.</p></div>
+  <div class="card"><h3>Look before shifting</h3><p>Check the engine cut-off link, crew, dock lines, swimmers, mooring pendants, floating debris, and the prop area before going ahead or astern.</p></div>
   <div class="card"><h3>Cooling water matters</h3><p>If an outboard telltale or inboard exhaust water flow is missing, shut down and investigate before overheating the engine.</p></div>
   <div class="card"><h3>Fuel vapors are serious</h3><p>No smoking, no sparks, clean spills immediately, ventilate as required, and never start if you smell fuel.</p></div>
   <div class="card"><h3>Lines control the boat</h3><p>At the dock, a spring line can be the primary control. Engines push water; lines decide pivots.</p></div>
@@ -158,6 +177,8 @@
   <li><a href="https://www.uscgboating.org/assets/1/AssetManager/Boaters-Guide-to-Federal-Requirements-for-Receational-Boats-20231108.pdf">U.S. Coast Guard - Boater's Guide to Federal Requirements</a> - ventilation, blower, sniff-test, fuel vapor, and recreational vessel safety requirements.</li>
   <li><a href="https://boatus.org/preserving-clean-water/fueling/basics/">BoatUS Foundation - Fueling Basics</a> - nozzle contact, no topping off, spill cleanup, and portable container habits.</li>
   <li><a href="https://www.boat-ed.com/indiana/studyGuide/After-Fueling-Your-Boat/10101602_35141/">Boat Ed - After Fueling Your Boat</a> - sniff-test and continued ventilation guidance before starting.</li>
+  <li><a href="https://uscgboating.org/recreational-boaters/engine-cut-off-devices.php">U.S. Coast Guard - Engine Cut-Off Devices</a> - federal engine cut-off device information and propeller-safety context.</li>
+  <li><a href="https://dbw.parks.ca.gov/?page_id=30839">California Division of Boating and Waterways - Propeller Safety</a> - people-in-water, neutral/start, boarding, and engine cut-off safety habits.</li>
   <li><a href="https://boatus.org/study-guide/boating-equipment/required-equipment/">BoatUS Foundation - Required Equipment</a> - ventilation/blower context, PFDs, fire extinguishers, and safety equipment.</li>
   <li><a href="https://safeboatingcampaign.com/news/boat-fueling-safety-tips-2/">Safe Boating Campaign - Boat Fueling Safety Tips</a> - portable tank, spill, reporting, and no-start safety reminders.</li>
   <li><a href="https://boatus.org/study-guide/navigation-maneuvering/docking/">BoatUS Foundation - Docking</a> - docking, spring lines, and close-quarters control.</li>
@@ -173,7 +194,7 @@
 <script>
 const AUX_KEY="asa101.auxPower.v1";
 const LOG_KEY="asa101.logbook.v1";
-let auxState=loadJson(AUX_KEY,{checked:{},runs:[],misses:{},shiftRuns:[],diagnosticRuns:[],fuelingRuns:[]});
+let auxState=loadJson(AUX_KEY,{checked:{},runs:[],misses:{},shiftRuns:[],diagnosticRuns:[],fuelingRuns:[],propRuns:[]});
 let auxSession={mode:"mixed",order:[],index:0,score:0,answers:[],answered:false,done:false};
 let shiftSession=null;
 let diagnosticSession=null;
@@ -184,6 +205,8 @@ function shuf(arr){return arr.map(function(v){return[Math.random(),v]}).sort(fun
 function bestPct(runs){return(Array.isArray(runs)?runs:[]).reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0)}
 function fuelingRuns(){return Array.isArray(auxState.fuelingRuns)?auxState.fuelingRuns:[]}
 function fuelingBest(){return bestPct(fuelingRuns())}
+function propRuns(){return Array.isArray(auxState.propRuns)?auxState.propRuns:[]}
+function propBest(){return bestPct(propRuns())}
 
 const AUX_CHECKS=[
   ["fuel","Fuel level checked; portable tank vent open only as directed."],
@@ -248,6 +271,36 @@ const FUELING_SCENARIOS=[
     {id:"cap",phase:"After",text:"Replace cap tightly and wipe/check the deck fill and vent area.",critical:true},
     {id:"sniff",phase:"After",text:"Check for fuel odor or leaks before engine start.",critical:true},
     {id:"crew",phase:"After",text:"Reload crew only after the fueling area is clean and the skipper is ready to depart.",critical:false}
+  ]}
+];
+const PROP_SCENARIOS=[
+  {id:"outboard-departure",title:"Outboard departure with ECOS link",brief:"Use before a dockside outboard start or departure. The point is to prove the operator, crew, and prop area are protected before any shift into gear.",checks:[
+    {id:"ecos",phase:"Before start",text:"Attach or arm the engine cut-off switch link if fitted or required for this operation.",critical:true},
+    {id:"neutral",phase:"Before start",text:"Confirm the shift control is in neutral before starting.",critical:true},
+    {id:"stern-clear",phase:"Before start",text:"Call and visually confirm no swimmer, line, pendant, or debris is near the propeller.",critical:true},
+    {id:"crew-clear",phase:"Before start",text:"Crew are seated or braced, hands and feet stay inside, and nobody boards or leaves while the engine is running.",critical:true},
+    {id:"idle",phase:"Start",text:"Start at idle and keep one hand ready to return to neutral or stop.",critical:true},
+    {id:"cooling",phase:"Start",text:"Check cooling water or exhaust-water flow before relying on the engine.",critical:true},
+    {id:"announce",phase:"Shift",text:"Announce before shifting and use only idle gear changes near crew, docklines, or traffic.",critical:true},
+    {id:"speed",phase:"Underway",text:"Move at no-wake / bare-steerage speed until clear of the dock or congested water.",critical:false}
+  ]},
+  {id:"cob-under-power",title:"Engine-assisted crew-overboard pickup",brief:"Use when a sailboat finishes a COB recovery under power. The propeller is now one of the main hazards, not a helper to forget about.",checks:[
+    {id:"spotter",phase:"Approach",text:"One crew member points continuously and calls distance to the person in the water.",critical:true},
+    {id:"slow",phase:"Approach",text:"Approach slowly, from a controlled angle, with room to stop before reaching the person.",critical:true},
+    {id:"prop-side",phase:"Approach",text:"Keep the person and flotation away from the stern, propeller, and floating lines.",critical:true},
+    {id:"neutral",phase:"Alongside",text:"Shift to neutral before the person or recovery gear is alongside.",critical:true},
+    {id:"shutdown",phase:"Recovery",text:"Shut down if recovery brings people, hands, feet, or lines near the stern or propeller.",critical:true},
+    {id:"no-reverse",phase:"Recovery",text:"Never reverse over a floating line, tow line, or recovery sling.",critical:true},
+    {id:"roles",phase:"Recovery",text:"Brief who talks, who recovers, and who keeps the helm/engine safe.",critical:false}
+  ]},
+  {id:"dockline-stern",title:"Dockline or towline near stern",brief:"Use whenever a line goes overboard near an engine. The safest habit is to remove propulsion risk before anyone reaches or shifts.",checks:[
+    {id:"neutral",phase:"Immediate",text:"Shift to neutral immediately when a line is near the stern or prop area.",critical:true},
+    {id:"no-hands",phase:"Immediate",text:"No one reaches toward a line near the prop while the engine is running.",critical:true},
+    {id:"shutdown",phase:"Secure",text:"Shut down before inspection if the line may be fouled or close to underwater gear.",critical:true},
+    {id:"key",phase:"Secure",text:"Control the key/stop control so the engine cannot be restarted accidentally during inspection.",critical:true},
+    {id:"inspect",phase:"Recover",text:"Inspect from a safe position and keep crew balanced inside the boat.",critical:false},
+    {id:"backup",phase:"Plan",text:"Prepare sail, anchor, paddle, tow, or assistance options before forcing an engine restart.",critical:true},
+    {id:"restart",phase:"Restart",text:"Only restart after the line is confirmed clear and crew are briefed.",critical:true}
   ]}
 ];
 const SHIFT_ACTIONS={
@@ -329,15 +382,17 @@ function renderStats(){
   const shiftRuns=Array.isArray(auxState.shiftRuns)?auxState.shiftRuns:[];
   const diagnosticRuns=Array.isArray(auxState.diagnosticRuns)?auxState.diagnosticRuns:[];
   const fueling=fuelingRuns();
+  const prop=propRuns();
   const weak=auxState.misses&&typeof auxState.misses==="object"?Object.keys(auxState.misses).length:0;
   document.getElementById("auxCheckBox").textContent=checked+"/"+AUX_CHECKS.length;
   document.getElementById("auxRunBox").textContent=runs.length;
-  document.getElementById("auxBestBox").textContent=Math.max(bestPct(runs),bestPct(shiftRuns),bestPct(diagnosticRuns),bestPct(fueling))+"%";
+  document.getElementById("auxBestBox").textContent=Math.max(bestPct(runs),bestPct(shiftRuns),bestPct(diagnosticRuns),bestPct(fueling),bestPct(prop))+"%";
   document.getElementById("auxWeakBox").textContent=weak;
   document.getElementById("auxShiftBox").textContent=bestPct(shiftRuns)+"%";
   document.getElementById("auxDiagBox").textContent=diagnosticRuns.length;
   document.getElementById("auxDiagBestBox").textContent=bestPct(diagnosticRuns)+"%";
   document.getElementById("auxFuelingBox").textContent=fueling.length;
+  document.getElementById("auxPropBox").textContent=prop.length;
 }
 function startAuxDrill(mode){
   const weakIds=auxState.misses&&typeof auxState.misses==="object"?Object.keys(auxState.misses):[];
@@ -433,6 +488,46 @@ function finishFuelingCheckoff(){
   renderStats();
   renderFuelingCheckoff({clean:clean,misses:misses,criticalMisses:criticalMisses,pct:pct});
   if(window.va)window.va("event","aux_fueling_checkoff_saved",{id:scenario.id,pct:pct,criticalMisses:criticalMisses.length});
+}
+
+function renderPropSelect(){document.getElementById("propScenario").innerHTML=PROP_SCENARIOS.map(function(s){return"<option value='"+s.id+"'>"+esc(s.title)+"</option>"}).join("")}
+function propById(id){return PROP_SCENARIOS.find(function(s){return s.id===id})||PROP_SCENARIOS[0]}
+function currentProp(){return propById(document.getElementById("propScenario").value)}
+function renderPropCheckoff(result){
+  const scenario=currentProp(), latest=propRuns()[0]||null;
+  document.getElementById("propBestBox").textContent=propBest()+"%";
+  document.getElementById("propLatestBox").textContent=latest?latest.pct+"%":"-";
+  document.getElementById("propBrief").innerHTML="<strong>"+esc(scenario.title)+"</strong><br>"+esc(scenario.brief);
+  document.getElementById("propStage").innerHTML=scenario.checks.map(function(check){
+    const hit=result?result.clean.includes(check.id):false;
+    const miss=result?result.misses.includes(check.id):false;
+    return "<label class='"+(result?(hit?"ok":miss?"no":""):"")+"'><input id='prop_"+check.id+"' type='checkbox' "+(hit?"checked":"")+" "+(result?"disabled":"")+"> <span class='pill'>"+esc(check.phase)+(check.critical?" critical":"")+"</span><br>"+esc(check.text)+"</label>";
+  }).join("");
+  if(result){
+    const critical=result.criticalMisses.map(function(id){const item=scenario.checks.find(function(c){return c.id===id});return item?item.text:id});
+    document.getElementById("propStage").insertAdjacentHTML("beforeend","<label class='"+(result.pct>=80&&!critical.length?"ok":"no")+"'><strong>"+(result.pct>=80&&!critical.length?"Prop safety checkoff passed.":"Prop safety checkoff "+result.pct+"%.")+"</strong> "+(critical.length?"Critical misses: "+esc(critical.join("; "))+".":"No critical misses.")+"</label>");
+  }
+}
+function markPropClean(){currentProp().checks.forEach(function(check){const box=document.getElementById("prop_"+check.id);if(box)box.checked=true})}
+function finishPropCheckoff(){
+  const scenario=currentProp(), clean=scenario.checks.filter(function(check){const box=document.getElementById("prop_"+check.id);return box&&box.checked}).map(function(check){return check.id});
+  const misses=scenario.checks.filter(function(check){return !clean.includes(check.id)}).map(function(check){return check.id});
+  const criticalMisses=scenario.checks.filter(function(check){return check.critical&&!clean.includes(check.id)}).map(function(check){return check.id});
+  const pct=Math.round(clean.length/scenario.checks.length*100);
+  const run={date:new Date().toISOString(),mode:"prop-safety-checkoff",kind:"prop-safety-checkoff",id:scenario.id,title:scenario.title,pct:pct,score:clean.length,total:scenario.checks.length,clean:clean,misses:misses,criticalMisses:criticalMisses,topics:["Propeller safety checkoff","Engine cut-off switch","Auxiliary power"],notes:scenario.title+": "+pct+"% ("+clean.length+"/"+scenario.checks.length+"). Misses: "+(misses.join(", ")||"none")};
+  auxState.propRuns=[run].concat(propRuns()).slice(0,12);
+  auxState.latest={type:"prop",run:run};
+  auxState.misses=auxState.misses&&typeof auxState.misses==="object"?auxState.misses:{};
+  scenario.checks.forEach(function(check){
+    const key="prop-"+check.id;
+    if(clean.includes(check.id)){delete auxState.misses[key];return}
+    const old=auxState.misses[key]||{};
+    auxState.misses[key]={topic:"Prop and cut-off safety checkoff",title:"Prop safety: "+check.text,prompt:scenario.title,count:(Number(old.count)||0)+1,lastMiss:new Date().toISOString()};
+  });
+  saveAuxState();
+  renderStats();
+  renderPropCheckoff({clean:clean,misses:misses,criticalMisses:criticalMisses,pct:pct});
+  if(window.va)window.va("event","aux_prop_checkoff_saved",{id:scenario.id,pct:pct,criticalMisses:criticalMisses.length});
 }
 
 function renderDiagnosticSelect(){document.getElementById("diagnosticScenario").innerHTML=DIAG_SCENARIOS.map(function(s){return"<option value='"+s.id+"'>"+esc(s.title)+"</option>"}).join("")}
@@ -545,13 +640,13 @@ function finishShiftLab(){
 }
 function saveAuxToLogbook(){
   const latest=auxState.latest&&auxState.latest.run?auxState.latest:null;
-  const target=latest||(fuelingRuns()[0]?{type:"fueling",run:fuelingRuns()[0]}:Array.isArray(auxState.diagnosticRuns)&&auxState.diagnosticRuns[0]?{type:"diagnostic",run:auxState.diagnosticRuns[0]}:Array.isArray(auxState.runs)&&auxState.runs[0]?{type:"decision",run:auxState.runs[0]}:Array.isArray(auxState.shiftRuns)&&auxState.shiftRuns[0]?{type:"shift",run:auxState.shiftRuns[0]}:null);
+  const target=latest||(propRuns()[0]?{type:"prop",run:propRuns()[0]}:fuelingRuns()[0]?{type:"fueling",run:fuelingRuns()[0]}:Array.isArray(auxState.diagnosticRuns)&&auxState.diagnosticRuns[0]?{type:"diagnostic",run:auxState.diagnosticRuns[0]}:Array.isArray(auxState.runs)&&auxState.runs[0]?{type:"decision",run:auxState.runs[0]}:Array.isArray(auxState.shiftRuns)&&auxState.shiftRuns[0]?{type:"shift",run:auxState.shiftRuns[0]}:null);
   if(!target){document.getElementById("auxFeedback").insertAdjacentHTML("beforeend","<p class='callout'>Finish a decision drill or shift sequence first.</p>");return}
   let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}
   const run=target.run;
-  const label=target.type==="fueling"?"Fueling sequence checkoff":target.type==="shift"?"Shift sequence":target.type==="diagnostic"?"Engine diagnostic simulator":"Auxiliary-power decision drill";
-  logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Auxiliary power trainer",location:"Browser engine and docking-under-power practice",hours:0,weather:"",confidence:run.pct>=85?4:run.pct>=70?3:2,skills:["auxiliary power","engine start","fueling safety","fueling sequence checkoff","engine diagnostics","shift and throttle","spring lines"],notes:label+": "+run.pct+"%."+(run.misses&&run.misses.length?" Misses: "+run.misses.join(", ")+".":""),next:run.pct>=85?"Practice the checklist aloud on a real boat with an instructor.":"Repeat the weak engine, fueling, diagnostic, or shift/throttle checkpoints."});
-  try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));const host=target.type==="fueling"?document.getElementById("fuelingStage"):target.type==="shift"?document.getElementById("shiftStage"):target.type==="diagnostic"?document.getElementById("diagnosticStage"):document.getElementById("auxFeedback");host.insertAdjacentHTML("beforeend","<p class='callout'><strong>Saved auxiliary-power practice to local logbook.</strong></p>");if(window.va)window.va("event","aux_power_saved_to_logbook",{type:target.type,pct:run.pct});}catch(err){document.getElementById("auxFeedback").insertAdjacentHTML("beforeend","<p class='callout'>Could not save to logbook in this browser.</p>")}
+  const label=target.type==="prop"?"Prop and cut-off safety checkoff":target.type==="fueling"?"Fueling sequence checkoff":target.type==="shift"?"Shift sequence":target.type==="diagnostic"?"Engine diagnostic simulator":"Auxiliary-power decision drill";
+  logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Auxiliary power trainer",location:"Browser engine and docking-under-power practice",hours:0,weather:"",confidence:run.pct>=85?4:run.pct>=70?3:2,skills:["auxiliary power","engine start","fueling safety","fueling sequence checkoff","propeller safety","engine cut-off switch","engine diagnostics","shift and throttle","spring lines"],notes:label+": "+run.pct+"%."+(run.misses&&run.misses.length?" Misses: "+run.misses.join(", ")+".":""),next:run.pct>=85?"Practice the checklist aloud on a real boat with an instructor.":"Repeat the weak engine, fueling, prop-safety, diagnostic, or shift/throttle checkpoints."});
+  try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));const host=target.type==="prop"?document.getElementById("propStage"):target.type==="fueling"?document.getElementById("fuelingStage"):target.type==="shift"?document.getElementById("shiftStage"):target.type==="diagnostic"?document.getElementById("diagnosticStage"):document.getElementById("auxFeedback");host.insertAdjacentHTML("beforeend","<p class='callout'><strong>Saved auxiliary-power practice to local logbook.</strong></p>");if(window.va)window.va("event","aux_power_saved_to_logbook",{type:target.type,pct:run.pct});}catch(err){document.getElementById("auxFeedback").insertAdjacentHTML("beforeend","<p class='callout'>Could not save to logbook in this browser.</p>")}
 }
 
 renderChecklist();
@@ -559,6 +654,8 @@ renderStats();
 startAuxDrill("mixed");
 renderFuelingSelect();
 renderFuelingCheckoff();
+renderPropSelect();
+renderPropCheckoff();
 renderDiagnosticSelect();
 startDiagnosticSim();
 renderShiftSelect();
