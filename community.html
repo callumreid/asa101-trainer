@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sailing Podcasts, Forums, Reddit, and Sailboats for Sale</title>
-<meta name="description" content="Interactive next-step planner for new sailors: sailing podcasts, Reddit communities, forums, school finders, crew finders, boat marketplaces, and first-boat cautions.">
+<title>Sailing Podcasts, Forums, Crew Finder, Reddit, and Sailboats for Sale</title>
+<meta name="description" content="Interactive next-step planner for new sailors: sailing podcasts, Reddit communities, forums, school finders, crew finders, a crew outreach builder, boat marketplaces, and first-boat cautions.">
 <link rel="canonical" href="https://sailingtrainer.com/community">
 <meta property="og:title" content="Sailing Community and Boat Buying Links">
-<meta property="og:description" content="Pick a sailing goal and get a practical queue of school finders, crew finders, podcasts, forums, Reddit communities, and boat marketplaces.">
+<meta property="og:description" content="Pick a sailing goal and get a practical queue of school finders, crew finders, podcasts, forums, Reddit communities, boat marketplaces, and a copyable crew-list note.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sailing Community and Boat Buying Links">
-<meta name="twitter:description" content="Pick a sailing goal and get a practical queue of school finders, crew finders, podcasts, forums, Reddit communities, and boat marketplaces.">
+<meta name="twitter:description" content="Pick a sailing goal and get a practical queue of school finders, crew finders, podcasts, forums, Reddit communities, boat marketplaces, and a copyable crew-list note.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -32,7 +32,7 @@
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/community#learning-resource","url":"https://sailingtrainer.com/community","name":"Sailing Podcasts, Forums, Reddit, and Sailboats for Sale","headline":"Sailing Podcasts, Forums, Reddit, and Sailboats for Sale","description":"Interactive next-step planner for new sailors: sailing podcasts, Reddit communities, forums, school finders, crew finders, boat marketplaces, and first-boat cautions.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Study guide","about":[{"@type":"Thing","name":"sailing podcasts"},{"@type":"Thing","name":"sailing forums"},{"@type":"Thing","name":"sailboats for sale"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/community#learning-resource","url":"https://sailingtrainer.com/community","name":"Sailing Podcasts, Forums, Crew Finder, Reddit, and Sailboats for Sale","headline":"Sailing Podcasts, Forums, Crew Finder, Reddit, and Sailboats for Sale","description":"Interactive next-step planner for new sailors: sailing podcasts, Reddit communities, forums, school finders, crew finders, a crew outreach builder, boat marketplaces, and first-boat cautions.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Study guide","about":[{"@type":"Thing","name":"sailing podcasts"},{"@type":"Thing","name":"sailing forums"},{"@type":"Thing","name":"crew finder"},{"@type":"Thing","name":"sailboats for sale"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -87,6 +87,46 @@
   <p><button class="btn" onclick="saveCommunityPlan()">Save resource queue</button><button class="btn secondary" onclick="copyCommunityPlan()">Copy queue</button></p>
 </section>
 
+<h2>Crew outreach builder</h2>
+<section class="card">
+  <p class="mini">Crew lists work better when your note is specific, honest about experience, and easy for a skipper to answer. Build a short post for a crew finder, sailing club email, school bulletin board, or forum introduction.</p>
+  <div class="tool-grid">
+    <label for="crewExperience">Experience so far
+      <select id="crewExperience">
+        <option value="new">New sailor learning ASA 101 basics</option>
+        <option value="asa101">ASA 101 student or graduate</option>
+        <option value="practice">Some helm, trim, and docking practice</option>
+        <option value="returning">Returning sailor rebuilding confidence</option>
+      </select>
+    </label>
+    <label for="crewStyle">Best-fit opportunity
+      <select id="crewStyle">
+        <option value="daysail">Casual day sail or practice sail</option>
+        <option value="race">Low-pressure racing crew</option>
+        <option value="cruise">Cruising or longer day trip</option>
+        <option value="class">Class practice or club checkout sail</option>
+      </select>
+    </label>
+    <label for="crewWater">Local water
+      <input id="crewWater" type="text" placeholder="San Francisco Bay, Chesapeake, Lake Michigan...">
+    </label>
+    <label for="crewAvailability">Availability
+      <input id="crewAvailability" type="text" placeholder="Most weekends, weekday evenings, flexible with notice...">
+    </label>
+    <label for="crewOffer">What you can offer
+      <select id="crewOffer">
+        <option value="reliable">Reliable, on time, helpful with setup and cleanup</option>
+        <option value="learn">Eager to learn, follows directions, asks before acting</option>
+        <option value="trim">Can help with basic trim, lookout, and dock lines</option>
+        <option value="gear">Has non-marking shoes, gloves, PFD, and foulies</option>
+      </select>
+    </label>
+  </div>
+  <p><button class="btn" onclick="buildCrewMessage()">Build crew note</button><button class="btn secondary" onclick="copyCrewMessage()">Copy crew note</button><button class="btn secondary" onclick="saveCommunityPlan()">Save note</button></p>
+  <textarea id="crewMessage" class="textarea" rows="7" placeholder="Build a crew note, then edit it for the specific crew list or forum."></textarea>
+  <p class="mini" id="crewStatus">Use names, dates, and local details before posting. Avoid overselling experience.</p>
+</section>
+
 <h2>Podcasts worth queueing</h2>
 <div class="link-list">
   <div class="card"><a href="https://archive.59-north.com/podcast">On the Wind by 59 North</a><p>Long-form seamanship, offshore passages, professional-skipper thinking, and big-picture sailing culture. Good once the ASA 101 basics start to click.</p></div>
@@ -139,11 +179,14 @@
 <script>
 const communityKey="asa101.communityPlan.v1";
 const communityControls=["communityGoal","communityRegion"];
+const crewControls=["crewExperience","crewStyle","crewWater","crewAvailability","crewOffer"];
 let communitySummary="";
 const savedCommunity=loadCommunityPlan();
-communityControls.forEach(id=>{if(savedCommunity[id]&&document.getElementById(id))document.getElementById(id).value=savedCommunity[id];});
+[...communityControls,...crewControls].forEach(id=>{if(savedCommunity[id]&&document.getElementById(id))document.getElementById(id).value=savedCommunity[id];});
+if(savedCommunity.crewMessage&&document.getElementById("crewMessage"))document.getElementById("crewMessage").value=savedCommunity.crewMessage;
 function loadCommunityPlan(){try{const saved=JSON.parse(localStorage.getItem(communityKey)||"{}");return saved&&typeof saved==="object"?saved:{}}catch(err){return {}}}
 function communityState(){return Object.fromEntries(communityControls.map(id=>[id,document.getElementById(id).value]));}
+function crewState(){return Object.fromEntries(crewControls.map(id=>[id,document.getElementById(id).value]));}
 function communityRows(state){
   const rows=[
     ["Keep studying","Run one practical drill and one simulator mission before the next real sail.","/practical-skills"],
@@ -167,15 +210,71 @@ function renderCommunityPlan(){
   communitySummary=rows.map((row,i)=>(i+1)+". "+row[0]+" - "+row[1]+" ("+row[2]+")").join("\n");
   document.getElementById("communityPlan").innerHTML='<div class="link-list">'+rows.map(row=>'<div class="card"><span class="pill">next step</span><h3 style="margin-top:8px">'+row[0]+'</h3><p>'+row[1]+'</p><a class="btn secondary" href="'+row[2]+'">Open</a></div>').join("")+'</div>';
 }
+function buildCrewMessage(){
+  const state={...communityState(),...crewState()};
+  const experience={
+    new:"I am a new sailor working through ASA 101 basics",
+    asa101:"I am an ASA 101 student or recent graduate",
+    practice:"I have some practice with helm, trim, lookout, and dock lines",
+    returning:"I am returning to sailing and rebuilding current boat-handling confidence"
+  }[state.crewExperience]||"I am a beginner sailor working on basic keelboat skills";
+  const style={
+    daysail:"casual day sails or supervised practice sails",
+    race:"low-pressure racing where a reliable beginner crew member is useful",
+    cruise:"cruising-style day trips where I can learn systems, planning, and seamanship",
+    class:"class practice sails, club checkout sails, or instructor-led refreshers"
+  }[state.crewStyle]||"beginner-friendly sailing opportunities";
+  const region={
+    anywhere:"my local area or online crew lists",
+    west:"the West Coast",
+    chesapeake:"the Chesapeake Bay area",
+    greatlakes:"the Great Lakes or nearby inland lakes",
+    coastal:"nearby coastal sailing areas"
+  }[state.communityRegion]||"my local area";
+  const water=(state.crewWater||region).trim();
+  const availability=(state.crewAvailability||"weekends or weekday evenings with notice").trim();
+  const offer={
+    reliable:"I can be on time, help with setup and cleanup, listen carefully, and stay useful between maneuvers",
+    learn:"I follow directions, ask before acting, and want feedback on safe habits",
+    trim:"I can help with basic trim, lookout, dock lines, and simple crew communication",
+    gear:"I have non-marking shoes, sailing gloves, a PFD, weather layers, and a small gear bag"
+  }[state.crewOffer]||"I can be reliable, useful, and honest about my limits";
+  const message=[
+    "Hi - "+experience+" and I am looking for "+style+" around "+water+".",
+    "My availability is "+availability+". "+offer+".",
+    "I am especially trying to build time on the water, practice crew communication, and learn from safe skippers without pretending to know more than I do.",
+    "If you know of a beginner-friendly boat, crew list, practice sail, or club night, I would appreciate a lead. I am happy to share more detail about courses, gear, and schedule."
+  ].join("\n\n");
+  document.getElementById("crewMessage").value=message;
+  document.getElementById("crewStatus").textContent="Crew note built. Edit it for the specific crew list, forum, skipper, or school before posting.";
+  return message;
+}
 function saveCommunityPlan(){
-  const state=communityState();
+  if(!document.getElementById("crewMessage").value.trim())buildCrewMessage();
+  const state={...communityState(),...crewState(),crewMessage:document.getElementById("crewMessage").value};
   state.savedAt=new Date().toISOString();
   try{localStorage.setItem(communityKey,JSON.stringify(state));}catch(err){}
-  if(window.va)window.va("event","community_plan_saved",{goal:state.communityGoal,region:state.communityRegion});
+  if(window.va)window.va("event","community_plan_saved",{goal:state.communityGoal,region:state.communityRegion,crewStyle:state.crewStyle});
   renderCommunityPlan();
+  document.getElementById("crewStatus").textContent="Saved resource queue and crew note in this browser.";
 }
-function copyCommunityPlan(){navigator.clipboard&&navigator.clipboard.writeText(communitySummary);}
+function copyCommunityPlan(){
+  const note=document.getElementById("crewMessage").value.trim();
+  navigator.clipboard&&navigator.clipboard.writeText(communitySummary+(note?"\n\nCrew note:\n"+note:""));
+}
+function copyCrewMessage(){
+  const message=document.getElementById("crewMessage").value.trim()||buildCrewMessage();
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(message);
+    document.getElementById("crewStatus").textContent="Crew note copied. Review local crew-list rules before posting.";
+    if(window.va)window.va("event","community_crew_note_copied",{style:document.getElementById("crewStyle").value});
+  }else{
+    document.getElementById("crewMessage").select();
+    document.getElementById("crewStatus").textContent="Select and copy the highlighted crew note.";
+  }
+}
 renderCommunityPlan();
+if(!document.getElementById("crewMessage").value.trim())buildCrewMessage();
 </script>
 <!-- Offline support -->
 <script>
