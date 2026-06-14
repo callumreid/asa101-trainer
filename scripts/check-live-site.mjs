@@ -29,6 +29,7 @@ const pageChecks = [
   ["/navigation-aids", ["Saved buoyage trainer", "asa101.navigationAids.v1", "Save latest to logbook"]],
   ["/navigation-lights", ["Saved light mastery", "asa101.navLights.v1", "Save latest to logbook"]],
   ["/sound-signals", ["Saved signal mastery", "asa101.soundSignals.v1", "Save latest to logbook"]],
+  ["/weather", ["Forecast briefing worksheet", "asa101.weather.v1", "Build skipper brief"]],
   ["/weather-trainer", ["Forecast decoder lab", "asa101.weather.v1", "Save latest to logbook"]],
   ["/vhf-radio", ["Call-order rehearsal", "asa101.vhf.v1", "Save latest to logbook"]],
   ["/resources", ["Resource finder", "Official ASA material", "ASA 101 standards PDF"]],
@@ -62,6 +63,7 @@ const sitemapRoutes = [
   "/rules-road-game",
   "/crew-overboard",
   "/navigation-aids",
+  "/weather",
   "/vhf-radio",
   "/resources",
   "/sailing-terms",
@@ -91,7 +93,7 @@ for (const route of sitemapRoutes) {
 }
 
 const serviceWorker = await textGet("/service-worker.js");
-for (const marker of ["pwa38", "/simulator", "/checkride", "/practical-skills", "/practice-tests", "/flashcards", "/points-of-sail", "/right-of-way", "/boat-parts", "/sail-trim", "/maneuvers", "/knots", "/docking-anchoring", "/safety", "/float-plan", "/crew-briefing", "/progress", "/logbook", "/gear", "/community", "/chartwork", "/weather-trainer", "/vhf-radio", "/navigation-aids", "/navigation-lights", "/sound-signals", "/rules-road-game", "/crew-overboard", "/resources", "/sailing-terms"]) {
+for (const marker of ["pwa39", "/simulator", "/checkride", "/practical-skills", "/practice-tests", "/flashcards", "/points-of-sail", "/right-of-way", "/boat-parts", "/sail-trim", "/maneuvers", "/knots", "/docking-anchoring", "/safety", "/float-plan", "/crew-briefing", "/progress", "/logbook", "/gear", "/community", "/chartwork", "/weather", "/weather-trainer", "/vhf-radio", "/navigation-aids", "/navigation-lights", "/sound-signals", "/rules-road-game", "/crew-overboard", "/resources", "/sailing-terms"]) {
   if (!serviceWorker.includes(marker)) failures.push(`service-worker missing ${marker}`);
 }
 

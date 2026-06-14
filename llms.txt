@@ -38,6 +38,7 @@ Sitemap: https://sailingtrainer.com/sitemap.xml
 - https://sailingtrainer.com/navigation-aids - saved buoyage trainer and aids-to-navigation guide for red right returning, lateral marks, preferred channels, safe-water marks, special marks, regulatory markers, weak review, and logbook export.
 - https://sailingtrainer.com/navigation-lights - saved navigation lights trainer with red/green/white recognition, weak-light tracking, and logbook export.
 - https://sailingtrainer.com/sound-signals - saved sound signals trainer with quiz runs, builder exactness, and logbook export.
+- https://sailingtrainer.com/weather - beginner marine weather guide with saved forecast briefing worksheet, forecast-reading order, go/no-go red flags, NOAA/NWS source links, and reef/route planning guidance.
 - https://sailingtrainer.com/weather-trainer - saved marine weather decision trainer and forecast decoder.
 - https://sailingtrainer.com/crew-overboard - saved crew overboard decision and first-minute sequence trainer.
 - https://sailingtrainer.com/docking-anchoring - saved docking and anchoring trainer with wind/current approach lab, scope calculator, weak-call review, and logbook export.

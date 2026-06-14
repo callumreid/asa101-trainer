@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Marine Weather for Beginner Sailors - ASA 101 Wind, Forecasts, Reefing, Small Craft Advisories</title>
-<meta name="description" content="Beginner marine weather guide for ASA 101 sailors: forecast terms, wind ranges, gusts, clouds, small craft advisories, reefing decisions, and go/no-go checks.">
+<title>Marine Weather Guide for ASA 101 - Forecast Briefing Worksheet</title>
+<meta name="description" content="Beginner marine weather guide and saved forecast briefing worksheet for ASA 101 sailors: wind, gusts, waves, visibility, advisories, reefing, cold water, current, lee shores, and go/no-go checks.">
 <link rel="canonical" href="https://sailingtrainer.com/weather">
 <meta property="og:title" content="Marine Weather for Beginner Sailors">
-<meta property="og:description" content="Forecasts, wind signs, small craft advisories, reefing, and go/no-go decisions for ASA 101.">
+<meta property="og:description" content="Forecast-reading order, weather red flags, saved skipper briefing worksheet, and go/no-go decisions for ASA 101 sailors.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Marine Weather for Beginner Sailors">
-<meta name="twitter:description" content="Forecasts, wind signs, small craft advisories, reefing, and go/no-go decisions for ASA 101.">
+<meta name="twitter:description" content="Forecast-reading order, weather red flags, saved skipper briefing worksheet, and go/no-go decisions for ASA 101 sailors.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -32,7 +32,7 @@
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/weather#learning-resource","url":"https://sailingtrainer.com/weather","name":"Marine Weather for Beginner Sailors - ASA 101 Wind, Forecasts, Reefing, Small Craft Advisories","headline":"Marine Weather for Beginner Sailors - ASA 101 Wind, Forecasts, Reefing, Small Craft Advisories","description":"Beginner marine weather guide for ASA 101 sailors: forecast terms, wind ranges, gusts, clouds, small craft advisories, reefing decisions, and go/no-go checks.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Study guide","about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"basic keelboat sailing"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/weather#learning-resource","url":"https://sailingtrainer.com/weather","name":"Marine Weather Guide for ASA 101 - Forecast Briefing Worksheet","headline":"Marine Weather Guide for ASA 101 - Forecast Briefing Worksheet","description":"Beginner marine weather guide and saved forecast briefing worksheet for ASA 101 sailors: wind, gusts, waves, visibility, advisories, reefing, cold water, current, lee shores, and go/no-go checks.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Study guide","Worksheet"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"basic keelboat sailing"},{"@type":"Thing","name":"marine weather"},{"@type":"Thing","name":"go/no-go planning"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -60,6 +60,27 @@
 <h1>Marine weather for beginner sailors</h1>
 <p class="lead">ASA 101 is scoped to daylight, familiar waters, and light-to-moderate winds. Weather judgment is knowing when today's sail fits that box.</p>
 
+<section class="card">
+  <h2 style="margin-top:0">Forecast briefing worksheet</h2>
+  <p class="mini">Build a skipper brief before a practice sail. The latest brief is saved locally in <code>asa101.weather.v1</code> with the weather trainer progress.</p>
+  <div class="tool-grid">
+    <label>Forecast source<input id="wxSource" placeholder="NOAA marine zone, marina station, buoy, app"></label>
+    <label>Advisory<select id="wxAdvisory"><option value="none">No advisory</option><option value="caution">Exercise caution</option><option value="small">Small Craft Advisory</option><option value="gale">Gale/storm warning</option><option value="special">Special Marine Warning</option></select></label>
+    <label>Sustained wind kt<input id="wxWind" type="number" min="0" max="60" value="8"></label>
+    <label>Gust kt<input id="wxGust" type="number" min="0" max="80" value="12"></label>
+    <label>Waves/seas ft<input id="wxWaves" type="number" min="0" max="30" step="0.5" value="1"></label>
+    <label>Visibility<select id="wxVisibility"><option value="good">Good visibility</option><option value="rain">Rain/smoke/reduced</option><option value="fog">Fog or very low visibility</option></select></label>
+    <label>Thunder/squall risk<select id="wxThunder"><option value="no">No thunder risk</option><option value="later">Possible later</option><option value="now">Nearby or likely</option></select></label>
+    <label>Water temperature<select id="wxCold"><option value="normal">Warm/moderate</option><option value="cold">Cold-water consequence</option></select></label>
+    <label>Current/tide<select id="wxCurrent"><option value="slack">Slack/favorable</option><option value="opposing">Wind against current</option><option value="unknown">Unknown or changing</option></select></label>
+    <label>Route exposure<select id="wxRoute"><option value="protected">Protected/familiar</option><option value="open">Open water</option><option value="lee">Lee shore or hard return</option></select></label>
+    <label>Daylight margin<select id="wxDaylight"><option value="ample">Ample daylight</option><option value="tight">Tight return window</option><option value="dark">Darkness risk</option></select></label>
+    <label>Crew state<select id="wxCrew"><option value="rested">Rested / suitable gear</option><option value="new">New or mixed experience</option><option value="tired">Tired, cold, or underprepared</option></select></label>
+  </div>
+  <p><button class="btn" onclick="buildWeatherBrief()">Build skipper brief</button><button class="btn secondary" onclick="copyWeatherBrief()">Copy brief</button><a class="btn secondary" href="/weather-trainer">Practice forecast decisions</a></p>
+  <div id="weatherBrief" class="callout">Enter the forecast, then build a conservative skipper brief.</div>
+</section>
+
 <h2>Know your course envelope</h2>
 <p>The ASA 101 standard describes a 20- to 27-foot sloop-rigged keelboat in daylight and light-to-moderate conditions, with winds up to about 15 knots. That does not mean 15 knots is always easy. Gusts, chop, cold water, traffic, crew fatigue, and current all change the answer.</p>
 
@@ -70,6 +91,16 @@
 <div class="card"><h3>Seas / waves</h3><p>Wave height, period, and direction can make moderate wind feel difficult, especially against current.</p></div>
 <div class="card"><h3>Visibility</h3><p>Fog, rain, smoke, and night change navigation, lights, sound signals, and lookout demands.</p></div>
 </div>
+
+<h2>Read the forecast in this order</h2>
+<ol>
+<li><strong>Warnings and advisories:</strong> Small Craft Advisory, Gale/Storm Warning, Special Marine Warning, dense fog, or thunder risk comes before the pleasant parts of the forecast.</li>
+<li><strong>Wind range and gusts:</strong> plan for the gust number and the afternoon trend, not just the lowest sustained wind.</li>
+<li><strong>Waves, period, and direction:</strong> wind against current and short-period chop can make a moderate forecast hard for a beginner crew.</li>
+<li><strong>Visibility and traffic:</strong> fog or heavy rain turns a simple route into navigation, sound-signal, and collision-avoidance work.</li>
+<li><strong>Water temperature and exposure:</strong> cold water changes clothing, PFD discipline, crew-overboard urgency, and route conservatism.</li>
+<li><strong>Route margin:</strong> lee shore, hard return, current turn, sunset, and bailout options decide whether the plan is still beginner-sized.</li>
+</ol>
 
 <h2>Small Craft Advisory</h2>
 <p>The National Weather Service issues Small Craft Advisories by local office and region. There is no single national definition of a "small craft"; the decision depends on boat size, seaworthiness, operator experience, and local thresholds. For a new ASA 101 skipper, an advisory is a strong no-go unless you are with an instructor and the lesson is specifically about heavy-weather handling.</p>
@@ -98,7 +129,29 @@
 <li><strong>Daylight:</strong> enough time to return before dark without rushing.</li>
 </ul>
 
+<h2>Beginner red flags</h2>
+<div class="table-wrap">
+<table>
+<tr><th>Forecast cue</th><th>Beginner skipper response</th></tr>
+<tr><td>Small Craft Advisory, Gale/Storm Warning, or Special Marine Warning</td><td>Stay docked unless an instructor has a controlled heavy-weather lesson plan.</td></tr>
+<tr><td>Gusts more than about 20 kt, or gusts far above sustained wind</td><td>Reef early, stay protected, shorten the route, or postpone.</td></tr>
+<tr><td>Fog, very low visibility, or heavy rain in traffic</td><td>Delay, cancel, or choose dockside practice; visibility changes the rules workload.</td></tr>
+<tr><td>Thunder, squall line, sudden cold air, or fast wind shift</td><td>Return or stay in; do not wait for the first hard gust.</td></tr>
+<tr><td>Wind against current, steep chop, or building whitecaps</td><td>Avoid exposed water and channel mouths; choose protected water or another day.</td></tr>
+<tr><td>Cold water with casual clothing</td><td>Dress for immersion, wear PFDs, shorten exposure, or stay docked.</td></tr>
+<tr><td>Lee shore, offshore wind, or tight daylight/current window</td><td>Keep an upwind escape, shorten the plan, or do not depart.</td></tr>
+</table>
+</div>
+
 <div class="callout">Beginner weather rule: if you are debating whether to reef, reef. If you are debating whether to go, build a smaller plan or stay at the dock and practice knots.</div>
+
+<h2>Sources used for the guide</h2>
+<ul class="source-list">
+<li><a href="https://www.weather.gov/safety/safeboating-marine" rel="noopener">National Weather Service safe boating marine forecast guidance</a>: advisories, warnings, and immediate marine hazards.</li>
+<li><a href="https://www.weather.gov/mlb/windsea_rules" rel="noopener">NWS marine wind and sea safety rules</a>: example advisory thresholds and caution ranges used by one forecast office.</li>
+<li><a href="https://marinenavigation.noaa.gov/weather-warnings.html" rel="noopener">NOAA marine weather warnings</a>: regional warning/advisory criteria context.</li>
+<li><a href="https://www.ndbc.noaa.gov/" rel="noopener">NOAA National Data Buoy Center</a>: buoy observations and marine forecasts for checking real wind, gust, wave, and visibility conditions.</li>
+</ul>
 
 <p><a class="btn" href="/weather-trainer">Practice forecast decisions</a><a class="btn secondary" href="/safety">Study safety</a><a class="btn secondary" href="/checklist">Back to checklist</a></p>
 </main>
@@ -106,6 +159,20 @@
   <p>A free practice aid for the ASA 101 basic keelboat written exam. Not affiliated with or endorsed by the American Sailing Association. Some links on this site may be affiliate links; as an Amazon Associate this site earns from qualifying purchases.</p>
   <p><a href="/">Trainer</a> · <a href="/simulator">Simulator</a> · <a href="/practice-tests">Practice tests</a> · <a href="/flashcards">Flashcards</a> · <a href="/gear">Gear</a> · <a href="/community">Community</a> · <a href="/checklist">Checklist</a> · <a href="/resources">Resources</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/callumreid/asa101-trainer">GitHub</a></p>
 </footer>
+<!-- Weather briefing worksheet -->
+<script>
+const WEATHER_KEY="asa101.weather.v1";
+let lastWeatherBrief="";
+function loadWeatherStore(){try{const saved=JSON.parse(localStorage.getItem(WEATHER_KEY)||"{}");return saved&&typeof saved==="object"?saved:{}}catch(err){return{}}}
+function saveWeatherStore(store){try{localStorage.setItem(WEATHER_KEY,JSON.stringify(store))}catch(err){}}
+function wxVal(id){return document.getElementById(id).value}
+function wxNum(id){return Number(document.getElementById(id).value)||0}
+function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function buildWeatherBrief(){const brief={date:new Date().toISOString(),source:wxVal("wxSource"),advisory:wxVal("wxAdvisory"),wind:wxNum("wxWind"),gust:wxNum("wxGust"),waves:wxNum("wxWaves"),visibility:wxVal("wxVisibility"),thunder:wxVal("wxThunder"),cold:wxVal("wxCold"),current:wxVal("wxCurrent"),route:wxVal("wxRoute"),daylight:wxVal("wxDaylight"),crew:wxVal("wxCrew")};const hazards=[];let risk=0;if(brief.advisory==="small"){hazards.push("Small Craft Advisory");risk+=5}else if(brief.advisory==="gale"||brief.advisory==="special"){hazards.push("marine warning");risk+=8}else if(brief.advisory==="caution"){hazards.push("caution-level conditions");risk+=2}if(brief.gust>=25){hazards.push("gusts "+brief.gust+" kt");risk+=4}else if(brief.gust>20){hazards.push("gusts over beginner comfort");risk+=3}else if(brief.gust-brief.wind>=8){hazards.push("gust spread");risk+=2}if(brief.wind>15){hazards.push("sustained wind above ASA 101 comfort");risk+=3}if(brief.waves>=4){hazards.push("large/steep waves");risk+=4}else if(brief.waves>=2.5){hazards.push("building chop");risk+=2}if(brief.visibility==="fog"){hazards.push("fog/low visibility");risk+=5}else if(brief.visibility==="rain"){hazards.push("reduced visibility");risk+=2}if(brief.thunder==="now"){hazards.push("nearby thunder or squall risk");risk+=7}else if(brief.thunder==="later"){hazards.push("thunder window later");risk+=3}if(brief.cold==="cold"){hazards.push("cold-water consequence");risk+=2}if(brief.current==="opposing"){hazards.push("wind against current");risk+=3}else if(brief.current==="unknown"){hazards.push("unknown current/tide");risk+=1}if(brief.route==="lee"){hazards.push("lee shore or hard return");risk+=4}else if(brief.route==="open"){hazards.push("open-water exposure");risk+=2}if(brief.daylight==="dark"){hazards.push("darkness risk");risk+=5}else if(brief.daylight==="tight"){hazards.push("tight daylight/current window");risk+=2}if(brief.crew==="tired"){hazards.push("crew underprepared");risk+=3}else if(brief.crew==="new"){hazards.push("new or mixed crew");risk+=1}let action="Go with a normal short practice plan.";if(risk>=8)action="Stay docked, postpone, or practice dockside skills.";else if(risk>=4)action="Go smaller: reef early, stay protected, shorten the route, and keep a hard return time.";else if(risk>=2)action="Go only with a simple protected-water plan and clear exit.";brief.hazards=hazards;brief.risk=risk;brief.action=action;const store=loadWeatherStore();store.brief=brief;saveWeatherStore(store);lastWeatherBrief="Weather brief ("+new Date(brief.date).toLocaleString()+")\\nSource: "+(brief.source||"not recorded")+"\\nWind: "+brief.wind+" kt gusting "+brief.gust+" kt; waves/seas "+brief.waves+" ft\\nHazards: "+(hazards.join(", ")||"none flagged")+"\\nSkipper action: "+action;document.getElementById("weatherBrief").innerHTML="<strong>"+esc(action)+"</strong><p>Risk cues: "+(hazards.length?esc(hazards.join(", ")):"none flagged")+".</p><p class='mini'>Saved to local weather progress. Use the weather decision trainer to practice this judgment against scenarios.</p>";if(window.va)window.va("event","weather_brief_built",{risk:risk,hazards:hazards.length});}
+function copyWeatherBrief(){if(!lastWeatherBrief){buildWeatherBrief()}if(navigator.clipboard){navigator.clipboard.writeText(lastWeatherBrief).then(function(){document.getElementById("weatherBrief").insertAdjacentHTML("beforeend","<p><strong>Brief copied.</strong></p>")}).catch(function(){document.getElementById("weatherBrief").insertAdjacentHTML("beforeend","<p><strong>Copy unavailable in this browser.</strong></p>")})}}
+function restoreWeatherBrief(){const brief=loadWeatherStore().brief;if(!brief)return;const values={wxSource:brief.source||"",wxAdvisory:brief.advisory||"none",wxWind:brief.wind||0,wxGust:brief.gust||0,wxWaves:brief.waves||0,wxVisibility:brief.visibility||"good",wxThunder:brief.thunder||"no",wxCold:brief.cold||"normal",wxCurrent:brief.current||"slack",wxRoute:brief.route||"protected",wxDaylight:brief.daylight||"ample",wxCrew:brief.crew||"rested"};Object.keys(values).forEach(function(id){const el=document.getElementById(id);if(el)el.value=values[id]});lastWeatherBrief="Weather brief\\nSource: "+(brief.source||"not recorded")+"\\nWind: "+brief.wind+" kt gusting "+brief.gust+" kt; waves/seas "+brief.waves+" ft\\nHazards: "+((brief.hazards||[]).join(", ")||"none flagged")+"\\nSkipper action: "+brief.action;document.getElementById("weatherBrief").innerHTML="<strong>Saved brief:</strong> "+esc(brief.action||"No action saved")+"<p>Risk cues: "+((brief.hazards||[]).length?esc(brief.hazards.join(", ")):"none flagged")+".</p>"}
+restoreWeatherBrief();
+</script>
 <!-- Offline support -->
 <script>
 if ("serviceWorker" in navigator) {
