@@ -41,6 +41,10 @@ a{color:var(--accent)}
 .plan-card h3{margin-top:0}
 .plan-card ul{padding-left:20px;margin:8px 0}
 .plan-card li{margin:5px 0}
+.coverage-card{border:1px solid var(--border);border-radius:8px;background:var(--card);padding:12px 14px}
+.coverage-card h3{margin:0}
+.coverage-card p{margin:8px 0}
+.coverage-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:8px}
 .resource-row{display:grid;grid-template-columns:minmax(145px,.32fr) minmax(0,.68fr);gap:12px;border-top:1px solid var(--border);padding:12px 0}
 .resource-row:first-child{border-top:0}
 .coach-card{border:1px solid var(--border);border-radius:8px;background:var(--card);padding:18px;margin:16px 0}

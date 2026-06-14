@@ -17,6 +17,7 @@ Core interactive practice:
 - **Final sail trainer** — saved integrated skipper scenarios for pre-departure, weather, crew briefing, helm commands, tacks, jibes, rules, tides, current, crew overboard, docking, closeout, weak-decision review, and logbook export
 - **Practice tests** — 190+ question bank with saved 25-question, 50-question, full-bank, weak-area, weather, category, practical-skills review, category mastery, and logbook export
 - **Readiness dashboard** — saved progress score and next actions from checklist, plan, logbook, quiz stats, weak areas, and self-check gates
+- **Skills checklist** — saved 40-item ASA 101 checklist with an eight-domain standards coverage map, weakest-area cue, proof expectations, and next-drill links
 - **Boat-parts trainer** — saved clickable sloop diagram and function quiz for hull, rigging, sails, deck hardware, control lines, weak review, and logbook export
 - **Rigging and sail handling trainer** — saved line-function quiz, hoist/lower sequence builder, winch and loaded-line safety decisions, weak review, and logbook export
 - **Maneuvers trainer** — saved decision drills plus close-quarters control labs for heading up, bearing away, tacking, jibing, speed control, backing the jib, irons recovery, reefing, heaving-to, and logbook export

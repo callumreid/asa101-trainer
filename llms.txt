@@ -15,7 +15,7 @@ Sitemap: https://sailingtrainer.com/sitemap.xml
 - https://sailingtrainer.com/crew-briefing - saved pre-departure crew briefing builder, rehearsal check, weak review, safety script, and logbook export.
 - https://sailingtrainer.com/helm-commands - saved command-sequence and crew-call trainer for tacks, jibes, not-ready holds, docking line calls, and crew-overboard first actions.
 - https://sailingtrainer.com/logbook - saved sailing practice logbook with skill analytics, confidence trend, stale-gap detection, drill queue, and CSV export.
-- https://sailingtrainer.com/checklist - complete ASA 101 study and on-water skills checklist.
+- https://sailingtrainer.com/checklist - complete ASA 101 study and on-water skills checklist with saved progress and an eight-domain standards coverage map.
 - https://sailingtrainer.com/study-guide - beginner study guide across the full course map.
 - https://sailingtrainer.com/exam-cram - printable and personalized final review sheet that reads saved progress and suggests final drills.
 - https://sailingtrainer.com/sailing-terms - searchable glossary and saved term trainer.

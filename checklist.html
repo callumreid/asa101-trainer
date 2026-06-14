@@ -66,8 +66,16 @@
 <div class="statbar">
 <div class="stat"><span class="mini">Saved progress</span><b id="progressBox">0/0</b></div>
 <div class="stat"><span class="mini">Next step</span><b id="nextBox">start with terms</b></div>
+<div class="stat"><span class="mini">Ready domains</span><b id="domainBox">0/8</b></div>
+<div class="stat"><span class="mini">Weakest area</span><b id="weakBox">boat and rig</b></div>
 </div>
 <p><button class="btn secondary" onclick="resetChecklist()">Reset checklist progress</button></p>
+
+<section aria-labelledby="coverage-heading">
+<h2 id="coverage-heading">ASA 101 standards coverage map</h2>
+<p>Use this map to see whether your study is balanced across the course. Each domain is tied to checklist evidence and the drills most likely to make the topic stick before you step aboard.</p>
+<div class="grid" id="coverageMap"></div>
+</section>
 
 <h2>1. Boat parts, rigging, and sail controls</h2>
 <ul class="checklist">
@@ -161,10 +169,45 @@
 <script>
 const checklistKey="asa101.checklist.v1";
 const checklistItems=[...document.querySelectorAll(".checklist li")];
+const coverageAreas=[
+  {name:"Boat and rig",start:0,end:5,prove:"Name the sloop parts, sail corners, standing rigging, and loaded control lines before touching them.",drills:[["Boat parts","/boat-parts"],["Rigging lab","/rigging-sail-handling"]]},
+  {name:"Language and crew calls",start:5,end:8,prove:"Use port, starboard, windward, leeward, helm, crew, and lookout language without translating in your head.",drills:[["Terms trainer","/sailing-terms"],["Crew briefing","/crew-briefing"]]},
+  {name:"Wind, points, and trim",start:8,end:12,prove:"Call the point of sail, tack, no-sail risk, and trim adjustment from wind angle and telltales.",drills:[["Points lab","/points-of-sail"],["Sail trim","/sail-trim"],["Simulator","/simulator"]]},
+  {name:"Maneuvers and control",start:12,end:18,prove:"Talk through and perform tacks, jibes, irons recovery, crew overboard return, docking setup, and securing.",drills:[["Maneuvers","/maneuvers"],["Helm commands","/helm-commands"],["Final sail","/final-sail"]]},
+  {name:"Rules of the road",start:18,end:23,prove:"Choose give-way and stand-on actions while still keeping collision avoidance as the skipper's job.",drills:[["Right of way","/right-of-way"],["Rules game","/rules-road-game"]]},
+  {name:"Aids, lights, and signals",start:23,end:28,prove:"Read lateral marks, regulatory marks, common light sectors, sound signals, and commercial-traffic constraints.",drills:[["Navigation aids","/navigation-aids"],["Lights","/navigation-lights"],["Sound signals","/sound-signals"]]},
+  {name:"Safety and weather",start:28,end:34,prove:"Brief PFDs, throwable gear, float plan, weather limits, boom and line hazards, COB first actions, and sober operation.",drills:[["Safety","/safety"],["Weather","/weather"],["Float plan","/float-plan"]]},
+  {name:"Knots and closeout",start:34,end:40,prove:"Tie the six ASA 101 knots for the right job and leave the boat secure enough for the next crew.",drills:[["Knots","/knots"],["Docking","/docking-anchoring"],["Practical coach","/practical-skills"]]}
+];
 let checked=new Set();
 try{const saved=JSON.parse(localStorage.getItem(checklistKey)||"[]");if(Array.isArray(saved))checked=new Set(saved);}catch(err){}
 function saveChecklist(){try{localStorage.setItem(checklistKey,JSON.stringify([...checked]));}catch(err){}}
-function updateChecklistProgress(){const done=checked.size,total=checklistItems.length;document.getElementById("progressBox").textContent=done+"/"+total;const next=checklistItems.find((_,i)=>!checked.has(i));document.getElementById("nextBox").textContent=next?next.dataset.title.slice(0,34)+"...":"ready for final review";}
+function escapeHtml(value){return value.replace(/[&<>"']/g,(char)=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[char]));}
+function areaProgress(area){const total=area.end-area.start;let done=0;for(let i=area.start;i<area.end;i++){if(checked.has(i))done++;}return{done,total,percent:total?Math.round(done/total*100):0};}
+function renderCoverageMap(){
+  const box=document.getElementById("coverageMap");
+  if(!box)return;
+  box.innerHTML=coverageAreas.map((area)=>{
+    const progress=areaProgress(area);
+    const nextIndex=checklistItems.slice(area.start,area.end).findIndex((_,offset)=>!checked.has(area.start+offset));
+    const next=nextIndex>=0?checklistItems[area.start+nextIndex].dataset.title:"All checklist evidence complete. Practice it aboard.";
+    const status=progress.percent===100?"ready to demonstrate":progress.percent>=67?"polish aboard":progress.percent>=34?"drill next":"start here";
+    const drillLinks=area.drills.map(([label,url])=>`<a class="pill" href="${url}">${escapeHtml(label)}</a>`).join("");
+    return `<article class="coverage-card"><div class="coverage-top"><h3>${escapeHtml(area.name)}</h3><span class="pill">${status}</span></div><div class="meter" aria-label="${escapeHtml(area.name)} progress"><span style="width:${progress.percent}%"></span></div><p class="mini">${progress.done}/${progress.total} checklist items complete</p><p><strong>Prove it:</strong> ${escapeHtml(area.prove)}</p><p><strong>Next evidence:</strong> ${escapeHtml(next).slice(0,130)}${next.length>130?"...":""}</p><p>${drillLinks}</p></article>`;
+  }).join("");
+}
+function updateChecklistProgress(){
+  const done=checked.size,total=checklistItems.length;
+  document.getElementById("progressBox").textContent=done+"/"+total;
+  const next=checklistItems.find((_,i)=>!checked.has(i));
+  document.getElementById("nextBox").textContent=next?next.dataset.title.slice(0,34)+"...":"ready for final review";
+  const areaStats=coverageAreas.map((area)=>({area,...areaProgress(area)}));
+  const ready=areaStats.filter((stat)=>stat.percent===100).length;
+  const weakest=areaStats.reduce((low,stat)=>stat.percent<low.percent?stat:low,areaStats[0]);
+  document.getElementById("domainBox").textContent=ready+"/"+coverageAreas.length;
+  document.getElementById("weakBox").textContent=weakest.area.name.toLowerCase();
+  renderCoverageMap();
+}
 function resetChecklist(){if(!confirm("Clear saved checklist progress?"))return;checked.clear();saveChecklist();document.querySelectorAll("[data-check-item]").forEach(input=>input.checked=false);updateChecklistProgress();}
 checklistItems.forEach((li,i)=>{li.dataset.title=li.textContent.replace(/\\s+/g," ").trim();const label=document.createElement("label");label.className="pill";label.style.cursor="pointer";const input=document.createElement("input");input.type="checkbox";input.dataset.checkItem=i;input.checked=checked.has(i);input.onchange=()=>{if(input.checked)checked.add(i);else checked.delete(i);saveChecklist();updateChecklistProgress();};label.appendChild(input);label.append(" done");li.prepend(label," ");});
 updateChecklistProgress();
