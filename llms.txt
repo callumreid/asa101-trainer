@@ -50,6 +50,7 @@ Sitemap: https://sailingtrainer.com/sitemap.xml
 - https://sailingtrainer.com/crew-overboard - saved crew overboard decision and first-minute sequence trainer.
 - https://sailingtrainer.com/docking-anchoring - saved docking and anchoring trainer with a visual docking simulator, wind/current approach lab, scope calculator, weak-call review, and logbook export.
 - https://sailingtrainer.com/auxiliary-power - saved auxiliary power trainer with engine-start checklist, fueling safety decisions, shift/throttle sequence lab, spring-line departures, go-arounds, weak-call review, and logbook export.
+- https://sailingtrainer.com/boat-systems - saved cruising-boat systems trainer with checklist, troubleshooting decision drill, systems brief builder, weak-fault review, and logbook export for batteries, bilge pumps, seacocks, fuel, cooling water, marine head, freshwater, galley, shore power, and steering.
 - https://sailingtrainer.com/knots - saved six-knot mastery trainer with visual tying lab, timed rope reps, knot-use runs, weak-job review, source links, and logbook export for ASA 101 knots.
 - https://sailingtrainer.com/float-plan - saved float plan and day-sail planner with route, weather, tide/current, checklist, planning drill, weak review, and logbook export.
 - https://sailingtrainer.com/vhf-radio - saved marine VHF trainer, call-order rehearsal, and call script builder.

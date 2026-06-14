@@ -20,13 +20,14 @@ const pageChecks = [
   ["/knots", ["Saved knot mastery", "asa101.knotLab.v1", "Save latest to logbook"]],
   ["/docking-anchoring", ["Saved docking and anchoring mastery", "Close-quarters docking simulator", "asa101.dockingAnchoring.v1", "simRunBox", "Save latest to logbook"]],
   ["/auxiliary-power", ["Auxiliary power trainer", "Engine and departure checklist", "Throttle and shift sequence lab", "asa101.auxPower.v1", "Save latest to logbook"]],
+  ["/boat-systems", ["Sailboat systems trainer", "Cruising-boat systems walk-through", "Troubleshooting decision drill", "Systems briefing builder", "asa101.boatSystems.v1", "Save latest to logbook"]],
   ["/safety", ["Saved pre-departure safety check", "Emergency response sequence lab", "EMERGENCY_SCENARIOS", "asa101.safety.v1", "Save latest to logbook"]],
   ["/float-plan", ["Saved day-sail planning checklist", "asa101.floatplan.v1", "Trip planning lab", "Save latest to logbook"]],
   ["/crew-briefing", ["Saved briefing rehearsal", "asa101.crewBrief.v1", "Save briefing to logbook"]],
   ["/helm-commands", ["Command sequence lab", "asa101.helmCommands.v1", "Save latest to logbook"]],
   ["/checklist", ["ASA 101 standards coverage map", "coverageAreas", "Ready domains", "Weakest area"]],
   ["/readiness", ["Practical drills", "Class kit", "Recommended next actions", "emergency reps", "simulatorStats", "Review simulator skipper decisions"]],
-  ["/progress", ["Progress backup", "asa101.checkride.v1", "asa101.finalSail.v1", "asa101.pointsOfSail.v1", "asa101.rightOfWay.v1", "asa101.navigationAids.v1", "asa101.rigging.v1", "asa101.maneuvers.v1", "asa101.safety.v1", "asa101.crewBrief.v1", "asa101.helmCommands.v1", "asa101.sailTrim.v1", "asa101.reefingHeavy.v1", "asa101.dockingAnchoring.v1", "asa101.chartwork.v1", "asa101.tidesCurrents.v1", "asa101.rulesGame.v1", "asa101.cob.v1", "asa101.boatBuying.v1", "asa101.pathPlanner.v1", "asa101.testSessions.v1", "asa101.dailyReview.v1", "Download JSON backup"]],
+  ["/progress", ["Progress backup", "asa101.checkride.v1", "asa101.finalSail.v1", "asa101.pointsOfSail.v1", "asa101.rightOfWay.v1", "asa101.navigationAids.v1", "asa101.rigging.v1", "asa101.maneuvers.v1", "asa101.safety.v1", "asa101.crewBrief.v1", "asa101.helmCommands.v1", "asa101.sailTrim.v1", "asa101.reefingHeavy.v1", "asa101.dockingAnchoring.v1", "asa101.auxPower.v1", "asa101.boatSystems.v1", "asa101.chartwork.v1", "asa101.tidesCurrents.v1", "asa101.rulesGame.v1", "asa101.cob.v1", "asa101.boatBuying.v1", "asa101.pathPlanner.v1", "asa101.testSessions.v1", "asa101.dailyReview.v1", "Download JSON backup"]],
   ["/exam-cram", ["Personalized final review", "cramStatusBox", "emergency sequence best", "simulatorStats", "Simulator skipper decisions", "Save review to logbook"]],
   ["/logbook", ["Practice intelligence", "Next drill queue", "Skill depth map"]],
   ["/gear", ["Class kit finder", "Buy/borrow decision drill", "gearDrillRuns", "asa101.gearProfile.v1", "gloves"]],
@@ -67,6 +68,7 @@ const sitemapRoutes = [
   "/knots",
   "/docking-anchoring",
   "/auxiliary-power",
+  "/boat-systems",
   "/safety",
   "/float-plan",
   "/crew-briefing",
@@ -111,7 +113,7 @@ for (const route of sitemapRoutes) {
 }
 
 const serviceWorker = await textGet("/service-worker.js");
-for (const marker of ["pwa68", "/simulator", "/checkride", "/final-sail", "/practical-skills", "/certification-path", "/practice-tests", "/flashcards", "/points-of-sail", "/right-of-way", "/boat-parts", "/rigging-sail-handling", "/sail-trim", "/reefing-heavy-weather", "/maneuvers", "/knots", "/docking-anchoring", "/auxiliary-power", "/safety", "/float-plan", "/crew-briefing", "/helm-commands", "/progress", "/logbook", "/gear", "/community", "/boat-buying", "/chartwork", "/weather", "/weather-trainer", "/tides-currents", "/vhf-radio", "/navigation-aids", "/navigation-lights", "/sound-signals", "/rules-road-game", "/crew-overboard", "/resources", "/sailing-terms"]) {
+for (const marker of ["pwa69", "/simulator", "/checkride", "/final-sail", "/practical-skills", "/certification-path", "/practice-tests", "/flashcards", "/points-of-sail", "/right-of-way", "/boat-parts", "/rigging-sail-handling", "/sail-trim", "/reefing-heavy-weather", "/maneuvers", "/knots", "/docking-anchoring", "/auxiliary-power", "/boat-systems", "/safety", "/float-plan", "/crew-briefing", "/helm-commands", "/progress", "/logbook", "/gear", "/community", "/boat-buying", "/chartwork", "/weather", "/weather-trainer", "/tides-currents", "/vhf-radio", "/navigation-aids", "/navigation-lights", "/sound-signals", "/rules-road-game", "/crew-overboard", "/resources", "/sailing-terms"]) {
   if (!serviceWorker.includes(marker)) failures.push(`service-worker missing ${marker}`);
 }
 

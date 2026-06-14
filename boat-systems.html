@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sailboat Systems Trainer - Batteries, Bilge, Seacocks, Fuel, and Head</title>
+<meta name="description" content="Saved sailboat systems trainer for ASA 103 and ASA 104 prep: batteries, bilge pumps, seacocks, fuel, cooling water, marine head, freshwater, galley, shore power, and troubleshooting practice.">
+<link rel="canonical" href="https://sailingtrainer.com/boat-systems">
+<meta property="og:title" content="Sailboat Systems Trainer">
+<meta property="og:description" content="Practice cruising-boat systems checks and troubleshooting for batteries, bilge, seacocks, fuel, cooling water, head, freshwater, galley, and shore power.">
+<meta property="og:type" content="article">
+<!-- SEO enhancements -->
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#146a8c">
+<meta property="og:site_name" content="ASA 101 Skipper Trainer">
+<meta property="og:url" content="https://sailingtrainer.com/boat-systems">
+<meta property="og:image" content="https://sailingtrainer.com/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sailboat Systems Trainer">
+<meta name="twitter:description" content="Saved cruising-boat systems checks and troubleshooting for ASA 103 and ASA 104 prep.">
+<meta name="twitter:image" content="https://sailingtrainer.com/og.png">
+<!-- /SEO enhancements -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Sailing Trainer">
+<link rel="stylesheet" href="/site.css">
+<meta name="google-adsense-account" content="ca-pub-1188658046265173">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
+<!-- Structured data -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/boat-systems#learning-resource","url":"https://sailingtrainer.com/boat-systems","name":"Sailboat Systems Trainer - Batteries, Bilge, Seacocks, Fuel, and Head","headline":"Sailboat Systems Trainer - Batteries, Bilge, Seacocks, Fuel, and Head","description":"Saved sailboat systems trainer for ASA 103 and ASA 104 prep: batteries, bilge pumps, seacocks, fuel, cooling water, marine head, freshwater, galley, shore power, and troubleshooting practice.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner to intermediate","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Practice activity","Checklist","Quiz"],"about":[{"@type":"Thing","name":"sailboat systems"},{"@type":"Thing","name":"ASA 104 boat systems"},{"@type":"Thing","name":"bilge pumps"},{"@type":"Thing","name":"seacocks"},{"@type":"Thing","name":"marine diesel engine"}],"teaches":["battery checks","bilge pump checks","seacock safety","marine head operation","fuel and ventilation safety","freshwater system checks","shore power departure checks","systems troubleshooting"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<!-- /Structured data -->
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/">⛵ ASA 101 Skipper Trainer</a>
+  <a href="/simulator">Simulator</a>
+  <a href="/practice-tests">Tests</a>
+  <a href="/course-plan">Plan</a>
+  <a href="/certification-path">Path</a>
+  <a href="/boat-systems" class="on">Systems</a>
+  <a href="/auxiliary-power">Aux power</a>
+  <a href="/docking-anchoring">Docking</a>
+  <a href="/float-plan">Float plan</a>
+  <a href="/safety">Safety</a>
+  <a href="/gear">Gear</a>
+  <a href="/resources">Resources</a>
+</header>
+<main>
+<h1>Sailboat systems trainer</h1>
+<p class="lead">ASA 101 gets you moving under sail. The jump toward ASA 103, ASA 104, charters, and ownership adds a new job: knowing where the boat's systems are, what is normal, and what to do when a small problem starts.</p>
+
+<div class="callout"><strong>Rule:</strong> use this to build habits, then follow the actual boat manual, instructor, charter base briefing, and local law. If you smell fuel or gas, see rising water, lose steering, or have an engine alarm, slow down and escalate early.</div>
+
+<div class="statbar">
+  <div class="stat"><span class="mini">Systems checklist</span><b id="systemCheckBox">0/16</b></div>
+  <div class="stat"><span class="mini">Trouble runs</span><b id="systemRunBox">0</b></div>
+  <div class="stat"><span class="mini">Best trouble run</span><b id="systemBestBox">0%</b></div>
+  <div class="stat"><span class="mini">Weak faults</span><b id="systemWeakBox">0</b></div>
+  <div class="stat"><span class="mini">Brief saved</span><b id="systemBriefBox">no</b></div>
+</div>
+
+<section class="card">
+  <h2 style="margin-top:0">Cruising-boat systems walk-through</h2>
+  <p class="mini">Run this dockside before leaving on an unfamiliar boat. It saves only after you check an item.</p>
+  <div id="systemChecklist" class="grid"></div>
+  <p><button class="btn secondary" onclick="resetSystemChecklist()">Reset checklist</button></p>
+</section>
+
+<h2>Troubleshooting decision drill</h2>
+<section class="card">
+  <p class="mini">Pick the first conservative skipper move. Runs and weak faults save under <code>asa101.boatSystems.v1</code>.</p>
+  <div class="statbar">
+    <div class="stat"><span class="mini">Scenario</span><b id="systemStepBox">1/10</b></div>
+    <div class="stat"><span class="mini">Session score</span><b id="systemScoreBox">0</b></div>
+    <div class="stat"><span class="mini">Mode</span><b id="systemModeBox">mixed</b></div>
+  </div>
+  <div id="systemCard" class="plan-card"></div>
+  <div id="systemChoices"></div>
+  <div id="systemFeedback"></div>
+  <p><button class="btn secondary" onclick="startSystemDrill('mixed')">Restart mixed</button><button class="btn secondary" onclick="startSystemDrill('weak')">Weak review</button><button class="btn secondary" onclick="saveSystemToLogbook()">Save latest to logbook</button></p>
+  <div id="systemHistory"></div>
+</section>
+
+<h2>Systems briefing builder</h2>
+<section class="card">
+  <p class="mini">Create a one-minute systems brief for crew or a charter checkout. Save it before a practice sail or course.</p>
+  <div class="tool-grid">
+    <label for="boatName">Boat or class boat
+      <input id="boatName" placeholder="e.g. Catalina 320, J/24, Beneteau 40">
+    </label>
+    <label for="engineType">Engine setup
+      <select id="engineType">
+        <option value="small outboard">Small outboard</option>
+        <option value="gasoline inboard">Gasoline inboard</option>
+        <option value="diesel inboard">Diesel inboard</option>
+        <option value="unknown">Unknown / ask instructor</option>
+      </select>
+    </label>
+    <label for="batteryPlan">Battery plan
+      <select id="batteryPlan">
+        <option value="start-house">Start and house banks identified</option>
+        <option value="one-two-both">1-2-Both-Off selector</option>
+        <option value="single">Single small battery</option>
+        <option value="unknown">Unknown / ask before leaving</option>
+      </select>
+    </label>
+    <label for="waterPlan">Water and head plan
+      <select id="waterPlan">
+        <option value="day-sail">Day sail: avoid unnecessary water/head use</option>
+        <option value="cruise">Cruise: tank levels and pump-out plan briefed</option>
+        <option value="unknown">Unknown / ask school or base</option>
+      </select>
+    </label>
+  </div>
+  <label class="mini" for="systemNotes">Local systems notes</label>
+  <textarea id="systemNotes" class="textarea" placeholder="Examples: engine intake seacock under aft berth; manual bilge pump in cockpit; propane solenoid by galley; shore power breaker at nav station."></textarea>
+  <div id="systemBrief" class="callout"></div>
+  <p><button class="btn" onclick="saveSystemBrief()">Save systems brief</button><button class="btn secondary" onclick="buildSystemBrief()">Refresh brief</button><button class="btn secondary" onclick="copySystemBrief()">Copy brief</button><button class="btn secondary" onclick="saveSystemToLogbook()">Save latest to logbook</button></p>
+</section>
+
+<h2>Systems map</h2>
+<div class="grid">
+  <div class="card"><h3>Batteries and DC panel</h3><p>Know the battery selector, house/start bank, panel breakers, bilge-pump switch, navigation lights, VHF, instruments, and charging source.</p></div>
+  <div class="card"><h3>Bilge pumps</h3><p>Find the electric pump switch, float switch if fitted, manual pump handle, strainer, discharge, and the normal amount of water in the bilge.</p></div>
+  <div class="card"><h3>Seacocks</h3><p>Locate engine intake, head intake/discharge, sink drains, cockpit drains, and any unused below-water through-hulls. Confirm which are open for sailing.</p></div>
+  <div class="card"><h3>Fuel and ventilation</h3><p>Know fuel level, shutoff, filters, tank vent, fuel odor checks, blower requirements for gasoline engines, and spill response.</p></div>
+  <div class="card"><h3>Cooling water</h3><p>Before relying on an engine, know how to check raw-water flow, strainer condition, intake seacock position, belt condition, and alarms.</p></div>
+  <div class="card"><h3>Freshwater</h3><p>Track tank level, pressure pump switch, faucets, leaks, and the habit of switching the pressure pump off when a leak is suspected.</p></div>
+  <div class="card"><h3>Marine head</h3><p>Brief what can go in the head, where the holding tank and pump-out deck fitting are, and which valves should not be changed casually.</p></div>
+  <div class="card"><h3>Galley</h3><p>Know propane or alcohol-stove shutdowns, ventilation, pot restraints, fire blanket/extinguisher location, and the no-flame response to gas smell.</p></div>
+  <div class="card"><h3>Steering and controls</h3><p>Know the emergency tiller, wheel brake, throttle/shift behavior, stop control, and how to communicate if steering feels wrong.</p></div>
+</div>
+
+<h2>Sources</h2>
+<ul class="source-list">
+  <li><a href="https://americansailing.com/articles/asa-104-bareboat-cruising-what-youll-learn/">American Sailing - ASA 104 Bareboat Cruising: What You'll Learn</a> - boat systems, marine toilet, diesel fundamentals, freshwater, and power consumption context.</li>
+  <li><a href="https://americansailing.com/learn-to-sail/certifications/asa-104-bareboat-cruising/">American Sailing ASA 104 Bareboat Cruising</a> - official bareboat cruising certification scope and prerequisites.</li>
+  <li><a href="https://www.ussailing.org/education/adult/certification-courses-endorsements/basic-cruising/">US Sailing Basic Cruising</a> - auxiliary-powered cruising sailboat graduate outcomes.</li>
+  <li><a href="https://boatus.org/study-guide/boating-equipment/required-equipment/">BoatUS Foundation - Required Equipment</a> - ventilation, fire extinguishers, PFDs, and required equipment context.</li>
+  <li><a href="https://boatus.org/preserving-clean-water/fueling/tips/">BoatUS Foundation - Fueling Tips</a> - fuel handling, spill prevention, portable tank, and clean-water habits.</li>
+  <li><a href="https://www.ecfr.gov/current/title-33/chapter-I/subchapter-S/part-183/subpart-K">eCFR 33 CFR Part 183 Subpart K</a> - ventilation requirements for gasoline engine and fuel-tank compartments.</li>
+</ul>
+
+<p><a class="btn" href="/certification-path">Plan next certification</a><a class="btn secondary" href="/auxiliary-power">Practice engine habits</a><a class="btn secondary" href="/safety">Review safety</a><a class="btn secondary" href="/boat-buying">Boat buying worksheet</a></p>
+</main>
+<footer>
+  <p>A free practice aid for ASA 101 and next-step sailing study. Not affiliated with or endorsed by the American Sailing Association. Some links on this site may be affiliate links; as an Amazon Associate this site earns from qualifying purchases.</p>
+  <p><a href="/">Trainer</a> · <a href="/boat-systems">Boat systems</a> · <a href="/certification-path">Certification path</a> · <a href="/auxiliary-power">Auxiliary power</a> · <a href="/safety">Safety</a> · <a href="/resources">Resources</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/callumreid/asa101-trainer">GitHub</a></p>
+</footer>
+<script>
+const SYSTEM_KEY="asa101.boatSystems.v1";
+const LOG_KEY="asa101.logbook.v1";
+let systemState=loadJson(SYSTEM_KEY,{checked:{},runs:[],misses:{},brief:null});
+let systemSession={mode:"mixed",order:[],index:0,score:0,answers:[],answered:false,done:false};
+let latestSystemOutput=null;
+function loadJson(key,fallback){try{const raw=JSON.parse(localStorage.getItem(key)||"null");return raw==null?fallback:raw}catch(err){return fallback}}
+function saveSystemState(){try{localStorage.setItem(SYSTEM_KEY,JSON.stringify(systemState))}catch(err){}}
+function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function shuf(arr){return arr.map(function(v){return[Math.random(),v]}).sort(function(a,b){return a[0]-b[0]}).map(function(v){return v[1]})}
+function bestPct(runs){return(Array.isArray(runs)?runs:[]).reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0)}
+const SYSTEM_CHECKS=[
+  ["battery","Battery selector, house/start bank, voltage, and charging source identified."],
+  ["panel","DC panel breakers for bilge, VHF, nav lights, instruments, pumps, and cabin lights located."],
+  ["bilge-auto","Electric bilge pump and float/auto switch tested only as directed."],
+  ["bilge-manual","Manual bilge pump, handle, intake, and discharge location identified."],
+  ["seacocks","All below-water seacocks located and labeled: engine, head, sinks, cockpit drains, and unused through-hulls."],
+  ["engine-intake","Engine raw-water intake, strainer, telltale/exhaust flow, belt, oil, and stop control understood."],
+  ["fuel","Fuel level, shutoff, vent, filter/water separator, odor check, and spill response understood."],
+  ["ventilation","Gasoline-engine blower or natural ventilation requirements understood if applicable."],
+  ["head","Marine head intake/discharge, holding tank, pump-out, and no-wipes rule briefed."],
+  ["freshwater","Freshwater tank level, pressure pump switch, and leak shutoff habit understood."],
+  ["galley","Stove fuel shutoff, solenoid, ventilation, fire response, and pot restraint understood."],
+  ["shore","Shore-power cord, breaker, battery charger, and unplug/stow departure habit checked."],
+  ["steering","Emergency tiller, wheel brake, throttle/shift, and steering inspection points identified."],
+  ["propane","No-flame/no-switch response to propane or fuel smell briefed."],
+  ["spares","Tool kit, spare belts, oil, coolant, fuses, plugs, and pump handle location asked about."],
+  ["log","Known quirks and instructor/charter-base systems notes written down."]
+];
+const SYSTEM_DRILL=[
+  {id:"bilge-cycle",topic:"Bilge pump",prompt:"The electric bilge pump cycles every few minutes while you are still at the dock. The bilge is wetter than when you arrived.",best:2,choices:["Leave quickly so the pump can keep up underway","Turn the battery switch off to stop the noise","Stay dockside, identify the water source, test manual backup, inspect hoses/seacocks, and escalate","Add crew weight aft to keep water near the pump"],why:"A cycling pump means water is entering or moving. Find the source before the boat leaves a safe place."},
+  {id:"fuel-smell",topic:"Fuel vapor",prompt:"Before starting a gasoline inboard, crew smell fuel near the companionway.",best:1,choices:["Start quickly and idle away","Do not start; ventilate, investigate, clean/report spills, and remove ignition sources","Run the bilge pump only","Light the stove to check airflow"],why:"Fuel vapor is a no-start condition. Ventilate and investigate before any ignition source."},
+  {id:"cooling-alarm",topic:"Cooling water",prompt:"Under power, the engine alarm sounds and the exhaust has little or no cooling-water flow.",best:0,choices:["Throttle down, shift neutral if safe, shut down if cooling flow is absent, and check intake/strainer/options","Add throttle to push water through","Ignore the alarm if you are close to the dock","Close the engine intake seacock while running"],why:"No cooling water can overheat the engine. Reduce load, stop before damage, and diagnose conservatively."},
+  {id:"battery-low",topic:"Batteries",prompt:"At anchor, cabin lights dim and the voltmeter is low. You still need VHF, anchor light, and a way to start the engine.",best:3,choices:["Turn everything on to see what still works","Flatten the starting battery too","Ignore it until morning","Reduce loads, preserve starting power, monitor voltage, and recharge only when safe"],why:"Power management is about preserving critical loads and engine-start ability."},
+  {id:"water-pump",topic:"Freshwater",prompt:"The freshwater pressure pump runs continuously even though no faucet is open.",best:1,choices:["Leave it on so pressure builds","Switch the pump off, check tank level, faucets, and leaks before it floods or burns out","Open all faucets","Fill the bilge with freshwater to find the leak"],why:"A running pressure pump can mean empty tank, open faucet, or leak. Switch it off before damage."},
+  {id:"head-clog",topic:"Marine head",prompt:"A crew member says the head is hard to pump after someone put wipes in it.",best:0,choices:["Stop forcing it, brief no-wipes rule, check instructions/valves/tank status, and ask the base or instructor before disassembly","Pump harder until it clears","Open every seacock and hope","Use the galley sink to flush it"],why:"Forcing a marine head can make a messy failure worse. Stop, isolate, and follow boat-specific guidance."},
+  {id:"shore-power",topic:"Shore power",prompt:"You are ready to depart and the shore-power cord is still connected after a night on the charger.",best:2,choices:["Leave it connected until the last second and motor away","Pull it by the cable from the dock","Turn off as directed, unplug, inspect, coil, and stow before engine maneuvering","Let it drag in the water"],why:"Shore power is part of the departure checklist. De-energize and stow before moving."},
+  {id:"propane",topic:"Galley gas",prompt:"While making coffee, someone smells propane near the galley.",best:1,choices:["Light another burner to burn it off","Shut cylinder/solenoid, no flames or switches, ventilate, and investigate","Close the companionway","Use the engine blower only and keep cooking"],why:"Propane sinks and can explode. Shut it off, avoid ignition, ventilate, and investigate."},
+  {id:"seacock",topic:"Seacocks",prompt:"You are leaving a moored boat unattended and are unsure which below-water seacocks should be closed.",best:3,choices:["Leave every valve open because it is convenient","Close the engine intake permanently and forget it","Open all valves to test them","Follow the boat checklist/base instructions, close unused below-water seacocks, and label/verify before the next use"],why:"Seacock habits are boat-specific, but unused below-water openings deserve deliberate control and labeling."},
+  {id:"steering",topic:"Steering",prompt:"The wheel suddenly feels stiff and the boat is in open water with room.",best:0,choices:["Slow down, assign lookout, reduce load, inspect steering controls if safe, find the emergency tiller, and prepare backup options","Force the wheel harder","Have crew pull on the rudder post","Ignore it until docking"],why:"Steering symptoms are control problems. Slow, inspect, brief backup steering, and avoid entering tight water blindly."}
+];
+function renderChecklist(){
+  const checked=systemState.checked&&typeof systemState.checked==="object"?systemState.checked:{};
+  document.getElementById("systemChecklist").innerHTML=SYSTEM_CHECKS.map(function(item){return"<label class='choice' style='cursor:pointer'><input type='checkbox' "+(checked[item[0]]?"checked":"")+" onchange='toggleSystemCheck(\""+item[0]+"\",this.checked)'> <strong>"+esc(item[1])+"</strong></label>"}).join("");
+}
+function toggleSystemCheck(id,value){systemState.checked=systemState.checked&&typeof systemState.checked==="object"?systemState.checked:{};if(value)systemState.checked[id]=true;else delete systemState.checked[id];saveSystemState();renderStats();}
+function resetSystemChecklist(){if(!confirm("Clear the saved boat-systems checklist?"))return;systemState.checked={};saveSystemState();renderChecklist();renderStats();}
+function renderStats(){
+  const checked=systemState.checked&&typeof systemState.checked==="object"?Object.keys(systemState.checked).length:0;
+  const runs=Array.isArray(systemState.runs)?systemState.runs:[];
+  const weak=systemState.misses&&typeof systemState.misses==="object"?Object.keys(systemState.misses).length:0;
+  document.getElementById("systemCheckBox").textContent=checked+"/"+SYSTEM_CHECKS.length;
+  document.getElementById("systemRunBox").textContent=runs.length;
+  document.getElementById("systemBestBox").textContent=bestPct(runs)+"%";
+  document.getElementById("systemWeakBox").textContent=weak;
+  document.getElementById("systemBriefBox").textContent=systemState.brief?"yes":"no";
+}
+function startSystemDrill(mode){
+  const weakIds=systemState.misses&&typeof systemState.misses==="object"?Object.keys(systemState.misses):[];
+  let order=SYSTEM_DRILL.map(function(_,i){return i});
+  if(mode==="weak"&&weakIds.length){order=SYSTEM_DRILL.map(function(item,i){return weakIds.includes(item.id)?i:null}).filter(function(i){return i!==null})}
+  systemSession={mode:mode==="weak"&&weakIds.length?"weak":"mixed",order:shuf(order),index:0,score:0,answers:[],answered:false,done:false};
+  renderSystemDrill();
+  if(window.va)window.va("event","boat_systems_drill_started",{mode:systemSession.mode});
+}
+function renderSystemDrill(){
+  document.getElementById("systemModeBox").textContent=systemSession.mode;
+  if(systemSession.done)return;
+  const item=SYSTEM_DRILL[systemSession.order[systemSession.index]];
+  document.getElementById("systemStepBox").textContent=(systemSession.index+1)+"/"+systemSession.order.length;
+  document.getElementById("systemScoreBox").textContent=systemSession.score+"/"+systemSession.answers.length;
+  document.getElementById("systemCard").innerHTML="<p class='mini'>"+esc(item.topic)+"</p><h3>"+esc(item.topic)+"</h3><p>"+esc(item.prompt)+"</p>";
+  document.getElementById("systemChoices").innerHTML=item.choices.map(function(choice,i){return"<button class='choice' onclick='answerSystem("+i+")'>"+esc(choice)+"</button>"}).join("");
+  document.getElementById("systemFeedback").innerHTML="";
+  renderHistory();
+}
+function answerSystem(choice){
+  if(systemSession.answered||systemSession.done)return;
+  systemSession.answered=true;
+  const item=SYSTEM_DRILL[systemSession.order[systemSession.index]];
+  const ok=choice===item.best;
+  if(ok)systemSession.score++;
+  systemSession.answers.push({id:item.id,topic:item.topic,prompt:item.prompt,ok:ok});
+  [].slice.call(document.querySelectorAll("#systemChoices .choice")).forEach(function(button,i){if(i===item.best)button.classList.add("ok");else if(i===choice)button.classList.add("no");button.disabled=true});
+  const nextLabel=systemSession.index+1>=systemSession.order.length?"Save drill run":"Next scenario";
+  document.getElementById("systemFeedback").innerHTML="<div class='callout'><strong>"+(ok?"Correct.":"Better first move: "+esc(item.choices[item.best])+".")+"</strong> "+esc(item.why)+"</div><p><button class='btn' onclick='nextSystem()'>"+nextLabel+"</button></p>";
+}
+function nextSystem(){
+  if(!systemSession.answered)return;
+  if(systemSession.index+1>=systemSession.order.length){finishSystemDrill();return}
+  systemSession.index++;
+  systemSession.answered=false;
+  renderSystemDrill();
+}
+function finishSystemDrill(){
+  if(systemSession.done)return;
+  systemSession.done=true;
+  const total=systemSession.answers.length;
+  const pct=total?Math.round(systemSession.score/total*100):0;
+  systemState.misses=systemState.misses&&typeof systemState.misses==="object"?systemState.misses:{};
+  systemSession.answers.forEach(function(answer){if(answer.ok){delete systemState.misses[answer.id]}else{const old=systemState.misses[answer.id]||{};systemState.misses[answer.id]={topic:answer.topic,prompt:answer.prompt,count:(Number(old.count)||0)+1,lastMiss:new Date().toISOString()}}});
+  const run={date:new Date().toISOString(),mode:systemSession.mode,pct:pct,score:systemSession.score,total:total,misses:systemSession.answers.filter(function(a){return !a.ok}).map(function(a){return a.id})};
+  systemState.runs=Array.isArray(systemState.runs)?systemState.runs:[];
+  systemState.runs.unshift(run);
+  systemState.runs=systemState.runs.slice(0,12);
+  systemState.latest={type:"troubleshooting",run:run};
+  saveSystemState();
+  latestSystemOutput={type:"troubleshooting",text:"Boat systems troubleshooting run: "+pct+"% ("+systemSession.score+"/"+total+"). Misses: "+(run.misses.length?run.misses.join(", "):"none")};
+  document.getElementById("systemStepBox").textContent="done";
+  document.getElementById("systemScoreBox").textContent=systemSession.score+"/"+total;
+  document.getElementById("systemCard").innerHTML="<h3>Run saved</h3><p>You scored "+pct+"%. "+(run.misses.length?run.misses.length+" weak faults were saved.":"No weak faults were saved.")+"</p>";
+  document.getElementById("systemChoices").innerHTML="";
+  document.getElementById("systemFeedback").innerHTML="<div class='callout'><strong>Systems rule:</strong> locate, isolate, slow down, preserve safety-critical power, and escalate before the boat loses options.</div>";
+  renderStats();
+  renderHistory();
+  if(window.va)window.va("event","boat_systems_drill_saved",{pct:pct,misses:run.misses.length});
+}
+function renderHistory(){
+  const runs=Array.isArray(systemState.runs)?systemState.runs:[];
+  document.getElementById("systemHistory").innerHTML=runs.length?"<h3>Saved troubleshooting runs</h3><ul>"+runs.slice(0,5).map(function(run){return"<li>"+new Date(run.date).toLocaleDateString()+": "+run.pct+"% ("+run.score+"/"+run.total+")</li>"}).join("")+"</ul>":"";
+}
+function briefInputs(){return{boat:document.getElementById("boatName").value.trim()||"the boat",engine:document.getElementById("engineType").value,battery:document.getElementById("batteryPlan").value,water:document.getElementById("waterPlan").value,notes:document.getElementById("systemNotes").value.trim()}}
+function buildSystemBrief(){
+  const b=briefInputs();
+  const batteryText={ "start-house":"start and house banks are identified; preserve starting power", "one-two-both":"confirm selector position before start, sail, and shutdown", single:"single battery means loads stay minimal", unknown:"battery setup is unknown and must be asked before leaving" }[b.battery];
+  const waterText={ "day-sail":"keep water/head use minimal and brief no-wipes", cruise:"confirm tank levels, pump-out plan, and pressure pump habits", unknown:"water and head setup is unknown and must be asked" }[b.water];
+  const lines=[
+    "Systems brief for "+b.boat+":",
+    "Engine: "+b.engine+"; confirm fuel, ventilation/odor, cooling water, neutral, and stop control before relying on it.",
+    "Power: "+batteryText+". Critical loads are bilge pump, VHF, navigation lights, instruments, and engine starting.",
+    "Water/head: "+waterText+". Switch pressure pump off if it runs unexpectedly.",
+    "Hull: locate bilge pumps, manual pump, seacocks, and normal bilge water level.",
+    "Galley: know fuel shutoff, no-flame response to gas smell, and fire extinguisher location.",
+    "Departure: shore power off/unplugged/stowed, systems quirks written down, and crew knows who reports alarms or water."
+  ];
+  if(b.notes)lines.push("Local notes: "+b.notes);
+  latestSystemOutput={type:"brief",text:lines.join("\n")};
+  document.getElementById("systemBrief").innerHTML="<strong>Generated brief</strong><br>"+esc(lines.join("\n")).replace(/\n/g,"<br>");
+  return latestSystemOutput.text;
+}
+function saveSystemBrief(){
+  const text=buildSystemBrief();
+  systemState.brief={date:new Date().toISOString(),inputs:briefInputs(),text:text};
+  systemState.latest={type:"brief",text:text};
+  saveSystemState();
+  renderStats();
+  if(window.va)window.va("event","boat_systems_brief_saved",{engine:systemState.brief.inputs.engine});
+}
+function copySystemBrief(){const text=buildSystemBrief();if(navigator.clipboard)navigator.clipboard.writeText(text)}
+function saveSystemToLogbook(){
+  const output=latestSystemOutput||(systemState.latest&&systemState.latest.type==="brief"?{type:"brief",text:systemState.latest.text}:null);
+  if(!output){alert("Finish a troubleshooting run or save a systems brief first.");return}
+  const logs=loadJson(LOG_KEY,[]);
+  const next=Array.isArray(logs)?logs:[];
+  next.unshift({date:new Date().toISOString(),hours:0,boat:"",location:"Sailing Trainer",wind:"",weather:"",confidence:3,skills:["systems","safety"],notes:output.text,next:"Review the real boat's systems labels, seacocks, bilge pump, fuel shutoff, and emergency backups."});
+  try{localStorage.setItem(LOG_KEY,JSON.stringify(next.slice(0,200)));alert("Saved to logbook.");if(window.va)window.va("event","boat_systems_logbook_saved",{type:output.type})}catch(err){alert("Could not save to logbook in this browser.")}
+}
+function restoreBrief(){
+  if(!systemState.brief)return;
+  const inputs=systemState.brief.inputs||{};
+  if(inputs.boat&&inputs.boat!=="the boat")document.getElementById("boatName").value=inputs.boat;
+  if(inputs.engine)document.getElementById("engineType").value=inputs.engine;
+  if(inputs.battery)document.getElementById("batteryPlan").value=inputs.battery;
+  if(inputs.water)document.getElementById("waterPlan").value=inputs.water;
+  if(inputs.notes)document.getElementById("systemNotes").value=inputs.notes;
+}
+restoreBrief();
+renderChecklist();
+renderStats();
+buildSystemBrief();
+startSystemDrill("mixed");
+</script>
+<!-- Offline support -->
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("/service-worker.js").catch(function () {});
+  });
+}
+</script>
+<!-- /Offline support -->
+<!-- Vercel Web Analytics -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+<!-- /Vercel Web Analytics -->
+</body>
+</html>
