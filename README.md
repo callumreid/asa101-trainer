@@ -12,7 +12,7 @@ Core interactive practice:
 - **Aids to navigation** — saved buoyage trainer for red-right-returning, green cans, red nuns, preferred channels, safe-water marks, regulatory marks, weak review, and logbook export
 - **Safety & knots** — saved pre-departure safety checklist, emergency response sequence lab, required gear, float plans, saved crew-overboard sequence practice, weather choices, saved six-knot mastery, weak-job review, and a visual knot tying lab
 - **Written quiz** — comprehensive test-style questions scored against the 80% pass mark
-- **Sailing simulator** — mission-based steering through course gates, telltale trim, VMG/leeway feedback, reefing, wind shifts, current set, traffic, decision cards, weak-decision review, saved bests, five-mission assessment mode, and logbook debriefs
+- **Sailing simulator** — mission-based steering through course gates, telltale trim, VMG/leeway feedback, sandbox wind/current controls, route trail, reefing, wind shifts, current set, traffic, decision cards, weak-decision review, saved bests, five-mission assessment mode, and logbook debriefs
 - **Checkride simulator** — instructor-style oral and practical prompts with rubrics, self-grading, missed-prompt review, and logbook export
 - **Final sail trainer** — saved integrated skipper scenarios for pre-departure, weather, crew briefing, helm commands, tacks, jibes, rules, tides, current, crew overboard, docking, closeout, weak-decision review, and logbook export
 - **Practice tests** — 220+ question bank with saved 25-question, 50-question, timed 50-minute exam, full-bank, weak-area, missed-question notebook, weather, category, practical-skills review, category mastery, exam pace, and logbook export
