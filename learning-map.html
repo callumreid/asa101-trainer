@@ -133,6 +133,13 @@ function statusFor(module){
     const best=bestPct(sessions);
     return best>=80?status("solid","solid",best,"Best practice test "+best+"%."):sessions.length?status("started","started",Math.max(35,best),sessions.length+" saved test sessions."):status("untouched","empty",0,"No saved practice tests.");
   }
+  if(module.kind==="lessonBook"){
+    const saved=loadJson("asa101.lessonBook.v1",{read:{},proved:{}});
+    const read=countObject(saved.read), proved=countObject(saved.proved), complete=Math.min(read,proved);
+    if(complete>=8)return status("solid","solid",Math.round((read+proved)/20*100),read+" read, "+proved+" proof tasks saved.");
+    if(read||proved)return status("started","started",Math.max(25,Math.round((read+proved)/20*100)),read+" read, "+proved+" proof tasks saved.");
+    return status("untouched","empty",0,"No lesson-book progress.");
+  }
   return genericStatus(module.key);
 }
 const AREAS=[
@@ -141,7 +148,7 @@ const AREAS=[
     {title:"Learning map",href:"/learning-map",kind:"static",why:"This full curriculum atlas."},
     {title:"Adaptive learning plan",href:"/course-plan",key:"asa101.coursePlan.v1",why:"Paced route and daily review queue."},
     {title:"ASA 101 checklist",href:"/checklist",kind:"checklist",why:"Standards coverage and proof expectations."},
-    {title:"Study guide",href:"/study-guide",kind:"static",why:"Read once before drilling."},
+    {title:"Lesson book",href:"/study-guide",kind:"lessonBook",why:"Saved chapter route with linked drills and proof tasks."},
     {title:"Glossary and term trainer",href:"/sailing-terms",key:"asa101.terms.v1",why:"Vocabulary recall across boat, wind, maneuvers, rules, and safety."}
   ]},
   {name:"Wind, sails, and boat handling",filter:"practical",goal:"Make wind angle, trim, and maneuver calls automatic.",modules:[

@@ -19,7 +19,7 @@ Sitemap: https://sailingtrainer.com/sitemap.xml
 - https://sailingtrainer.com/helm-commands - saved command-sequence and crew-call trainer for tacks, jibes, not-ready holds, docking line calls, and crew-overboard first actions.
 - https://sailingtrainer.com/logbook - saved sailing practice logbook with skill analytics, confidence trend, stale-gap detection, drill queue, and CSV export.
 - https://sailingtrainer.com/checklist - complete ASA 101 study and on-water skills checklist with saved progress and an eight-domain standards coverage map.
-- https://sailingtrainer.com/study-guide - beginner study guide across the full course map.
+- https://sailingtrainer.com/study-guide - saved ASA 101 lesson book with 10 self-contained Basic Keelboat chapters, official source links, linked drills, proof tasks, lesson progress, and logbook export.
 - https://sailingtrainer.com/exam-cram - printable and personalized final review sheet that reads saved progress, including simulator weak decisions, and suggests final drills.
 - https://sailingtrainer.com/sailing-terms - searchable glossary and saved term trainer.
 
