@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VHF Radio Trainer - Mayday, Pan-Pan, Securite, Channel 16 Basics</title>
-<meta name="description" content="Practice beginner marine VHF radio decisions: Mayday, Pan-Pan, Securite, Channel 16, radio checks, hailing, working channels, and emergency call scripts.">
+<title>VHF Radio Trainer - Mayday, Pan-Pan, Securite, Channel 16 Practice</title>
+<meta name="description" content="Practice beginner marine VHF radio decisions and saved call rehearsals: Mayday, Pan-Pan, Securite, Channel 16, radio checks, hailing, working channels, DSC awareness, and emergency scripts.">
 <link rel="canonical" href="https://sailingtrainer.com/vhf-radio">
 <meta property="og:title" content="VHF Radio Trainer">
-<meta property="og:description" content="Interactive beginner marine VHF radio practice for safety calls, hailing, and emergency scripts.">
+<meta property="og:description" content="Interactive beginner marine VHF radio practice for safety calls, hailing, call-order rehearsal, and emergency scripts.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="VHF Radio Trainer">
-<meta name="twitter:description" content="Practice Mayday, Pan-Pan, Securite, Channel 16, hailing, and radio-check decisions.">
+<meta name="twitter:description" content="Practice Mayday, Pan-Pan, Securite, Channel 16, hailing, radio-check decisions, and call-order scripts.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -33,6 +33,9 @@
 .radio-face{background:#101d25;color:#e9f3f5;border-radius:8px;padding:16px;margin:12px 0}
 .radio-display{background:#b9e3c4;color:#13271b;border:3px solid #26343b;border-radius:6px;padding:12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:24px;font-weight:700;display:inline-block;min-width:110px;text-align:center}
 .script-output{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+.radio-checklist{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin:10px 0}
+.radio-checklist label{display:block;border:1px solid var(--border);border-radius:8px;padding:9px;background:var(--card);font-weight:500}
+.vhf-review{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
 label{display:block;font-weight:600;margin:10px 0 4px}
 input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit}
 textarea{min-height:70px;resize:vertical}
@@ -40,7 +43,7 @@ textarea{min-height:70px;resize:vertical}
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/vhf-radio#learning-resource","url":"https://sailingtrainer.com/vhf-radio","name":"VHF Radio Trainer - Mayday, Pan-Pan, Securite, Channel 16 Basics","headline":"VHF Radio Trainer - Mayday, Pan-Pan, Securite, Channel 16 Basics","description":"Practice beginner marine VHF radio decisions: Mayday, Pan-Pan, Securite, Channel 16, radio checks, hailing, working channels, and emergency call scripts.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Simulation","about":[{"@type":"Thing","name":"marine VHF radio"},{"@type":"Thing","name":"Mayday"},{"@type":"Thing","name":"boating safety"},{"@type":"Thing","name":"ASA 101"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/vhf-radio#learning-resource","url":"https://sailingtrainer.com/vhf-radio","name":"VHF Radio Trainer - Mayday, Pan-Pan, Securite, Channel 16 Practice","headline":"VHF Radio Trainer - Mayday, Pan-Pan, Securite, Channel 16 Practice","description":"Practice beginner marine VHF radio decisions and saved call rehearsals: Mayday, Pan-Pan, Securite, Channel 16, radio checks, hailing, working channels, DSC awareness, and emergency scripts.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Simulation","about":[{"@type":"Thing","name":"marine VHF radio"},{"@type":"Thing","name":"Mayday"},{"@type":"Thing","name":"boating safety"},{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"Channel 16"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -63,12 +66,15 @@ textarea{min-height:70px;resize:vertical}
 <div class="statbar">
   <div class="stat"><span class="mini">Card</span><b id="cardBox">1/10</b></div>
   <div class="stat"><span class="mini">Score</span><b id="scoreBox">0</b></div>
+  <div class="stat"><span class="mini">Saved reps</span><b id="savedBox">0</b></div>
+  <div class="stat"><span class="mini">Best saved</span><b id="bestBox">-</b></div>
+  <div class="stat"><span class="mini">Script exact</span><b id="exactBox">-</b></div>
   <div class="stat"><span class="mini">Distress/calling</span><b>Channel 16</b></div>
   <div class="stat"><span class="mini">Radio checks</span><b>Not 16</b></div>
 </div>
 
 <section id="stage" class="card" aria-live="polite"></section>
-<p><button class="btn" onclick="nextCard()">Next card</button><button class="btn secondary" onclick="restart()">Restart</button></p>
+<p><button class="btn" onclick="nextCard()">Next card</button><button class="btn secondary" onclick="restart()">Restart</button><button class="btn secondary" onclick="saveVhfToLogbook()">Save latest to logbook</button></p>
 
 <h2>Build a call script</h2>
 <section class="card" oninput="renderScript()">
@@ -81,6 +87,20 @@ textarea{min-height:70px;resize:vertical}
   <label for="problem">Situation</label><textarea id="problem" placeholder="Nature of distress, urgency, safety information, or who you are hailing"></textarea>
   <h3>Script</h3>
   <div id="scriptOutput" class="script-output"></div>
+  <p><button class="btn secondary" type="button" onclick="saveCurrentScript()">Save script practice</button></p>
+</section>
+
+<h2>Call-order rehearsal</h2>
+<section class="card">
+  <p class="mini">Pick the elements that belong in the call. This drills what you must say before stress makes your brain blank.</p>
+  <div id="rehearsalStage"></div>
+  <p><button class="btn" onclick="nextRehearsal()">Next rehearsal</button><button class="btn secondary" onclick="resetVhfProgress()">Reset VHF progress</button></p>
+</section>
+
+<section class="card">
+  <h2 style="margin-top:0">Saved VHF practice</h2>
+  <div id="vhfReview" class="vhf-review"></div>
+  <p class="mini">Saved locally in <code>asa101.vhf.v1</code>. Export it from <a href="/progress">Progress backup</a> with the rest of your trainer data.</p>
 </section>
 
 <h2>Core habits</h2>
@@ -93,10 +113,12 @@ textarea{min-height:70px;resize:vertical}
 
 <h2>Sources</h2>
 <ul class="source-list">
-  <li><a href="https://boatus.org/boating-safety/marine-communication/the-basics/">BoatUS Foundation - Marine Communication Basics</a></li>
+  <li><a href="https://www.navcen.uscg.gov/radio-information-for-boaters">U.S. Coast Guard NAVCEN - Radio Information for Boaters</a></li>
+  <li><a href="https://boatus.org/study-guide/boating-equipment/marine-communication/">BoatUS Foundation - Marine Communication Basics</a></li>
   <li><a href="https://boatus.org/boating-safety/marine-communication/calling-for-help/">BoatUS Foundation - Calling for Help</a></li>
   <li><a href="https://www.navcen.uscg.gov/us-vhf-channel-information">U.S. Coast Guard NAVCEN - U.S. VHF Channel Information</a></li>
   <li><a href="https://www.news.uscg.mil/Press-Releases/Article/3770112/video-available-us-coast-guard-urges-maritime-safety-through-proper-radio-use/">U.S. Coast Guard - Proper Radio Use</a></li>
+  <li><a href="https://www.fcc.gov/wireless/bureau-divisions/mobility-division/maritime-mobile/ship-radio-stations/ship-radio-1">FCC - Ship Radio Stations Operations</a></li>
 </ul>
 </main>
 <footer>
@@ -104,6 +126,7 @@ textarea{min-height:70px;resize:vertical}
   <p><a href="/">Trainer</a> · <a href="/safety">Safety</a> · <a href="/sound-signals">Sound signals</a> · <a href="/float-plan">Float plan</a> · <a href="/vhf-radio">VHF radio</a> · <a href="/resources">Resources</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/callumreid/asa101-trainer">GitHub</a></p>
 </footer>
 <script>
+const VHF_KEY="asa101.vhf.v1", LOG_KEY="asa101.logbook.v1";
 const CARDS=[
  {ch:"16",q:"A crew member is overboard and you cannot recover them quickly. Which call fits?",best:0,choices:["Mayday on Channel 16","Radio check on 16","Routine hail on 09","Securite on a working channel"],why:"Grave and imminent danger to life is a Mayday situation."},
  {ch:"16",q:"The engine has failed and you are drifting toward a rocky lee shore, but no one is injured yet. Which call fits?",best:1,choices:["Securite","Pan-Pan","Routine weather chat","No call until impact"],why:"Urgent safety problem, not yet grave and imminent distress, is Pan-Pan."},
@@ -114,19 +137,77 @@ const CARDS=[
  {ch:"13",q:"You are in potential collision risk with a ship in a channel. Which channel may be relevant for bridge-to-bridge navigation contact?",best:1,choices:["Channel 72 only","Channel 13","AM radio","No radio channel is ever relevant"],why:"USCG NAVCEN notes Channel 13 for navigational use between vessels, bridges, and locks."},
  {ch:"16",q:"What does Channel 16 mean for a beginner sailor?",best:0,choices:["Distress, safety, and calling frequency","Music channel","Private crew chat","Only for weather forecasts"],why:"Channel 16 is the national distress, safety, and calling frequency."},
  {ch:"16",q:"You accidentally send a false distress alert. What should you do?",best:3,choices:["Ignore it","Leave the area","Keep pressing buttons","Contact the local Coast Guard sector immediately"],why:"False distress alerts can waste rescue resources; report and cancel them immediately."},
- {ch:"16",q:"Which spoken pattern starts a classic Mayday voice call?",best:1,choices:["Hello coast guard once","Mayday, Mayday, Mayday; this is vessel name","Radio check radio check","Securite, then a lunch order"],why:"Mayday is spoken three times, followed by identifying the vessel."}
+ {ch:"16",q:"Which spoken pattern starts a classic Mayday voice call?",best:1,choices:["Hello coast guard once","Mayday, Mayday, Mayday; this is vessel name","Radio check radio check","Securite, then a lunch order"],why:"Mayday is spoken three times, followed by identifying the vessel."},
+ {ch:"70",q:"What is Channel 70 used for on DSC-equipped VHF radios?",best:2,choices:["Voice radio checks","Long marina conversations","Digital Selective Calling alerts","Weather music"],why:"Channel 70 is reserved for DSC, not voice conversation."},
+ {ch:"22A",q:"After the Coast Guard answers a safety or distress call, which channel might they direct you to for working traffic?",best:0,choices:["22A","09 for every case","70 by voice","No channel change is possible"],why:"BoatUS and Coast Guard channel guides commonly identify 22A as a Coast Guard working channel after contact is made."}
 ];
-let order=[], idx=0, score=0, answered=false;
+const PARTS=[
+ {id:"priority",label:"Use the correct priority word three times"},
+ {id:"channel16",label:"Use Channel 16 for distress, urgency, or safety call"},
+ {id:"thisis",label:"Say THIS IS"},
+ {id:"vessel3",label:"Identify your vessel three times"},
+ {id:"station3",label:"Hail the station or vessel being called three times"},
+ {id:"vessel1",label:"Identify your vessel once for routine hail"},
+ {id:"position",label:"Give position clearly"},
+ {id:"problem",label:"State nature of distress, urgency, or safety information"},
+ {id:"people",label:"Give number of people aboard when relevant"},
+ {id:"assistance",label:"Say what assistance is needed"},
+ {id:"working",label:"Move routine conversation to a working channel"},
+ {id:"not16",label:"Do not use Channel 16 for radio checks"},
+ {id:"over",label:"End the transmission with OVER"}
+];
+const REHEARSALS=[
+ {name:"Mayday - taking on water",scenario:"You are sinking faster than the bilge pump can keep up. Four people aboard. You have a GPS position.",expected:["priority","channel16","thisis","vessel3","position","problem","people","assistance","over"],why:"A life-threatening flooding emergency is a Mayday. Channel 16, identify the vessel, position, distress, persons aboard, help needed, over."},
+ {name:"Pan-Pan - disabled near rocks",scenario:"The engine is dead and you are drifting toward a rocky lee shore. No one is hurt yet.",expected:["priority","channel16","thisis","vessel3","position","problem","people","assistance","over"],why:"Urgent danger that is not yet grave and imminent is Pan-Pan, but the information structure is similar."},
+ {name:"Securite - floating hazard",scenario:"You spot a partly submerged log in a busy fairway and want to warn nearby traffic.",expected:["priority","channel16","thisis","vessel3","position","problem","over"],why:"Securite is for safety information. Give the hazard and position, then keep the transmission brief."},
+ {name:"Routine hail - marina",scenario:"You need to call the marina for a slip assignment.",expected:["station3","thisis","vessel1","working","over"],why:"Routine traffic starts with a short hail, then moves off the calling channel to an appropriate working channel."},
+ {name:"Radio check",scenario:"Before leaving the dock, you want to know if the handheld VHF is transmitting.",expected:["not16","working","over"],why:"Do not use Channel 16 for radio checks. Use Channel 09 or a local working/radio-check channel."},
+ {name:"False distress alert",scenario:"A guest held the red DSC distress button by mistake and the radio sent an alert.",expected:["channel16","thisis","vessel3","position","problem","over"],why:"Cancel the false alert promptly and contact the Coast Guard sector so rescue resources are not wasted."}
+];
+let order=[], idx=0, score=0, answered=false, runRecorded=false;
+let rehearsalOrder=[], rehearsalIdx=0, rehearsalAnswered=false;
 const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
-function restart(){order=shuf(CARDS.map((_,i)=>i));idx=0;score=0;answered=false;paint();}
+function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function loadVhf(){try{const saved=JSON.parse(localStorage.getItem(VHF_KEY)||"{}");return saved&&typeof saved==="object"?Object.assign({runs:[],rehearsal:{attempts:0,exact:0,totalScore:0},latest:null},saved):{runs:[],rehearsal:{attempts:0,exact:0,totalScore:0},latest:null}}catch(err){return{runs:[],rehearsal:{attempts:0,exact:0,totalScore:0},latest:null}}}
+let vhfStore=loadVhf();
+function saveVhf(){try{localStorage.setItem(VHF_KEY,JSON.stringify(vhfStore))}catch(err){}}
+function recordVhfRun(mode,points,total,label,notes){const pct=Math.round(points/Math.max(1,total)*100);const run={mode,points,total,pct,label,notes,date:new Date().toISOString()};vhfStore.runs=[run].concat(Array.isArray(vhfStore.runs)?vhfStore.runs:[]).slice(0,20);vhfStore.latest=run;saveVhf();renderSavedVhf();if(window.va)window.va("event","vhf_trainer_recorded",{mode,pct});return run}
+function renderSavedVhf(){const runs=Array.isArray(vhfStore.runs)?vhfStore.runs:[];const best=runs.reduce((max,run)=>Math.max(max,Number(run.pct)||0),0);const rehearsal=vhfStore.rehearsal||{attempts:0,totalScore:0,exact:0};document.getElementById("savedBox").textContent=runs.length;document.getElementById("bestBox").textContent=runs.length?best+"%":"-";document.getElementById("exactBox").textContent=rehearsal.attempts?rehearsal.exact+"/"+rehearsal.attempts:"-";document.getElementById("vhfReview").innerHTML=[
+  ["Latest run",runs[0]?esc(runs[0].label)+" - "+runs[0].pct+"%":"No saved VHF run yet"],
+  ["Call rehearsals",rehearsal.attempts?rehearsal.attempts+" attempts, "+rehearsal.exact+" exact":"No rehearsal attempts yet"],
+  ["Best score",runs.length?best+"%":"-"]
+].map(item=>"<div class='card'><h3 style='margin-top:0'>"+item[0]+"</h3><p>"+item[1]+"</p></div>").join("")}
+function resetVhfProgress(){if(!confirm("Clear saved VHF trainer progress in this browser?"))return;vhfStore={runs:[],rehearsal:{attempts:0,exact:0,totalScore:0},latest:null};saveVhf();renderSavedVhf();paintRehearsal();}
+function restart(){order=shuf(CARDS.map((_,i)=>i));idx=0;score=0;answered=false;runRecorded=false;paint();}
 function current(){return CARDS[order[idx]];}
-function nextCard(){if(idx<order.length-1){idx++;answered=false;paint();}else{document.getElementById("stage").innerHTML="<div class='callout'><strong>VHF drill complete.</strong> Score: "+score+"/"+CARDS.length+". Retake until the call type and channel choice are automatic.</div>";}}
+function finishCardDrill(){if(!runRecorded){recordVhfRun("cards",score,CARDS.length,"VHF decision cards",score+"/"+CARDS.length+" channel and call-type decisions correct");runRecorded=true;}document.getElementById("stage").innerHTML="<div class='callout'><strong>VHF drill complete.</strong> Score: "+score+"/"+CARDS.length+". Retake until the call type and channel choice are automatic, then rehearse a call order.</div>";}
+function nextCard(){if(idx<order.length-1){idx++;answered=false;paint();}else{finishCardDrill();}}
 function answer(i){if(answered)return;answered=true;if(i===current().best)score++;paint(i);}
 function paint(picked){const card=current();document.getElementById("cardBox").textContent=(idx+1)+"/"+order.length;document.getElementById("scoreBox").textContent=score;let html="<div class='radio-face'><span class='mini'>Channel</span><br><span class='radio-display'>"+card.ch+"</span></div><h2 style='margin-top:0'>"+card.q+"</h2>"+card.choices.map((choice,i)=>{let cls='choice';if(answered){if(i===card.best)cls+=' ok';else if(i===picked)cls+=' no';}return "<button class='"+cls+"' onclick='answer("+i+")'>"+choice+"</button>";}).join("");if(answered){html+="<div class='callout'><strong>"+(picked===card.best?"Correct.":"Better answer: "+card.choices[card.best]+".")+"</strong> "+card.why+"</div>";}document.getElementById("stage").innerHTML=html;}
 function v(id){return document.getElementById(id).value.trim()||"[fill in]";}
-function renderScript(){const type=v("callType"), vessel=v("vessel"), pos=v("position"), people=v("people"), problem=v("problem");let script="";if(type==="Routine hail"){script=`${problem}\\n${problem}\\n${problem}\\nTHIS IS ${vessel}\\nOver.\\n\\nWhen answered, move to an appropriate working channel and keep it brief.`;}else{script=`${type.toUpperCase()}, ${type.toUpperCase()}, ${type.toUpperCase()}\\nTHIS IS ${vessel}, ${vessel}, ${vessel}\\nPOSITION: ${pos}\\nSITUATION: ${problem}\\nPEOPLE ABOARD: ${people}\\nASSISTANCE NEEDED: [state what you need]\\nOVER`; }document.getElementById("scriptOutput").textContent=script;}
+function renderScript(){const type=v("callType"), vessel=v("vessel"), pos=v("position"), people=v("people"), problem=v("problem");let script="";if(type==="Routine hail"){script=`${problem}
+${problem}
+${problem}
+THIS IS ${vessel}
+Over.
+
+When answered, move to an appropriate working channel and keep it brief.`;}else{script=`${type.toUpperCase()}, ${type.toUpperCase()}, ${type.toUpperCase()}
+THIS IS ${vessel}, ${vessel}, ${vessel}
+POSITION: ${pos}
+SITUATION: ${problem}
+PEOPLE ABOARD: ${people}
+ASSISTANCE NEEDED: [state what you need]
+OVER`; }document.getElementById("scriptOutput").textContent=script;}
+function saveCurrentScript(){const type=v("callType"), vessel=v("vessel");recordVhfRun("script",100,100,type+" script practice","Generated and reviewed a "+type+" script for "+vessel+".");}
+function currentRehearsal(){return REHEARSALS[rehearsalOrder[rehearsalIdx]]}
+function nextRehearsal(){if(!rehearsalOrder.length)rehearsalOrder=shuf(REHEARSALS.map((_,i)=>i));if(rehearsalIdx<rehearsalOrder.length-1)rehearsalIdx++;else{rehearsalOrder=shuf(REHEARSALS.map((_,i)=>i));rehearsalIdx=0;}rehearsalAnswered=false;paintRehearsal();}
+function submitRehearsal(){if(rehearsalAnswered)return;rehearsalAnswered=true;const r=currentRehearsal();const selected=PARTS.filter(p=>document.getElementById("part_"+p.id).checked).map(p=>p.id);const missing=r.expected.filter(id=>!selected.includes(id));const extra=selected.filter(id=>!r.expected.includes(id));const correct=r.expected.filter(id=>selected.includes(id)).length;const pct=Math.max(0,Math.round((correct-extra.length)/Math.max(1,r.expected.length)*100));const exact=missing.length===0&&extra.length===0;vhfStore.rehearsal=vhfStore.rehearsal||{attempts:0,exact:0,totalScore:0};vhfStore.rehearsal.attempts++;vhfStore.rehearsal.totalScore+=pct;if(exact)vhfStore.rehearsal.exact++;recordVhfRun("rehearsal",pct,100,r.name,(exact?"Exact call order. ":"Call-order rehearsal. ")+r.why);paintRehearsal({selected,missing,extra,pct,exact});}
+function paintRehearsal(result){if(!rehearsalOrder.length)rehearsalOrder=shuf(REHEARSALS.map((_,i)=>i));const r=currentRehearsal();const choices=PARTS.map(p=>"<label><input id='part_"+p.id+"' type='checkbox' "+(result&&result.selected.includes(p.id)?"checked":"")+" "+(rehearsalAnswered?"disabled":"")+"> "+p.label+"</label>").join("");let feedback="";if(result){const missing=result.missing.map(id=>PARTS.find(p=>p.id===id).label);const extra=result.extra.map(id=>PARTS.find(p=>p.id===id).label);feedback="<div class='callout'><strong>"+(result.exact?"Exact call order.":"Script score "+result.pct+"%.")+"</strong> "+esc(r.why)+"</div>";if(missing.length||extra.length)feedback+="<p class='mini'>Missed: "+(missing.length?esc(missing.join(", ")):"none")+". Extra: "+(extra.length?esc(extra.join(", ")):"none")+".</p>";}document.getElementById("rehearsalStage").innerHTML="<p class='mini'>"+esc(r.name)+"</p><h3 style='margin-top:0'>"+esc(r.scenario)+"</h3><div class='radio-checklist'>"+choices+"</div><p><button class='btn' onclick='submitRehearsal()' "+(rehearsalAnswered?"disabled":"")+">Check call order</button></p>"+feedback;renderSavedVhf();}
+function saveVhfToLogbook(){const latest=vhfStore.latest;if(!latest){document.getElementById("stage").insertAdjacentHTML("beforeend","<div class='callout'>Finish a VHF drill, call-order rehearsal, or script practice first.</div>");return;}let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"VHF radio trainer",location:"Browser radio practice",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round(latest.pct/20))),skills:["VHF radio","emergency communications","crew safety"],notes:latest.label+": "+latest.notes,next:latest.pct>=80?"Rehearse the call aloud before the next sail and brief crew on Channel 16 use.":"Repeat VHF cards and call-order rehearsal until the sequence is automatic."});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("stage").insertAdjacentHTML("beforeend","<div class='callout'>Saved latest VHF practice to local logbook.</div>");if(window.va)window.va("event","vhf_saved_to_logbook",{pct:latest.pct});}catch(err){document.getElementById("stage").insertAdjacentHTML("beforeend","<div class='callout'>Could not save to logbook in this browser.</div>");}}
 restart();
 renderScript();
+paintRehearsal();
+renderSavedVhf();
 </script>
 <!-- Offline support -->
 <script>

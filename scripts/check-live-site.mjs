@@ -15,6 +15,7 @@ const pageChecks = [
   ["/gear", ["Class kit finder", "asa101.gearProfile.v1", "gloves"]],
   ["/community", ["Next-step planner", "asa101.communityPlan.v1", "Crew Finder"]],
   ["/weather-trainer", ["Forecast decoder lab", "asa101.weather.v1", "Save latest to logbook"]],
+  ["/vhf-radio", ["Call-order rehearsal", "asa101.vhf.v1", "Save latest to logbook"]],
   ["/resources", ["Resource finder", "Official ASA material", "ASA 101 standards PDF"]],
   ["/sailing-terms", ["Term trainer", "asa101.terms.v1", "Search glossary"]],
   ["/search?q=practical", ["ASA 101 practical skills coach", "/practical-skills"]],
@@ -34,6 +35,7 @@ const sitemapRoutes = [
   "/logbook",
   "/gear",
   "/community",
+  "/vhf-radio",
   "/resources",
   "/sailing-terms",
   "/search",
@@ -62,7 +64,7 @@ for (const route of sitemapRoutes) {
 }
 
 const serviceWorker = await textGet("/service-worker.js");
-for (const marker of ["pwa16", "/simulator", "/checkride", "/practical-skills", "/practice-tests", "/flashcards", "/knots", "/docking-anchoring", "/progress", "/logbook", "/gear", "/community", "/weather-trainer", "/resources", "/sailing-terms"]) {
+for (const marker of ["pwa17", "/simulator", "/checkride", "/practical-skills", "/practice-tests", "/flashcards", "/knots", "/docking-anchoring", "/progress", "/logbook", "/gear", "/community", "/weather-trainer", "/vhf-radio", "/resources", "/sailing-terms"]) {
   if (!serviceWorker.includes(marker)) failures.push(`service-worker missing ${marker}`);
 }
 
