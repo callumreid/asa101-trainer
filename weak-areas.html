@@ -230,9 +230,15 @@ function collectSimulatorWeak(map){
   collectWeakObject(map,saved.debriefWeak||{},"Simulator debrief checks","assessment","/simulator","simulator-debrief");
   collectWeakObject(map,saved.maneuverWeak||{},"Simulator maneuver reps","handling","/simulator","simulator-maneuver");
 }
+function collectSafetyWeak(map){
+  const saved=readJson("asa101.safety.v1",{});
+  collectWeakObject(map,saved.misses||{},"Safety trainer","safety","/safety","safety-decision");
+  collectWeakObject(map,saved.legalWeak||{},"Safety legal readiness","safety","/safety","safety-legal");
+  collectWeakObject(map,saved.emergencyWeak||{},"Safety emergencies","safety","/safety","safety-emergency");
+}
 function collectRuns(map,key,source,area,href){
   const saved=readJson(key,{});
-  const runs=[saved.runs,saved.sessions,saved.lineRuns,saved.decisionRuns,saved.labRuns,saved.controlRuns,saved.sequenceRuns,saved.skillRuns,saved.simRuns,saved.maneuverRuns,saved.harborRuns,saved.mooringRuns,saved.anchorRuns,saved.routeRuns,saved.watchRuns,saved.skyRuns,saved.briefRuns,saved.recoveryRuns,saved.faultRuns,saved.callRuns,saved.hotspotRuns,saved.composeRuns,saved.listenRuns,saved.tacticRuns,saved.emergencyRuns,saved.shiftRuns,saved.diagnosticRuns].filter(Array.isArray).flat();
+  const runs=[saved.runs,saved.sessions,saved.lineRuns,saved.decisionRuns,saved.labRuns,saved.controlRuns,saved.sequenceRuns,saved.skillRuns,saved.simRuns,saved.maneuverRuns,saved.harborRuns,saved.mooringRuns,saved.anchorRuns,saved.routeRuns,saved.watchRuns,saved.skyRuns,saved.briefRuns,saved.recoveryRuns,saved.faultRuns,saved.callRuns,saved.hotspotRuns,saved.composeRuns,saved.listenRuns,saved.tacticRuns,saved.legalRuns,saved.emergencyRuns,saved.shiftRuns,saved.diagnosticRuns].filter(Array.isArray).flat();
   collectRunArray(map,key,runs,source,area,href);
 }
 function collectRunArray(map,idPrefix,runs,source,area,href){
@@ -273,7 +279,7 @@ function collectAllRepairs(){
   collectWeakMap(map,"asa101.dockingAnchoring.v1","Docking and anchoring","handling","/docking-anchoring");
   collectWeakMap(map,"asa101.reefingHeavy.v1","Reefing and heavy weather","handling","/reefing-heavy-weather");
   collectWeakMap(map,"asa101.rigging.v1","Rigging trainer","handling","/rigging-sail-handling");
-  collectWeakMap(map,"asa101.safety.v1","Safety trainer","safety","/safety");
+  collectSafetyWeak(map);
   collectWeakMap(map,"asa101.knotLab.v1","Knot trainer","handling","/knots");
   collectWeakMap(map,"asa101.terms.v1","Sailing-term hotspot trainer","handling","/sailing-terms");
   collectWeakMap(map,"asa101.weather.v1","Weather trainer","planning","/weather-trainer");
