@@ -79,7 +79,7 @@ for (const route of sitemapRoutes) {
 }
 
 const serviceWorker = await textGet("/service-worker.js");
-for (const marker of ["pwa29", "/simulator", "/checkride", "/practical-skills", "/practice-tests", "/flashcards", "/sail-trim", "/maneuvers", "/knots", "/docking-anchoring", "/safety", "/progress", "/logbook", "/gear", "/community", "/chartwork", "/weather-trainer", "/vhf-radio", "/navigation-lights", "/sound-signals", "/rules-road-game", "/crew-overboard", "/resources", "/sailing-terms"]) {
+for (const marker of ["pwa30", "/simulator", "/checkride", "/practical-skills", "/practice-tests", "/flashcards", "/sail-trim", "/maneuvers", "/knots", "/docking-anchoring", "/safety", "/progress", "/logbook", "/gear", "/community", "/chartwork", "/weather-trainer", "/vhf-radio", "/navigation-lights", "/sound-signals", "/rules-road-game", "/crew-overboard", "/resources", "/sailing-terms"]) {
   if (!serviceWorker.includes(marker)) failures.push(`service-worker missing ${marker}`);
 }
 
