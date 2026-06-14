@@ -196,7 +196,7 @@ function collectWeakMap(map,key,source,area,href){
 }
 function collectRuns(map,key,source,area,href){
   const saved=readJson(key,{});
-  const runs=[saved.runs,saved.sessions,saved.lineRuns,saved.decisionRuns,saved.controlRuns,saved.emergencyRuns,saved.shiftRuns].filter(Array.isArray).flat();
+  const runs=[saved.runs,saved.sessions,saved.lineRuns,saved.decisionRuns,saved.controlRuns,saved.sequenceRuns,saved.emergencyRuns,saved.shiftRuns].filter(Array.isArray).flat();
   const best=bestPct(runs);
   if(runs.length&&best<80)addRepair(map,baseRepair(key+"-below-80",source+" below 80%",area,source,5,source+" best saved score is "+best+"%; repeat after targeted review.",href));
 }
@@ -223,6 +223,7 @@ function collectAllRepairs(){
   collectWeakMap(map,"asa101.rightOfWay.v1","Right-of-way trainer","rules","/right-of-way");
   collectWeakMap(map,"asa101.sailTrim.v1","Sail-trim trainer","handling","/sail-trim");
   collectWeakMap(map,"asa101.pointsOfSail.v1","Points-of-sail trainer","handling","/points-of-sail");
+  collectWeakMap(map,"asa101.maneuvers.v1","Maneuver trainer","handling","/maneuvers");
   collectWeakMap(map,"asa101.rigging.v1","Rigging trainer","handling","/rigging-sail-handling");
   collectWeakMap(map,"asa101.safety.v1","Safety trainer","safety","/safety");
   collectWeakMap(map,"asa101.knotLab.v1","Knot trainer","handling","/knots");
@@ -238,6 +239,7 @@ function collectAllRepairs(){
   collectRuns(map,"asa101.finalSail.v1","Final sail runs","assessment","/final-sail");
   collectRuns(map,"asa101.vesselCheck.v1","Vessel safety check","safety","/vessel-check");
   collectRuns(map,"asa101.rulesGame.v1","Rules game","rules","/rules-road-game");
+  collectRuns(map,"asa101.maneuvers.v1","Maneuver trainer","handling","/maneuvers");
   return Object.values(map).sort(function(a,b){return b.score-a.score||a.title.localeCompare(b.title)});
 }
 function filteredRepairs(){const repairs=collectAllRepairs();return activeFilter==="all"?repairs:repairs.filter(function(item){return item.area===activeFilter || (activeFilter==="written"&&item.area==="written")})}

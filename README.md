@@ -31,7 +31,7 @@ Core interactive practice:
 - **Skills checklist** — saved 40-item ASA 101 checklist with an eight-domain standards coverage map, weakest-area cue, proof expectations, and next-drill links
 - **Boat-parts trainer** — saved clickable sloop diagram and function quiz for hull, rigging, sails, deck hardware, control lines, weak review, and logbook export
 - **Rigging and sail handling trainer** — saved line-function quiz, hoist/lower sequence builder, winch and loaded-line safety decisions, weak review, and logbook export
-- **Maneuvers trainer** — saved decision drills plus close-quarters control labs for heading up, bearing away, tacking, jibing, speed control, backing the jib, irons recovery, reefing, heaving-to, and logbook export
+- **Maneuvers trainer** — saved decision drills, route-plotted sequence trainer, and close-quarters control labs for heading up, bearing away, tacking, jibing, speed control, backing the jib, irons recovery, reefing, heaving-to, crew-overboard quick stop, return/secure, and logbook export
 - **Practical skills coach** — on-water checkride-style drills for dockside prep, departure, sail handling, rules, crew overboard, docking, anchoring, maneuvers, and securing the boat
 - **Learning plan** — saved weekend, one-week, and four-week study roadmaps with an adaptive route panel and daily review queue from saved progress, including drill-library queues, practice-session plans, simulator reps, and weak skipper decisions
 - **Certification path planner** — saved what-after-ASA-101 route builder for ASA 103, ASA 104, ASA 105, ASA 114, US Sailing Basic Keelboat/Basic Cruising/Bareboat Cruising, school questions, and a next-course readiness quiz
