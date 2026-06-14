@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sailboat Parts Trainer for ASA 101 - Rigging, Sails, Controls</title>
+<meta name="description" content="Saved ASA 101 sailboat parts trainer with clickable sloop diagram, rigging, sails, hull, deck hardware, control-line functions, weak review, and logbook export.">
+<link rel="canonical" href="https://sailingtrainer.com/boat-parts">
+<meta property="og:title" content="Sailboat Parts Trainer for ASA 101">
+<meta property="og:description" content="Clickable sloop diagram and saved part-function drills for ASA 101 boat parts, rigging, sails, and controls.">
+<meta property="og:type" content="article">
+<!-- SEO enhancements -->
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#146a8c">
+<meta property="og:site_name" content="ASA 101 Skipper Trainer">
+<meta property="og:url" content="https://sailingtrainer.com/boat-parts">
+<meta property="og:image" content="https://sailingtrainer.com/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sailboat Parts Trainer for ASA 101">
+<meta name="twitter:description" content="Saved clickable sloop diagram, part-function quiz, weak review, and logbook export.">
+<meta name="twitter:image" content="https://sailingtrainer.com/og.png">
+<!-- /SEO enhancements -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Sailing Trainer">
+<link rel="stylesheet" href="/site.css">
+<style>
+.diagram-wrap{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px;margin:12px 0}
+#partsDiagram{display:block;width:100%;height:auto}
+#partsDiagram [data-part]{cursor:pointer}
+#partsDiagram [data-part]:hover{filter:drop-shadow(0 0 5px rgba(20,106,140,.65))}
+.part-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px;margin:10px 0}
+.part-list button{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:8px;padding:7px 9px;text-align:left;cursor:pointer}
+.part-list button:hover{border-color:var(--accent)}
+.filterbar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.filterbar button{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:8px;padding:7px 10px;cursor:pointer}
+.filterbar button.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+</style>
+<meta name="google-adsense-account" content="ca-pub-1188658046265173">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
+<!-- Structured data -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/boat-parts#learning-resource","url":"https://sailingtrainer.com/boat-parts","name":"Sailboat Parts Trainer for ASA 101 - Rigging, Sails, Controls","headline":"Sailboat Parts Trainer for ASA 101 - Rigging, Sails, Controls","description":"Saved ASA 101 sailboat parts trainer with clickable sloop diagram, rigging, sails, hull, deck hardware, control-line functions, weak review, and logbook export.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Practice activity","Study guide"],"about":[{"@type":"Thing","name":"sailboat parts"},{"@type":"Thing","name":"sloop rig"},{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"running rigging"},{"@type":"Thing","name":"standing rigging"}],"teaches":["sailboat parts","rigging terms","sail controls","deck hardware","hull parts"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<!-- /Structured data -->
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/">⛵ ASA 101 Skipper Trainer</a>
+  <a href="/simulator">Simulator</a>
+  <a href="/practice-tests">Tests</a>
+  <a href="/flashcards">Cards</a>
+  <a href="/gear">Gear</a>
+  <a href="/community">Community</a>
+  <a href="/study-guide">Study</a>
+  <a href="/checklist">Checklist</a>
+  <a href="/boat-parts" class="on">Parts</a>
+  <a href="/points-of-sail">Points</a>
+  <a href="/sail-trim">Trim</a>
+  <a href="/maneuvers">Maneuvers</a>
+  <a href="/safety">Safety</a>
+  <a href="/knots">Knots</a>
+  <a href="/weather">Weather</a>
+  <a href="/resources">Resources</a>
+  <a href="/faq">FAQ</a>
+</header>
+<main>
+<h1>Sailboat parts trainer</h1>
+<p class="lead">ASA 101 expects you to recognize the sloop's hull, deck hardware, standing rigging, running rigging, sail corners, and control lines. Use this page to connect each part to what it does.</p>
+
+<div class="statbar">
+  <div class="stat"><span class="mini">Saved runs</span><b id="partsRunBox">0</b></div>
+  <div class="stat"><span class="mini">Best score</span><b id="partsBestBox">0%</b></div>
+  <div class="stat"><span class="mini">Weak parts</span><b id="partsWeakBox">0</b></div>
+  <div class="stat"><span class="mini">Last mode</span><b id="partsModeBox">none</b></div>
+</div>
+
+<section>
+  <h2>Saved boat-parts mastery</h2>
+  <p class="mini">Saved locally in <code>asa101.boatParts.v1</code>. Export it from <a href="/progress">Progress backup</a> with the rest of your trainer data.</p>
+  <p><button class="btn" onclick="startDiagramDrill('mixed')">Start diagram drill</button><button class="btn secondary" onclick="startFunctionQuiz('mixed')">Start function quiz</button><button class="btn secondary" onclick="startDiagramDrill('weak')">Weak review</button><button class="btn secondary" onclick="savePartsToLogbook()">Save latest to logbook</button></p>
+  <div id="partsStage" aria-live="polite"></div>
+  <div id="partsHistory" class="grid"></div>
+</section>
+
+<section>
+  <h2>Part reference</h2>
+  <p>Filter the reference while you study. The diagram drill uses the same labels so your visual memory and vocabulary match.</p>
+  <div id="partFilters" class="filterbar"></div>
+  <div class="table-wrap"><table><thead><tr><th>Part</th><th>Group</th><th>Function</th><th>Exam memory</th></tr></thead><tbody id="partTable"></tbody></table></div>
+</section>
+
+<section>
+  <h2>What to practice on the boat</h2>
+  <div class="grid">
+    <div class="card"><h3>Point and name</h3><p>Walk bow to stern and point at every part before class: bow, stern, cockpit, tiller, rudder, keel, mast, boom, winches, cleats, sheets, and halyards.</p></div>
+    <div class="card"><h3>Name the job</h3><p>For each control, say what changes when it moves: mainsheet changes sail angle, halyard raises, outhaul tensions the foot, vang controls boom height and leech tension.</p></div>
+    <div class="card"><h3>Use in context</h3><p>Connect parts to commands: ready about, release and trim jib sheets, ease the main, secure a dock line to a cleat, and keep hands clear of loaded lines and winches.</p></div>
+  </div>
+</section>
+
+<h2>Sources</h2>
+<ul class="source-list">
+  <li><a href="https://americansailing.com/wp-content/uploads/2025/01/Certification-ASA-101-Standards.pdf">ASA 101 Keelboat Sailing 1 Standards</a></li>
+  <li><a href="https://www.ussailing.org/education/adult/certification-courses-endorsements/basic-keelboat/">US Sailing Basic Keelboat</a></li>
+</ul>
+</main>
+<footer>
+  <p>A free practice aid for the ASA 101 basic keelboat written exam. Not affiliated with or endorsed by the American Sailing Association. Some links on this site may be affiliate links; as an Amazon Associate this site earns from qualifying purchases.</p>
+  <p><a href="/">Trainer</a> · <a href="/boat-parts">Boat parts</a> · <a href="/points-of-sail">Points</a> · <a href="/sail-trim">Sail trim</a> · <a href="/maneuvers">Maneuvers</a> · <a href="/knots">Knots</a> · <a href="/resources">Resources</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/callumreid/asa101-trainer">GitHub</a></p>
+</footer>
+<script>
+const PARTS_KEY="asa101.boatParts.v1", LOG_KEY="asa101.logbook.v1";
+const PARTS=[
+["bow","Bow","Hull","Forward end of the boat.","Front of boat; lookout and docking line lead."],
+["stern","Stern","Hull","Aft end of the boat.","Back of boat; stern line and sternlight live here."],
+["hull","Hull","Hull","The watertight body of the boat.","Everything floats because the hull displaces water."],
+["deck","Deck","Hull","Working surface above the hull.","Move low and hold on; deck can be wet."],
+["cockpit","Cockpit","Hull","Crew and helm working area.","Where tiller/wheel, sheets, and crew normally work."],
+["keel","Keel","Hull","Underwater fin and ballast.","Resists leeway and helps the boat stand up."],
+["rudder","Rudder","Hull","Steering foil under the stern.","Tiller or wheel turns the rudder."],
+["tiller","Tiller","Hull","Lever attached to the rudder.","Move tiller opposite the way you want the bow to turn."],
+["mast","Mast","Rig","Vertical spar that supports sails and rigging.","Standing rigging holds it up; halyards run up it."],
+["boom","Boom","Rig","Horizontal spar along the foot of the mainsail.","Controls lower edge of main; watch it during jibes."],
+["forestay","Forestay","Rig","Stay from masthead to bow.","Supports mast forward and often carries the jib luff."],
+["backstay","Backstay","Rig","Stay from masthead to stern.","Supports mast aft."],
+["shroud","Shroud","Rig","Side stay supporting the mast.","Standing rigging; attaches to chainplates."],
+["spreader","Spreader","Rig","Strut holding shrouds out from mast.","Improves rigging angle and mast support."],
+["chainplate","Chainplate","Rig","Strong fitting where stays/shrouds attach to hull or deck.","Transfers rig load into the boat."],
+["mainsail","Mainsail","Sails","Primary sail attached to mast and boom.","Trim with mainsheet; reef when overpowered."],
+["jib","Jib","Sails","Headsail forward of the mast.","Trim with jib sheets; changes sides during tacks."],
+["head","Head","Sails","Top corner of a triangular sail.","Halyard pulls the head up."],
+["tack","Tack","Sails","Forward lower corner of a sail.","Also means the side the wind is coming over."],
+["clew","Clew","Sails","Aft lower corner of a sail.","Sheets attach to clew; outhaul pulls main clew aft."],
+["luff","Luff","Sails","Forward edge of a sail.","Luffs/flutters when too close to wind or undertrimmed."],
+["leech","Leech","Sails","Aft edge of a sail.","Vang and sheet tension affect leech shape."],
+["foot","Foot","Sails","Bottom edge of a sail.","Outhaul tensions the mainsail foot."],
+["halyard","Halyard","Controls","Line used to raise or lower a sail.","Halyards hoist; sheets trim."],
+["sheet","Sheet","Controls","Line used to trim a sail in or out.","Mainsheet for main, jib sheets for jib."],
+["outhaul","Outhaul","Controls","Line that pulls the mainsail clew aft along the boom.","Controls foot tension and lower sail draft."],
+["vang","Boom vang","Controls","Tackle from boom to mast base or deck.","Controls boom height and leech tension off the wind."],
+["winch","Deck Hardware","Deck","Drum that gives mechanical advantage for loaded lines.","Keep fingers and loose turns clear."],
+["cleat","Deck Hardware","Deck","Fitting for securing a line.","Dock lines and halyards can be made fast here."],
+["fairlead","Deck Hardware","Deck","Fitting that guides a line at a fair angle.","Reduces chafe and leads sheets cleanly."],
+["lifeline","Deck Hardware","Deck","Wire or line around deck edge.","Helps crew stay aboard, not a seat."],
+["stanchion","Deck Hardware","Deck","Post that supports lifelines.","Do not use as a high-load dock-line point."]
+];
+const PART_MAP=Object.fromEntries(PARTS.map(p=>[p[0],{id:p[0],label:p[1],group:p[2],role:p[3],memory:p[4]}]));
+const FUNCTION_Q=[
+{id:"halyard",topic:"Controls",q:"Which line raises and lowers a sail?",choices:["Sheet","Halyard","Outhaul","Dock line"],answer:1,why:"Halyards hoist sails; sheets trim sails."},
+{id:"sheet",topic:"Controls",q:"Which line changes a sail's angle to the wind?",choices:["Halyard","Shroud","Sheet","Forestay"],answer:2,why:"Sheets trim sails in or ease them out."},
+{id:"keel",topic:"Hull",q:"What are the keel's two ASA 101 jobs?",choices:["Store fuel and water","Resist leeway and provide ballast","Raise the sail and steer","Hold dock lines"],answer:1,why:"The keel resists sideways slip and helps the boat stand up."},
+{id:"tiller",topic:"Hull",q:"With a tiller, how do you turn the bow to starboard?",choices:["Move tiller to starboard","Move tiller to port","Pull both jib sheets","Ease the halyard"],answer:1,why:"Tiller moves opposite the bow."},
+{id:"clew",topic:"Sails",q:"Which sail corner is the aft lower corner?",choices:["Head","Tack","Clew","Luff"],answer:2,why:"Head is top, tack is forward lower, clew is aft lower."},
+{id:"luff",topic:"Sails",q:"Which edge flutters first when you pinch too close to the wind?",choices:["Luff","Foot","Leech","Head"],answer:0,why:"The luff is the forward edge and is the first obvious luffing cue."},
+{id:"shroud",topic:"Rig",q:"Which item is standing rigging?",choices:["Jib sheet","Main halyard","Shroud","Outhaul"],answer:2,why:"Shrouds, forestay, and backstay support the mast."},
+{id:"winch",topic:"Deck",q:"What does a winch do?",choices:["Adds purchase for loaded lines","Marks the bow","Shows wind direction","Holds ballast"],answer:0,why:"A winch gives mechanical advantage, but loaded turns require care."},
+{id:"vang",topic:"Controls",q:"What does the boom vang primarily control?",choices:["Rudder angle","Boom height and leech tension","Keel depth","Navigation lights"],answer:1,why:"The vang holds the boom down and controls leech tension off the wind."},
+{id:"fairlead",topic:"Deck",q:"What is a fairlead for?",choices:["Guiding a line cleanly","Raising the mast","Stopping the boat","Measuring depth"],answer:0,why:"Fairleads guide lines at useful angles and reduce chafe."}
+];
+let store=loadStore(), modeFilter="All", drill=null, quiz=null;
+function loadStore(){try{const raw=JSON.parse(localStorage.getItem(PARTS_KEY)||"{}");return raw&&typeof raw==="object"?raw:{}}catch(err){return{}}}
+function saveStore(){try{localStorage.setItem(PARTS_KEY,JSON.stringify(store))}catch(err){}}
+function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function shuffle(list){return list.map(function(item){return{item,sort:Math.random()}}).sort(function(a,b){return a.sort-b.sort}).map(function(row){return row.item})}
+function diagramSvg(){
+return `<svg id="partsDiagram" viewBox="0 0 760 430" role="img" aria-label="Clickable side view of a sloop">
+<rect x="0" y="0" width="760" height="430" rx="14" fill="#d7e7f1"/>
+<path d="M0 338h760v78q0 14-14 14H14q-14 0-14-14z" fill="#2b6e91"/>
+<path d="M110 286h520l48 20-36 32H150l-45-34z" fill="#f2eee2" stroke="#20313b" stroke-width="2" data-part="hull"/>
+<line x1="130" y1="286" x2="628" y2="286" stroke="#c7bfae" stroke-width="8" data-part="deck"/>
+<path d="M322 258h88l28 28H292z" fill="#d8d3c4" stroke="#20313b" data-part="cockpit"/>
+<text x="646" y="297" font-size="13" fill="#20313b" data-part="bow">bow</text><text x="95" y="305" font-size="13" fill="#20313b" data-part="stern">stern</text>
+<path d="M350 338l14 62h42l16-62z" fill="#77746b" stroke="#20313b" data-part="keel"/>
+<path d="M142 338l-10 48h28l14-48z" fill="#77746b" stroke="#20313b" data-part="rudder"/>
+<line x1="154" y1="296" x2="245" y2="282" stroke="#6b4f2e" stroke-width="5" stroke-linecap="round" data-part="tiller"/>
+<line x1="430" y1="286" x2="430" y2="55" stroke="#6b4f2e" stroke-width="7" stroke-linecap="round" data-part="mast"/>
+<line x1="430" y1="258" x2="258" y2="258" stroke="#6b4f2e" stroke-width="6" stroke-linecap="round" data-part="boom"/>
+<path d="M430 62l-172 196h172z" fill="#fbfaf5" stroke="#9a988f" data-part="mainsail"/>
+<path d="M430 68l218 218H478z" fill="#efede3" stroke="#9a988f" data-part="jib"/>
+<line x1="430" y1="62" x2="108" y2="286" stroke="#55534e" stroke-width="2" data-part="backstay"/>
+<line x1="430" y1="62" x2="656" y2="304" stroke="#55534e" stroke-width="2" data-part="forestay"/>
+<line x1="430" y1="62" x2="482" y2="286" stroke="#55534e" stroke-width="2" data-part="shroud"/>
+<line x1="388" y1="146" x2="480" y2="146" stroke="#6b4f2e" stroke-width="3" data-part="spreader"/>
+<circle cx="482" cy="286" r="8" fill="#ef9f27" stroke="#633806" data-part="chainplate"/>
+<circle cx="430" cy="62" r="8" fill="#ef9f27" stroke="#633806" data-part="head"/>
+<circle cx="430" cy="258" r="8" fill="#ef9f27" stroke="#633806" data-part="tack"/>
+<circle cx="258" cy="258" r="8" fill="#ef9f27" stroke="#633806" data-part="clew"/>
+<line x1="430" y1="62" x2="430" y2="258" stroke="rgba(20,106,140,.35)" stroke-width="12" data-part="luff"/>
+<line x1="430" y1="62" x2="258" y2="258" stroke="rgba(173,91,43,.35)" stroke-width="12" data-part="leech"/>
+<line x1="430" y1="258" x2="258" y2="258" stroke="rgba(47,125,87,.35)" stroke-width="12" data-part="foot"/>
+<line x1="430" y1="66" x2="406" y2="286" stroke="#146a8c" stroke-width="2" stroke-dasharray="5 4" data-part="halyard"/>
+<line x1="650" y1="286" x2="510" y2="318" stroke="#146a8c" stroke-width="3" data-part="sheet"/>
+<line x1="258" y1="258" x2="306" y2="258" stroke="#146a8c" stroke-width="3" data-part="outhaul"/>
+<line x1="410" y1="258" x2="352" y2="286" stroke="#34495e" stroke-width="4" data-part="vang"/>
+<circle cx="302" cy="286" r="10" fill="#a9a292" stroke="#20313b" data-part="winch"/>
+<path d="M566 284h28M580 276v18" stroke="#6b4f2e" stroke-width="4" stroke-linecap="round" data-part="cleat"/>
+<circle cx="612" cy="286" r="8" fill="none" stroke="#6b4f2e" stroke-width="3" data-part="fairlead"/>
+<line x1="162" y1="274" x2="604" y2="274" stroke="#77746b" stroke-width="2" data-part="lifeline"/>
+<line x1="218" y1="286" x2="218" y2="266" stroke="#77746b" stroke-width="3" data-part="stanchion"/>
+</svg>`;
+}
+function partButtons(){return "<div class='part-list'>"+PARTS.map(function(p){return "<button onclick='pickPart(\""+p[0]+"\")'>"+esc(p[1])+"</button>"}).join("")+"</div>"}
+function startDiagramDrill(mode){let ids=PARTS.map(p=>p[0]);if(mode==="weak"){const weak=store.misses&&typeof store.misses==="object"?Object.keys(store.misses):[];ids=ids.filter(id=>weak.includes(id));if(!ids.length)ids=PARTS.map(p=>p[0])}drill={mode,order:shuffle(ids).slice(0,16),index:0,correct:0,total:0,first:true,answers:[]};if(window.va)window.va("event","boat_parts_diagram_started",{mode});renderDiagramDrill()}
+function renderDiagramDrill(){if(!drill)return;if(drill.index>=drill.order.length){finishPartsRun("diagram",drill);return}const target=PART_MAP[drill.order[drill.index]];document.getElementById("partsStage").innerHTML="<p class='mini'>Diagram drill - "+(drill.index+1)+"/"+drill.order.length+"</p><h2 style='margin-top:0'>Click the "+esc(target.label)+"</h2><div class='diagram-wrap'>"+diagramSvg()+"</div>"+partButtons()+"<div id='partFeedback'></div>";document.getElementById("partsDiagram").addEventListener("click",function(event){const node=event.target.closest("[data-part]");if(node)pickPart(node.getAttribute("data-part"))})}
+function pickPart(id){if(!drill)return;const want=drill.order[drill.index], part=PART_MAP[id], target=PART_MAP[want];if(id===want){drill.total++;if(drill.first)drill.correct++;drill.answers.push({id:want,topic:target.group,prompt:target.label,ok:drill.first});drill.index++;drill.first=true;renderDiagramDrill();return}drill.first=false;document.getElementById("partFeedback").innerHTML="<div class='callout'>That is "+esc(part?part.label:id)+". Keep looking for "+esc(target.label)+".</div>"}
+function startFunctionQuiz(mode){let pool=FUNCTION_Q.slice();if(mode==="weak"){const weak=store.misses&&typeof store.misses==="object"?Object.keys(store.misses):[];pool=pool.filter(q=>weak.includes(q.id));if(!pool.length)pool=FUNCTION_Q.slice()}quiz={mode,order:shuffle(pool),index:0,correct:0,total:0,answers:[]};if(window.va)window.va("event","boat_parts_quiz_started",{mode});renderFunctionQuestion()}
+function renderFunctionQuestion(){if(!quiz)return;if(quiz.index>=quiz.order.length){finishPartsRun("functions",quiz);return}const q=quiz.order[quiz.index];document.getElementById("partsStage").innerHTML="<p class='mini'>Function quiz - "+(quiz.index+1)+"/"+quiz.order.length+"</p><h2 style='margin-top:0'>"+esc(q.q)+"</h2>"+q.choices.map(function(choice,i){return"<button class='choice' onclick='answerFunction("+i+")'>"+esc(choice)+"</button>"}).join("")}
+function answerFunction(i){if(!quiz)return;const q=quiz.order[quiz.index], ok=i===q.answer;quiz.total++;if(ok)quiz.correct++;quiz.answers.push({id:q.id,topic:q.topic,prompt:q.q,ok:ok});Array.from(document.querySelectorAll("#partsStage .choice")).forEach(function(button,j){if(j===q.answer)button.classList.add("ok");else if(j===i)button.classList.add("no");button.disabled=true});const fb=document.createElement("div");fb.className="callout";fb.textContent=(ok?"Correct. ":"Review this. ")+q.why;document.getElementById("partsStage").appendChild(fb);const next=document.createElement("button");next.className="btn";next.textContent=quiz.index+1>=quiz.order.length?"Save report":"Next question";next.onclick=function(){quiz.index++;renderFunctionQuestion()};document.getElementById("partsStage").appendChild(next)}
+function finishPartsRun(kind,session){const pct=Math.round(session.correct/session.total*100);session.answers.forEach(function(answer){if(answer.ok){if(store.misses&&store.misses[answer.id])delete store.misses[answer.id]}else{store.misses=store.misses&&typeof store.misses==="object"?store.misses:{};const existing=store.misses[answer.id]||{};store.misses[answer.id]={topic:answer.topic,prompt:answer.prompt,count:(Number(existing.count)||0)+1,lastMiss:new Date().toISOString()}}});const run={date:new Date().toISOString(),kind,mode:session.mode,correct:session.correct,total:session.total,pct:pct,misses:session.answers.filter(a=>!a.ok).map(a=>a.id),topics:[...new Set(session.answers.map(a=>a.topic))]};store.runs=Array.isArray(store.runs)?store.runs:[];store.runs.unshift(run);store.runs=store.runs.slice(0,12);store.latest=run;saveStore();drill=null;quiz=null;document.getElementById("partsStage").innerHTML="<div class='callout'><strong>Boat-parts run saved: "+pct+"%.</strong> "+run.correct+"/"+run.total+" first-try or quiz answers correct. "+(run.misses.length?run.misses.length+" weak parts were saved.":"No misses were saved.")+"</div><p><button class='btn' onclick='startDiagramDrill(\"mixed\")'>Run diagram drill</button><button class='btn secondary' onclick='startFunctionQuiz(\"mixed\")'>Run function quiz</button><button class='btn secondary' onclick='startDiagramDrill(\"weak\")'>Weak review</button><button class='btn secondary' onclick='savePartsToLogbook()'>Save latest to logbook</button></p>";if(window.va)window.va("event","boat_parts_run_saved",{kind,pct,misses:run.misses.length});renderStats()}
+function renderStats(){const runs=Array.isArray(store.runs)?store.runs:[], best=runs.reduce((max,run)=>Math.max(max,Number(run.pct)||0),0), weak=store.misses&&typeof store.misses==="object"?Object.values(store.misses):[];document.getElementById("partsRunBox").textContent=runs.length;document.getElementById("partsBestBox").textContent=best+"%";document.getElementById("partsWeakBox").textContent=weak.length;document.getElementById("partsModeBox").textContent=runs[0]?runs[0].kind:"none";document.getElementById("partsHistory").innerHTML="<div class='card'><h3 style='margin-top:0'>Recent runs</h3>"+(runs.length?runs.slice(0,4).map(run=>"<p><strong>"+run.pct+"%</strong> "+esc(run.kind)+" "+esc(run.mode)+" - "+run.correct+"/"+run.total+" on "+esc((run.date||'').slice(0,10))+"</p>").join(""):"<p>No saved boat-parts runs yet.</p>")+"</div><div class='card'><h3 style='margin-top:0'>Weak parts</h3>"+(weak.length?weak.sort((a,b)=>b.count-a.count).slice(0,5).map(item=>"<p><strong>"+esc(item.topic)+"</strong>: "+esc(item.prompt)+"</p>").join(""):"<p>No weak parts saved.</p>")+"</div>"}
+function renderReference(){const groups=["All"].concat([...new Set(PARTS.map(p=>p[2]))]);document.getElementById("partFilters").innerHTML=groups.map(g=>"<button class='"+(g===modeFilter?"on":"")+"' onclick='setFilter(\""+g+"\")'>"+g+"</button>").join("");document.getElementById("partTable").innerHTML=PARTS.filter(p=>modeFilter==="All"||p[2]===modeFilter).map(p=>"<tr><td><strong>"+esc(p[1])+"</strong></td><td>"+esc(p[2])+"</td><td>"+esc(p[3])+"</td><td>"+esc(p[4])+"</td></tr>").join("")}
+function setFilter(group){modeFilter=group;renderReference()}
+function savePartsToLogbook(){const run=store.latest;if(!run){document.getElementById("partsStage").insertAdjacentHTML("beforeend","<p class='callout'>Finish a diagram drill or function quiz first.</p>");return}let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Boat-parts trainer",location:"Browser sloop diagram practice",hours:0,weather:"",confidence:run.pct>=85?4:run.pct>=70?3:2,skills:["boat parts","rigging","sail controls","deck hardware"],notes:"Boat-parts "+run.kind+" run: "+run.pct+"% ("+run.correct+"/"+run.total+"). Topics: "+run.topics.join(", ")+".",next:run.misses.length?"Review weak parts and point them out on a real boat.":"Walk the boat bow to stern and explain what each part does."});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("partsStage").insertAdjacentHTML("beforeend","<p class='callout'><strong>Saved latest boat-parts run to local logbook.</strong></p>");if(window.va)window.va("event","boat_parts_saved_to_logbook",{pct:run.pct});}catch(err){document.getElementById("partsStage").insertAdjacentHTML("beforeend","<p class='callout'>Could not save to logbook in this browser.</p>")}}
+document.getElementById("partsStage").innerHTML="<div class='callout'><strong>Start with the diagram drill.</strong> Use the SVG and part buttons to identify hull, rig, sails, deck hardware, and controls. Function quiz checks what each part does.</div><div class='diagram-wrap'>"+diagramSvg()+"</div>";
+renderStats();
+renderReference();
+</script>
+<!-- Offline support -->
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("/service-worker.js").catch(function () {});
+  });
+}
+</script>
+<!-- /Offline support -->
+<!-- Vercel Web Analytics -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+<!-- /Vercel Web Analytics -->
+</body>
+</html>
