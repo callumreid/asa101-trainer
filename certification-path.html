@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sailing Certification Path Planner - ASA 101, 103, 104, 105, 114</title>
+<meta name="description" content="Interactive sailing certification path planner for what comes after ASA 101: compare ASA 103, ASA 104, ASA 105, ASA 114, US Sailing Basic Keelboat, Basic Cruising, Bareboat Cruising, school questions, and next practice drills.">
+<link rel="canonical" href="https://sailingtrainer.com/certification-path">
+<meta property="og:title" content="Sailing Certification Path Planner">
+<meta property="og:description" content="Choose the next right course after ASA 101, save a practice route, and compare ASA and US Sailing certification paths.">
+<meta property="og:type" content="article">
+<!-- SEO enhancements -->
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#146a8c">
+<meta property="og:site_name" content="ASA 101 Skipper Trainer">
+<meta property="og:url" content="https://sailingtrainer.com/certification-path">
+<meta property="og:image" content="https://sailingtrainer.com/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sailing Certification Path Planner">
+<meta name="twitter:description" content="Plan what comes after ASA 101: ASA 103, ASA 104, ASA 105, ASA 114, US Sailing equivalents, and practice drills.">
+<meta name="twitter:image" content="https://sailingtrainer.com/og.png">
+<!-- /SEO enhancements -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Sailing Trainer">
+<link rel="stylesheet" href="/site.css">
+<meta name="google-adsense-account" content="ca-pub-1188658046265173">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
+<!-- Structured data -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/certification-path#learning-resource","url":"https://sailingtrainer.com/certification-path","name":"Sailing Certification Path Planner - ASA 101, 103, 104, 105, 114","headline":"Sailing Certification Path Planner - ASA 101, 103, 104, 105, 114","description":"Interactive sailing certification path planner for what comes after ASA 101: compare ASA 103, ASA 104, ASA 105, ASA 114, US Sailing Basic Keelboat, Basic Cruising, Bareboat Cruising, school questions, and next practice drills.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner to intermediate","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Planner","Study guide","Quiz"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"ASA 103"},{"@type":"Thing","name":"ASA 104"},{"@type":"Thing","name":"ASA 105"},{"@type":"Thing","name":"ASA 114"},{"@type":"Thing","name":"US Sailing Basic Keelboat"}],"teaches":["sailing certification path","ASA 101 next steps","ASA 103 coastal cruising preparation","ASA 104 bareboat cruising preparation","school selection questions","practice planning"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<!-- /Structured data -->
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/">⛵ ASA 101 Skipper Trainer</a>
+  <a href="/simulator">Simulator</a>
+  <a href="/practice-tests">Tests</a>
+  <a href="/readiness">Readiness</a>
+  <a href="/course-plan">Plan</a>
+  <a href="/certification-path" class="on">Path</a>
+  <a href="/logbook">Logbook</a>
+  <a href="/chartwork">Charts</a>
+  <a href="/docking-anchoring">Docking</a>
+  <a href="/auxiliary-power">Aux power</a>
+  <a href="/gear">Gear</a>
+  <a href="/community">Community</a>
+  <a href="/resources">Resources</a>
+</header>
+<main>
+<h1>Sailing certification path planner</h1>
+<p class="lead">Use this after or near the end of ASA 101 to choose the next useful step. It compares the common ASA and US Sailing paths, then turns your goal into a saved practice plan using the site modules.</p>
+
+<div class="statbar">
+  <div class="stat"><span class="mini">Saved route</span><b id="pathSavedBox">none</b></div>
+  <div class="stat"><span class="mini">Next step</span><b id="pathNextBox">choose</b></div>
+  <div class="stat"><span class="mini">Quiz best</span><b id="pathQuizBestBox">0%</b></div>
+  <div class="stat"><span class="mini">Weak topics</span><b id="pathWeakBox">0</b></div>
+</div>
+
+<section class="card">
+  <h2 style="margin-top:0">Build your next-step route</h2>
+  <p class="mini">This is not official certification advice. Schools and instructors decide prerequisites, testing, boat access, and signoff. The planner helps you ask better questions and prepare with less guessing.</p>
+  <div class="tool-grid">
+    <label for="pathCurrent">Current level
+      <select id="pathCurrent" onchange="renderPathPlan()">
+        <option value="none">No certificate yet</option>
+        <option value="asa101">ASA 101 complete or nearly ready</option>
+        <option value="asa103">ASA 103 complete</option>
+        <option value="asa104">ASA 104 complete</option>
+        <option value="us-basic-keelboat">US Sailing Basic Keelboat</option>
+        <option value="us-basic-cruising">US Sailing Basic Cruising</option>
+        <option value="us-bareboat">US Sailing Bareboat Cruising</option>
+      </select>
+    </label>
+    <label for="pathGoal">Primary goal
+      <select id="pathGoal" onchange="renderPathPlan()">
+        <option value="pass101">Pass ASA 101 / Basic Keelboat</option>
+        <option value="daysail">Day-sail independently</option>
+        <option value="crew">Crew or race more often</option>
+        <option value="coastal">Cruise larger coastal boats</option>
+        <option value="bareboat">Bareboat charter a cruising boat</option>
+        <option value="catamaran">Charter or skipper a catamaran</option>
+        <option value="ownership">Buy or manage a first sailboat</option>
+      </select>
+    </label>
+    <label for="pathWater">Likely sailing water
+      <select id="pathWater" onchange="renderPathPlan()">
+        <option value="lake">Inland lake or protected bay</option>
+        <option value="coastal">Coastal water in daylight</option>
+        <option value="tidal">Tidal/current-heavy area</option>
+        <option value="charter">Charter destination</option>
+        <option value="mixed">Mixed local waters</option>
+      </select>
+    </label>
+    <label for="pathPractice">Practice frequency
+      <select id="pathPractice" onchange="renderPathPlan()">
+        <option value="rare">Rarely on a boat yet</option>
+        <option value="monthly">Monthly practice</option>
+        <option value="weekly">Weekly or club access</option>
+        <option value="intensive">Intensive course block</option>
+      </select>
+    </label>
+    <label for="pathConfidence">Confidence right now
+      <select id="pathConfidence" onchange="renderPathPlan()">
+        <option value="low">Still need coaching</option>
+        <option value="medium">Comfortable with basics</option>
+        <option value="high">Ready for more responsibility</option>
+      </select>
+    </label>
+    <label for="pathPace">Preferred pace
+      <select id="pathPace" onchange="renderPathPlan()">
+        <option value="steady">Steady over 4-8 weeks</option>
+        <option value="weekend">Weekend-by-weekend</option>
+        <option value="fast">Fast track</option>
+      </select>
+    </label>
+  </div>
+  <div id="pathPlan"></div>
+  <p>
+    <button class="btn" onclick="savePathPlan()">Save route</button>
+    <button class="btn secondary" onclick="copyPathQuestions()">Copy school questions</button>
+    <button class="btn secondary" onclick="resetPathPlan()">Clear saved route</button>
+  </p>
+  <p class="mini" id="pathStatus">Adjust the choices to generate a route. Save only when you want it in progress backup.</p>
+</section>
+
+<h2>Next-course readiness check</h2>
+<section class="card">
+  <p class="mini">Quick test: do you know what each next step is for? Misses save under <code>asa101.pathPlanner.v1</code> so you can review weak topics.</p>
+  <div class="statbar">
+    <div class="stat"><span class="mini">Question</span><b id="pathQuizStep">1/10</b></div>
+    <div class="stat"><span class="mini">Session score</span><b id="pathQuizScore">0</b></div>
+    <div class="stat"><span class="mini">Mode</span><b id="pathQuizMode">mixed</b></div>
+  </div>
+  <div id="pathQuizCard" class="plan-card"></div>
+  <div id="pathQuizChoices"></div>
+  <div id="pathQuizFeedback"></div>
+  <p><button class="btn secondary" onclick="startPathQuiz('mixed')">Restart quiz</button><button class="btn secondary" onclick="startPathQuiz('weak')">Weak review</button></p>
+  <div id="pathQuizHistory"></div>
+</section>
+
+<h2>Common certification routes</h2>
+<div class="grid">
+  <div class="card"><h3>ASA day-sailing path</h3><p><strong>ASA 101</strong> is the keelboat foundation: vocabulary, points of sail, sail handling, rules, safety, docking/mooring basics, crew overboard, and knots.</p><p><a href="https://americansailing.com/learn-to-sail/certifications/asa-101-keelboat-sailing-1/">ASA 101 overview</a></p></div>
+  <div class="card"><h3>ASA coastal cruising path</h3><p><strong>ASA 103</strong> builds toward larger auxiliary-powered keelboats, coastal navigation, anchoring, docking, weather, systems, and independent local cruising.</p><p><a href="https://americansailing.com/learn-to-sail/certifications/asa-103-coastal-cruising/">ASA 103 overview</a></p></div>
+  <div class="card"><h3>ASA bareboat path</h3><p><strong>ASA 104</strong> targets multi-day cruising on roughly 30-45 foot auxiliary-powered keelboats, including provisioning, systems, maintenance, navigation, safety, weather, docking, and dinghy operation.</p><p><a href="https://americansailing.com/learn-to-sail/certifications/asa-104-bareboat-cruising/">ASA 104 overview</a></p></div>
+  <div class="card"><h3>ASA navigation path</h3><p><strong>ASA 105</strong> is the coastal navigation track: charts, tides, current, dead reckoning, bearings, course to steer, true/magnetic conversion, and passage planning.</p><p><a href="https://americansailing.com/learn-to-sail/certifications/asa-105-coastal-navigation/">ASA 105 overview</a></p></div>
+  <div class="card"><h3>ASA catamaran path</h3><p><strong>ASA 114</strong> adds cruising-catamaran skills after the core keelboat cruising path, including multihull systems, twin engines, close-quarters handling, safety, and multihull performance.</p><p><a href="https://americansailing.com/learn-to-sail/certifications/asa-114-cruising-catamaran/">ASA 114 overview</a></p></div>
+  <div class="card"><h3>US Sailing path</h3><p>US Sailing's keelboat path commonly starts with <strong>Basic Keelboat</strong>, then <strong>Basic Cruising</strong>, then <strong>Bareboat Cruising</strong> depending on goals and school offerings.</p><p><a href="https://www.ussailing.org/education/adult/certification-courses-endorsements/">US Sailing certifications</a></p></div>
+</div>
+
+<h2>How to pick a school</h2>
+<div class="grid">
+  <div class="card"><h3>Look for water time</h3><p>Ask how many on-water hours are included, how much helm time each student usually gets, and whether missed-weather days are rescheduled or refunded.</p></div>
+  <div class="card"><h3>Ask about the boat</h3><p>Boat size, tiller vs wheel, inboard vs outboard, reefing setup, local current, and docking practice change what you actually learn.</p></div>
+  <div class="card"><h3>Check the practice path</h3><p>The best school for you is often the one that helps after the certificate: club checkouts, practice sails, crew lists, rentals, or mentored charters.</p></div>
+  <div class="card"><h3>Match local conditions</h3><p>A protected lake, San Francisco Bay, Chesapeake creeks, Great Lakes weather, and Caribbean charter bases reward different emphases.</p></div>
+</div>
+
+<h2>Source links</h2>
+<ul class="source-list">
+  <li><a href="https://americansailing.com/learn-to-sail/certifications/">American Sailing certifications</a> - official ASA overview of progressive certification standards.</li>
+  <li><a href="https://americansailing.com/learn-to-sail/certifications/asa-103-coastal-cruising/">American Sailing ASA 103 Coastal Cruising</a> - larger-boat coastal cruising skills and prerequisite path.</li>
+  <li><a href="https://americansailing.com/learn-to-sail/certifications/asa-104-bareboat-cruising/">American Sailing ASA 104 Bareboat Cruising</a> - multi-day bareboat cruising scope and prerequisites.</li>
+  <li><a href="https://americansailing.com/learn-to-sail/certifications/asa-105-coastal-navigation/">American Sailing ASA 105 Coastal Navigation</a> - coastal navigation and passage-planning skills.</li>
+  <li><a href="https://americansailing.com/learn-to-sail/certifications/asa-114-cruising-catamaran/">American Sailing ASA 114 Cruising Catamaran</a> - multihull cruising skills and prerequisite path.</li>
+  <li><a href="https://americansailing.com/find-a-school/">American Sailing - Find a Sailing School</a> - ASA school search.</li>
+  <li><a href="https://www.ussailing.org/education/adult/certification-courses-endorsements/">US Sailing Certification Courses and Endorsements</a> - official adult keelboat course overview.</li>
+  <li><a href="https://www.ussailing.org/education/adult/certification-courses-endorsements/basic-keelboat/">US Sailing Basic Keelboat</a> - beginner keelboat graduate outcomes.</li>
+  <li><a href="https://www.ussailing.org/education/adult/certification-courses-endorsements/basic-cruising/">US Sailing Basic Cruising</a> - auxiliary-powered cruising sailboat outcomes.</li>
+  <li><a href="https://www.ussailing.org/education/adult/certification-courses-endorsements/bareboat-cruising/">US Sailing Bareboat Cruising</a> - bareboat cruising outcomes.</li>
+</ul>
+
+<p><a class="btn" href="/readiness">Check ASA 101 readiness</a><a class="btn secondary" href="/course-plan">Build study route</a><a class="btn secondary" href="/community">Find crew and schools</a></p>
+</main>
+<footer>
+  <p>A free practice aid for the ASA 101 basic keelboat written exam. Not affiliated with or endorsed by the American Sailing Association. Some links on this site may be affiliate links; as an Amazon Associate this site earns from qualifying purchases.</p>
+  <p><a href="/">Trainer</a> · <a href="/certification-path">Certification path</a> · <a href="/course-plan">Learning plan</a> · <a href="/readiness">Readiness</a> · <a href="/progress">Progress</a> · <a href="/community">Community</a> · <a href="/resources">Resources</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/callumreid/asa101-trainer">GitHub</a></p>
+</footer>
+<script>
+const PATH_KEY="asa101.pathPlanner.v1";
+const CONTROLS=["pathCurrent","pathGoal","pathWater","pathPractice","pathConfidence","pathPace"];
+let currentPlan=null;
+let pathQuiz={mode:"mixed",order:[],index:0,score:0,answers:[],answered:false,done:false};
+function loadPathState(){try{const value=JSON.parse(localStorage.getItem(PATH_KEY)||"null");return value&&typeof value==="object"?value:{}}catch(err){return {}}}
+function savePathState(value){try{localStorage.setItem(PATH_KEY,JSON.stringify(value))}catch(err){}}
+function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function shuf(arr){return arr.map(function(v){return[Math.random(),v]}).sort(function(a,b){return a[0]-b[0]}).map(function(v){return v[1]})}
+function bestPct(runs){return(Array.isArray(runs)?runs:[]).reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0)}
+function pathPrefs(){const state={};CONTROLS.forEach(function(id){state[id]=document.getElementById(id).value});return state}
+function pathRank(current){return {none:0,asa101:1,"us-basic-keelboat":1,asa103:2,"us-basic-cruising":2,asa104:3,"us-bareboat":3}[current]||0}
+function labelFor(value){return {
+  none:"No certificate yet",asa101:"ASA 101",asa103:"ASA 103",asa104:"ASA 104","us-basic-keelboat":"US Sailing Basic Keelboat","us-basic-cruising":"US Sailing Basic Cruising","us-bareboat":"US Sailing Bareboat Cruising",
+  pass101:"Pass ASA 101 / Basic Keelboat",daysail:"Day-sail independently",crew:"Crew or race more often",coastal:"Cruise larger coastal boats",bareboat:"Bareboat charter",catamaran:"Catamaran charter",ownership:"First boat ownership"
+}[value]||value}
+const MODULES={
+  foundation:[["/course-plan","Adaptive learning plan"],["/readiness","ASA 101 readiness dashboard"],["/practice-tests","Written practice tests"],["/practical-skills","Practical skills coach"],["/simulator","Course-gate simulator"],["/checkride","Checkride simulator"]],
+  crew:[["/community","Crew and school finder"],["/sail-trim","Sail trim trainer"],["/right-of-way","Right-of-way trainer"],["/rules-road-game","Rules game"],["/logbook","Practice logbook"]],
+  coastal:[["/chartwork","Chartwork trainer"],["/tides-currents","Tides and currents trainer"],["/weather","Forecast briefing worksheet"],["/docking-anchoring","Docking and anchoring trainer"],["/auxiliary-power","Auxiliary power trainer"],["/float-plan","Float plan builder"]],
+  bareboat:[["/float-plan","Trip planning lab"],["/vhf-radio","VHF radio trainer"],["/safety","Safety trainer"],["/weather-trainer","Weather decision trainer"],["/boat-buying","First boat worksheet"],["/logbook","Practice logbook"]],
+  ownership:[["/boat-buying","Boat buying checklist"],["/gear","Gear and class kit"],["/auxiliary-power","Auxiliary power trainer"],["/docking-anchoring","Docking and anchoring"],["/weather","Weather briefing"],["/safety","Safety trainer"]],
+  catamaran:[["/docking-anchoring","Close-quarters docking practice"],["/auxiliary-power","Engine and shift habits"],["/float-plan","Trip planning lab"],["/vhf-radio","VHF radio trainer"],["/community","Schools and charter prep"]]
+};
+const BASE_QUESTIONS=[
+  "What certifications or demonstrated experience do you require before this course?",
+  "How many on-water hours and helm rotations are typical for each student?",
+  "What is the student-to-instructor ratio on the boat?",
+  "What boat model, length, rig, steering, and engine setup will we use?",
+  "How much docking, anchoring, reefing, crew-overboard, and close-quarters practice is included?",
+  "What happens if weather cancels a day or makes the lesson unsafe?",
+  "What should I read, bring, and practice before day one?",
+  "What practice options, checkouts, club sails, or crew lists are available after the course?"
+];
+function buildPlan(prefs){
+  const rank=pathRank(prefs.pathCurrent);
+  const goal=prefs.pathGoal;
+  const modules=[];
+  let route=[],nextStep="",focus="",timing="",caution="";
+  if(goal==="pass101"){
+    route=["ASA 101 or US Sailing Basic Keelboat","written review","on-water skill signoff"];
+    nextStep=rank>=1?"Use ASA 101 as the foundation and start logging real reps":"Finish ASA 101 / US Sailing Basic Keelboat first";
+    focus="boat handling, points of sail, rules, safety, knots, crew overboard, docking, and written-test accuracy";
+    modules.push(...MODULES.foundation);
+  } else if(goal==="daysail"){
+    route=["ASA 101 / Basic Keelboat","school checkout or mentored day sails","local club practice"];
+    nextStep=rank>=1?"Get checked out on local boats and build logged reps":"Complete ASA 101 or US Sailing Basic Keelboat";
+    focus="repeatable departures, tacks, jibes, reefing decisions, docking resets, and local weather judgment";
+    modules.push(...MODULES.foundation,...MODULES.coastal.slice(2,6));
+  } else if(goal==="crew"){
+    route=["ASA 101 / Basic Keelboat","club crewing","race nights or practice sails","logbook proof of reliability"];
+    nextStep=rank>=1?"Join practice sails and build a simple crew resume":"Complete the beginner keelboat foundation, then crew as much as possible";
+    focus="trim, rules, crew communication, cockpit awareness, and showing up prepared";
+    modules.push(...MODULES.crew,...MODULES.foundation.slice(0,2));
+  } else if(goal==="coastal"){
+    route=["ASA 101 / Basic Keelboat","ASA 103 or US Sailing Basic Cruising","coastal day trips"];
+    nextStep=rank<1?"Finish ASA 101 / Basic Keelboat before coastal cruising":rank<2?"Aim for ASA 103 or US Sailing Basic Cruising":"Build coastal reps and consider ASA 104 or ASA 105 next";
+    focus="larger boats, auxiliary power, coastal navigation, anchoring, docking, weather, systems, tides, and float planning";
+    modules.push(...MODULES.coastal,...MODULES.foundation.slice(1,4));
+  } else if(goal==="bareboat"){
+    route=["ASA 101 / Basic Keelboat","ASA 103 / Basic Cruising","ASA 104 / Bareboat Cruising","charter resume and local checkout"];
+    nextStep=rank<1?"Start with ASA 101 / Basic Keelboat":rank<2?"Take ASA 103 or US Sailing Basic Cruising":rank<3?"Prepare for ASA 104 or US Sailing Bareboat Cruising":"Build a charter resume with similar boats and waters";
+    focus="multi-day planning, provisioning, systems, maintenance, VHF, navigation, weather, dinghy/tender habits, and crew leadership";
+    modules.push(...MODULES.coastal,...MODULES.bareboat);
+  } else if(goal==="catamaran"){
+    route=["ASA 101","ASA 103","ASA 104","ASA 114 or a US Sailing catamaran endorsement path","catamaran checkout"];
+    nextStep=rank<1?"Start with ASA 101 / Basic Keelboat":rank<2?"Build coastal cruising first":rank<3?"Finish bareboat-level cruising before multihull specialization":"Look for ASA 114 or a school-specific catamaran checkout";
+    focus="twin-engine control, wide-beam docking, windage, anchoring, systems, safety, and multihull-specific boat handling";
+    modules.push(...MODULES.catamaran,...MODULES.bareboat,...MODULES.coastal.slice(0,3));
+  } else {
+    route=["ASA 101 / Basic Keelboat","local practice sails","survey and budget literacy","mentored ownership decisions"];
+    nextStep=rank>=1?"Start with small-boat reps and ownership due diligence":"Finish the beginner keelboat foundation before buying";
+    focus="boat condition, maintenance costs, docking, engine basics, safety gear, weather limits, insurance, slip/storage, and survey red flags";
+    modules.push(...MODULES.ownership,...MODULES.foundation.slice(1,3));
+  }
+  if(prefs.pathWater==="tidal")modules.unshift(...MODULES.coastal.slice(0,2));
+  if(prefs.pathWater==="charter")modules.unshift(...MODULES.bareboat.slice(0,4));
+  if(prefs.pathPractice==="rare")caution="Add low-pressure boat time before paying for the next certificate. A course goes better when basics are not rusty.";
+  if(prefs.pathConfidence==="low")caution="Favor a mentored practice sail or private tune-up before a fast-track course.";
+  if(prefs.pathPace==="fast")timing="Fast track: pre-study hard, arrive rested, and ask about extra practice if weather compresses the schedule.";
+  else if(prefs.pathPace==="weekend")timing="Weekend path: use one weekday review block, one on-water practice block, and one debrief/logbook block each week.";
+  else timing="Steady path: spend 4-8 weeks cycling between online drills, boat time, and written/practical review.";
+  const seen={};
+  const uniqueModules=modules.filter(function(item){if(seen[item[0]])return false;seen[item[0]]=true;return true}).slice(0,10);
+  const questions=BASE_QUESTIONS.slice();
+  if(goal==="bareboat"||goal==="catamaran")questions.push("Will this course produce the charter resume or credential commonly requested by local charter companies?");
+  if(goal==="catamaran")questions.push("Are ASA 104 or equivalent bareboat skills required before the catamaran course, or taught concurrently?");
+  if(goal==="ownership")questions.push("Can you recommend a surveyor, a maintenance checklist, and a realistic first-year budget for this type of boat?");
+  if(prefs.pathWater==="tidal")questions.push("How much local tide, current, fog, and traffic work is included?");
+  return {route:route,nextStep:nextStep,focus:focus,timing:timing,caution:caution,modules:uniqueModules,questions:questions,goalLabel:labelFor(goal),currentLabel:labelFor(prefs.pathCurrent)};
+}
+function renderPathPlan(){
+  const prefs=pathPrefs();
+  const plan=buildPlan(prefs);
+  currentPlan={preferences:prefs,plan:plan,createdAt:new Date().toISOString()};
+  document.getElementById("pathNextBox").textContent=plan.nextStep.split(" ").slice(0,4).join(" ");
+  document.getElementById("pathPlan").innerHTML=
+    '<div class="plan-grid">'+
+      '<div class="plan-card"><h3>Route</h3><p class="mini">'+esc(plan.currentLabel)+" -> "+esc(plan.goalLabel)+'</p><ol>'+plan.route.map(function(step){return"<li>"+esc(step)+"</li>"}).join("")+'</ol></div>'+
+      '<div class="plan-card"><h3>Next step</h3><p>'+esc(plan.nextStep)+'</p><p class="mini">'+esc(plan.timing)+'</p></div>'+
+      '<div class="plan-card"><h3>Practice focus</h3><p>'+esc(plan.focus)+'.</p>'+(plan.caution?'<div class="callout">'+esc(plan.caution)+'</div>':"")+'</div>'+
+    '</div>'+
+    '<h3>Use these modules next</h3><div class="link-list">'+plan.modules.map(function(item){return'<a href="'+esc(item[0])+'">'+esc(item[1])+'</a>'}).join("")+'</div>'+
+    '<h3>Questions to ask before enrolling</h3><ol>'+plan.questions.map(function(q){return"<li>"+esc(q)+"</li>"}).join("")+'</ol>';
+}
+function savePathPlan(){
+  const state=loadPathState();
+  const record=currentPlan||{preferences:pathPrefs(),plan:buildPlan(pathPrefs()),createdAt:new Date().toISOString()};
+  state.preferences=record.preferences;
+  state.latestPlan=record.plan;
+  state.savedAt=new Date().toISOString();
+  state.planHistory=Array.isArray(state.planHistory)?state.planHistory:[];
+  state.planHistory.unshift({savedAt:state.savedAt,goal:record.plan.goalLabel,current:record.plan.currentLabel,nextStep:record.plan.nextStep});
+  state.planHistory=state.planHistory.slice(0,6);
+  savePathState(state);
+  document.getElementById("pathStatus").textContent="saved to "+PATH_KEY;
+  renderPathStats();
+  if(window.va)window.va("event","certification_path_saved",{goal:record.preferences.pathGoal,current:record.preferences.pathCurrent});
+}
+function copyPathQuestions(){
+  const plan=(currentPlan&&currentPlan.plan)||buildPlan(pathPrefs());
+  const text=["Sailing school questions for "+plan.goalLabel,""].concat(plan.questions.map(function(q,i){return(i+1)+". "+q})).join("\n");
+  if(navigator.clipboard){navigator.clipboard.writeText(text).then(function(){document.getElementById("pathStatus").textContent="school questions copied"}).catch(function(){document.getElementById("pathStatus").textContent="copy failed"})}
+}
+function resetPathPlan(){
+  if(!confirm("Clear the saved certification path from this browser? Quiz history will also be cleared."))return;
+  localStorage.removeItem(PATH_KEY);
+  document.getElementById("pathStatus").textContent="saved path cleared";
+  renderPathStats();
+  renderPathQuizHistory();
+}
+function renderPathStats(){
+  const state=loadPathState();
+  const runs=Array.isArray(state.quizRuns)?state.quizRuns:[];
+  const weak=state.weakQuiz&&typeof state.weakQuiz==="object"?Object.keys(state.weakQuiz).length:0;
+  document.getElementById("pathSavedBox").textContent=state.savedAt?"yes":"none";
+  document.getElementById("pathNextBox").textContent=state.latestPlan&&state.latestPlan.nextStep?state.latestPlan.nextStep.split(" ").slice(0,4).join(" "):(currentPlan?currentPlan.plan.nextStep.split(" ").slice(0,4).join(" "):"choose");
+  document.getElementById("pathQuizBestBox").textContent=bestPct(runs)+"%";
+  document.getElementById("pathWeakBox").textContent=weak;
+}
+const PATH_QUIZ=[
+  {id:"asa103",topic:"ASA 103",prompt:"You passed ASA 101 and want to cruise a 25-35 foot auxiliary-powered keelboat in local coastal waters by day. Which step best matches that goal?",best:1,choices:["ASA 105 first because it is the only next step","ASA 103 Coastal Cruising or US Sailing Basic Cruising","ASA 114 Catamaran before any coastal cruising","Skip training and buy a 45-foot boat"],why:"ASA 103 / Basic Cruising is the normal larger-boat coastal cruising step after the beginner keelboat foundation."},
+  {id:"asa104-prereq",topic:"ASA 104",prompt:"Your goal is a bareboat charter on a 30-45 foot cruising boat. What path is usually expected before ASA 104?",best:2,choices:["Only a written test","ASA 114 first","ASA 101 plus ASA 103 or equivalent skills","No experience if the boat has GPS"],why:"ASA 104 is a bareboat-level course and usually follows ASA 101 and ASA 103 or equivalent demonstrated competence."},
+  {id:"asa105",topic:"ASA 105",prompt:"You want stronger chart, tide, current, bearing, dead reckoning, and passage-planning skills. Which ASA course is aimed at that?",best:0,choices:["ASA 105 Coastal Navigation","ASA 101 Keelboat Sailing 1","ASA 114 Cruising Catamaran","A gear shopping course"],why:"ASA 105 is the coastal navigation track and pairs well with cruising preparation."},
+  {id:"asa114",topic:"ASA 114",prompt:"You want to charter a cruising catamaran. Which preparation is most realistic?",best:3,choices:["Take ASA 114 with no keelboat foundation","Only practice knots","Skip bareboat skills because cats are stable","Build ASA 101, 103, and 104-level cruising skills, then add ASA 114 or a catamaran checkout"],why:"Cruising catamaran training is a specialization on top of core cruising and bareboat skills."},
+  {id:"us-path",topic:"US Sailing",prompt:"In the US Sailing keelboat path, what is the natural progression after Basic Keelboat for a cruising goal?",best:1,choices:["Bareboat Cruising immediately for everyone","Basic Cruising, then Bareboat Cruising if that matches the goal","ASA 105 only","Race officer certification"],why:"US Sailing separates Basic Keelboat, Basic Cruising, and Bareboat Cruising outcomes."},
+  {id:"school-questions",topic:"School selection",prompt:"Which question is most useful before enrolling in the next course?",best:0,choices:["How many on-water hours and helm rotations will each student get?","Do you sell stickers?","Can I pass without demonstrating skills?","Can weather be ignored?"],why:"Water time, helm time, ratio, boat type, and rescheduling policy directly affect learning value."},
+  {id:"cert-signoff",topic:"Certification expectations",prompt:"What should you assume about certification after paying for a course?",best:2,choices:["Payment alone certifies you","Attendance alone certifies you","You still need to satisfy knowledge and on-water skill standards","A friend can sign it off"],why:"Schools and instructors verify standards; more practice may be needed before certification."},
+  {id:"practice-gap",topic:"Practice gap",prompt:"You passed ASA 101 six months ago but have not sailed since. What is the best next move before a fast ASA 103 weekend?",best:1,choices:["Ignore the rust","Take a refresher or mentored practice sail and log reps","Buy offshore foulies first","Memorize only course numbers"],why:"A refresher turns the next course into skill-building instead of relearning basics under pressure."},
+  {id:"charter-resume",topic:"Charter readiness",prompt:"For bareboat chartering, what matters in addition to certificates?",best:3,choices:["Only your newest jacket","Only social media photos","Only knot speed theory","A sailing resume with similar boat size, waters, conditions, and skipper responsibility"],why:"Charter operators often care about demonstrated experience as well as credentials."},
+  {id:"ownership",topic:"First boat ownership",prompt:"You want to buy a first sailboat right after ASA 101. What should you add to the learning plan?",best:0,choices:["Survey, sea trial, engine basics, docking practice, safety gear, slip/storage, insurance, and first-year budget work","Only hull color preference","Skip maintenance because sailboats are simple","Buy the cheapest listing sight unseen"],why:"Ownership adds maintenance, budget, safety, docking, and due-diligence responsibilities beyond the beginner course."}
+];
+function startPathQuiz(mode){
+  const state=loadPathState();
+  const weakIds=state.weakQuiz&&typeof state.weakQuiz==="object"?Object.keys(state.weakQuiz):[];
+  let order=PATH_QUIZ.map(function(_,i){return i});
+  if(mode==="weak"&&weakIds.length){order=PATH_QUIZ.map(function(item,i){return weakIds.includes(item.id)?i:null}).filter(function(i){return i!==null})}
+  pathQuiz={mode:mode==="weak"&&weakIds.length?"weak":"mixed",order:shuf(order),index:0,score:0,answers:[],answered:false,done:false};
+  renderPathQuiz();
+  if(window.va)window.va("event","certification_path_quiz_started",{mode:pathQuiz.mode});
+}
+function renderPathQuiz(){
+  document.getElementById("pathQuizMode").textContent=pathQuiz.mode;
+  if(pathQuiz.done)return;
+  const item=PATH_QUIZ[pathQuiz.order[pathQuiz.index]];
+  document.getElementById("pathQuizStep").textContent=(pathQuiz.index+1)+"/"+pathQuiz.order.length;
+  document.getElementById("pathQuizScore").textContent=pathQuiz.score+"/"+pathQuiz.answers.length;
+  document.getElementById("pathQuizCard").innerHTML="<p class='mini'>"+esc(item.topic)+"</p><h3>"+esc(item.topic)+"</h3><p>"+esc(item.prompt)+"</p>";
+  document.getElementById("pathQuizChoices").innerHTML=item.choices.map(function(choice,i){return"<button class='choice' onclick='answerPathQuiz("+i+")'>"+esc(choice)+"</button>"}).join("");
+  document.getElementById("pathQuizFeedback").innerHTML="";
+  renderPathQuizHistory();
+}
+function answerPathQuiz(choice){
+  if(pathQuiz.answered||pathQuiz.done)return;
+  pathQuiz.answered=true;
+  const item=PATH_QUIZ[pathQuiz.order[pathQuiz.index]];
+  const ok=choice===item.best;
+  if(ok)pathQuiz.score++;
+  pathQuiz.answers.push({id:item.id,topic:item.topic,prompt:item.prompt,ok:ok});
+  [].slice.call(document.querySelectorAll("#pathQuizChoices .choice")).forEach(function(button,i){if(i===item.best)button.classList.add("ok");else if(i===choice)button.classList.add("no");button.disabled=true});
+  const nextLabel=pathQuiz.index+1>=pathQuiz.order.length?"Save quiz run":"Next question";
+  document.getElementById("pathQuizFeedback").innerHTML="<div class='callout'><strong>"+(ok?"Correct.":"Better answer: "+esc(item.choices[item.best])+".")+"</strong> "+esc(item.why)+"</div><p><button class='btn' onclick='nextPathQuiz()'>"+nextLabel+"</button></p>";
+}
+function nextPathQuiz(){
+  if(!pathQuiz.answered)return;
+  if(pathQuiz.index+1>=pathQuiz.order.length){finishPathQuiz();return}
+  pathQuiz.index++;
+  pathQuiz.answered=false;
+  renderPathQuiz();
+}
+function finishPathQuiz(){
+  if(pathQuiz.done)return;
+  pathQuiz.done=true;
+  const state=loadPathState();
+  const total=pathQuiz.answers.length;
+  const pct=total?Math.round(pathQuiz.score/total*100):0;
+  state.weakQuiz=state.weakQuiz&&typeof state.weakQuiz==="object"?state.weakQuiz:{};
+  pathQuiz.answers.forEach(function(answer){if(answer.ok){delete state.weakQuiz[answer.id]}else{const old=state.weakQuiz[answer.id]||{};state.weakQuiz[answer.id]={topic:answer.topic,prompt:answer.prompt,count:(Number(old.count)||0)+1,lastMiss:new Date().toISOString()}}});
+  const run={date:new Date().toISOString(),mode:pathQuiz.mode,pct:pct,score:pathQuiz.score,total:total,misses:pathQuiz.answers.filter(function(a){return !a.ok}).map(function(a){return a.id})};
+  state.quizRuns=Array.isArray(state.quizRuns)?state.quizRuns:[];
+  state.quizRuns.unshift(run);
+  state.quizRuns=state.quizRuns.slice(0,12);
+  savePathState(state);
+  document.getElementById("pathQuizStep").textContent="done";
+  document.getElementById("pathQuizScore").textContent=pathQuiz.score+"/"+total;
+  document.getElementById("pathQuizCard").innerHTML="<h3>Quiz saved</h3><p>You scored "+pct+"%. "+(run.misses.length?run.misses.length+" topics were saved for review.":"No weak certification-path topics were saved.")+"</p>";
+  document.getElementById("pathQuizChoices").innerHTML="";
+  document.getElementById("pathQuizFeedback").innerHTML="<div class='callout'><strong>Path rule:</strong> pick the next course by the responsibility you want, not by the highest number on the list.</div>";
+  renderPathStats();
+  renderPathQuizHistory();
+  if(window.va)window.va("event","certification_path_quiz_saved",{pct:pct,misses:run.misses.length});
+}
+function renderPathQuizHistory(){
+  const state=loadPathState();
+  const runs=Array.isArray(state.quizRuns)?state.quizRuns:[];
+  document.getElementById("pathQuizHistory").innerHTML=runs.length?"<h3>Saved quiz runs</h3><ul>"+runs.slice(0,5).map(function(run){return"<li>"+new Date(run.date).toLocaleDateString()+": "+run.pct+"% ("+run.score+"/"+run.total+")</li>"}).join("")+"</ul>":"";
+}
+const saved=loadPathState();
+if(saved.preferences){CONTROLS.forEach(function(id){if(saved.preferences[id]&&document.getElementById(id))document.getElementById(id).value=saved.preferences[id]})}
+renderPathPlan();
+renderPathStats();
+startPathQuiz("mixed");
+</script>
+<!-- Offline support -->
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("/service-worker.js").catch(function () {});
+  });
+}
+</script>
+<!-- /Offline support -->
+<!-- Vercel Web Analytics -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+<!-- /Vercel Web Analytics -->
+</body>
+</html>
