@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>First Sailboat Buying Checklist - Used Boat Budget Worksheet</title>
-<meta name="description" content="Beginner first-sailboat checklist and budget worksheet: survey, sea trial, haulout, slip fees, insurance, sails, rigging, safety gear, and project-boat risks.">
+<title>First Sailboat Buying Checklist - Used Boat Budget and Listing Triage</title>
+<meta name="description" content="Beginner first-sailboat checklist, listing triage game, and budget worksheet: survey, sea trial, haulout, slip fees, insurance, sails, rigging, safety gear, and project-boat risks.">
 <link rel="canonical" href="https://sailingtrainer.com/boat-buying">
 <meta property="og:title" content="First Sailboat Buying Checklist">
-<meta property="og:description" content="Used sailboat due diligence and first-year ownership budget worksheet for beginner sailors.">
+<meta property="og:description" content="Used sailboat listing triage, due diligence, and first-year ownership budget worksheet for beginner sailors.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="First Sailboat Buying Checklist">
-<meta name="twitter:description" content="Used sailboat checklist and first-year cost worksheet for beginner sailors.">
+<meta name="twitter:description" content="Used sailboat listing triage, checklist, and first-year cost worksheet for beginner sailors.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -38,7 +38,7 @@ input{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/boat-buying#learning-resource","url":"https://sailingtrainer.com/boat-buying","name":"First Sailboat Buying Checklist - Used Boat Budget Worksheet","headline":"First Sailboat Buying Checklist - Used Boat Budget Worksheet","description":"Beginner first-sailboat checklist and budget worksheet: survey, sea trial, haulout, slip fees, insurance, sails, rigging, safety gear, and project-boat risks.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Worksheet","about":[{"@type":"Thing","name":"used sailboat buying"},{"@type":"Thing","name":"boat survey"},{"@type":"Thing","name":"first sailboat"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/boat-buying#learning-resource","url":"https://sailingtrainer.com/boat-buying","name":"First Sailboat Buying Checklist - Used Boat Budget and Listing Triage","headline":"First Sailboat Buying Checklist - Used Boat Budget and Listing Triage","description":"Beginner first-sailboat checklist, listing triage game, and budget worksheet: survey, sea trial, haulout, slip fees, insurance, sails, rigging, safety gear, and project-boat risks.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Worksheet","Game"],"about":[{"@type":"Thing","name":"used sailboat buying"},{"@type":"Thing","name":"boat survey"},{"@type":"Thing","name":"first sailboat"},{"@type":"Thing","name":"listing triage"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -75,6 +75,21 @@ input{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:
   <div class="callout"><span class="mini">Estimated first-year cash need</span><div id="total" class="total">$0</div><p id="ratio" class="mini"></p></div>
 </section>
 
+<h2>Listing triage game</h2>
+<section class="card">
+  <p class="mini">Practice reading used-sailboat listings before you message a seller. The right beginner move is not always "buy" or "walk away"; often it is "ask better questions first."</p>
+  <div class="stats">
+    <div class="stat"><span class="mini">Scenario</span><b id="triageStep">1/8</b></div>
+    <div class="stat"><span class="mini">Score</span><b id="triageScore">0</b></div>
+    <div class="stat"><span class="mini">Best saved</span><b id="triageBest">0%</b></div>
+  </div>
+  <div id="triageCard" class="plan-card"></div>
+  <div id="triageChoices"></div>
+  <div id="triageFeedback"></div>
+  <p><button class="btn secondary" onclick="restartTriage()">Restart triage</button></p>
+  <div id="triageHistory"></div>
+</section>
+
 <h2>Look before you offer</h2>
 <div class="grid">
   <div class="card"><h3>Hull and deck</h3><p>Blisters, cracks, collision repairs, soft deck, wet core, leaking ports, chainplate stains, keel joint movement, rudder play.</p></div>
@@ -103,6 +118,7 @@ input{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:
 <ul class="source-list">
   <li><a href="https://www.boatus.com/app/views/201805/checklist.asp">BoatUS - Boat Evaluation Checklist</a></li>
   <li><a href="https://www.boatus.com/expert-advice/expert-advice-archive/2026/january/the-boat-survey/">BoatUS - The Boat Survey</a></li>
+  <li><a href="https://www.discoverboating.com/buying/buying-a-used-boat-checklist">Discover Boating - Buying a Used Boat Checklist</a></li>
   <li><a href="https://www.practical-sailor.com/sails-rigging-deckgear/a-guide-to-buying-your-first-sailboat/">Practical Sailor - A Guide to Buying Your First Sailboat</a></li>
 </ul>
 </main>
@@ -111,11 +127,82 @@ input{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:
   <p><a href="/">Trainer</a> · <a href="/community">Community</a> · <a href="/gear">Gear</a> · <a href="/boat-buying">Boat buying</a> · <a href="/resources">Resources</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/callumreid/asa101-trainer">GitHub</a></p>
 </footer>
 <script>
+const boatBuyingKey="asa101.boatBuying.v1";
 const IDS=["purchase","survey","haulout","tax","insurance","slip","maintenance","safety","sails","other"];
+let boatBuyingState=loadBoatBuying();
+IDS.forEach(function(id){if(boatBuyingState.budget&&boatBuyingState.budget[id]!==undefined)document.getElementById(id).value=boatBuyingState.budget[id];});
 function money(n){return n.toLocaleString(undefined,{style:"currency",currency:"USD",maximumFractionDigits:0});}
 function num(id){return Number(document.getElementById(id).value)||0;}
-function calcBudget(){const total=IDS.reduce((sum,id)=>sum+num(id),0);const purchase=num("purchase");document.getElementById("total").textContent=money(total);document.getElementById("ratio").textContent=purchase?`First-year estimate is ${Math.round(total/purchase*100)}% of purchase price.`:"Add a purchase price to compare total first-year cost.";}
+function loadBoatBuying(){try{const saved=JSON.parse(localStorage.getItem(boatBuyingKey)||"{}");return saved&&typeof saved==="object"?saved:{}}catch(err){return {}}}
+function budgetState(){return Object.fromEntries(IDS.map(function(id){return [id,document.getElementById(id).value]}));}
+function saveBoatBuying(){
+  const budget=budgetState();
+  const hasBudget=Object.values(budget).some(function(value){return String(value).trim()!==""});
+  if(hasBudget)boatBuyingState.budget=budget;else delete boatBuyingState.budget;
+  const hasRuns=triageRuns().length>0;
+  try{if(hasBudget||hasRuns)localStorage.setItem(boatBuyingKey,JSON.stringify(boatBuyingState));else localStorage.removeItem(boatBuyingKey);}catch(err){}
+}
+function calcBudget(){const total=IDS.reduce((sum,id)=>sum+num(id),0);const purchase=num("purchase");document.getElementById("total").textContent=money(total);document.getElementById("ratio").textContent=purchase?`First-year estimate is ${Math.round(total/purchase*100)}% of purchase price.`:"Add a purchase price to compare total first-year cost.";saveBoatBuying();}
+const TRIAGE=[
+  {title:"Cheap project cruiser",listing:"1978 30-foot cruiser, $4,900. Has not left the slip in three years. Diesel 'ran when parked,' soft area near chainplates, standing rigging age unknown, seller wants quick sale before next storage bill.",answer:2,why:"This is maintenance debt disguised as a bargain. Engine, deck core, rigging, storage, and insurance risk all stack before you even sail.",ask:"If you still love it, price a survey, haulout, rig inspection, storage, and engine work before making any offer."},
+  {title:"Simple daysailer with records",listing:"2008 22-foot daysailer, $9,500. Current registration, clear title, recent outboard service, dry-stored locally, trailer included, seller offers launch and sail test, sails described with photos.",answer:0,why:"This is the kind of simple local boat a new sailor can evaluate and use often, assuming inspection and trial match the listing.",ask:"Shortlist it, then verify title, trailer condition, sails, outboard start, PFD/safety gear, and storage plan."},
+  {title:"Too much missing information",listing:"1985 27-foot sloop, $12,000. Listing has six cockpit photos but no engine, bilge, sails, rigging, hull, or title details. Seller says 'just needs a little cleaning' and avoids survey questions.",answer:1,why:"The boat may be fine, but the listing does not earn a visit yet. Missing systems, paperwork, and survey answers are information gaps.",ask:"Ask for title status, maintenance records, rigging age, sail age, engine cold-start video, bilge photos, and whether survey/sea trial are acceptable."},
+  {title:"Long-distance deposit pressure",listing:"Clean-looking 26-footer across the country. Seller says there are many buyers, asks for a refundable deposit before viewing, and will not do a live video walkthrough or phone call.",answer:2,why:"Do not buy unseen or pay pressure deposits when the seller avoids basic verification. The distance multiplies transport and inspection risk.",ask:"Only proceed through normal viewing, identity, title, survey, and escrow-style safeguards with someone you trust seeing the boat first."},
+  {title:"Good boat, old rigging",listing:"1992 28-foot coastal cruiser, $18,500. Clear title, records, recent bottom paint, working diesel, survey welcomed, but standing rigging is 22 years old and the sails are tired.",answer:1,why:"Old rigging and sails are not automatic deal-breakers, but they are budget items, negotiation points, and possible insurance concerns.",ask:"Ask for rig inspection history, sail age/photos, insurance requirements, replacement quotes, and whether the price reflects those reserves."},
+  {title:"School checkout candidate",listing:"2015 21-foot keelboat formerly used by a sailing school, $11,000. Simple fractional rig, outboard serviced annually, current registration, basic sail inventory, no cabin systems, local dry storage available.",answer:0,why:"A simple, local, frequently used trainer can be a strong first boat if inspection confirms it was maintained rather than abused.",ask:"Shortlist it and focus on hull/deck damage, rudder/keel condition, outboard, standing rigging, sails, trailer/storage, and club rules."},
+  {title:"Free slip-transfer dream",listing:"34-foot offshore-capable sailboat free with paid slip transfer. Engine is not running, batteries dead, no current insurance, marina requires proof of coverage before move-out.",answer:2,why:"Free boats are often expensive. A beginner can get trapped by storage, insurance, towing, yard, engine, rig, and disposal costs.",ask:"Treat it as a liability until a surveyor, yard, insurer, and marina all confirm a realistic exit plan."},
+  {title:"Trailer-sailer with one concern",listing:"1999 23-foot trailer-sailer, $8,000. Seller has title, recent tires, working lights, usable sails, and offers ramp test. Photos show staining around one chainplate.",answer:1,why:"Most signals are promising, but chainplate staining can mean leaks or hidden core damage. Ask before spending a day on the visit.",ask:"Request close-up photos, interior backing-plate photos, leak history, and permission for moisture inspection during viewing."}
+];
+const CHOICES=["Shortlist it","Ask more first","Pass for now"];
+let triage={index:0,score:0,answers:[],done:false};
+function triageRuns(){return Array.isArray(boatBuyingState.triageRuns)?boatBuyingState.triageRuns:[];}
+function renderTriage(){
+  const best=triageRuns().reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0);
+  document.getElementById("triageBest").textContent=best+"%";
+  if(triage.done){
+    const pct=Math.round(triage.score/TRIAGE.length*100);
+    document.getElementById("triageStep").textContent=TRIAGE.length+"/"+TRIAGE.length;
+    document.getElementById("triageScore").textContent=triage.score+"/"+TRIAGE.length;
+    document.getElementById("triageCard").innerHTML="<h3>Run complete</h3><p>You scored "+pct+"%. Review any misses before browsing real listings.</p>";
+    document.getElementById("triageChoices").innerHTML="";
+    document.getElementById("triageFeedback").innerHTML='<div class="callout"><strong>Next habit:</strong> write the missing questions before you contact a seller. The listing photo is not the due diligence.</div>';
+    renderTriageHistory();
+    return;
+  }
+  const item=TRIAGE[triage.index];
+  document.getElementById("triageStep").textContent=(triage.index+1)+"/"+TRIAGE.length;
+  document.getElementById("triageScore").textContent=triage.score+"/"+TRIAGE.length;
+  document.getElementById("triageCard").innerHTML="<h3>"+item.title+"</h3><p>"+item.listing+"</p>";
+  document.getElementById("triageChoices").innerHTML=CHOICES.map(function(choice,i){return"<button class='choice' onclick='answerTriage("+i+")'>"+choice+"</button>"}).join("");
+  document.getElementById("triageFeedback").innerHTML="";
+  renderTriageHistory();
+}
+function answerTriage(choice){
+  if(triage.done)return;
+  const item=TRIAGE[triage.index], correct=choice===item.answer;
+  if(correct)triage.score++;
+  triage.answers.push({title:item.title,choice:CHOICES[choice],correct:correct,answer:CHOICES[item.answer]});
+  document.getElementById("triageFeedback").innerHTML='<div class="callout"><strong>'+(correct?"Good call.":"Better move: "+CHOICES[item.answer]+".")+'</strong><p>'+item.why+'</p><p><strong>Question to ask:</strong> '+item.ask+'</p><p><button class="btn" onclick="nextTriage()">Next listing</button></p></div>';
+  document.getElementById("triageChoices").innerHTML="";
+}
+function nextTriage(){
+  triage.index++;
+  if(triage.index>=TRIAGE.length){
+    triage.done=true;
+    const pct=Math.round(triage.score/TRIAGE.length*100);
+    boatBuyingState.triageRuns=[{date:new Date().toISOString().slice(0,10),score:triage.score,total:TRIAGE.length,pct:pct,misses:triage.answers.filter(function(a){return !a.correct}).map(function(a){return a.title})}].concat(triageRuns()).slice(0,10);
+    saveBoatBuying();
+    if(window.va)window.va("event","boat_buying_triage_run",{pct:pct,score:triage.score});
+  }
+  renderTriage();
+}
+function restartTriage(){triage={index:0,score:0,answers:[],done:false};renderTriage();}
+function renderTriageHistory(){
+  const runs=triageRuns().slice(0,3);
+  document.getElementById("triageHistory").innerHTML=runs.length?"<h3>Saved triage runs</h3><ul>"+runs.map(function(run){return"<li>"+run.date+": "+run.score+"/"+run.total+" ("+run.pct+"%)"+(run.misses&&run.misses.length?" - review "+run.misses.join(", "):"")+"</li>"}).join("")+"</ul>":"";
+}
 calcBudget();
+renderTriage();
 </script>
 <!-- Offline support -->
 <script>
