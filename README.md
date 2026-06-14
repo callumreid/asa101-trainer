@@ -37,7 +37,7 @@ Core interactive practice:
 - **Certification path planner** — saved what-after-ASA-101 route builder for ASA 103, ASA 104, ASA 105, ASA 114, US Sailing Basic Keelboat/Basic Cruising/Bareboat Cruising, school questions, and a next-course readiness quiz
 - **Crew briefing and role tools** — saved pre-departure skipper script plus role-rotation board for safety gear, movement, helm, trim, docking roles, weather limits, VHF, lookout, and crew overboard
 - **Helm commands trainer** — saved command-sequence lab and decision drill for Ready about, Helm's alee, Ready to jibe, Jibe-ho, not-ready holds, docking calls, crew-overboard first actions, weak review, and logbook export
-- **Float plan and day-sail planner** — saved shore-contact plan, weather/tide/current/route checklist, go/no-go planning drill, weak review, and logbook export
+- **Float plan and day-sail planner** — saved shore-contact plan, weather/tide/current/route checklist, visual route-risk simulator, go/no-go planning drill, weak review, and logbook export
 - **Practice logbook** — saved browser log for sailing hours, conditions, skills practiced, confidence, weak spots, skill analytics, stale gaps, next-drill queue, and CSV export
 - **Progress backup** — export, import, review, and clear saved browser progress across the trainer
 - **Personalized exam cram** — printable final review that turns saved tests, weak areas, simulator weak decisions, checkride, practical skills, chartwork, weather, VHF, rules, COB, flashcards, and logbook data into final priorities

@@ -196,7 +196,7 @@ function collectWeakMap(map,key,source,area,href){
 }
 function collectRuns(map,key,source,area,href){
   const saved=readJson(key,{});
-  const runs=[saved.runs,saved.sessions,saved.lineRuns,saved.decisionRuns,saved.controlRuns,saved.sequenceRuns,saved.simRuns,saved.harborRuns,saved.emergencyRuns,saved.shiftRuns].filter(Array.isArray).flat();
+  const runs=[saved.runs,saved.sessions,saved.lineRuns,saved.decisionRuns,saved.controlRuns,saved.sequenceRuns,saved.simRuns,saved.harborRuns,saved.routeRuns,saved.emergencyRuns,saved.shiftRuns].filter(Array.isArray).flat();
   const best=bestPct(runs);
   if(runs.length&&best<80)addRepair(map,baseRepair(key+"-below-80",source+" below 80%",area,source,5,source+" best saved score is "+best+"%; repeat after targeted review.",href));
 }
@@ -229,6 +229,7 @@ function collectAllRepairs(){
   collectWeakMap(map,"asa101.safety.v1","Safety trainer","safety","/safety");
   collectWeakMap(map,"asa101.knotLab.v1","Knot trainer","handling","/knots");
   collectWeakMap(map,"asa101.weather.v1","Weather trainer","planning","/weather-trainer");
+  collectWeakMap(map,"asa101.floatplan.v1","Float-plan route planner","planning","/float-plan");
   collectWeakMap(map,"asa101.tidesCurrents.v1","Tides and currents","planning","/tides-currents");
   collectWeakMap(map,"asa101.chartwork.v1","Chartwork trainer","planning","/chartwork");
   collectWeakMap(map,"asa101.vhf.v1","VHF trainer","safety","/vhf-radio");
@@ -242,6 +243,7 @@ function collectAllRepairs(){
   collectRuns(map,"asa101.rulesGame.v1","Rules game","rules","/rules-road-game");
   collectRuns(map,"asa101.maneuvers.v1","Maneuver trainer","handling","/maneuvers");
   collectRuns(map,"asa101.dockingAnchoring.v1","Docking and anchoring","handling","/docking-anchoring");
+  collectRuns(map,"asa101.floatplan.v1","Float-plan route planner","planning","/float-plan");
   return Object.values(map).sort(function(a,b){return b.score-a.score||a.title.localeCompare(b.title)});
 }
 function filteredRepairs(){const repairs=collectAllRepairs();return activeFilter==="all"?repairs:repairs.filter(function(item){return item.area===activeFilter || (activeFilter==="written"&&item.area==="written")})}

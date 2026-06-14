@@ -29,7 +29,7 @@ const pageChecks = [
   ["/auxiliary-power", ["Auxiliary power trainer", "Engine and departure checklist", "Throttle and shift sequence lab", "asa101.auxPower.v1", "Save latest to logbook"]],
   ["/boat-systems", ["Sailboat systems trainer", "Cruising-boat systems walk-through", "Troubleshooting decision drill", "Systems briefing builder", "asa101.boatSystems.v1", "Save latest to logbook"]],
   ["/safety", ["Saved pre-departure safety check", "Emergency response sequence lab", "Run the vessel safety check", "EMERGENCY_SCENARIOS", "asa101.safety.v1", "Save latest to logbook"]],
-  ["/float-plan", ["Saved day-sail planning checklist", "asa101.floatplan.v1", "Trip planning lab", "Save latest to logbook"]],
+  ["/float-plan", ["Saved day-sail planning checklist", "Visual route-risk simulator", "asa101.floatplan.v1", "routeRunBox", "Trip planning lab", "Save route run", "Save latest to logbook"]],
   ["/crew-briefing", ["Saved briefing rehearsal", "asa101.crewBrief.v1", "Save briefing to logbook"]],
   ["/helm-commands", ["Command sequence lab", "asa101.helmCommands.v1", "Save latest to logbook"]],
   ["/checklist", ["ASA 101 standards coverage map", "coverageAreas", "Ready domains", "Weakest area", "Vessel check"]],
@@ -59,6 +59,7 @@ const pageChecks = [
   ["/search?q=weak%20area%20remediation", ["ASA 101 weak-area coach", "/weak-areas"]],
   ["/search?q=maneuver%20sequence", ["Maneuvers", "/maneuvers"]],
   ["/search?q=harbor%20departure%20return", ["Docking and anchoring trainer", "/docking-anchoring"]],
+  ["/search?q=route%20risk%20float%20plan", ["Float plan and day-sail planner", "/float-plan"]],
 ];
 
 const sitemapRoutes = [
@@ -136,7 +137,7 @@ for (const route of sitemapRoutes) {
 }
 
 const serviceWorker = await textGet("/service-worker.js");
-for (const marker of ["pwa85", "/simulator", "/checkride", "/standards-audit", "/instructor-packet", "/weak-areas", "/final-sail", "/practical-skills", "/drill-library", "/practice-session", "/crew-roles", "/study-guide", "/certification-path", "/learning-map", "/mistake-clinic", "/vessel-check", "/practice-tests", "/flashcards", "/points-of-sail", "/right-of-way", "/boat-parts", "/rigging-sail-handling", "/sail-trim", "/reefing-heavy-weather", "/maneuvers", "/knots", "/docking-anchoring", "/auxiliary-power", "/boat-systems", "/safety", "/float-plan", "/crew-briefing", "/helm-commands", "/progress", "/logbook", "/gear", "/community", "/boat-buying", "/chartwork", "/weather", "/weather-trainer", "/tides-currents", "/vhf-radio", "/navigation-aids", "/navigation-lights", "/sound-signals", "/rules-road-game", "/crew-overboard", "/resources", "/sailing-terms"]) {
+for (const marker of ["pwa86", "/simulator", "/checkride", "/standards-audit", "/instructor-packet", "/weak-areas", "/final-sail", "/practical-skills", "/drill-library", "/practice-session", "/crew-roles", "/study-guide", "/certification-path", "/learning-map", "/mistake-clinic", "/vessel-check", "/practice-tests", "/flashcards", "/points-of-sail", "/right-of-way", "/boat-parts", "/rigging-sail-handling", "/sail-trim", "/reefing-heavy-weather", "/maneuvers", "/knots", "/docking-anchoring", "/auxiliary-power", "/boat-systems", "/safety", "/float-plan", "/crew-briefing", "/helm-commands", "/progress", "/logbook", "/gear", "/community", "/boat-buying", "/chartwork", "/weather", "/weather-trainer", "/tides-currents", "/vhf-radio", "/navigation-aids", "/navigation-lights", "/sound-signals", "/rules-road-game", "/crew-overboard", "/resources", "/sailing-terms"]) {
   if (!serviceWorker.includes(marker)) failures.push(`service-worker missing ${marker}`);
 }
 
