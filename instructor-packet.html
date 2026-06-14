@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ASA 101 Instructor Packet - Sailing Progress and Checkride Handoff</title>
-<meta name="description" content="Generate a printable ASA 101 instructor packet from saved Sailing Trainer progress: standards audit, practical skill passport, checkride, practice tests, drill queue, practice-session plan, logbook hours, weak areas, and questions.">
+<meta name="description" content="Generate a printable ASA 101 instructor packet from saved Sailing Trainer progress: standards audit, practical skill passport, practical proof ledger, checkride, tests, drill queue, practice-session plan, logbook hours, weak areas, and questions.">
 <link rel="canonical" href="https://sailingtrainer.com/instructor-packet">
 <meta property="og:title" content="ASA 101 Instructor Packet">
-<meta property="og:description" content="Create a concise handoff sheet from saved ASA 101 standards, practical passport, test, drill, practice sail, and logbook progress.">
+<meta property="og:description" content="Create a concise handoff sheet from saved ASA 101 standards, practical passport, practical proof loops, tests, drills, practice sail, and logbook progress.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ASA 101 Instructor Packet">
-<meta name="twitter:description" content="Printable ASA 101 checkride handoff from saved standards, practical passport, tests, drills, and logbook progress.">
+<meta name="twitter:description" content="Printable ASA 101 checkride handoff from saved standards, practical proof loops, tests, drills, and logbook progress.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -37,7 +37,7 @@
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/instructor-packet#learning-resource","url":"https://sailingtrainer.com/instructor-packet","name":"ASA 101 Instructor Packet - Sailing Progress and Checkride Handoff","headline":"ASA 101 Instructor Packet - Sailing Progress and Checkride Handoff","description":"Generate a printable ASA 101 instructor packet from saved Sailing Trainer progress: standards audit, practical skill passport, checkride, practice tests, drill queue, practice-session plan, logbook hours, weak areas, and questions.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Worksheet","Assessment","Progress report"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"sailing instructor handoff"},{"@type":"Thing","name":"sailing checkride prep"},{"@type":"Thing","name":"basic keelboat sailing"},{"@type":"Thing","name":"practical skill passport"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/instructor-packet#learning-resource","url":"https://sailingtrainer.com/instructor-packet","name":"ASA 101 Instructor Packet - Sailing Progress and Checkride Handoff","headline":"ASA 101 Instructor Packet - Sailing Progress and Checkride Handoff","description":"Generate a printable ASA 101 instructor packet from saved Sailing Trainer progress: standards audit, practical skill passport, practical proof ledger, checkride, tests, drill queue, practice-session plan, logbook hours, weak areas, and questions.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Worksheet","Assessment","Progress report"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"sailing instructor handoff"},{"@type":"Thing","name":"sailing checkride prep"},{"@type":"Thing","name":"basic keelboat sailing"},{"@type":"Thing","name":"practical skill passport"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -61,6 +61,7 @@
   <div class="stat"><span class="mini">Best written test</span><b id="testBox">none</b></div>
   <div class="stat"><span class="mini">Checkride best</span><b id="checkrideBox">none</b></div>
   <div class="stat"><span class="mini">Practical passport</span><b id="passportBox">none</b></div>
+  <div class="stat"><span class="mini">Proof ledger</span><b id="proofBox">none</b></div>
   <div class="stat"><span class="mini">Logged hours</span><b id="hoursBox">0</b></div>
   <div class="stat"><span class="mini">Queued drills</span><b id="drillBox">0</b></div>
 </div>
@@ -153,7 +154,10 @@ const standardById=Object.fromEntries(STANDARD_ITEMS.map(item=>[item[0],{label:i
 function $(id){return document.getElementById(id)}
 function esc(value){return String(value??"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
 function readJson(key,fallback){try{const raw=JSON.parse(localStorage.getItem(key)||"null");return raw==null?fallback:raw}catch(err){return fallback}}
-function bestPct(list){return(Array.isArray(list)?list:[]).reduce((max,item)=>Math.max(max,Number(item.pct)||Number(item.score)||0),0)}
+function runScore(item){return Math.max(Number(item&&item.pct)||0,Number(item&&item.score)||0,Number(item&&item.best)||0)}
+function bestPct(list){return(Array.isArray(list)?list:[]).reduce((max,item)=>Math.max(max,runScore(item)),0)}
+function runTitle(run){return run&&(run.title||run.missionName||run.scenario||run.mode||run.status||run.focus||run.boat)||"saved run"}
+function runDate(run){return run&&run.date?String(run.date).slice(0,10):"date not saved"}
 function standardsStats(){
   const saved=readJson("asa101.standardsAudit.v1",{});
   const ratings=saved.ratings&&typeof saved.ratings==="object"?saved.ratings:{};
@@ -164,7 +168,7 @@ function standardsStats(){
 }
 function testStats(){const saved=readJson("asa101.testSessions.v1",{});const sessions=Array.isArray(saved.sessions)?saved.sessions:[], certRuns=Array.isArray(saved.certRuns)?saved.certRuns:[], latestCert=certRuns[0]||null;return{count:sessions.length,best:bestPct(sessions),latest:sessions[0]?Number(sessions[0].pct)||0:0,certRuns:certRuns.length,certBest:bestPct(certRuns),certLatest:latestCert?Number(latestCert.pct)||0:0,certPassed:certRuns.some(function(run){return Number(run.pct)>=80&&!run.timeExpired})}}
 function checkrideStats(){const saved=readJson("asa101.checkride.v1",{});const sessions=Array.isArray(saved.sessions)?saved.sessions:[];return{count:sessions.length,best:bestPct(sessions),latest:sessions[0]?Number(sessions[0].pct)||0:0,misses:saved.misses&&typeof saved.misses==="object"?Object.keys(saved.misses).length:0}}
-function finalSailStats(){const saved=readJson("asa101.finalSail.v1",{});const runs=Array.isArray(saved.runs)?saved.runs:[];return{count:runs.length,best:bestPct(runs),latest:runs[0]?Number(runs[0].pct)||0:0}}
+function finalSailStats(){const saved=readJson("asa101.finalSail.v1",{}), runs=Array.isArray(saved.runs)?saved.runs:[], timelineRuns=Array.isArray(saved.timelineRuns)?saved.timelineRuns:[], skillRuns=Array.isArray(saved.skillRuns)?saved.skillRuns:[];const latest=runs[0]||timelineRuns[0]||skillRuns[0]||null;return{count:runs.length+timelineRuns.length+skillRuns.length,best:Math.max(bestPct(runs),bestPct(timelineRuns),bestPct(skillRuns)),latest:latest?runScore(latest):0,timelineRuns:timelineRuns.length,skillRuns:skillRuns.length}}
 function drillStats(){const saved=readJson("asa101.drillLibrary.v1",{});return{queue:Array.isArray(saved.queue)?saved.queue:[],practiced:saved.practiced&&typeof saved.practiced==="object"?Object.keys(saved.practiced).length:0}}
 function sessionStats(){const saved=readJson("asa101.practiceSession.v1",{}), guided=Array.isArray(saved.guidedRuns)?saved.guidedRuns:[], latest=guided[0]||saved.latestGuidedRun||null;return{plans:Array.isArray(saved.plans)?saved.plans.length:0,sessions:Array.isArray(saved.sessions)?saved.sessions.length:0,guidedRuns:guided.length,guidedPct:latest?Number(latest.pct)||0:0,guidedNeeds:latest?Number(latest.needsReps)||0:0,gates:saved.checked&&typeof saved.checked==="object"?Object.keys(saved.checked).length:0,rolePlan:saved.rolePlan||null}}
 function practicalStats(){
@@ -177,10 +181,51 @@ function practicalStats(){
   const latestText=latest?`${Number(latest.ready)||0}/${Number(latest.total)||6} phases ready, ${Number(latest.confidence)||0}% confidence, weakest ${latest.weakest||"not recorded"}`:"none saved";
   return {done:vals.filter(v=>v==="done").length,reps:vals.filter(v=>v==="rep").length,total:Number(saved.total)||33,passports:passports.length,latest,latestText,phaseLines};
 }
+function proofRows(){
+  const rows=[];
+  const p=practicalStats();
+  if(p.passports){
+    rows.push({title:"Practical skill passport",href:"/practical-skills",count:p.passports,best:p.latest?Number(p.latest.confidence)||0:0,detail:p.latestText});
+  }
+  function addRunProof(key,field,title,href,singular,plural){
+    const saved=readJson(key,{});
+    const runs=Array.isArray(saved[field])?saved[field]:[];
+    if(!runs.length)return;
+    const latest=runs[0]||{}, best=bestPct(runs), latestScore=runScore(latest), label=runs.length===1?singular:(plural||singular+"s");
+    rows.push({
+      title:title,
+      href:href,
+      count:runs.length,
+      best:best,
+      detail:runs.length+" "+label+", "+(best?best+"% best":"best not scored")+", latest "+(latestScore?latestScore+"%":"saved")+" ("+runTitle(latest)+", "+runDate(latest)+")"
+    });
+  }
+  addRunProof("asa101.knotLab.v1","checkoffRuns","Timed six-knot checkoff","/knots","checkoff","checkoffs");
+  addRunProof("asa101.dockingAnchoring.v1","secureRuns","Dockline and fender secure setup","/docking-anchoring","secure run","secure runs");
+  addRunProof("asa101.cob.v1","methodRuns","Crew-overboard method choice","/crew-overboard","method run","method runs");
+  addRunProof("asa101.cob.v1","recoveryRuns","Crew-overboard recovery approach","/crew-overboard","approach run","approach runs");
+  addRunProof("asa101.rigging.v1","handlingRuns","Cockpit line-handling lab","/rigging-sail-handling","handling lab","handling labs");
+  addRunProof("asa101.simulator.v1","instructorRuns","Simulator instructor gate exam","/simulator","gate exam","gate exams");
+  addRunProof("asa101.simulator.v1","maneuverRuns","Simulator maneuver rep","/simulator","maneuver rep","maneuver reps");
+  addRunProof("asa101.simulator.v1","customRuns","Custom simulator challenge","/simulator","challenge","challenges");
+  addRunProof("asa101.practiceSession.v1","guidedRuns","Guided practice-session run","/practice-session","guided run","guided runs");
+  addRunProof("asa101.finalSail.v1","timelineRuns","Final-sail dock-to-dock sequence","/final-sail","sequence run","sequence runs");
+  addRunProof("asa101.finalSail.v1","skillRuns","Final-sail practical checkoff","/final-sail","checkoff","checkoffs");
+  return rows;
+}
+function proofSummary(rows){
+  if(!rows.length)return "No practical proof loops saved yet.";
+  return rows.map((row,i)=>`${i+1}. ${row.title}: ${row.detail}`).join("\n");
+}
+function proofShort(rows){
+  if(!rows.length)return "no practical proof loops yet";
+  const best=rows.reduce((max,row)=>Math.max(max,Number(row.best)||0),0);
+  return rows.length+" proof type"+(rows.length===1?"":"s")+(best?", "+best+"% top score":"")+". Top: "+rows.slice(0,3).map(row=>row.title).join(", ");
+}
 function logStats(){const logs=readJson("asa101.logbook.v1",[]);const entries=Array.isArray(logs)?logs:[];const hours=entries.reduce((sum,e)=>sum+(Number(e.hours)||0),0);const skills=[...new Set(entries.flatMap(e=>Array.isArray(e.skills)?e.skills:[]))];return{entries,hours,skills}}
 function weakQueue(){const weak=readJson("asa101.weak.v1",[]);return Array.isArray(weak)?weak.slice(0,8):[]}
 function packetText(){
-  const s=standardsStats(), t=testStats(), c=checkrideStats(), f=finalSailStats(), d=drillStats(), ps=sessionStats(), p=practicalStats(), l=logStats(), weak=weakQueue();
+  const s=standardsStats(), t=testStats(), c=checkrideStats(), f=finalSailStats(), d=drillStats(), ps=sessionStats(), p=practicalStats(), l=logStats(), weak=weakQueue(), proofs=proofRows();
   const drillLines=d.queue.slice(0,8).map((item,i)=>`${i+1}. ${item.title||item.id} - ${item.proof||item.brief||"practice and debrief"}`);
   const gapLines=s.gaps.map((gap,i)=>`${i+1}. ${gap.label} (${gap.rating===1?"needs coach":"not ready"}) - ${gap.drill}`);
   const questionLines=s.gaps.slice(0,5).map((gap,i)=>`${i+1}. Please watch my ${gap.label.toLowerCase()} and give one correction I can drill next.`);
@@ -202,13 +247,16 @@ function packetText(){
     `- Drill ratings: ${p.done}/${p.total} done, ${p.reps} needs reps`,
     p.phaseLines || "- Save a practical passport before the lesson if you have run the practical skills coach.",
     "",
+    "Practical proof ledger",
+    proofSummary(proofs),
+    "",
     "Top standards gaps",
     gapLines.length?gapLines.join("\n"):"- No unrated standards gaps in the saved audit.",
     "",
     "Written and scenario prep",
     `- Practice tests: ${t.count ? `${t.best}% best (${t.latest}% latest)` : "none saved"}; certification rehearsal: ${t.certRuns ? `${t.certLatest}% latest / ${t.certBest}% best${t.certPassed ? " (pass line met)" : " (needs retest)"}` : "none saved"}`,
     `- Checkride prompts: ${c.count ? `${c.best}% best (${c.latest}% latest), ${c.misses} missed prompt topics` : "none saved"}`,
-    `- Final sail scenarios: ${f.count ? `${f.best}% best (${f.latest}% latest)` : "none saved"}`,
+    `- Final sail evidence: ${f.count ? `${f.best}% best (${f.latest}% latest), ${f.timelineRuns} sequence runs, ${f.skillRuns} practical checkoffs` : "none saved"}`,
     weak.length?"- Saved weak written topics: "+weak.map(item=>item.topic||item.cat||item.id||"weak item").join(", "):"- No saved written weak queue.",
     "",
     "On-water practice plan",
@@ -229,10 +277,12 @@ function packetText(){
 }
 function render(){
   const s=standardsStats(), t=testStats(), c=checkrideStats(), d=drillStats(), l=logStats(), ps=sessionStats(), p=practicalStats();
+  const proofs=proofRows();
   $("standardsBox").textContent=s.ready+"/"+s.total;
   $("testBox").textContent=t.count?t.best+"%":"none";
   $("checkrideBox").textContent=c.count?c.best+"%":"none";
   $("passportBox").textContent=p.passports?p.passports+" saved":(p.done?p.done+"/"+p.total:"none");
+  $("proofBox").textContent=proofs.length?proofs.length+" types":"none";
   $("hoursBox").textContent=l.hours.toFixed(l.hours%1?1:0);
   $("drillBox").textContent=d.queue.length;
   $("packetPreview").textContent=packetText();
@@ -241,6 +291,7 @@ function render(){
     ["Practice tests",(t.count?t.best+"% best across "+t.count+" sessions":"no saved tests")+(t.certRuns?"; cert rehearsal "+t.certLatest+"%"+(t.certPassed?" pass":" retest"):"; no cert rehearsal"),"/practice-tests"],
     ["Checkride",c.count?c.best+"% best, "+c.misses+" misses":"no saved checkride","/checkride"],
     ["Practical passport",p.passports?p.passports+" saved, "+p.done+"/"+p.total+" done":p.done+"/"+p.total+" done, no passport yet","/practical-skills"],
+    ["Practical proof ledger",proofShort(proofs),"/instructor-packet"],
     ["Drill library",d.queue.length+" queued, "+d.practiced+" practiced","/drill-library"],
     ["Practice session",ps.plans+" plans, "+ps.sessions+" sessions, "+ps.guidedRuns+" guided runs"+(ps.guidedRuns?", "+ps.guidedPct+"% clean":"")+", "+ps.gates+"/6 gates","/practice-session"],
     ["Logbook",l.entries.length+" entries, "+l.hours.toFixed(l.hours%1?1:0)+" hours","/logbook"]
@@ -252,16 +303,16 @@ function savePacket(){
   const packets=Array.isArray(saved.packets)?saved.packets:[];
   packets.unshift({date:new Date().toISOString(),text:packetText()});
   localStorage.setItem(PACKET_KEY,JSON.stringify({packets:packets.slice(0,8),updatedAt:new Date().toISOString()}));
-  if(window.va)window.va("event","instructor_packet_saved",{packets:packets.length});
+  if(window.va)window.va("event","instructor_packet_saved",{packets:packets.length,proofTypes:proofRows().length});
   alert("Saved packet snapshot.");
 }
 function savePacketToLogbook(){
   const logs=readJson(LOG_KEY,[]);
   const safeLogs=Array.isArray(logs)?logs:[];
-  const s=standardsStats(), t=testStats(), c=checkrideStats(), p=practicalStats();
-  safeLogs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Instructor packet",location:"ASA 101 prep handoff",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round((s.ready/s.total)*5))),skills:["instructor packet","checkride prep","standards audit","practical passport"],notes:`Instructor packet generated: ${s.ready}/${s.total} standards ready, practical passport ${p.passports} saved / ${p.done}/${p.total} done, test best ${t.best||0}%, cert rehearsal ${t.certRuns?t.certLatest+"%":"none"}, checkride best ${c.best||0}%.`,next:s.gaps[0]?s.gaps[0].drill:"Ask instructor for one next on-water correction."});
+  const s=standardsStats(), t=testStats(), c=checkrideStats(), p=practicalStats(), proofs=proofRows();
+  safeLogs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Instructor packet",location:"ASA 101 prep handoff",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round((s.ready/s.total)*5))),skills:["instructor packet","checkride prep","standards audit","practical passport","practical proof ledger"],notes:`Instructor packet generated: ${s.ready}/${s.total} standards ready, practical passport ${p.passports} saved / ${p.done}/${p.total} done, practical proof types ${proofs.length}${proofs.length?": "+proofs.slice(0,4).map(row=>row.title).join("; "):""}, test best ${t.best||0}%, cert rehearsal ${t.certRuns?t.certLatest+"%":"none"}, checkride best ${c.best||0}%.`,next:s.gaps[0]?s.gaps[0].drill:"Ask instructor for one next on-water correction."});
   localStorage.setItem(LOG_KEY,JSON.stringify(safeLogs));
-  if(window.va)window.va("event","instructor_packet_logbook_saved",{ready:s.ready});
+  if(window.va)window.va("event","instructor_packet_logbook_saved",{ready:s.ready,proofTypes:proofs.length});
   alert("Saved packet note to logbook.");
 }
 render();
