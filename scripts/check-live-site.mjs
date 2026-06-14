@@ -10,11 +10,12 @@ const pageChecks = [
   ["/knots", ["Visual tying lab", "asa101.knotLab.v1", "Start 60-second drill"]],
   ["/docking-anchoring", ["Docking approach lab", "approachMode", "wind/current"]],
   ["/readiness", ["Practical drills", "Class kit", "Recommended next actions"]],
-  ["/progress", ["Progress backup", "asa101.checkride.v1", "asa101.rulesGame.v1", "asa101.cob.v1", "asa101.testSessions.v1", "Download JSON backup"]],
+  ["/progress", ["Progress backup", "asa101.checkride.v1", "asa101.chartwork.v1", "asa101.rulesGame.v1", "asa101.cob.v1", "asa101.testSessions.v1", "Download JSON backup"]],
   ["/exam-cram", ["Personalized final review", "cramStatusBox", "Save review to logbook"]],
   ["/logbook", ["Practice intelligence", "Next drill queue", "Skill depth map"]],
   ["/gear", ["Class kit finder", "asa101.gearProfile.v1", "gloves"]],
   ["/community", ["Next-step planner", "asa101.communityPlan.v1", "Crew Finder"]],
+  ["/chartwork", ["Saved chartwork drill", "asa101.chartwork.v1", "Save latest to logbook"]],
   ["/rules-road-game", ["Saved rules mastery", "asa101.rulesGame.v1", "Save run to logbook"]],
   ["/crew-overboard", ["First-minute sequence", "asa101.cob.v1", "Save latest to logbook"]],
   ["/navigation-lights", ["Saved light mastery", "asa101.navLights.v1", "Save latest to logbook"]],
@@ -40,6 +41,7 @@ const sitemapRoutes = [
   "/logbook",
   "/gear",
   "/community",
+  "/chartwork",
   "/rules-road-game",
   "/crew-overboard",
   "/vhf-radio",
@@ -71,7 +73,7 @@ for (const route of sitemapRoutes) {
 }
 
 const serviceWorker = await textGet("/service-worker.js");
-for (const marker of ["pwa24", "/simulator", "/checkride", "/practical-skills", "/practice-tests", "/flashcards", "/knots", "/docking-anchoring", "/progress", "/logbook", "/gear", "/community", "/weather-trainer", "/vhf-radio", "/navigation-lights", "/sound-signals", "/rules-road-game", "/crew-overboard", "/resources", "/sailing-terms"]) {
+for (const marker of ["pwa25", "/simulator", "/checkride", "/practical-skills", "/practice-tests", "/flashcards", "/knots", "/docking-anchoring", "/progress", "/logbook", "/gear", "/community", "/chartwork", "/weather-trainer", "/vhf-radio", "/navigation-lights", "/sound-signals", "/rules-road-game", "/crew-overboard", "/resources", "/sailing-terms"]) {
   if (!serviceWorker.includes(marker)) failures.push(`service-worker missing ${marker}`);
 }
 

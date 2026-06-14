@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ASA 101 Chartwork Trainer - Buoys, Bearings, ETA, and Scope Math</title>
-<meta name="description" content="Practice beginner sailing chartwork: nautical miles, knots, ETA math, reciprocal bearings, anchor scope, chart symbols, aids to navigation, and safe-water decisions.">
+<title>ASA 101 Chartwork Trainer - ETA, Bearings, Scope, Current, Buoys</title>
+<meta name="description" content="Saved ASA 101 chartwork trainer for nautical miles, knots, ETA math, reciprocal bearings, current set and drift, anchor scope, buoyage, chart symbols, weak review, and logbook export.">
 <link rel="canonical" href="https://sailingtrainer.com/chartwork">
 <meta property="og:title" content="ASA 101 Chartwork Trainer">
-<meta property="og:description" content="Practice chart symbols, ETA math, bearings, buoyage, and anchor scope for beginner sailing.">
+<meta property="og:description" content="Saved chartwork drills for ETA math, bearings, buoyage, current set and drift, anchor scope, weak review, and logbook export.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ASA 101 Chartwork Trainer">
-<meta name="twitter:description" content="Practice nautical miles, knots, ETA, reciprocal bearings, anchor scope, and chart symbols.">
+<meta name="twitter:description" content="Practice saved chartwork drills: ETA, bearings, scope, current, buoyage, weak review, and logbook export.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -32,7 +32,7 @@
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/chartwork#learning-resource","url":"https://sailingtrainer.com/chartwork","name":"ASA 101 Chartwork Trainer - Buoys, Bearings, ETA, and Scope Math","headline":"ASA 101 Chartwork Trainer - Buoys, Bearings, ETA, and Scope Math","description":"Practice beginner sailing chartwork: nautical miles, knots, ETA math, reciprocal bearings, anchor scope, chart symbols, aids to navigation, and safe-water decisions.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Interactive tool","about":[{"@type":"Thing","name":"nautical chart basics"},{"@type":"Thing","name":"ASA 101 navigation"},{"@type":"Thing","name":"aids to navigation"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/chartwork#learning-resource","url":"https://sailingtrainer.com/chartwork","name":"ASA 101 Chartwork Trainer - ETA, Bearings, Scope, Current, Buoys","headline":"ASA 101 Chartwork Trainer - ETA, Bearings, Scope, Current, Buoys","description":"Saved ASA 101 chartwork trainer for nautical miles, knots, ETA math, reciprocal bearings, current set and drift, anchor scope, buoyage, chart symbols, weak review, and logbook export.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Interactive tool","Practice activity"],"about":[{"@type":"Thing","name":"nautical chart basics"},{"@type":"Thing","name":"ASA 101 navigation"},{"@type":"Thing","name":"aids to navigation"},{"@type":"Thing","name":"anchor scope"},{"@type":"Thing","name":"current set and drift"}],"teaches":["nautical miles and knots","ETA math","reciprocal bearings","anchor scope","aids to navigation","current set and drift","safe-water decisions"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -59,6 +59,13 @@
 <main>
 <h1>Chartwork and navigation math trainer</h1>
 <p class="lead">ASA 101 is not a coastal navigation course, but a new skipper should understand nautical miles, knots, ETA, buoyage, safe water, and anchor-scope math before leaving familiar waters.</p>
+
+<div class="statbar">
+  <div class="stat"><span class="mini">Saved runs</span><b id="chartRunBox">0</b></div>
+  <div class="stat"><span class="mini">Best score</span><b id="chartBestBox">0%</b></div>
+  <div class="stat"><span class="mini">Weak topics</span><b id="chartWeakBox">0</b></div>
+  <div class="stat"><span class="mini">Current drills</span><b id="currentDrillBox">0</b></div>
+</div>
 
 <div class="grid">
   <section class="card">
@@ -97,6 +104,23 @@
     <p><button class="btn" onclick="scopeCalc()">Calculate rode</button></p>
     <div id="scopeOut" class="callout">10 + 3 + 2 = 15 ft. At 5:1, pay out about 75 ft of rode.</div>
   </section>
+
+  <section class="card">
+    <h2 style="margin-top:0">Current set and drift</h2>
+    <p class="mini">Use this to see why current changes course over ground. It is simplified for training; real navigation needs a current table, chart, and local margin.</p>
+    <label class="mini" for="boatSpeedKt">Boat speed through water (kt)</label>
+    <input id="boatSpeedKt" inputmode="decimal" value="4.5" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit">
+    <label class="mini" for="headingDeg">Steered heading (degrees true)</label>
+    <input id="headingDeg" inputmode="numeric" value="090" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit">
+    <label class="mini" for="currentSetDeg">Current set, where water moves (degrees true)</label>
+    <input id="currentSetDeg" inputmode="numeric" value="180" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit">
+    <label class="mini" for="currentSpeedKt">Current speed (kt)</label>
+    <input id="currentSpeedKt" inputmode="decimal" value="1.0" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit">
+    <label class="mini" for="currentHours">Time on leg (hours)</label>
+    <input id="currentHours" inputmode="decimal" value="0.75" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit">
+    <p><button class="btn" onclick="calcCurrent()">Calculate set/drift</button><button class="btn secondary" onclick="saveCurrentDrill()">Save current drill</button></p>
+    <div id="currentOut" class="callout">A 1 kt current for 45 min sets you about 0.75 nm in the current direction.</div>
+  </section>
 </div>
 
 <section class="card">
@@ -119,10 +143,22 @@
 
 <section class="card" id="quizCard">
   <div class="statbar">
-    <div class="stat"><span class="mini">Score</span><b id="scoreBox">0/0</b></div>
-    <div class="stat"><span class="mini">Topic</span><b id="topicBox">chart</b></div>
+    <div class="stat"><span class="mini">Session score</span><b id="scoreBox">0/0</b></div>
+    <div class="stat"><span class="mini">Topic</span><b id="topicBox">mixed</b></div>
+    <div class="stat"><span class="mini">Question</span><b id="questionBox">-</b></div>
   </div>
+  <h2 style="margin-top:0">Saved chartwork drill</h2>
+  <p class="mini">Run short navigation-math and chart-reading sessions. Scores and weak topics stay in this browser and feed readiness, progress backup, and final review.</p>
+  <p>
+    <button class="btn" onclick="startChartDrill('mixed')">Start mixed drill</button>
+    <button class="btn secondary" onclick="startChartDrill('math')">Math only</button>
+    <button class="btn secondary" onclick="startChartDrill('bearing')">Bearings</button>
+    <button class="btn secondary" onclick="startChartDrill('anchor')">Anchoring</button>
+    <button class="btn secondary" onclick="startChartDrill('buoyage')">Buoyage</button>
+    <button class="btn secondary" onclick="startChartDrill('weak')">Weak review</button>
+  </p>
   <div id="quizStage"></div>
+  <div id="chartHistory" class="grid"></div>
 </section>
 
 <h2>Beginner chart-reading checklist</h2>
@@ -154,28 +190,58 @@
   <p><a href="/">Trainer</a> · <a href="/course-plan">Learning plan</a> · <a href="/chartwork">Chartwork</a> · <a href="/rules-road-game">Rules game</a> · <a href="/simulator">Simulator</a> · <a href="/practice-tests">Practice tests</a> · <a href="/resources">Resources</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/callumreid/asa101-trainer">GitHub</a></p>
 </footer>
 <script>
+const CHART_KEY="asa101.chartwork.v1";
+const LOG_KEY="asa101.logbook.v1";
+let chartState=loadJson(CHART_KEY,{runs:[],misses:{},current:{attempts:0}});
+let session=null;
+function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function loadJson(key,fallback){try{const raw=JSON.parse(localStorage.getItem(key)||"null");return raw==null?fallback:raw}catch(err){return fallback}}
+function saveChartState(){try{localStorage.setItem(CHART_KEY,JSON.stringify(chartState))}catch(err){}}
 function num(id){const v=parseFloat(document.getElementById(id).value);return Number.isFinite(v)?v:0}
+function normDeg(v){return ((v%360)+360)%360}
 function minutesToText(hours){const mins=Math.round(hours*60);const h=Math.floor(mins/60),m=mins%60;return h? h+" hr "+m+" min" : m+" min"}
 function solveSdt(){let d=num("distNm"),s=num("speedKt"),t=num("timeHr"),out="";if(!d&&s&&t){d=s*t;document.getElementById("distNm").value=d.toFixed(2);out=s+" kt for "+minutesToText(t)+" covers "+d.toFixed(2)+" nm."}else if(d&&s&&!t){t=d/s;document.getElementById("timeHr").value=t.toFixed(2);out=d+" nm at "+s+" kt takes "+minutesToText(t)+"."}else if(d&&!s&&t){s=d/t;document.getElementById("speedKt").value=s.toFixed(2);out=d+" nm in "+minutesToText(t)+" requires "+s.toFixed(2)+" kt."}else{out="Leave exactly one field blank so the trainer knows what to solve."}document.getElementById("sdtOut").textContent=out}
-function pad3(n){return String(Math.round(n)).padStart(3,"0")}
-function bearingCalc(){let b=((num("bearingIn")%360)+360)%360;let r=(b+180)%360;document.getElementById("bearingOut").textContent=pad3(b)+" reciprocal is "+pad3(r)+"."}
+function pad3(n){return String(Math.round(normDeg(n))).padStart(3,"0")}
+function bearingCalc(){let b=normDeg(num("bearingIn"));let r=normDeg(b+180);document.getElementById("bearingOut").textContent=pad3(b)+" reciprocal is "+pad3(r)+"."}
 function scopeCalc(){const total=num("depthFt")+num("bowFt")+num("tideFt"),ratio=num("scopeRatio"),rode=total*ratio;document.getElementById("scopeOut").textContent=num("depthFt")+" + "+num("bowFt")+" + "+num("tideFt")+" = "+total.toFixed(1)+" ft. At "+ratio+":1, pay out about "+Math.round(rode)+" ft of rode."}
+function vector(speed,deg){const rad=normDeg(deg)*Math.PI/180;return{x:speed*Math.sin(rad),y:speed*Math.cos(rad)}}
+function vectorDeg(x,y){return normDeg(Math.atan2(x,y)*180/Math.PI)}
+function calcCurrent(){const boat=vector(num("boatSpeedKt"),num("headingDeg"));const cur=vector(num("currentSpeedKt"),num("currentSetDeg"));const gx=boat.x+cur.x,gy=boat.y+cur.y,sog=Math.sqrt(gx*gx+gy*gy),cog=vectorDeg(gx,gy),drift=num("currentSpeedKt")*num("currentHours"),made=sog*num("currentHours");const out="Estimated course over ground "+pad3(cog)+" at "+sog.toFixed(1)+" kt. In "+minutesToText(num("currentHours"))+", current alone sets you about "+drift.toFixed(2)+" nm toward "+pad3(num("currentSetDeg"))+" and the boat makes about "+made.toFixed(2)+" nm over ground.";document.getElementById("currentOut").textContent=out;return out}
+function saveCurrentDrill(){const out=calcCurrent();chartState.current=chartState.current&&typeof chartState.current==="object"?chartState.current:{};chartState.current.attempts=(Number(chartState.current.attempts)||0)+1;chartState.current.latest={at:new Date().toISOString(),summary:out};saveChartState();if(window.va)window.va("event","chartwork_current_saved",{attempts:chartState.current.attempts});renderChartStats()}
 const QB=[
-["buoyage","You are returning from sea in U.S. waters. Which side should the red nun marked R6 be on?",["Starboard","Port","Either side","Astern only"],0,"Red, right, returning: red lateral marks are kept to starboard when returning."],
-["buoyage","Green can G3 is normally:",["An odd-numbered port-side mark when returning","An even-numbered starboard mark","A safe-water mark","A mooring buoy"],0,"Green cans are odd-numbered port-side marks when returning."],
-["chart","A red-and-white vertically striped mark means:",["Safe water all around","No wake zone","Danger on every side","Private race mark"],0,"Safe-water marks use red and white vertical stripes."],
-["math","A boat makes 4 knots for 45 minutes. Roughly how far does it go?",["3 nautical miles","1 nautical mile","6 nautical miles","45 nautical miles"],0,"45 minutes is 0.75 hours. 4 x 0.75 = 3 nm."],
-["math","A 6 nm leg at 5 kt takes about:",["1 hr 12 min","30 min","2 hr 30 min","5 hr"],0,"6 / 5 = 1.2 hours, or 1 hour 12 minutes."],
-["bearing","The reciprocal of 270 degrees is:",["090","180","000","045"],0,"Add or subtract 180 degrees."],
-["anchor","Depth is 12 ft, bow is 3 ft above water, tide may rise 1 ft. At 5:1 scope you need about:",["80 ft","60 ft","16 ft","150 ft"],0,"12 + 3 + 1 = 16 ft. 16 x 5 = 80 ft."],
-["depth","Chart soundings and contours matter because:",["Your keel needs water under it after tide and error","They show only fish locations","They replace the need for lookout","They are optional decorations"],0,"Depth margin is a core grounding-avoidance habit."],
-["planning","A straight GPS line across a shoal is:",["A hazard unless depth and tide give safe clearance","Always the best route","Safe if the weather is calm","Only a concern at night"],0,"Route around hazards unless you can prove safe clearance with margin."],
-["lookout","A chart plotter does not remove the need for:",["Lookout, safe speed, and local judgment","A mast","A mainsail","A cockpit"],0,"Electronic navigation is a tool, not a substitute for seamanship."]
+{id:"red-right-returning",topic:"buoyage",prompt:"You are returning from sea in U.S. waters. Which side should the red nun marked R6 be on?",choices:["Starboard","Port","Either side","Astern only"],answer:0,why:"Red, right, returning: red lateral marks are kept to starboard when returning."},
+{id:"green-can-returning",topic:"buoyage",prompt:"Green can G3 is normally:",choices:["An odd-numbered port-side mark when returning","An even-numbered starboard mark","A safe-water mark","A mooring buoy"],answer:0,why:"Green cans are odd-numbered port-side marks when returning."},
+{id:"safe-water-mark",topic:"buoyage",prompt:"A red-and-white vertically striped mark usually means:",choices:["Safe water all around","No wake zone","Danger on every side","Private race mark"],answer:0,why:"Safe-water marks use red and white vertical stripes."},
+{id:"preferred-channel",topic:"buoyage",prompt:"A preferred-channel mark has both red and green. The top color tells you:",choices:["The preferred side to pass on","The water temperature","That the mark is private","That the channel is closed"],answer:0,why:"Treat the top color as the main lateral mark for the preferred channel."},
+{id:"distance-45-min",topic:"math",prompt:"A boat makes 4 knots for 45 minutes. Roughly how far does it go?",choices:["3 nautical miles","1 nautical mile","6 nautical miles","45 nautical miles"],answer:0,why:"45 minutes is 0.75 hours. 4 x 0.75 = 3 nm."},
+{id:"eta-six-five",topic:"math",prompt:"A 6 nm leg at 5 kt takes about:",choices:["1 hr 12 min","30 min","2 hr 30 min","5 hr"],answer:0,why:"6 / 5 = 1.2 hours, or 1 hour 12 minutes."},
+{id:"speed-required",topic:"math",prompt:"You have 2.5 nm to go and 30 minutes of daylight margin. What speed over ground is needed?",choices:["5 kt","2.5 kt","7.5 kt","10 kt"],answer:0,why:"30 minutes is 0.5 hours. 2.5 / 0.5 = 5 kt."},
+{id:"reciprocal-270",topic:"bearing",prompt:"The reciprocal of 270 degrees is:",choices:["090","180","000","045"],answer:0,why:"Add or subtract 180 degrees, then normalize to 000-359."},
+{id:"reciprocal-025",topic:"bearing",prompt:"The reciprocal of 025 degrees is:",choices:["205","155","295","025"],answer:0,why:"025 + 180 = 205."},
+{id:"bearing-drag-check",topic:"bearing",prompt:"When checking for anchor drag, repeated bearings to fixed objects are useful because:",choices:["A changing bearing can show the boat is moving","Bearings replace the need for scope","They make the anchor heavier","They measure water depth"],answer:0,why:"If a fixed object's bearing changes unexpectedly, the boat may be swinging or dragging."},
+{id:"scope-12-3-1",topic:"anchor",prompt:"Depth is 12 ft, bow is 3 ft above water, tide may rise 1 ft. At 5:1 scope you need about:",choices:["80 ft","60 ft","16 ft","150 ft"],answer:0,why:"12 + 3 + 1 = 16 ft. 16 x 5 = 80 ft."},
+{id:"scope-bow-height",topic:"anchor",prompt:"Anchor-scope math should include bow height above the water because:",choices:["Scope is based on total bow-to-bottom height","The bow light needs power","It changes the compass","It replaces tide information"],answer:0,why:"The rode runs from the bow, not from the water surface."},
+{id:"swing-room",topic:"anchor",prompt:"Before anchoring, the skipper should check swing room because:",choices:["The boat will move around the anchor as wind/current changes","The sail needs to be hoisted","The VHF needs a clearer signal","The anchor rode should be vertical"],answer:0,why:"A boat at anchor swings through an arc and needs room clear of boats, shoals, docks, and lee shores."},
+{id:"chart-soundings",topic:"chart",prompt:"Chart soundings and contours matter because:",choices:["Your keel needs water under it after tide and error","They show only fish locations","They replace the need for lookout","They are optional decorations"],answer:0,why:"Depth margin is a core grounding-avoidance habit."},
+{id:"shoal-route",topic:"chart",prompt:"A straight GPS line across a shoal is:",choices:["A hazard unless depth and tide give safe clearance","Always the best route","Safe if the weather is calm","Only a concern at night"],answer:0,why:"Route around hazards unless you can prove safe clearance with margin."},
+{id:"scale-choice",topic:"chart",prompt:"For entering a harbor, a skipper should prefer:",choices:["A larger-scale harbor chart or zoomed current chart detail","Only a small-scale coastal overview","No chart if the day is clear","A screenshot from last season"],answer:0,why:"Harbor details and hazards can be hidden on small-scale overview charts."},
+{id:"plotter-lookout",topic:"chart",prompt:"A chart plotter does not remove the need for:",choices:["Lookout, safe speed, and local judgment","A mast","A mainsail","A cockpit"],answer:0,why:"Electronic navigation is a tool, not a substitute for seamanship."},
+{id:"current-drift-distance",topic:"current",prompt:"A 1 kt current affects you for 45 minutes. About how much drift does it create?",choices:["0.75 nm","1.75 nm","45 nm","0.1 nm"],answer:0,why:"1 kt is 1 nautical mile per hour. 45 minutes is 0.75 hours."},
+{id:"current-cross-set",topic:"current",prompt:"If current sets you sideways across a channel, the practical response is usually to:",choices:["Aim up-current and keep checking progress over ground","Ignore it because speed through water is unchanged","Turn off the compass","Stop looking outside"],answer:0,why:"Current changes course over ground. Compensate early and keep checking your track."},
+{id:"wind-against-current",topic:"current",prompt:"Wind against current often creates:",choices:["Shorter, steeper chop","No change in sea state","Less need for PFDs","A guaranteed faster trip"],answer:0,why:"Opposing wind and current can make a small beginner boat less comfortable and reduce margin."}
 ];
-let qi=0,qr=0,qt=0,picked=false;
-function paintQuiz(){const q=QB[qi];document.getElementById("scoreBox").textContent=qr+"/"+qt;document.getElementById("topicBox").textContent=q[0];document.getElementById("quizStage").innerHTML="<p class='mini'>Question "+(qt+1)+"</p><h2 style='margin-top:0'>"+q[1]+"</h2>"+q[2].map((o,i)=>"<button class='choice' onclick='pick("+i+")'>"+o+"</button>").join("")}
-function pick(i){if(picked)return;picked=true;const q=QB[qi],ok=i===q[3];qt++;if(ok)qr++;[...document.querySelectorAll(".choice")].forEach((b,j)=>{if(j===q[3])b.classList.add("ok");else if(j===i)b.classList.add("no");b.disabled=true});const fb=document.createElement("div");fb.className="callout";fb.textContent=(ok?"Correct. ":"Review this. ")+q[4];document.getElementById("quizStage").appendChild(fb);const next=document.createElement("button");next.className="btn";next.textContent="Next chart question";next.onclick=()=>{qi=(qi+1)%QB.length;picked=false;paintQuiz()};document.getElementById("quizStage").appendChild(next);document.getElementById("scoreBox").textContent=qr+"/"+qt}
-solveSdt();bearingCalc();scopeCalc();paintQuiz();
+function shuffle(list){return list.map(function(item){return{item,sort:Math.random()}}).sort(function(a,b){return a.sort-b.sort}).map(function(row){return row.item})}
+function chartPercent(run){return run.total?Math.round(run.correct/run.total*100):0}
+function renderChartStats(){const runs=Array.isArray(chartState.runs)?chartState.runs:[];const best=runs.reduce(function(max,run){return Math.max(max,Number(run.pct)||chartPercent(run))},0);const weak=countWeak();document.getElementById("chartRunBox").textContent=runs.length;document.getElementById("chartBestBox").textContent=best+"%";document.getElementById("chartWeakBox").textContent=weak;document.getElementById("currentDrillBox").textContent=(chartState.current&&Number(chartState.current.attempts))||0;renderChartHistory()}
+function countWeak(){return chartState.misses&&typeof chartState.misses==="object"?Object.keys(chartState.misses).length:0}
+function renderChartHistory(){const runs=Array.isArray(chartState.runs)?chartState.runs:[];const weak=chartState.misses&&typeof chartState.misses==="object"?Object.values(chartState.misses):[];document.getElementById("chartHistory").innerHTML="<div class='card'><h3 style='margin-top:0'>Recent runs</h3>"+(runs.length?runs.slice(0,4).map(function(run){return"<p><strong>"+(Number(run.pct)||chartPercent(run))+"%</strong> "+esc(run.mode)+" - "+run.correct+"/"+run.total+" on "+esc((run.date||"").slice(0,10))+"</p>"}).join(""):"<p>No saved runs yet.</p>")+"</div><div class='card'><h3 style='margin-top:0'>Weak chartwork topics</h3>"+(weak.length?weak.sort(function(a,b){return b.count-a.count}).slice(0,5).map(function(item){return"<p><strong>"+esc(item.topic)+"</strong>: "+esc(item.prompt)+"</p>"}).join(""):"<p>No weak chartwork topics saved.</p>")+"</div>"}
+function startChartDrill(mode){let pool=QB.filter(function(q){return mode==="mixed"||mode==="weak"||q.topic===mode});if(mode==="weak"){const weakIds=chartState.misses&&typeof chartState.misses==="object"?Object.keys(chartState.misses):[];pool=QB.filter(function(q){return weakIds.includes(q.id)});if(!pool.length)pool=QB.slice()}const order=shuffle(pool).slice(0,Math.min(10,pool.length));session={mode,order,index:0,correct:0,total:0,answers:[]};if(window.va)window.va("event","chartwork_drill_started",{mode:mode,questions:order.length});renderDrillPrompt()}
+function renderDrillPrompt(){if(!session)return;document.getElementById("scoreBox").textContent=session.correct+"/"+session.total;document.getElementById("topicBox").textContent=session.mode;document.getElementById("questionBox").textContent=Math.min(session.index+1,session.order.length)+"/"+session.order.length;if(session.index>=session.order.length){finishChartDrill();return}const q=session.order[session.index];document.getElementById("quizStage").innerHTML="<p class='mini'>"+esc(q.topic)+"</p><h2 style='margin-top:0'>"+esc(q.prompt)+"</h2>"+q.choices.map(function(choice,i){return"<button class='choice' onclick='pickChart("+i+")'>"+esc(choice)+"</button>"}).join("")}
+function pickChart(i){if(!session)return;const q=session.order[session.index],ok=i===q.answer;session.total++;if(ok)session.correct++;session.answers.push({id:q.id,topic:q.topic,prompt:q.prompt,ok:ok});Array.from(document.querySelectorAll(".choice")).forEach(function(button,j){if(j===q.answer)button.classList.add("ok");else if(j===i)button.classList.add("no");button.disabled=true});const fb=document.createElement("div");fb.className="callout";fb.textContent=(ok?"Correct. ":"Review this. ")+q.why;document.getElementById("quizStage").appendChild(fb);const next=document.createElement("button");next.className="btn";next.textContent=session.index+1>=session.order.length?"Save report":"Next chart question";next.onclick=function(){session.index++;renderDrillPrompt()};document.getElementById("quizStage").appendChild(next);document.getElementById("scoreBox").textContent=session.correct+"/"+session.total}
+function finishChartDrill(){const pct=Math.round(session.correct/session.total*100);session.answers.forEach(function(answer){if(answer.ok){if(chartState.misses&&chartState.misses[answer.id])delete chartState.misses[answer.id]}else{chartState.misses=chartState.misses&&typeof chartState.misses==="object"?chartState.misses:{};const existing=chartState.misses[answer.id]||{};chartState.misses[answer.id]={topic:answer.topic,prompt:answer.prompt,count:(Number(existing.count)||0)+1,lastMiss:new Date().toISOString()}}});const run={date:new Date().toISOString(),mode:session.mode,correct:session.correct,total:session.total,pct:pct,topics:[...new Set(session.answers.map(function(answer){return answer.topic}))],misses:session.answers.filter(function(answer){return !answer.ok}).map(function(answer){return answer.id})};chartState.runs=Array.isArray(chartState.runs)?chartState.runs:[];chartState.runs.unshift(run);chartState.runs=chartState.runs.slice(0,12);saveChartState();document.getElementById("scoreBox").textContent=session.correct+"/"+session.total;document.getElementById("topicBox").textContent=session.mode;document.getElementById("questionBox").textContent="done";document.getElementById("quizStage").innerHTML="<h2 style='margin-top:0'>Chartwork report: "+pct+"%</h2><p>You answered "+session.correct+" of "+session.total+" correctly. "+(run.misses.length?run.misses.length+" weak topics were saved for review.":"No misses were saved.")+"</p><p><button class='btn' onclick='startChartDrill(\"mixed\")'>Run another drill</button><button class='btn secondary' onclick='startChartDrill(\"weak\")'>Review weak topics</button><button class='btn secondary' onclick='saveChartRunToLogbook()'>Save latest to logbook</button></p>";if(window.va)window.va("event","chartwork_drill_saved",{mode:session.mode,pct:pct,misses:run.misses.length});session=null;renderChartStats()}
+function saveChartRunToLogbook(){const run=Array.isArray(chartState.runs)?chartState.runs[0]:null;if(!run){document.getElementById("quizStage").insertAdjacentHTML("beforeend","<p class='callout'>Run a chartwork drill first.</p>");return}let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Chartwork trainer",location:"Browser chartwork drill",hours:0,weather:"",confidence:run.pct>=85?4:run.pct>=70?3:2,skills:["chartwork","navigation planning","aids to navigation","anchor scope"],notes:"Chartwork "+run.mode+" drill: "+run.pct+"% ("+run.correct+"/"+run.total+"). Topics: "+run.topics.join(", ")+".",next:run.misses.length?"Review weak chartwork topics and repeat the drill.":"Apply the same checks to a real local chart with an instructor."});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("quizStage").insertAdjacentHTML("beforeend","<p class='callout'><strong>Saved latest chartwork run to local logbook.</strong></p>");if(window.va)window.va("event","chartwork_saved_to_logbook",{pct:run.pct});}catch(err){document.getElementById("quizStage").insertAdjacentHTML("beforeend","<p class='callout'>Could not save to logbook in this browser.</p>")}}
+function renderIntro(){document.getElementById("scoreBox").textContent="0/0";document.getElementById("topicBox").textContent="mixed";document.getElementById("questionBox").textContent="-";document.getElementById("quizStage").innerHTML="<div class='callout'><strong>Start with mixed drill.</strong> It covers buoyage, safe water, bearings, distance/speed/time, scope, chart hazards, and current. Use weak review after a saved run.</div>"}
+solveSdt();bearingCalc();scopeCalc();calcCurrent();renderIntro();renderChartStats();
 </script>
 <!-- Offline support -->
 <script>

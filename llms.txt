@@ -29,7 +29,7 @@ Sitemap: https://sailingtrainer.com/sitemap.xml
 - https://sailingtrainer.com/flashcards - expanded spaced flashcards with hard/good/easy grading, category mastery, due forecast, and practical sailing recall cards.
 - https://sailingtrainer.com/sail-trim - telltale and sail trim trainer.
 - https://sailingtrainer.com/rules-road-game - saved rules-of-the-road scenario game with weak-topic review and logbook export.
-- https://sailingtrainer.com/chartwork - chartwork, ETA, bearing, buoyage, and anchor-scope trainer.
+- https://sailingtrainer.com/chartwork - saved chartwork, ETA, bearing, buoyage, current set/drift, anchor-scope, weak-topic review, and logbook-export trainer.
 - https://sailingtrainer.com/navigation-lights - saved navigation lights trainer with red/green/white recognition, weak-light tracking, and logbook export.
 - https://sailingtrainer.com/sound-signals - saved sound signals trainer with quiz runs, builder exactness, and logbook export.
 - https://sailingtrainer.com/weather-trainer - saved marine weather decision trainer and forecast decoder.
