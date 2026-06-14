@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASA 101 Cockpit Quick Reference Cards - Commands, Safety, Rules</title>
+<meta name="description" content="Printable and mobile ASA 101 cockpit quick-reference cards with a saved recall drill for helm commands, trim, traffic, crew overboard, reefing, docking, VHF, anchoring, and closeout.">
+<link rel="canonical" href="https://sailingtrainer.com/cockpit-cards">
+<meta property="og:title" content="ASA 101 Cockpit Quick Reference Cards">
+<meta property="og:description" content="Pocket-style beginner sailing cards for commands, trim, traffic, safety, docking, VHF, anchoring, and return-to-dock closeout.">
+<meta property="og:type" content="article">
+<!-- SEO enhancements -->
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#146a8c">
+<meta property="og:site_name" content="ASA 101 Skipper Trainer">
+<meta property="og:url" content="https://sailingtrainer.com/cockpit-cards">
+<meta property="og:image" content="https://sailingtrainer.com/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ASA 101 Cockpit Quick Reference Cards">
+<meta name="twitter:description" content="Saved cockpit card recall drill for beginner sailing commands, trim, traffic, safety, docking, VHF, anchoring, and closeout.">
+<meta name="twitter:image" content="https://sailingtrainer.com/og.png">
+<!-- /SEO enhancements -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Sailing Trainer">
+<link rel="stylesheet" href="/site.css">
+<style>
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.cockpit-card{border:1px solid var(--border);border-radius:8px;background:var(--card);padding:12px;break-inside:avoid}
+.cockpit-card h3{margin:.25rem 0 .5rem}
+.cockpit-card ol,.cockpit-card ul{padding-left:1.25rem}
+.mode-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.mode-row select{font:inherit;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);padding:9px}
+.drill-stage{border:1px solid var(--border);border-radius:8px;background:var(--midbg);padding:12px;margin-top:10px}
+.drill-answer{margin-top:10px}
+@media print{
+  .nav,.adslot,footer,.no-print{display:none!important}
+  main{max-width:none}
+  .cockpit-card{page-break-inside:avoid}
+}
+</style>
+<meta name="google-adsense-account" content="ca-pub-1188658046265173">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
+<!-- Structured data -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/cockpit-cards#learning-resource","url":"https://sailingtrainer.com/cockpit-cards","name":"ASA 101 Cockpit Quick Reference Cards","headline":"ASA 101 Cockpit Quick Reference Cards - Commands, Safety, Rules","description":"Printable and mobile ASA 101 cockpit quick-reference cards with a saved recall drill for helm commands, trim, traffic, crew overboard, reefing, docking, VHF, anchoring, and closeout.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Reference guide","Flashcard","Practice activity"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"cockpit cards"},{"@type":"Thing","name":"sailing commands"},{"@type":"Thing","name":"crew overboard"},{"@type":"Thing","name":"collision avoidance"},{"@type":"Thing","name":"VHF radio"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<!-- /Structured data -->
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/">⛵ ASA 101 Skipper Trainer</a>
+  <a href="/cockpit-cards" class="on">Cockpit cards</a>
+  <a href="/study-guide">Study</a>
+  <a href="/simulator">Simulator</a>
+  <a href="/practice-tests">Tests</a>
+  <a href="/practical-skills">Practical</a>
+  <a href="/drill-library">Drills</a>
+  <a href="/readiness">Readiness</a>
+  <a href="/resources">Resources</a>
+</header>
+<main>
+<h1>ASA 101 cockpit quick reference cards</h1>
+<p class="lead">Pocket prompts for the moments when memory gets noisy: commands, trim, traffic, crew-overboard first actions, reefing, docking, VHF, anchoring, auxiliary checks, and return-to-dock closeout. Use them dockside, print them, or run the recall drill before an on-water practice sail.</p>
+
+<div class="statbar">
+  <div class="stat"><span class="mini">Cards</span><b id="cardCount">12</b></div>
+  <div class="stat"><span class="mini">Reviewed</span><b id="reviewedCount">0</b></div>
+  <div class="stat"><span class="mini">Memorized</span><b id="memorizedCount">0</b></div>
+  <div class="stat"><span class="mini">Needs practice</span><b id="practiceCount">0</b></div>
+</div>
+
+<section class="card no-print">
+  <h2 style="margin-top:0">Cockpit recall drill</h2>
+  <p>Pick a card, say the answer out loud, then reveal it. Mark it memorized only if you could say the skipper action without rereading.</p>
+  <div class="mode-row">
+    <label for="cardFilter" class="mini">Deck</label>
+    <select id="cardFilter" onchange="renderCards();nextDrill()">
+      <option value="all">All cards</option>
+      <option value="under-sail">Under sail</option>
+      <option value="rules">Rules and traffic</option>
+      <option value="safety">Safety and emergencies</option>
+      <option value="return">Return and closeout</option>
+    </select>
+    <button class="btn secondary" onclick="nextDrill()">New prompt</button>
+    <button class="btn secondary" onclick="saveCardsToLogbook()">Save drill to logbook</button>
+    <button class="btn secondary" onclick="window.print()">Print cards</button>
+  </div>
+  <div id="drillStage" class="drill-stage"></div>
+  <p class="mini">Saved locally in <code>asa101.cockpitCards.v1</code>. Export it from <a href="/progress">Progress backup</a>.</p>
+</section>
+
+<section>
+  <h2>Card deck</h2>
+  <div id="cardDeck" class="card-grid"></div>
+</section>
+
+<section>
+  <h2>Source scope</h2>
+  <ul class="source-list">
+    <li><a href="https://americansailing.com/certifications/asa-101-keelboat-sailing-1/">American Sailing - ASA 101 Keelboat Sailing 1</a></li>
+    <li><a href="https://americansailing.com/wp-content/uploads/2025/01/Certification-ASA-101-Standards.pdf">American Sailing - ASA 101 Standards PDF</a></li>
+    <li><a href="https://www.ussailing.org/education/adult/certification-courses-endorsements/basic-keelboat/">US Sailing - Basic Keelboat</a></li>
+    <li><a href="https://www.ussailing.org/news/five-basic-navigation-rules-for-sailing-situations/">US Sailing - Basic Navigation Rules</a></li>
+    <li><a href="https://boatus.org/boating-safety/marine-communication/calling-for-help/">BoatUS Foundation - Calling for Help</a></li>
+  </ul>
+</section>
+
+<!-- AD SLOT: AdSense unit goes here after approval -->
+<div class="adslot" id="ad-cockpit-cards"></div>
+</main>
+<footer>
+  <p>A free practice aid for the ASA 101 basic keelboat written exam. Not affiliated with or endorsed by the American Sailing Association. Some links on this site may be affiliate links; as an Amazon Associate this site earns from qualifying purchases.</p>
+  <p><a href="/">Trainer</a> · <a href="/cockpit-cards">Cockpit cards</a> · <a href="/study-guide">Study guide</a> · <a href="/simulator">Simulator</a> · <a href="/practice-tests">Practice tests</a> · <a href="/drill-library">Drill library</a> · <a href="/logbook">Logbook</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/callumreid/asa101-trainer">GitHub</a></p>
+</footer>
+<script>
+const CARD_KEY="asa101.cockpitCards.v1", LOG_KEY="asa101.logbook.v1";
+const CARDS=[
+ {id:"tack",deck:"under-sail",title:"Tack command sequence",prompt:"Call and execute a tack.",steps:["Lookout checks traffic and room.","Skipper: Ready about? Crew answers ready or not ready.","If ready: Helm's alee. Turn the bow through the wind.","Release old jib sheet as the sail breaks; trim new sheet as it fills.","Settle close-hauled, check speed, telltales, and new traffic picture."],links:[["Helm commands","/helm-commands"],["Maneuvers","/maneuvers"]]},
+ {id:"jibe",deck:"under-sail",title:"Controlled jibe sequence",prompt:"Call and execute a beginner-safe jibe.",steps:["Lookout checks traffic, boom zone, and crew position.","Ease course only when everyone is low and clear.","Trim main toward center before the turn.","Skipper: Ready to jibe? Jibe-ho. Turn stern through wind.","Control boom across, ease main, trim jib, stabilize on new course."],links:[["Maneuvers","/maneuvers"],["Crew roles","/crew-roles"]]},
+ {id:"trim",deck:"under-sail",title:"Trim by point of sail",prompt:"Choose the first trim action after a course change.",steps:["Close-hauled: sheets in, but do not pinch into luffing.","Reaching: ease until the sail just starts to luff, then trim slightly.","Run: main out, prevent accidental jibes, avoid sailing by the lee as a beginner.","If telltales stall: ease. If they luff: trim in or bear away."],links:[["Points of sail","/points-of-sail"],["Sail trim","/sail-trim"]]},
+ {id:"traffic",deck:"rules",title:"Traffic and CPA call",prompt:"Say the traffic call before closest approach.",steps:["Name contact and relative bearing: sailboat two o'clock.","Say role if known: stand-on, give-way, overtaking, constrained, uncertain.","Say risk: steady bearing, closing, channel, night, restricted visibility.","Act early and obvious: alter course, slow, cross astern, hail, or hold with escape.","Keep watching until CPA opens."],links:[["Right of way","/right-of-way"],["Rules game","/rules-road-game"]]},
+ {id:"marks",deck:"rules",title:"Aids, lights, and sound quick cues",prompt:"Recall the short cue for marks, lights, and danger sounds.",steps:["Returning from sea: red right returning.","Red light shows a vessel's port side; green shows starboard.","Five or more short blasts: danger or doubt.","One prolonged in restricted visibility: power vessel making way; know local/instructor limits before night or fog practice."],links:[["Navigation aids","/navigation-aids"],["Navigation lights","/navigation-lights"],["Sound signals","/sound-signals"]]},
+ {id:"cob",deck:"safety",title:"Crew overboard first minute",prompt:"Call the first minute after crew overboard.",steps:["Shout: Crew overboard.","Throw flotation immediately.","Point continuously; do not lose sight.","Mark position if available.","Assign roles, slow/turn deliberately, and set up a controlled return."],links:[["Crew overboard","/crew-overboard"],["Safety","/safety"]]},
+ {id:"reef",deck:"safety",title:"Reef and return triggers",prompt:"Name conservative triggers before the boat is overpowered.",steps:["Reef before heavy weather helm, repeated rail-down heel, tired crew, or building gusts.","Shorten or turn back before darkening weather removes options.","Heave-to or slow down if crew needs organization.","Update the float plan if route or ETA changes."],links:[["Reefing","/reefing-heavy-weather"],["Weather trainer","/weather-trainer"],["Float plan","/float-plan"]]},
+ {id:"dock",deck:"return",title:"Docking go-around card",prompt:"Say the docking approach and abort rule.",steps:["Prepare outside the fairway: fenders, lines, roles, no hands/feet fending.","Name wind, current, controlling line, and escape route.","Go slow enough to keep steerage, not so slow you lose control.","If angle, speed, traffic, or crew readiness is wrong: go around early."],links:[["Docking and anchoring","/docking-anchoring"],["Practice session","/practice-session"]]},
+ {id:"anchor",deck:"return",title:"Anchoring scope and set",prompt:"Build the anchoring plan.",steps:["Calculate bow-to-bottom height, then multiply by scope target.","Check swing room, depth changes, traffic, and bottom permission.","Lower, do not throw, the anchor.","Set gently, then watch transits/GPS and rode angle for dragging."],links:[["Docking and anchoring","/docking-anchoring"],["Chartwork","/chartwork"]]},
+ {id:"vhf",deck:"safety",title:"VHF emergency shape",prompt:"Say the order of a Mayday call.",steps:["Mayday, Mayday, Mayday.","This is vessel name, repeated three times if needed.","Position, nature of distress, assistance needed.","People aboard and description of vessel.","Over. Then listen and follow Coast Guard/instructor direction."],links:[["VHF radio","/vhf-radio"],["Safety","/safety"]]},
+ {id:"aux",deck:"return",title:"Auxiliary pre-start stop signs",prompt:"Decide whether the engine can start.",steps:["Neutral before start.","No fuel smell; if gasoline odor is present, stop and ventilate/investigate.","Cooling-water outlet visible after start.","Lines clear of prop and crew clear of stern.","Shift deliberately: pause in neutral, then gear, then throttle."],links:[["Auxiliary power","/auxiliary-power"],["Boat systems","/boat-systems"]]},
+ {id:"secure",deck:"return",title:"Return and secure closeout",prompt:"Close out the practice sail.",steps:["Sails down/furled, halyards secured, sheets tidy.","Docklines and springs set for wind/current.","Engine/electrical/fuel/water systems returned to instructor/boat standard.","Trash, PFDs, cushions, and gear stowed.","Debrief one win, one miss, and the next drill; save logbook note."],links:[["Logbook","/logbook"],["Instructor packet","/instructor-packet"]]}
+];
+let store=loadStore(), activeCard=null, answerShown=false;
+function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function loadStore(){try{const saved=JSON.parse(localStorage.getItem(CARD_KEY)||"{}");return saved&&typeof saved==="object"?Object.assign({ratings:{},runs:[],last:null},saved):{ratings:{},runs:[],last:null}}catch(err){return{ratings:{},runs:[],last:null}}}
+function saveStore(eventName){store.updatedAt=new Date().toISOString();localStorage.setItem(CARD_KEY,JSON.stringify(store));if(window.va&&eventName)window.va("event",eventName,{reviewed:Object.keys(store.ratings||{}).length,memorized:Object.values(store.ratings||{}).filter(v=>v==="memorized").length})}
+function deckCards(){const filter=document.getElementById("cardFilter").value;return filter==="all"?CARDS:CARDS.filter(card=>card.deck===filter)}
+function rating(id){return store.ratings&&store.ratings[id]?store.ratings[id]:"new"}
+function setRating(id,value){store.ratings=store.ratings||{};store.ratings[id]=value;store.last={id,value,date:new Date().toISOString()};saveStore("cockpit_card_rated");renderCards();renderStats();if(activeCard&&activeCard.id===id)renderDrill()}
+function renderStats(){const vals=Object.values(store.ratings||{});document.getElementById("cardCount").textContent=CARDS.length;document.getElementById("reviewedCount").textContent=vals.length;document.getElementById("memorizedCount").textContent=vals.filter(v=>v==="memorized").length;document.getElementById("practiceCount").textContent=vals.filter(v=>v==="practice").length}
+function renderCards(){const cards=deckCards();document.getElementById("cardDeck").innerHTML=cards.map(function(card){const st=rating(card.id), links=card.links.map(function(link){return"<a class='pill' href='"+link[1]+"'>"+esc(link[0])+"</a>"}).join("");return"<article class='cockpit-card'><span class='pill'>"+esc(card.deck)+"</span> <span class='pill "+(st==="memorized"?"solid":st==="practice"?"rep":"")+"'>"+esc(st)+"</span><h3>"+esc(card.title)+"</h3><p><strong>Prompt:</strong> "+esc(card.prompt)+"</p><ol>"+card.steps.map(function(step){return"<li>"+esc(step)+"</li>"}).join("")+"</ol><p>"+links+"</p><p class='no-print'><button class='btn secondary' onclick='setRating(\""+card.id+"\",\"practice\")'>Needs practice</button><button class='btn secondary' onclick='setRating(\""+card.id+"\",\"memorized\")'>Memorized</button></p></article>"}).join("")}
+function nextDrill(){const cards=deckCards();if(!cards.length)return;const practice=cards.filter(card=>rating(card.id)!=="memorized");activeCard=practice.length?practice[Math.floor(Math.random()*practice.length)]:cards[Math.floor(Math.random()*cards.length)];answerShown=false;renderDrill()}
+function renderDrill(){if(!activeCard)nextDrill();if(!activeCard)return;const st=rating(activeCard.id), answer=answerShown?"<div class='drill-answer'><ol>"+activeCard.steps.map(function(step){return"<li>"+esc(step)+"</li>"}).join("")+"</ol><p>"+activeCard.links.map(function(link){return"<a class='pill' href='"+link[1]+"'>"+esc(link[0])+"</a>"}).join("")+"</p></div>":"";document.getElementById("drillStage").innerHTML="<span class='pill'>"+esc(activeCard.deck)+"</span> <span class='pill "+(st==="memorized"?"solid":st==="practice"?"rep":"")+"'>"+esc(st)+"</span><h3>"+esc(activeCard.title)+"</h3><p>"+esc(activeCard.prompt)+"</p>"+answer+"<p><button class='btn' onclick='answerShown=true;renderDrill()'>Show answer</button><button class='btn secondary' onclick='setRating(\""+activeCard.id+"\",\"practice\")'>Needs practice</button><button class='btn secondary' onclick='setRating(\""+activeCard.id+"\",\"memorized\")'>Got it</button></p>"}
+function saveCardsToLogbook(){const vals=Object.values(store.ratings||{}), memorized=vals.filter(v=>v==="memorized").length, practice=Object.keys(store.ratings||{}).filter(id=>store.ratings[id]==="practice").map(id=>(CARDS.find(card=>card.id===id)||{}).title||id);let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Cockpit quick reference",location:"Browser cockpit cards",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round(memorized/3))),skills:["cockpit cards","skipper commands","safety recall"],notes:"Cockpit cards reviewed: "+vals.length+"/"+CARDS.length+". Memorized: "+memorized+". Needs practice: "+(practice.join("; ")||"none")+".",next:practice.length?"Review: "+practice.slice(0,3).join("; "):"Run a mixed cockpit-card drill before the next practice sail."});localStorage.setItem(LOG_KEY,JSON.stringify(logs));store.runs.unshift({date:new Date().toISOString(),reviewed:vals.length,memorized,practice:practice.length});store.runs=store.runs.slice(0,20);saveStore("cockpit_cards_saved_to_logbook");renderStats();document.getElementById("drillStage").insertAdjacentHTML("beforeend","<p><strong>Saved cockpit-card drill to local logbook.</strong></p>")}
+renderStats();renderCards();nextDrill();
+</script>
+<!-- Offline support -->
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("/service-worker.js").catch(function () {});
+  });
+}
+</script>
+<!-- /Offline support -->
+<!-- Vercel Web Analytics -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+<!-- /Vercel Web Analytics -->
+</body>
+</html>

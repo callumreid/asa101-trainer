@@ -26,6 +26,7 @@ Sitemap: https://sailingtrainer.com/sitemap.xml
 - https://sailingtrainer.com/logbook - saved sailing practice logbook with skill analytics, confidence trend, stale-gap detection, drill queue, and CSV export.
 - https://sailingtrainer.com/checklist - complete ASA 101 study and on-water skills checklist with saved progress and an eight-domain standards coverage map.
 - https://sailingtrainer.com/study-guide - saved ASA 101 lesson book with 10 self-contained Basic Keelboat chapters, official source links, chapter recall checks, retrieval practice, linked drills, proof tasks, lesson progress, and logbook export.
+- https://sailingtrainer.com/cockpit-cards - printable/mobile ASA 101 cockpit quick-reference cards with a saved recall drill for tack and jibe commands, trim, traffic CPA, navigation aids/lights/sound cues, crew overboard, reef and return triggers, docking go-arounds, anchoring scope, VHF emergency order, auxiliary checks, closeout, progress backup, and logbook export.
 - https://sailingtrainer.com/exam-cram - printable and personalized final review sheet that reads saved progress, including simulator weak decisions and practical passport evidence, and suggests final drills.
 - https://sailingtrainer.com/sailing-terms - searchable glossary, saved term trainer, and visual boat-language hotspot quiz for directions, rigging, sail corners, deck hardware, steering, weak visual terms, and logbook export.
 
