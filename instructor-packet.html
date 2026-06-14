@@ -166,7 +166,7 @@ function testStats(){const saved=readJson("asa101.testSessions.v1",{});const ses
 function checkrideStats(){const saved=readJson("asa101.checkride.v1",{});const sessions=Array.isArray(saved.sessions)?saved.sessions:[];return{count:sessions.length,best:bestPct(sessions),latest:sessions[0]?Number(sessions[0].pct)||0:0,misses:saved.misses&&typeof saved.misses==="object"?Object.keys(saved.misses).length:0}}
 function finalSailStats(){const saved=readJson("asa101.finalSail.v1",{});const runs=Array.isArray(saved.runs)?saved.runs:[];return{count:runs.length,best:bestPct(runs),latest:runs[0]?Number(runs[0].pct)||0:0}}
 function drillStats(){const saved=readJson("asa101.drillLibrary.v1",{});return{queue:Array.isArray(saved.queue)?saved.queue:[],practiced:saved.practiced&&typeof saved.practiced==="object"?Object.keys(saved.practiced).length:0}}
-function sessionStats(){const saved=readJson("asa101.practiceSession.v1",{});return{plans:Array.isArray(saved.plans)?saved.plans.length:0,sessions:Array.isArray(saved.sessions)?saved.sessions.length:0,gates:saved.checked&&typeof saved.checked==="object"?Object.keys(saved.checked).length:0,rolePlan:saved.rolePlan||null}}
+function sessionStats(){const saved=readJson("asa101.practiceSession.v1",{}), guided=Array.isArray(saved.guidedRuns)?saved.guidedRuns:[], latest=guided[0]||saved.latestGuidedRun||null;return{plans:Array.isArray(saved.plans)?saved.plans.length:0,sessions:Array.isArray(saved.sessions)?saved.sessions.length:0,guidedRuns:guided.length,guidedPct:latest?Number(latest.pct)||0:0,guidedNeeds:latest?Number(latest.needsReps)||0:0,gates:saved.checked&&typeof saved.checked==="object"?Object.keys(saved.checked).length:0,rolePlan:saved.rolePlan||null}}
 function practicalStats(){
   const saved=readJson("asa101.practicalSkills.v1",{});
   const ratings=saved.ratings&&typeof saved.ratings==="object"?saved.ratings:{};
@@ -212,7 +212,7 @@ function packetText(){
     weak.length?"- Saved weak written topics: "+weak.map(item=>item.topic||item.cat||item.id||"weak item").join(", "):"- No saved written weak queue.",
     "",
     "On-water practice plan",
-    `- Practice-session plans: ${ps.plans}; completed sessions: ${ps.sessions}; safety gates checked: ${ps.gates}/6`,
+    `- Practice-session plans: ${ps.plans}; completed sessions: ${ps.sessions}; guided runs: ${ps.guidedRuns}${ps.guidedRuns?`; latest guided run ${ps.guidedPct}% clean, ${ps.guidedNeeds} needs reps`:""}; safety gates checked: ${ps.gates}/6`,
     `- Drill-library queued drills: ${d.queue.length}; practiced drill types: ${d.practiced}`,
     ps.rolePlan?`- Crew role plan saved for: ${(ps.rolePlan.crew||[]).join(", ") || "crew not named"}`:"- No crew role plan copied into the practice-session planner yet.",
     drillLines.length?drillLines.join("\n"):"- No queued drills yet.",
@@ -242,7 +242,7 @@ function render(){
     ["Checkride",c.count?c.best+"% best, "+c.misses+" misses":"no saved checkride","/checkride"],
     ["Practical passport",p.passports?p.passports+" saved, "+p.done+"/"+p.total+" done":p.done+"/"+p.total+" done, no passport yet","/practical-skills"],
     ["Drill library",d.queue.length+" queued, "+d.practiced+" practiced","/drill-library"],
-    ["Practice session",ps.plans+" plans, "+ps.sessions+" sessions, "+ps.gates+"/6 gates","/practice-session"],
+    ["Practice session",ps.plans+" plans, "+ps.sessions+" sessions, "+ps.guidedRuns+" guided runs"+(ps.guidedRuns?", "+ps.guidedPct+"% clean":"")+", "+ps.gates+"/6 gates","/practice-session"],
     ["Logbook",l.entries.length+" entries, "+l.hours.toFixed(l.hours%1?1:0)+" hours","/logbook"]
   ].map(card=>"<a class='card' href='"+card[2]+"' style='text-decoration:none;color:var(--text)'><h3 style='margin-top:0'>"+esc(card[0])+"</h3><p>"+esc(card[1])+"</p></a>").join("");
 }
