@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rigging and Sail Handling Trainer - ASA 101 Halyards, Sheets, Winches</title>
+<meta name="description" content="Saved ASA 101 rigging and sail-handling trainer for halyards, sheets, winches, blocks, cleats, sail hoists, lowering sails, line safety, sequence practice, weak review, and logbook export.">
+<link rel="canonical" href="https://sailingtrainer.com/rigging-sail-handling">
+<meta property="og:title" content="Rigging and Sail Handling Trainer">
+<meta property="og:description" content="Practice ASA 101 running-rigging functions, sail-hoist sequences, winch safety, line leads, and beginner sail handling.">
+<meta property="og:type" content="article">
+<!-- SEO enhancements -->
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#146a8c">
+<meta property="og:site_name" content="ASA 101 Skipper Trainer">
+<meta property="og:url" content="https://sailingtrainer.com/rigging-sail-handling">
+<meta property="og:image" content="https://sailingtrainer.com/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rigging and Sail Handling Trainer">
+<meta name="twitter:description" content="Saved ASA 101 line-function, sail-hoist, lowering, winch-safety, and line-handling practice.">
+<meta name="twitter:image" content="https://sailingtrainer.com/og.png">
+<!-- /SEO enhancements -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Sailing Trainer">
+<link rel="stylesheet" href="/site.css">
+<style>
+.boat-diagram{width:100%;max-width:760px;margin:0 auto;display:block;background:var(--sea);border-radius:8px;border:1px solid var(--border)}
+.line-key{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:10px}
+.line-key button{border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit;text-align:left;padding:9px 10px;cursor:pointer}
+.line-key button:hover{border-color:var(--accent)}
+.line-key .active{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.sequence-pill{display:inline-block;border:1px solid var(--border);border-radius:8px;padding:7px 9px;margin:3px;background:var(--card)}
+</style>
+<meta name="google-adsense-account" content="ca-pub-1188658046265173">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
+<!-- Structured data -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/rigging-sail-handling#learning-resource","url":"https://sailingtrainer.com/rigging-sail-handling","name":"Rigging and Sail Handling Trainer - ASA 101 Halyards, Sheets, Winches","headline":"Rigging and Sail Handling Trainer - ASA 101 Halyards, Sheets, Winches","description":"Saved ASA 101 rigging and sail-handling trainer for halyards, sheets, winches, blocks, cleats, sail hoists, lowering sails, line safety, sequence practice, weak review, and logbook export.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Interactive tool","Practice activity"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"running rigging"},{"@type":"Thing","name":"sail handling"},{"@type":"Thing","name":"halyards"},{"@type":"Thing","name":"sheets"},{"@type":"Thing","name":"winches"}],"teaches":["running rigging","main halyard","jib sheets","mainsheet","winch safety","hoisting sails","lowering sails","line handling"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<!-- /Structured data -->
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/">⛵ ASA 101 Skipper Trainer</a>
+  <a href="/simulator">Simulator</a>
+  <a href="/practice-tests">Tests</a>
+  <a href="/practical-skills">Practical</a>
+  <a href="/boat-parts">Parts</a>
+  <a href="/rigging-sail-handling" class="on">Rigging</a>
+  <a href="/sail-trim">Trim</a>
+  <a href="/reefing-heavy-weather">Reefing</a>
+  <a href="/helm-commands">Commands</a>
+  <a href="/readiness">Readiness</a>
+  <a href="/resources">Resources</a>
+</header>
+<main>
+<h1>Rigging and sail handling trainer</h1>
+<p class="lead">ASA 101 students need more than vocabulary: you should be able to identify the line, know what it loads, lead it cleanly, and choose a conservative next step before hoisting, trimming, reefing, or lowering sail.</p>
+
+<div class="statbar">
+  <div class="stat"><span class="mini">Line quiz runs</span><b id="lineBox">0</b></div>
+  <div class="stat"><span class="mini">Exact sequences</span><b id="exactBox">0</b></div>
+  <div class="stat"><span class="mini">Best decision run</span><b id="bestBox">0%</b></div>
+  <div class="stat"><span class="mini">Weak topics</span><b id="weakBox">0</b></div>
+</div>
+
+<section class="card">
+  <h2 style="margin-top:0">Saved rigging and sail-handling trainer</h2>
+  <p class="mini">Saved locally in <code>asa101.rigging.v1</code>. Use this with real dockside practice: touch each line, trace the lead, say what it loads, and keep hands out of bights and pinch points.</p>
+  <svg class="boat-diagram" viewBox="0 0 760 360" role="img" aria-label="Top-down beginner keelboat rigging diagram">
+    <rect x="0" y="0" width="760" height="360" fill="#2b6e91"/>
+    <path d="M378 36 C438 58 468 126 464 262 C428 298 332 298 296 262 C292 126 322 58 378 36Z" fill="#f6f0df" stroke="#23313a" stroke-width="3"/>
+    <rect x="340" y="218" width="76" height="48" rx="8" fill="#d7cfbd" stroke="#23313a" stroke-width="2"/>
+    <line x1="378" y1="70" x2="378" y2="248" stroke="#23313a" stroke-width="6"/>
+    <line x1="378" y1="148" x2="514" y2="168" stroke="#23313a" stroke-width="5"/>
+    <path d="M384 76 L384 146 L510 166 C462 104 422 80 384 76Z" fill="rgba(255,255,255,.78)" stroke="#ffffff" stroke-width="2"/>
+    <path d="M370 80 L262 184 C308 174 346 158 370 116Z" fill="rgba(255,255,255,.67)" stroke="#ffffff" stroke-width="2"/>
+    <path id="line-main-halyard" d="M386 75 L422 38 L454 238" stroke="#ffd166" stroke-width="4" fill="none"/>
+    <path id="line-jib-halyard" d="M366 76 L318 50 L292 228" stroke="#f78c6b" stroke-width="4" fill="none"/>
+    <path id="line-mainsheet" d="M514 168 C520 206 494 232 416 242" stroke="#9ad0f5" stroke-width="4" fill="none"/>
+    <path id="line-jib-sheets" d="M262 184 C232 228 256 252 344 250 M262 184 C278 232 314 254 414 254" stroke="#b8f28b" stroke-width="4" fill="none"/>
+    <path id="line-outhaul" d="M380 150 L514 168" stroke="#dcb0ff" stroke-width="4" fill="none"/>
+    <path id="line-vang" d="M392 150 L430 206" stroke="#ffdf80" stroke-width="4" fill="none" stroke-dasharray="8 6"/>
+    <circle cx="344" cy="250" r="12" fill="#ede6d8" stroke="#23313a" stroke-width="2"/>
+    <circle cx="414" cy="254" r="12" fill="#ede6d8" stroke="#23313a" stroke-width="2"/>
+    <text x="420" y="35" fill="#fff" font-size="14">main halyard</text>
+    <text x="204" y="48" fill="#fff" font-size="14">jib halyard</text>
+    <text x="540" y="175" fill="#fff" font-size="14">outhaul / boom</text>
+    <text x="492" y="230" fill="#fff" font-size="14">mainsheet</text>
+    <text x="190" y="270" fill="#fff" font-size="14">jib sheets to winches</text>
+    <text x="435" y="204" fill="#fff" font-size="14">vang</text>
+  </svg>
+  <div class="line-key" id="lineKey"></div>
+  <div id="lineDetail" class="callout"></div>
+</section>
+
+<section class="card">
+  <h2 style="margin-top:0">Line function quiz</h2>
+  <p class="mini">Match each line or control to its job. A perfect run clears prior weak entries for those lines.</p>
+  <p><button class="btn" onclick="startLineRun('mixed')">Start line quiz</button><button class="btn secondary" onclick="startLineRun('weak')">Weak line review</button></p>
+  <div id="lineStage"></div>
+</section>
+
+<section class="card">
+  <h2 style="margin-top:0">Sequence builder</h2>
+  <p class="mini">Click the cards in the order you would use them. This is intentionally conservative: stabilize the boat, brief crew, check line leads, then load gear.</p>
+  <div class="split">
+    <div>
+      <label class="mini" for="sequenceSelect">Scenario</label>
+      <select id="sequenceSelect" onchange="loadSequence()" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit">
+        <option value="rig">Rig mainsail at dock</option>
+        <option value="hoist">Hoist mainsail</option>
+        <option value="jib">Rig and hoist or unfurl jib</option>
+        <option value="lower">Lower and secure sails</option>
+        <option value="winch">Trim a loaded sheet on a winch</option>
+      </select>
+      <div id="sequencePrompt" class="callout"></div>
+      <div id="sequencePicked" class="callout"></div>
+      <p><button class="btn" onclick="checkSequence()">Check sequence</button><button class="btn secondary" onclick="clearSequence()">Clear</button><button class="btn secondary" onclick="saveRiggingToLogbook()">Save latest to logbook</button></p>
+    </div>
+    <div id="sequenceChoices"></div>
+  </div>
+  <div id="sequenceFeedback"></div>
+</section>
+
+<section class="card">
+  <h2 style="margin-top:0">Sail-handling decision drill</h2>
+  <p class="mini">Choose the safe next action when something is loaded, twisted, fouled, or changing faster than the crew can handle.</p>
+  <p><button class="btn" onclick="startDecisionRun('mixed')">Start decision drill</button><button class="btn secondary" onclick="startDecisionRun('weak')">Weak review</button></p>
+  <div id="decisionStage"></div>
+  <div id="runHistory" class="grid"></div>
+</section>
+
+<h2>Dockside handling rules</h2>
+<div class="grid">
+  <div class="card"><h3>Trace before load</h3><p>Before hoisting or trimming, trace the whole line: sail corner, block, fairlead, clutch, winch, cleat, tail. A bad lead under load becomes harder to fix.</p></div>
+  <div class="card"><h3>Hands out of bights</h3><p>Never stand in loops or wrap a loaded line around your hand. Keep fingers clear of winches, blocks, fairleads, and cleats.</p></div>
+  <div class="card"><h3>Hoist into the wind</h3><p>Hoist and lower the main with the boat head-to-wind or with the sail unloaded as your instructor directs. A loaded sail fights the halyard.</p></div>
+  <div class="card"><h3>Slow is smooth</h3><p>If a sail jams, the right first step is usually stop, ease load, look aloft/forward, and fix the snag. Do not grind harder blindly.</p></div>
+</div>
+
+<h2>ASA 101 running-rigging map</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Line or control</th><th>Primary job</th><th>Beginner mistake to avoid</th></tr></thead>
+<tbody id="lineTable"></tbody>
+</table>
+</div>
+
+<h2>Sources</h2>
+<ul class="source-list">
+  <li><a href="https://www.ussailing.org/education/adult/certification-courses-endorsements/basic-keelboat/">US Sailing - Basic Keelboat</a> - preparation-to-sail skills include rigging sails, halyards, sheets, blocks, and winches.</li>
+  <li><a href="https://americansailing.com/learn-to-sail/certifications/asa-101-keelboat-sailing-1/">American Sailing - ASA 101 Keelboat Sailing 1</a> - ASA 101 course scope, hoisting sails, and beginner keelboat expectations.</li>
+  <li><a href="https://www.ussailing.org/news/jib-and-mainsail-trim-how-telltales-work/">US Sailing - Jib and Mainsail Trim</a> - trim and telltale context for what sheets and sail shape controls affect.</li>
+  <li><a href="https://www.sailingworld.com/how-to/sailboat-winch-technique-101/">Sailing World - Sailboat Winch Technique 101</a> - practical winch handling and line-speed context.</li>
+  <li><a href="https://sailing-blog.nauticed.org/sailboat-running-rigging/">NauticEd - Sailboat Running Rigging</a> - plain-language running-rigging overview for halyards, sheets, outhaul, vang, and reefing lines.</li>
+</ul>
+
+<p><a class="btn" href="#lineStage">Start line quiz</a><a class="btn secondary" href="/boat-parts">Boat parts</a><a class="btn secondary" href="/sail-trim">Sail trim</a><a class="btn secondary" href="/reefing-heavy-weather">Reefing</a><a class="btn secondary" href="/practical-skills">Practical skills</a></p>
+</main>
+<footer>
+  <p>A free practice aid for the ASA 101 basic keelboat written exam. Not affiliated with or endorsed by the American Sailing Association. Some links on this site may be affiliate links; as an Amazon Associate this site earns from qualifying purchases.</p>
+  <p><a href="/">Trainer</a> · <a href="/rigging-sail-handling">Rigging</a> · <a href="/boat-parts">Boat parts</a> · <a href="/sail-trim">Sail trim</a> · <a href="/reefing-heavy-weather">Reefing</a> · <a href="/practical-skills">Practical skills</a> · <a href="/resources">Resources</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/callumreid/asa101-trainer">GitHub</a></p>
+</footer>
+<script>
+const STORE_KEY="asa101.rigging.v1", LOG_KEY="asa101.logbook.v1";
+const LINES=[
+  {id:"main-halyard",name:"Main halyard",job:"Raises and lowers the mainsail.",avoid:"Grinding when the sail is not head-to-wind or the slides are snagged.",cue:"Yellow line from masthead to cockpit."},
+  {id:"jib-halyard",name:"Jib halyard",job:"Raises a hanked-on or hoisted headsail.",avoid:"Hoisting before hanks, tack, sheets, and halyard shackle are checked.",cue:"Forward halyard leading toward the headsail."},
+  {id:"mainsheet",name:"Mainsheet",job:"Controls the boom and the mainsail angle to the wind.",avoid:"Letting the boom slam during a jibe or easing without warning crew.",cue:"Blue line from boom to cockpit."},
+  {id:"jib-sheets",name:"Jib sheets",job:"Trim and release the jib on each tack.",avoid:"Standing in loops, wrapping a sheet around a hand, or crossing sheets outside lifelines.",cue:"Green sheets led through fairleads to cockpit winches."},
+  {id:"outhaul",name:"Outhaul",job:"Tensions the foot of the mainsail and flattens sail shape.",avoid:"Ignoring it in stronger breeze when a flatter main would help depower.",cue:"Purple control along the boom to the clew."},
+  {id:"boom-vang",name:"Boom vang",job:"Controls boom rise and mainsail twist, especially off the wind.",avoid:"Leaving it hard on before bearing away or forgetting boom load.",cue:"Angled control from boom down toward mast base."},
+  {id:"reefing-line",name:"Reefing line",job:"Pulls reef points into working position to reduce sail area.",avoid:"Waiting until crew are overloaded and the sail is fully powered up.",cue:"Line that tensions a reef cringle or reefing point."},
+  {id:"topping-lift",name:"Topping lift",job:"Supports the boom when the sail is lowered on many boats.",avoid:"Forgetting it before lowering if the boom needs support.",cue:"Line from masthead or topping point to the aft boom."},
+  {id:"traveler",name:"Traveler",job:"Moves mainsheet attachment side-to-side to change boom position and helm balance.",avoid:"Using it as a handhold or ignoring its loaded car.",cue:"Track across the cockpit or bridge deck."},
+  {id:"cleat-winch",name:"Cleat or winch",job:"Holds or controls line load with friction and clean wraps.",avoid:"Riding turns, overrides, loose tails, or fingers near the drum.",cue:"Hardware where loaded line is controlled."}
+];
+const SEQUENCES={
+  rig:{title:"Rig mainsail at dock",prompt:"Prepare the main before leaving or before hoisting in clear water.",expected:["Brief crew and check wind","Attach halyard to head","Check tack and clew","Lead slides or luff cleanly","Free mainsheet and vang as needed","Confirm halyard clear aloft"],why:"Rigging starts with people and line leads before any load goes on the sail."},
+  hoist:{title:"Hoist mainsail",prompt:"Build a conservative hoist sequence for a small keelboat.",expected:["Head to wind / unload sail","Crew clear of boom and lines","Ease mainsheet and vang","Hoist steadily","Stop if snagged","Secure halyard and trim"],why:"The main hoists cleanly only when unloaded and watched. Stop if resistance changes suddenly."},
+  jib:{title:"Rig and hoist or unfurl jib",prompt:"Prepare the headsail and sheets for sailing.",expected:["Attach tack or check furler","Attach halyard or check furling line","Lead sheets outside shrouds as taught","Check fairleads and knots","Hoist or unfurl under control","Trim working sheet"],why:"The jib needs clean sheet leads before load. A wrong lead becomes obvious only after it is hard to fix."},
+  lower:{title:"Lower and secure sails",prompt:"End the sail without creating a deck mess or loaded surprise.",expected:["Head up or blanket sail","Ease sheet under control","Lower halyard hand over hand","Keep sail out of water","Flake or furl neatly","Secure halyards and sheets"],why:"Lowering is active line handling: control the sail, keep water off it, and leave the boat ready for the next use."},
+  winch:{title:"Trim a loaded sheet on a winch",prompt:"Use the winch without hurting hands or creating an override.",expected:["Check fairlead and wraps","Keep fingers clear","Tail from safe angle","Add handle only if needed","Grind smoothly","Secure and tidy tail"],why:"Winches multiply load. Clean leads, safe hands, and tidy tails matter more than force."}
+};
+const SEQ_CHOICES=[...new Set(Object.values(SEQUENCES).flatMap(s=>s.expected).concat(["Stand in the sheet loop","Grind harder through a snag","Jump to the dock","Wrap line around hand","Leave halyard slapping","Release every line at once"]))];
+const DECISIONS=[
+  {id:"snagged-main",topic:"hoist",prompt:"The main halyard suddenly gets hard halfway up.",choices:["Stop hoisting, ease load, look for a snag or sail-slide problem","Grind harder until it moves","Ask crew to pull on the leech","Ignore it until the sail tears"],answer:0,why:"Sudden resistance means something may be fouled. Stop before damaging sail, slides, or hardware."},
+  {id:"loaded-bight",topic:"line safety",prompt:"A crew member is standing inside a jib-sheet loop before a tack.",choices:["Stop and move them clear before loading the sheet","Tack quickly before they notice","Tell them to hold the loop down","Trim the sheet harder"],answer:0,why:"No one should stand in a bight. Loaded lines can tighten instantly."},
+  {id:"wrong-lead",topic:"jib sheets",prompt:"The jib sheet is led inside a shroud when your boat's normal lead should be outside.",choices:["Fix the lead before hoisting or loading the sail","Hoist first and fix it later under load","Tie both sheets together","Ignore the lead"],answer:0,why:"Correct the lead before load makes the mistake expensive."},
+  {id:"boom-load",topic:"mainsheet",prompt:"Before lowering the main, the boom will not be supported by the sail.",choices:["Make sure the topping lift, vang setup, or boat-specific support is ready","Drop the halyard and see what happens","Stand under the boom","Ask crew to catch the boom"],answer:0,why:"Know how your boat supports the boom before the sail stops supporting it."},
+  {id:"winch-override",topic:"winch safety",prompt:"A sheet starts to override on the winch.",choices:["Stop grinding, ease load safely, and clear the wrap","Keep grinding faster","Put fingers under the loaded turn","Hit the winch handle"],answer:0,why:"Overrides get dangerous under load. Stop and unload safely before clearing."},
+  {id:"slatting-hoist",topic:"hoist",prompt:"The main is flogging hard during a hoist.",choices:["Head closer to wind or otherwise unload the sail before continuing","Hoist faster and ignore it","Send crew forward without warning","Tighten the mainsheet hard"],answer:0,why:"Flogging adds load and risk. Stabilize the boat and sail."},
+  {id:"furling-load",topic:"headsail",prompt:"The furling line is hard to pull and the headsail is still powered up.",choices:["Ease or blanket the sail and reduce load before furling","Yank the furling line harder","Wrap the furling line around a hand","Let it flog until sunset"],answer:0,why:"Unload the sail before forcing a furling system."},
+  {id:"loose-halyard",topic:"stowage",prompt:"At the end of the day a halyard is slapping the mast.",choices:["Secure it away from the mast and tidy the tail","Leave it for the next crew","Tie it around a lifeline loosely","Drop it in the water"],answer:0,why:"Secured halyards protect gear, neighbors, and the next sail."},
+  {id:"crew-unclear",topic:"communication",prompt:"A new crew member is about to trim a loaded sheet and looks unsure.",choices:["Pause and show where hands, tail, winch, and cleat go","Assume they know because they are aboard","Tell them after the tack","Stand behind them silently"],answer:0,why:"Line handling is a teach-before-load task."},
+  {id:"reef-prep",topic:"reefing",prompt:"Wind is building and you may reef soon.",choices:["Brief roles and identify halyard, reefing line, clew/tack points, and safe hand positions early","Wait until the boat rounds up repeatedly","Send crew below","Forget reefing because it is not on the written test"],answer:0,why:"Reefing is sail handling under load. Early briefing lowers workload."}
+];
+let store=loadStore(), picked=[], lineRun=null, decisionRun=null, answered=false, activeLine="main-halyard";
+function loadStore(){try{const raw=JSON.parse(localStorage.getItem(STORE_KEY)||"{}");return raw&&typeof raw==="object"?Object.assign({lineRuns:[],sequences:[],decisionRuns:[],misses:{},latest:null},raw):{lineRuns:[],sequences:[],decisionRuns:[],misses:{},latest:null}}catch(err){return{lineRuns:[],sequences:[],decisionRuns:[],misses:{},latest:null}}}
+function saveStore(){try{localStorage.setItem(STORE_KEY,JSON.stringify(store))}catch(err){}renderStats()}
+function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function shuffle(list){return list.map(item=>({item,sort:Math.random()})).sort((a,b)=>a.sort-b.sort).map(row=>row.item)}
+function missKeys(kind){return Object.entries(store.misses||{}).filter(([,m])=>m.kind===kind).map(([id])=>id)}
+function showLine(id){activeLine=id;renderLineKey()}
+function renderLineKey(){const line=LINES.find(l=>l.id===activeLine)||LINES[0];document.getElementById("lineKey").innerHTML=LINES.map(l=>"<button class='"+(l.id===line.id?"active":"")+"' onclick='showLine(\""+l.id+"\")'><strong>"+esc(l.name)+"</strong><br><span class='mini'>"+esc(l.cue)+"</span></button>").join("");document.getElementById("lineDetail").innerHTML="<strong>"+esc(line.name)+":</strong> "+esc(line.job)+" <span class='mini'>Avoid: "+esc(line.avoid)+"</span>";document.getElementById("lineTable").innerHTML=LINES.map(l=>"<tr><td>"+esc(l.name)+"</td><td>"+esc(l.job)+"</td><td>"+esc(l.avoid)+"</td></tr>").join("")}
+function startLineRun(mode){let pool=LINES.slice();if(mode==="weak"){const weak=missKeys("line");pool=LINES.filter(l=>weak.includes(l.id));if(!pool.length)pool=LINES.slice()}lineRun={mode,order:shuffle(pool).slice(0,Math.min(8,pool.length)),index:0,correct:0,answers:[]};answered=false;renderLineQuestion();if(window.va)window.va("event","rigging_line_run_started",{mode})}
+function renderLineQuestion(){if(!lineRun)return;if(lineRun.index>=lineRun.order.length){finishLineRun();return}const line=lineRun.order[lineRun.index];const choices=shuffle([line.job].concat(shuffle(LINES.filter(l=>l.id!==line.id).map(l=>l.job)).slice(0,3)));lineRun.current={line,choices,answer:choices.indexOf(line.job)};document.getElementById("lineStage").innerHTML="<p class='mini'>Line "+(lineRun.index+1)+" of "+lineRun.order.length+"</p><h3 style='margin-top:0'>What is the job of the "+esc(line.name)+"?</h3>"+choices.map((choice,i)=>"<button class='choice' onclick='answerLine("+i+")'>"+esc(choice)+"</button>").join("")}
+function answerLine(i){if(answered||!lineRun)return;answered=true;const item=lineRun.current, ok=i===item.answer;lineRun.answers.push({id:item.line.id,name:item.line.name,ok});if(ok)lineRun.correct++;Array.from(document.querySelectorAll("#lineStage .choice")).forEach((button,j)=>{if(j===item.answer)button.classList.add("ok");else if(j===i)button.classList.add("no");button.disabled=true});document.getElementById("lineStage").insertAdjacentHTML("beforeend","<div class='callout'><strong>"+(ok?"Correct.":"Review this.")+"</strong> "+esc(item.line.name)+" - "+esc(item.line.job)+" Avoid: "+esc(item.line.avoid)+"</div><p><button class='btn' onclick='nextLineQuestion()'>"+(lineRun.index+1>=lineRun.order.length?"Save line run":"Next line")+"</button></p>")}
+function nextLineQuestion(){lineRun.index++;answered=false;renderLineQuestion()}
+function finishLineRun(){const pct=Math.round(lineRun.correct/lineRun.order.length*100);lineRun.answers.forEach(a=>{if(a.ok){if(store.misses&&store.misses[a.id])delete store.misses[a.id]}else{store.misses=store.misses&&typeof store.misses==="object"?store.misses:{};const old=store.misses[a.id]||{};store.misses[a.id]={kind:"line",topic:a.name,count:(Number(old.count)||0)+1,lastMiss:new Date().toISOString()}}});const run={date:new Date().toISOString(),mode:lineRun.mode,correct:lineRun.correct,total:lineRun.order.length,pct,misses:lineRun.answers.filter(a=>!a.ok).map(a=>a.id)};store.lineRuns=[run].concat(Array.isArray(store.lineRuns)?store.lineRuns:[]).slice(0,12);store.latest={kind:"line",title:"Line function quiz",pct,summary:"Line quiz "+pct+"% ("+run.correct+"/"+run.total+")."};saveStore();document.getElementById("lineStage").innerHTML="<div class='callout'><strong>Line quiz saved: "+pct+"%.</strong> "+(run.misses.length?run.misses.length+" weak lines saved.":"No weak lines saved.")+"</div><p><button class='btn' onclick='startLineRun(\"mixed\")'>Run another</button><button class='btn secondary' onclick='startLineRun(\"weak\")'>Weak review</button><button class='btn secondary' onclick='saveRiggingToLogbook()'>Save latest to logbook</button></p>";lineRun=null;if(window.va)window.va("event","rigging_line_run_saved",{pct,misses:run.misses.length})}
+function loadSequence(){picked=[];renderSequence()}
+function clearSequence(){picked=[];renderSequence()}
+function renderSequence(){const seq=SEQUENCES[document.getElementById("sequenceSelect").value];document.getElementById("sequencePrompt").innerHTML="<strong>"+esc(seq.title)+"</strong><br>"+esc(seq.prompt);document.getElementById("sequencePicked").innerHTML="<strong>Your sequence:</strong> "+(picked.length?picked.map(step=>"<span class='sequence-pill'>"+esc(step)+"</span>").join(""):"none yet");document.getElementById("sequenceChoices").innerHTML=SEQ_CHOICES.map((choice,i)=>"<button class='choice' onclick='pickStep("+i+")'>"+esc(choice)+"</button>").join("")}
+function pickStep(index){picked.push(SEQ_CHOICES[index]);renderSequence()}
+function checkSequence(){const key=document.getElementById("sequenceSelect").value, seq=SEQUENCES[key], exact=seq.expected.length===picked.length&&seq.expected.every((step,i)=>step===picked[i]);const correct=seq.expected.filter((step,i)=>step===picked[i]).length;const pct=Math.round(correct/seq.expected.length*100);const entry={date:new Date().toISOString(),key,title:seq.title,pct,exact,chosen:picked.slice(),expected:seq.expected.slice()};store.sequences=[entry].concat(Array.isArray(store.sequences)?store.sequences:[]).slice(0,20);store.latest={kind:"sequence",title:seq.title,pct,summary:(exact?"Exact sequence. ":"Sequence score "+pct+"%. ")+seq.why};saveStore();document.getElementById("sequenceFeedback").innerHTML="<div class='callout'><strong>"+(exact?"Exact sequence.":"Sequence score "+pct+"%.")+"</strong> "+esc(seq.why)+"</div><p class='mini'>Expected: "+seq.expected.map(esc).join(" -> ")+"</p>";if(window.va)window.va("event","rigging_sequence_saved",{key,pct,exact})}
+function startDecisionRun(mode){let pool=DECISIONS.slice();if(mode==="weak"){const weak=missKeys("decision");pool=DECISIONS.filter(q=>weak.includes(q.id));if(!pool.length)pool=DECISIONS.slice()}decisionRun={mode,order:shuffle(pool),index:0,correct:0,total:0,answers:[]};answered=false;renderDecision();if(window.va)window.va("event","rigging_decision_run_started",{mode})}
+function renderDecision(){if(!decisionRun)return;if(decisionRun.index>=decisionRun.order.length){finishDecisionRun();return}const q=decisionRun.order[decisionRun.index];document.getElementById("decisionStage").innerHTML="<p class='mini'>"+esc(q.topic)+" - "+(decisionRun.index+1)+"/"+decisionRun.order.length+"</p><h3 style='margin-top:0'>"+esc(q.prompt)+"</h3>"+q.choices.map((choice,i)=>"<button class='choice' onclick='answerDecision("+i+")'>"+esc(choice)+"</button>").join("")}
+function answerDecision(i){if(answered||!decisionRun)return;answered=true;const q=decisionRun.order[decisionRun.index], ok=i===q.answer;decisionRun.total++;if(ok)decisionRun.correct++;decisionRun.answers.push({id:q.id,topic:q.topic,prompt:q.prompt,ok});Array.from(document.querySelectorAll("#decisionStage .choice")).forEach((button,j)=>{if(j===q.answer)button.classList.add("ok");else if(j===i)button.classList.add("no");button.disabled=true});document.getElementById("decisionStage").insertAdjacentHTML("beforeend","<div class='callout'><strong>"+(ok?"Correct.":"Review this.")+"</strong> "+esc(q.why)+"</div><p><button class='btn' onclick='nextDecision()'>"+(decisionRun.index+1>=decisionRun.order.length?"Save report":"Next decision")+"</button></p>")}
+function nextDecision(){decisionRun.index++;answered=false;renderDecision()}
+function finishDecisionRun(){const pct=Math.round(decisionRun.correct/decisionRun.total*100);decisionRun.answers.forEach(a=>{if(a.ok){if(store.misses&&store.misses[a.id])delete store.misses[a.id]}else{store.misses=store.misses&&typeof store.misses==="object"?store.misses:{};const old=store.misses[a.id]||{};store.misses[a.id]={kind:"decision",topic:a.topic,prompt:a.prompt,count:(Number(old.count)||0)+1,lastMiss:new Date().toISOString()}}});const run={date:new Date().toISOString(),mode:decisionRun.mode,correct:decisionRun.correct,total:decisionRun.total,pct,misses:decisionRun.answers.filter(a=>!a.ok).map(a=>a.id)};store.decisionRuns=[run].concat(Array.isArray(store.decisionRuns)?store.decisionRuns:[]).slice(0,12);store.latest={kind:"decision",title:"Sail-handling decision drill",pct,summary:"Decision drill "+pct+"% ("+run.correct+"/"+run.total+")."};saveStore();document.getElementById("decisionStage").innerHTML="<div class='callout'><strong>Decision drill saved: "+pct+"%.</strong> "+(run.misses.length?run.misses.length+" weak topics saved.":"No weak topics saved.")+"</div><p><button class='btn' onclick='startDecisionRun(\"mixed\")'>Run another</button><button class='btn secondary' onclick='startDecisionRun(\"weak\")'>Weak review</button><button class='btn secondary' onclick='saveRiggingToLogbook()'>Save latest to logbook</button></p>";decisionRun=null;if(window.va)window.va("event","rigging_decision_run_saved",{pct,misses:run.misses.length})}
+function renderStats(){const lineRuns=Array.isArray(store.lineRuns)?store.lineRuns:[], seqs=Array.isArray(store.sequences)?store.sequences:[], decisionRuns=Array.isArray(store.decisionRuns)?store.decisionRuns:[], weak=store.misses&&typeof store.misses==="object"?Object.values(store.misses):[];const best=Math.max(0,...lineRuns.map(r=>Number(r.pct)||0),...decisionRuns.map(r=>Number(r.pct)||0),...seqs.map(r=>Number(r.pct)||0));document.getElementById("lineBox").textContent=lineRuns.length;document.getElementById("exactBox").textContent=seqs.filter(s=>s&&s.exact).length;document.getElementById("bestBox").textContent=best+"%";document.getElementById("weakBox").textContent=weak.length;document.getElementById("runHistory").innerHTML="<div class='card'><h3 style='margin-top:0'>Recent rigging reps</h3>"+(lineRuns.length||seqs.length||decisionRuns.length?lineRuns.slice(0,3).map(r=>"<p><strong>"+r.pct+"%</strong> line quiz</p>").concat(seqs.slice(0,3).map(s=>"<p><strong>"+s.pct+"%</strong> "+esc(s.title)+"</p>"),decisionRuns.slice(0,3).map(r=>"<p><strong>"+r.pct+"%</strong> decision drill</p>")).join(""):"<p>No saved rigging reps yet.</p>")+"</div><div class='card'><h3 style='margin-top:0'>Weak rigging topics</h3>"+(weak.length?weak.sort((a,b)=>b.count-a.count).slice(0,6).map(w=>"<p><strong>"+esc(w.topic)+"</strong>"+(w.prompt?": "+esc(w.prompt):"")+"</p>").join(""):"<p>No weak topics saved.</p>")+"</div>"}
+function saveRiggingToLogbook(){const latest=store.latest;if(!latest){document.getElementById("sequenceFeedback").insertAdjacentHTML("beforeend","<p class='callout'>Save a line quiz, sequence, or decision drill first.</p>");return}let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Rigging trainer",location:"Browser sail-handling drill",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round(latest.pct/20))),skills:["running rigging","sail handling","line safety","winch safety"],notes:latest.title+": "+latest.summary,next:latest.pct>=90?"Trace the same lines on a real boat and rehearse the sequence aloud before loading gear.":"Repeat weak line functions and sequences, then practice with unloaded lines at the dock."});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("sequenceFeedback").insertAdjacentHTML("beforeend","<p class='callout'><strong>Saved rigging practice to local logbook.</strong></p>");if(window.va)window.va("event","rigging_saved_to_logbook",{pct:latest.pct});}catch(err){document.getElementById("sequenceFeedback").insertAdjacentHTML("beforeend","<p class='callout'><strong>Could not save to logbook in this browser.</strong></p>")}}
+renderLineKey();loadSequence();renderStats();
+</script>
+<!-- Offline support -->
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("/service-worker.js").catch(function () {});
+  });
+}
+</script>
+<!-- /Offline support -->
+<!-- Vercel Web Analytics -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+<!-- /Vercel Web Analytics -->
+</body>
+</html>

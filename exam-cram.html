@@ -65,7 +65,7 @@
 
 <section>
   <h2>Personalized final review</h2>
-  <p class="mini">This reads local progress in your browser only: saved tests, weak questions, checkride, practical skills, points of sail, navigation aids, maneuvers, safety, crew briefing, sail trim, docking and anchoring, chartwork, rules, crew-overboard, weather, VHF, flashcards, terms, checklist, and logbook.</p>
+  <p class="mini">This reads local progress in your browser only: saved tests, weak questions, checkride, practical skills, points of sail, navigation aids, rigging and sail handling, maneuvers, safety, crew briefing, sail trim, docking and anchoring, chartwork, rules, crew-overboard, weather, VHF, flashcards, terms, checklist, and logbook.</p>
   <div class="statbar">
     <div class="stat"><span class="mini">Review status</span><b id="cramStatusBox">checking</b></div>
     <div class="stat"><span class="mini">Best saved test</span><b id="cramTestBox">-</b></div>
@@ -91,6 +91,15 @@
 <tr><td>120-160 degrees</td><td>Broad reach</td><td>Sails well eased; watch accidental jibes.</td></tr>
 <tr><td>180 degrees</td><td>Run</td><td>Wind astern; boom far out, steer carefully.</td></tr>
 </table>
+
+<h2>Rigging and sail handling</h2>
+<ul>
+<li>Halyards raise and lower sails; sheets trim sails; the outhaul flattens the main foot; vang controls boom rise and twist.</li>
+<li>Before loading a line, trace the full lead: sail corner, block, fairlead, clutch, winch, cleat, and tail.</li>
+<li>Hoist and lower with the sail unloaded as your instructor directs. If the halyard suddenly gets hard, stop and find the snag.</li>
+<li>Keep hands out of bights and away from winch drums, blocks, fairleads, and cleats. Never wrap a loaded sheet around a hand.</li>
+<li>Reef early: know which halyard, tack, clew, reefing line, and safe hand positions belong to the boat before the breeze arrives.</li>
+</ul>
 
 <h2>Right of way</h2>
 <ul>
@@ -172,6 +181,7 @@ function checklistStats(){const arr=loadJson("asa101.checklist.v1",[]);return{do
 function pointsOfSailStats(){const saved=loadJson("asa101.pointsOfSail.v1",{}), runs=Array.isArray(saved.runs)?saved.runs:[];return{runs:runs.length,best:bestPct(runs),misses:countObject(saved.misses)}}
 function rightOfWayStats(){const saved=loadJson("asa101.rightOfWay.v1",{}), runs=Array.isArray(saved.runs)?saved.runs:[];return{runs:runs.length,best:bestPct(runs),misses:countObject(saved.misses)}}
 function boatPartsStats(){const saved=loadJson("asa101.boatParts.v1",{}), runs=Array.isArray(saved.runs)?saved.runs:[], misses=saved.misses&&typeof saved.misses==="object"?saved.misses:{};return{runs:runs.length,best:bestPct(runs),misses:Object.keys(misses).length}}
+function riggingStats(){const saved=loadJson("asa101.rigging.v1",{}), lineRuns=Array.isArray(saved.lineRuns)?saved.lineRuns:[], seqs=Array.isArray(saved.sequences)?saved.sequences:[], decisionRuns=Array.isArray(saved.decisionRuns)?saved.decisionRuns:[], misses=saved.misses&&typeof saved.misses==="object"?saved.misses:{};return{lineRuns:lineRuns.length,seqs:seqs.length,exact:seqs.filter(function(seq){return seq&&seq.exact}).length,decisionRuns:decisionRuns.length,best:Math.max(bestPct(lineRuns),bestPct(seqs),bestPct(decisionRuns)),misses:Object.keys(misses).length}}
 function navigationAidStats(){const saved=loadJson("asa101.navigationAids.v1",{}), runs=Array.isArray(saved.runs)?saved.runs:[];return{runs:runs.length,best:bestPct(runs),misses:countObject(saved.misses)}}
 function planStats(){const saved=loadJson("asa101.coursePlan.v1",{});return{done:countObject(saved),total:34}}
 function weakStats(){const arr=loadJson("asa101.weak.v1",[]);return{count:Array.isArray(arr)?arr.length:0}}
@@ -196,7 +206,7 @@ function crewBriefStats(){const saved=loadJson("asa101.crewBrief.v1",{}), checke
 function cobStats(){const saved=loadJson("asa101.cob.v1",{}), runs=Array.isArray(saved.runs)?saved.runs:[], sequence=saved.sequence&&typeof saved.sequence==="object"?saved.sequence:{};return{runs:runs.length,best:bestPct(runs),sequenceAttempts:Number(sequence.attempts)||0,exact:Number(sequence.exact)||0}}
 function knotStats(){const saved=loadJson("asa101.knotLab.v1",{}), ratings=saved.ratings&&typeof saved.ratings==="object"?Object.values(saved.ratings):[], runs=Array.isArray(saved.runs)?saved.runs:[];return{clean:ratings.filter(function(v){return v==="clean"}).length,reps:ratings.filter(function(v){return v==="rep"}).length,total:6,runs:runs.length,best:bestPct(runs),misses:countObject(saved.misses)}}
 function addPriority(list,level,title,detail,action,url){list.push({level,title,detail,action,url})}
-function renderCram(){const ts=testStats(), ch=checkrideStats(), fs=finalSailStats(), pr=practicalStats(), ck=checklistStats(), ps=pointsOfSailStats(), rw=rightOfWayStats(), bp=boatPartsStats(), na=navigationAidStats(), pl=planStats(), wk=weakStats(), lg=logStats(), fl=flashStats(), terms=termStats(), rules=rulesStats(), wt=weatherStats(), tc=tideCurrentStats(), hc=helmCommandStats(), vf=vhfStats(), ss=soundSignalStats(), nl=navLightStats(), cw=chartworkStats(), st=sailTrimStats(), rf=reefingStats(), dk=dockingStats(), mn=maneuverStats(), sf=safetyStats(), fp=floatPlanStats(), cb=crewBriefStats(), cob=cobStats(), kt=knotStats();const priorities=[];
+function renderCram(){const ts=testStats(), ch=checkrideStats(), fs=finalSailStats(), pr=practicalStats(), ck=checklistStats(), ps=pointsOfSailStats(), rw=rightOfWayStats(), bp=boatPartsStats(), ri=riggingStats(), na=navigationAidStats(), pl=planStats(), wk=weakStats(), lg=logStats(), fl=flashStats(), terms=termStats(), rules=rulesStats(), wt=weatherStats(), tc=tideCurrentStats(), hc=helmCommandStats(), vf=vhfStats(), ss=soundSignalStats(), nl=navLightStats(), cw=chartworkStats(), st=sailTrimStats(), rf=reefingStats(), dk=dockingStats(), mn=maneuverStats(), sf=safetyStats(), fp=floatPlanStats(), cb=crewBriefStats(), cob=cobStats(), kt=knotStats();const priorities=[];
  if(!ts.sessions||ts.best<80)addPriority(priorities,3,"Written-test pass line","Your best saved practice test is "+(ts.sessions?ts.best+"%":"not started")+". Finish at least one 50-question or full-bank run above 80%.","Run a saved practice test","/practice-tests");
  if(wk.count>0)addPriority(priorities,wk.count>12?3:2,"Saved weak questions",wk.count+" missed questions are still in the weak-area queue. Clear the cluster before test day.","Run weak-area review","/practice-tests");
  if(!ch.sessions||ch.best<80)addPriority(priorities,3,"Oral and practical checkride prompts","The checkride simulator is "+(ch.sessions?ch.best+"% best":"not started")+". Answer prompts aloud and save a clean run.","Open checkride simulator","/checkride");
@@ -205,6 +215,7 @@ function renderCram(){const ts=testStats(), ch=checkrideStats(), fs=finalSailSta
  if(ps.runs<2||ps.best<80)addPriority(priorities,3,"Points of sail and no-go zone","Points-of-sail best is "+(ps.runs?ps.best+"%":"not started")+" with "+ps.misses+" weak angles. Drill no-go, close-hauled, close reach, beam reach, broad reach, run, and the matching trim call.","Practice wind-angle lab","/points-of-sail");
  if(rw.runs<2||rw.best<80)addPriority(priorities,3,"Right-of-way skipper calls","Right-of-way best is "+(rw.runs?rw.best+"%":"not started")+" with "+rw.misses+" weak situations. Drill stand-on and give-way calls for port/starboard, windward/leeward, overtaking, motorsailing, narrow channels, and collision avoidance.","Practice stand-on/give-way trainer","/right-of-way");
  if(bp.runs<2||bp.best<80)addPriority(priorities,2,"Boat parts and control functions","Boat-parts best is "+(bp.runs?bp.best+"%":"not started")+" with "+bp.misses+" weak parts. Drill hull, deck hardware, standing rigging, running rigging, sail corners, sheets, halyards, outhaul, vang, winches, and cleats.","Drill boat parts","/boat-parts");
+ if(ri.lineRuns<1||ri.exact<1||ri.decisionRuns<1||ri.best<80)addPriority(priorities,2,"Rigging and sail handling","Rigging best is "+((ri.lineRuns||ri.seqs||ri.decisionRuns)?ri.best+"%":"not started")+" with "+ri.lineRuns+" line runs, "+ri.exact+"/"+ri.seqs+" exact sequences, "+ri.decisionRuns+" decision runs, and "+ri.misses+" weak topics. Drill halyards, sheets, winches, line leads, hoist/lower order, and loaded-line safety.","Practice rigging trainer","/rigging-sail-handling");
  if(na.runs<2||na.best<80)addPriority(priorities,3,"Aids to navigation","Navigation-aids best is "+(na.runs?na.best+"%":"not started")+" with "+na.misses+" weak marks. Drill red right returning, green cans, red nuns, preferred-channel marks, safe water, special marks, and regulatory signs.","Drill navigation aids","/navigation-aids");
  if(mn.runs<2||mn.best<80)addPriority(priorities,2,"Maneuver calls","Maneuver best is "+(mn.runs?mn.best+"%":"not started")+" with "+mn.misses+" weak moves. Drill heading up, bearing away, tacks, jibes, irons recovery, reefing, heaving-to, and crew-overboard approach.","Drill maneuvers","/maneuvers");
  if(sf.checked<sf.total||sf.runs<2||sf.best<80)addPriority(priorities,3,"Safety gear and emergency calls","Safety checklist is "+sf.checked+"/"+sf.total+" and drill best is "+(sf.runs?sf.best+"%":"not started")+". Walk PFDs, throwable devices, sound signals, distress signals, extinguishers, lights, float plan, weather limits, and COB first actions.","Drill safety practice","/safety");
