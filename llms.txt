@@ -27,7 +27,7 @@ Sitemap: https://sailingtrainer.com/sitemap.xml
 - https://sailingtrainer.com/checklist - complete ASA 101 study and on-water skills checklist with saved progress and an eight-domain standards coverage map.
 - https://sailingtrainer.com/study-guide - saved ASA 101 lesson book with 10 self-contained Basic Keelboat chapters, official source links, linked drills, proof tasks, lesson progress, and logbook export.
 - https://sailingtrainer.com/exam-cram - printable and personalized final review sheet that reads saved progress, including simulator weak decisions, and suggests final drills.
-- https://sailingtrainer.com/sailing-terms - searchable glossary and saved term trainer.
+- https://sailingtrainer.com/sailing-terms - searchable glossary, saved term trainer, and visual boat-language hotspot quiz for directions, rigging, sail corners, deck hardware, steering, weak visual terms, and logbook export.
 
 ## Interactive Practice
 

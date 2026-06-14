@@ -54,7 +54,7 @@ const pageChecks = [
   ["/tides-currents", ["Saved tide-window planner", "asa101.tidesCurrents.v1", "Calculate current", "Save latest to logbook"]],
   ["/vhf-radio", ["Typed VHF call challenge", "Call-order rehearsal", "asa101.vhf.v1", "Save latest typed call to logbook"]],
   ["/resources", ["Resource finder", "Resource quest", "asa101.resourceQuest.v1", "Save quest", "Save to logbook", "YachtWorld sailboats", "Official ASA material", "ASA 101 standards PDF", "USCG Auxiliary vessel safety checks"]],
-  ["/sailing-terms", ["Term trainer", "asa101.terms.v1", "Search glossary"]],
+  ["/sailing-terms", ["Term trainer", "Visual boat-language hotspot quiz", "hotspotRunCount", "Weak visual terms", "asa101.terms.v1", "Search glossary"]],
   ["/search?q=practical", ["ASA 101 practical skills coach", "/practical-skills"]],
   ["/search?q=weak%20area%20remediation", ["ASA 101 weak-area coach", "/weak-areas"]],
   ["/search?q=maneuver%20sequence", ["Maneuvers", "/maneuvers"]],
@@ -142,7 +142,7 @@ for (const route of sitemapRoutes) {
 }
 
 const serviceWorker = await textGet("/service-worker.js");
-for (const marker of ["pwa106", "/simulator", "/checkride", "/standards-audit", "/instructor-packet", "/weak-areas", "/final-sail", "/practical-skills", "/drill-library", "/practice-session", "/crew-roles", "/study-guide", "/certification-path", "/learning-map", "/mistake-clinic", "/vessel-check", "/practice-tests", "/flashcards", "/points-of-sail", "/right-of-way", "/boat-parts", "/rigging-sail-handling", "/sail-trim", "/reefing-heavy-weather", "/maneuvers", "/knots", "/docking-anchoring", "/auxiliary-power", "/boat-systems", "/safety", "/float-plan", "/crew-briefing", "/helm-commands", "/progress", "/logbook", "/gear", "/community", "/boat-buying", "/chartwork", "/weather", "/weather-trainer", "/tides-currents", "/vhf-radio", "/navigation-aids", "/navigation-lights", "/sound-signals", "/rules-road-game", "/crew-overboard", "/resources", "/sailing-terms"]) {
+for (const marker of ["pwa107", "/simulator", "/checkride", "/standards-audit", "/instructor-packet", "/weak-areas", "/final-sail", "/practical-skills", "/drill-library", "/practice-session", "/crew-roles", "/study-guide", "/certification-path", "/learning-map", "/mistake-clinic", "/vessel-check", "/practice-tests", "/flashcards", "/points-of-sail", "/right-of-way", "/boat-parts", "/rigging-sail-handling", "/sail-trim", "/reefing-heavy-weather", "/maneuvers", "/knots", "/docking-anchoring", "/auxiliary-power", "/boat-systems", "/safety", "/float-plan", "/crew-briefing", "/helm-commands", "/progress", "/logbook", "/gear", "/community", "/boat-buying", "/chartwork", "/weather", "/weather-trainer", "/tides-currents", "/vhf-radio", "/navigation-aids", "/navigation-lights", "/sound-signals", "/rules-road-game", "/crew-overboard", "/resources", "/sailing-terms"]) {
   if (!serviceWorker.includes(marker)) failures.push(`service-worker missing ${marker}`);
 }
 
