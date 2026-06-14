@@ -211,6 +211,8 @@ function savedRouteSnapshot(){
   const reefing=readJson("asa101.reefingHeavy.v1",{});
   const cob=readJson("asa101.cob.v1",{});
   const checkride=readJson("asa101.checkride.v1",{});
+  const checkrideMockRuns=Array.isArray(checkride.mockRuns)?checkride.mockRuns:[];
+  const latestMock=checkrideMockRuns[0]||null;
   const finalSail=readJson("asa101.finalSail.v1",{});
   const lesson=readJson("asa101.lessonBook.v1",{read:{},proved:{},checks:{}});
   const lessonRead=countObject(lesson.read);
@@ -250,6 +252,10 @@ function savedRouteSnapshot(){
     weakCoachSprintComplete:Number(weakSprintSummary.complete)||0,
     weakCoachSprintWeak:Number(weakSprintSummary.weak)||0,
     weakCoachSprintTotal:Number(weakSprintSummary.total)||0,
+    checkrideMockRuns:checkrideMockRuns.length,
+    checkrideMockBest:bestPct(checkrideMockRuns),
+    checkrideMockLatest:latestMock?Number(latestMock.pct)||0:0,
+    checkrideMockWeak:latestMock&&Array.isArray(latestMock.weakStations)?latestMock.weakStations.length:0,
     checklistDone:Array.isArray(checklist)?checklist.length:0,
     testBest:bestPct(testRuns),
     testRuns:testRuns.length,
@@ -295,8 +301,8 @@ function savedRouteSnapshot(){
     auxChecks:countObject(auxPower.checked),
     handlingBest:Math.max(bestPct(maneuvers.runs),bestPct(maneuvers.controlRuns),bestPct(docking.runs),bestPct(docking.simRuns),bestPct(docking.harborRuns),bestPct(docking.mooringRuns),bestPct(docking.anchorRuns),bestPct(reefing.runs),bestPct(cob.runs)),
     handlingRuns:(Array.isArray(maneuvers.runs)?maneuvers.runs.length:0)+(Array.isArray(maneuvers.controlRuns)?maneuvers.controlRuns.length:0)+(Array.isArray(docking.runs)?docking.runs.length:0)+(Array.isArray(docking.simRuns)?docking.simRuns.length:0)+(Array.isArray(docking.harborRuns)?docking.harborRuns.length:0)+(Array.isArray(docking.mooringRuns)?docking.mooringRuns.length:0)+(Array.isArray(docking.anchorRuns)?docking.anchorRuns.length:0)+(Array.isArray(reefing.runs)?reefing.runs.length:0)+(Array.isArray(cob.runs)?cob.runs.length:0),
-    finalBest:Math.max(bestPct(checkride.sessions),bestPct(finalSail.runs),bestPct(finalSail.timelineRuns),bestPct(finalSail.skillRuns)),
-    finalRuns:(Array.isArray(checkride.sessions)?checkride.sessions.length:0)+(Array.isArray(finalSail.runs)?finalSail.runs.length:0)+(Array.isArray(finalSail.timelineRuns)?finalSail.timelineRuns.length:0)+(Array.isArray(finalSail.skillRuns)?finalSail.skillRuns.length:0),
+    finalBest:Math.max(bestPct(checkride.sessions),bestPct(checkrideMockRuns),bestPct(finalSail.runs),bestPct(finalSail.timelineRuns),bestPct(finalSail.skillRuns)),
+    finalRuns:(Array.isArray(checkride.sessions)?checkride.sessions.length:0)+checkrideMockRuns.length+(Array.isArray(finalSail.runs)?finalSail.runs.length:0)+(Array.isArray(finalSail.timelineRuns)?finalSail.timelineRuns.length:0)+(Array.isArray(finalSail.skillRuns)?finalSail.skillRuns.length:0),
     logHours:Array.isArray(logs)?logs.reduce(function(sum,entry){return sum+(Number(entry.hours)||0)},0):0
   };
 }
@@ -309,6 +315,7 @@ function adaptiveRoute(){
   if(p.practiceSessionPlans>0&&p.practiceSessionGuided<1)route.push({title:"Run the guided practice coach",why:"A practice-session plan is saved, but no guided run is saved yet. Step through each block and mark clean, needs reps, or skipped.",links:[["Practice session","/practice-session"],["Crew roles","/crew-roles"],["Float plan","/float-plan"]]});
   if(p.practiceSessionGuided>0&&p.practiceSessionTimedBlocks<1)route.push({title:"Run a timed guided-practice block",why:"A guided practice run is saved, but no cockpit-timed reps are saved. Use the practice-session timer to make one focused block deliberate and measurable.",links:[["Practice session","/practice-session"],["Logbook","/logbook"],["Readiness","/readiness"]]});
   if(p.weakCoachSprintWeak>0)route.push({title:"Repeat weak-area repair sprint",why:"Latest weak-area sprint proved "+p.weakCoachSprintComplete+"/"+p.weakCoachSprintTotal+" topic"+(p.weakCoachSprintTotal===1?"":"s")+" and left "+p.weakCoachSprintWeak+" still weak. Run those repairs before adding new test pressure.",links:[["Weak-area coach","/weak-areas"],["Drill library","/drill-library"],["Exam cram","/exam-cram"]]});
+  if(p.checkrideMockWeak>0)route.push({title:"Repair mock checkride weak stations",why:"Latest mock checkride is "+p.checkrideMockLatest+"% with "+p.checkrideMockWeak+" weak station"+(p.checkrideMockWeak===1?"":"s")+". Queue the weak stations to drills and rerun weak-evidence mode.",links:[["Checkride","/checkride"],["Drill library","/drill-library"],["Exam cram","/exam-cram"]]});
   if((p.testMisses>0||p.simWeak>0||p.mistakeWeak>0||p.vesselWeak>0)&&p.weakCoachSprints<1)route.push({title:"Run a weak-area repair sprint",why:"Saved misses exist but no checked weak-area sprint is saved. Work three to five topics through learn, rehearse, and prove before retesting.",links:[["Weak-area coach","/weak-areas"],["Practice tests","/practice-tests"],["Simulator","/simulator"]]});
   if(p.practiceSessionRuns<1||p.practiceSessionGates<4)route.push({title:"Plan one on-water practice sail",why:"Saved practice sessions "+p.practiceSessionRuns+", guided runs "+p.practiceSessionGuided+", safety gates "+p.practiceSessionGates+"/6. Convert dryland study into a dock-to-dock drill plan.",links:[["Practice session","/practice-session"],["Practical skills","/practical-skills"],["Float plan","/float-plan"]]});
   if(p.checklistDone<16||p.riggingRuns<2||p.riggingBest<80)route.push({title:"Build the boat and rig base",why:"Checklist "+p.checklistDone+"/40; rigging best "+(p.riggingRuns?p.riggingBest+"%":"not started")+".",links:[["Checklist","/checklist"],["Boat parts","/boat-parts"],["Rigging","/rigging-sail-handling"]]});
@@ -321,7 +328,7 @@ function adaptiveRoute(){
   if(p.rulesRuns<4||p.rulesBest<80)route.push({title:"Drill rules, aids, lights, and signals",why:"Rules/aids/lights/signals best "+(p.rulesRuns?p.rulesBest+"%":"not started")+".",links:[["Right of way","/right-of-way"],["Rules game","/rules-road-game"],["Navigation aids","/navigation-aids"],["Lights","/navigation-lights"],["Signals","/sound-signals"]]});
 	  if(p.safetyChecks<10||p.emergencyRuns<1||p.safetyBest<80||p.vesselRuns<1||p.vesselBest<80||p.briefingTopics<8||p.floatFields<10||p.weatherBriefRuns<1||p.weatherBriefBest<80||p.auxChecks<8)route.push({title:"Close safety and skipper-prep gaps",why:"Safety checks "+p.safetyChecks+"/10, vessel best "+(p.vesselRuns?p.vesselBest+"%":"not started")+", emergency reps "+p.emergencyRuns+", briefing topics "+p.briefingTopics+"/12, float-plan fields "+p.floatFields+"/14, weather briefs "+p.weatherBriefRuns+" at "+(p.weatherBriefRuns?p.weatherBriefBest+"% best":"not started")+", auxiliary checks "+p.auxChecks+"/12.",links:[["Vessel check","/vessel-check"],["Safety","/safety"],["Weather brief","/weather"],["Crew briefing","/crew-briefing"],["Float plan","/float-plan"],["Aux power","/auxiliary-power"],["VHF","/vhf-radio"]]});
   if(p.handlingRuns<5||p.handlingBest<80||p.auxRuns<2||p.auxBest<80)route.push({title:"Practice boat-handling sequences",why:"Maneuver/docking/reefing/COB best "+(p.handlingRuns?p.handlingBest+"%":"not started")+", auxiliary best "+(p.auxRuns?p.auxBest+"%":"not started")+".",links:[["Maneuvers","/maneuvers"],["Docking","/docking-anchoring"],["Aux power","/auxiliary-power"],["Reefing","/reefing-heavy-weather"],["Crew overboard","/crew-overboard"]]});
-  if(p.testRuns<2||p.testBest<80||p.finalRuns<2||p.finalBest<80)route.push({title:"Run final assessment loops",why:"Test best "+(p.testRuns?p.testBest+"%":"not started")+", checkride/final-sail best "+(p.finalRuns?p.finalBest+"%":"not started")+".",links:[["Practice tests","/practice-tests"],["Checkride","/checkride"],["Final sail","/final-sail"],["Exam cram","/exam-cram"]]});
+  if(p.testRuns<2||p.testBest<80||p.finalRuns<2||p.finalBest<80||!p.checkrideMockRuns)route.push({title:"Run final assessment loops",why:"Test best "+(p.testRuns?p.testBest+"%":"not started")+", checkride/final-sail best "+(p.finalRuns?p.finalBest+"%":"not started")+", mock checkrides "+p.checkrideMockRuns+".",links:[["Practice tests","/practice-tests"],["Checkride","/checkride"],["Final sail","/final-sail"],["Exam cram","/exam-cram"]]});
   if(p.logHours<2)route.push({title:"Log one real or simulated session",why:"Logged practice is "+(p.logHours?p.logHours.toFixed(p.logHours%1?1:0):"0")+" hours. Notes make the next drill obvious.",links:[["Logbook","/logbook"],["Readiness","/readiness"]]});
   return route.length?route:[{title:"Final polish route",why:"Saved progress looks broad. Run one mixed test, one simulator mission, one final-sail scenario, and one checkride session.",links:[["Exam cram","/exam-cram"],["Simulator","/simulator"],["Practice tests","/practice-tests"],["Readiness","/readiness"]]}];
 }
@@ -343,6 +350,8 @@ function dailyReviewItems(){
   if(p.practiceSessionGuided>0&&p.practiceSessionTimedBlocks<1)items.push({id:"guided-practice-timer",title:"Run one cockpit-timed guided block",why:"Saved guided practice has no timed reps yet. Start the cockpit timer for one drill block, then save the run to logbook.",href:"/practice-session"});
   if(p.weakCoachSprintWeak>0)items.push({id:"weak-coach-sprint-repeat",title:"Repeat weak-area sprint misses",why:"Latest weak-area sprint proved "+p.weakCoachSprintComplete+"/"+p.weakCoachSprintTotal+" topic"+(p.weakCoachSprintTotal===1?"":"s")+" and left "+p.weakCoachSprintWeak+" still weak.",href:"/weak-areas"});
   else if((p.testMisses>0||p.simWeak>0||p.mistakeWeak>0||p.vesselWeak>0)&&p.weakCoachSprints<1)items.push({id:"weak-coach-sprint-start",title:"Run a weak-area repair sprint",why:"Saved misses exist. Work three to five repairs through learn, rehearse, and prove before another broad review session.",href:"/weak-areas"});
+  if(p.checkrideMockWeak>0)items.push({id:"mock-checkride-repair",title:"Repair mock checkride weak stations",why:"Latest mock checkride is "+p.checkrideMockLatest+"% with "+p.checkrideMockWeak+" weak station"+(p.checkrideMockWeak===1?"":"s")+". Queue station repairs before the next broad checkride run.",href:"/checkride"});
+  else if(p.finalRuns>0&&!p.checkrideMockRuns)items.push({id:"mock-checkride-baseline",title:"Run one balanced mock checkride",why:"Final-assessment evidence exists, but no station-by-station mock checkride is saved. Use it to connect oral answers, practical handling, traffic, emergency, docking, and closeout.",href:"/checkride"});
   if(p.practiceSessionPlans<1||p.practiceSessionGates<4)items.push({id:"practice-session-plan",title:"Build an on-water practice session",why:p.practiceSessionPlans+" saved plans and "+p.practiceSessionGates+"/6 safety gates. Turn today's study into a dock-to-dock drill plan.",href:"/practice-session"});
   if(p.testMisses>0)items.push({id:"missed-tests",title:"Review missed written questions",why:p.testMisses+" saved missed questions are waiting in the practice-test notebook.",href:"/practice-tests"});
   else if(p.testRuns<1||p.testBest<80)items.push({id:"written-baseline",title:"Get a written-test baseline",why:"Run a short test so the site can start tracking weak written topics.",href:"/practice-tests"});

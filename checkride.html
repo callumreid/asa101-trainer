@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ASA 101 Checkride Simulator - Oral and Practical Sailing Prep</title>
-<meta name="description" content="Practice ASA 101 oral and practical checkride prompts with instructor-style rubrics, timed oral answer lab, self-grading, missed-prompt review, and logbook export.">
+<meta name="description" content="Practice ASA 101 oral and practical checkride prompts with instructor-style rubrics, timed oral answer lab, progress-aware mock checkride stations, weak-station drills, missed-prompt review, and logbook export.">
 <link rel="canonical" href="https://sailingtrainer.com/checkride">
 <meta property="og:title" content="ASA 101 Checkride Simulator">
-<meta property="og:description" content="Instructor-style oral and practical prompts for ASA 101 sailing readiness, with rubrics, timed oral answer practice, and missed-prompt review.">
+<meta property="og:description" content="Instructor-style oral and practical prompts for ASA 101 sailing readiness, with timed oral practice, progress-aware mock checkride stations, and weak-station drill handoff.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ASA 101 Checkride Simulator">
-<meta name="twitter:description" content="Practice oral and practical ASA 101 prompts with rubrics, timed oral answer practice, missed review, and logbook export.">
+<meta name="twitter:description" content="Practice ASA 101 prompts with rubrics, timed oral answers, progress-aware mock checkride stations, weak-station drills, and logbook export.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -33,11 +33,18 @@
 .timer-big{font-size:32px;font-weight:700;line-height:1.1}
 .keyword-hit{border-color:var(--accent2);color:var(--accent2);background:rgba(47,125,87,.10)}
 .keyword-miss{border-color:var(--border);color:var(--muted)}
+.mock-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.mock-station{border:1px solid var(--border);border-radius:8px;padding:12px;background:var(--card)}
+.mock-station h3{margin:.25rem 0 .4rem}
+.mock-evidence{margin:.5rem 0;padding-left:1.1rem;color:var(--muted)}
+.mock-evidence li{margin:.2rem 0}
+.score-buttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.score-buttons button{text-align:left}
 </style>
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/checkride#learning-resource","url":"https://sailingtrainer.com/checkride","name":"ASA 101 Checkride Simulator - Oral and Practical Sailing Prep","headline":"ASA 101 Checkride Simulator - Oral and Practical Sailing Prep","description":"Practice ASA 101 oral and practical checkride prompts with instructor-style rubrics, timed oral answer lab, self-grading, missed-prompt review, and logbook export.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Practice activity","Assessment","Interactive tool"],"about":[{"@type":"Thing","name":"ASA 101 checkride"},{"@type":"Thing","name":"sailing oral exam"},{"@type":"Thing","name":"basic keelboat practical skills"}],"teaches":["basic keelboat sailing","sailing safety","points of sail","sail trim","navigation rules","docking","anchoring","crew overboard recovery"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/checkride#learning-resource","url":"https://sailingtrainer.com/checkride","name":"ASA 101 Checkride Simulator - Oral and Practical Sailing Prep","headline":"ASA 101 Checkride Simulator - Oral and Practical Sailing Prep","description":"Practice ASA 101 oral and practical checkride prompts with instructor-style rubrics, timed oral answer lab, progress-aware mock checkride stations, self-grading, weak-station drill handoff, missed-prompt review, and logbook export.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Practice activity","Assessment","Interactive tool"],"about":[{"@type":"Thing","name":"ASA 101 checkride"},{"@type":"Thing","name":"sailing oral exam"},{"@type":"Thing","name":"basic keelboat practical skills"},{"@type":"Thing","name":"mock checkride"}],"teaches":["basic keelboat sailing","sailing safety","points of sail","sail trim","navigation rules","docking","anchoring","crew overboard recovery","practical sailing checkride preparation"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -58,7 +65,7 @@
 </header>
 <main>
 <h1>ASA 101 checkride simulator</h1>
-<p class="lead">Practice like an instructor is asking the next question from the cockpit. Answer out loud, reveal the rubric, self-grade honestly, and send the result to your logbook.</p>
+<p class="lead">Practice like an instructor is asking the next question from the cockpit. Answer out loud, run a station-by-station mock checkride, self-grade honestly, and send the result to your logbook or drill queue.</p>
 
 <div class="statbar">
   <div class="stat"><span class="mini">Prompt bank</span><b id="bankBox">0</b></div>
@@ -78,6 +85,25 @@
     <button onclick="resetHistory()">Clear history</button>
   </div>
   <p class="mini">Saved in this browser under <code>asa101.checkride.v1</code>. Logbook export writes to <code>asa101.logbook.v1</code>.</p>
+</section>
+
+<section class="card" id="mockCheckride">
+  <h2 style="margin-top:0">Progress-aware mock checkride</h2>
+  <p class="mini">This pulls saved evidence from your standards audit, practical skills, simulator, drill queue, practice-session timers, tests, and earlier checkride misses. Balanced mode samples the full cockpit flow; weak-evidence mode starts where your browser history says the risk is highest.</p>
+  <div class="statbar">
+    <div class="stat"><span class="mini">Mock runs</span><b id="mockRunBox">0</b></div>
+    <div class="stat"><span class="mini">Best mock</span><b id="mockBestBox">0%</b></div>
+    <div class="stat"><span class="mini">Weak stations</span><b id="mockWeakBox">0</b></div>
+    <div class="stat"><span class="mini">Current station</span><b id="mockStationBox">ready</b></div>
+  </div>
+  <div class="toolbar">
+    <button onclick="startMockCheckride('balanced')">Build balanced mock</button>
+    <button onclick="startMockCheckride('weak')">Focus weak evidence</button>
+    <button class="btn secondary" onclick="sendMockWeakToDrills()">Queue weak stations</button>
+    <button class="btn secondary" onclick="saveLatestMockToLogbook()">Save mock to logbook</button>
+  </div>
+  <div id="mockStage"></div>
+  <div id="mockHistory"></div>
 </section>
 
 <section class="card" id="oralLab">
@@ -205,12 +231,220 @@ const ORAL_KEYWORDS={
 const ORAL_STOP_WORDS={about:true,above:true,after:true,again:true,against:true,also:true,answer:true,asks:true,before:true,being:true,between:true,boat:true,calmly:true,check:true,chooses:true,clear:true,connects:true,could:true,course:true,each:true,explain:true,explains:true,from:true,give:true,gives:true,have:true,into:true,keeps:true,mentions:true,need:true,normal:true,ordinary:true,practice:true,prompt:true,relevant:true,rule:true,safely:true,sailing:true,scenario:true,should:true,states:true,still:true,that:true,their:true,then:true,there:true,they:true,through:true,under:true,uses:true,when:true,where:true,while:true,with:true};
 const byId={};
 PROMPTS.forEach(function(prompt){byId[prompt.id]=prompt});
+const MOCK_STATIONS=[
+ {id:"predeparture-brief",phase:"Dockside",promptId:"predeparture",title:"Predeparture and crew brief",task:"Run the departure brief as skipper: weather, limits, safety gear, PFD plan, route, crew roles, commands, and stop triggers.",criteria:["States conservative go/no-go and return triggers.","Checks boat, safety gear, weather, crew roles, and comms before casting off.","Gives short, usable crew instructions instead of a long lecture."],drill:"Rehearse a two-minute predeparture brief and save the next practice-session plan.",link:"/crew-briefing",area:"safety"},
+ {id:"boat-rig-tour",phase:"Dockside",promptId:"boat-rig-tour",title:"Boat, rig, and loaded-line tour",task:"Point through the boat and rig while naming hazards: standing rigging, running rigging, winches, sheets, halyards, boom, rudder, keel, cleats, and loaded lines.",criteria:["Names major parts without fishing for terms.","Explains what loads, swings, pinches, or trips crew.","Connects the tour to safe crew movement and line handling."],drill:"Walk the boat-parts and rigging trainers, then repeat the tour from memory.",link:"/rigging-sail-handling",area:"rigging"},
+ {id:"sail-trim-course",phase:"Underway",promptId:"trim-rule",title:"Points of sail and trim station",task:"Given a wind angle, name the point of sail, choose trim/ease/hold, and explain telltale or luff feedback.",criteria:["Names no-go, close-hauled, reaches, and run correctly.","Uses the beginner trim rule and sail feedback.","Adjusts trim for heading changes instead of memorizing one sheet position."],drill:"Run points of sail and telltale trim labs until the calls are automatic.",link:"/sail-trim",area:"trim"},
+ {id:"maneuver-commands",phase:"Underway",promptId:"tack-sequence",title:"Tack, jibe, and helm-command station",task:"Talk and act through a tack or controlled jibe with lookout, command sequence, sheet handoff, boom control, and settled course.",criteria:["Looks around and calls the maneuver clearly.","Uses correct ready-about or jibe warning language.","Controls speed, boom, sheets, and recovery after the turn."],drill:"Practice maneuver command sequences, then run one guided practice block with the cockpit timer.",link:"/maneuvers",area:"handling"},
+ {id:"rules-traffic",phase:"Traffic",promptId:"port-starboard",title:"Traffic and navigation rules station",task:"Resolve a converging-traffic scene: identify tack, stand-on/give-way, overtaking or narrow-channel limits, and the early obvious action.",criteria:["Applies port/starboard, windward/leeward, overtaking, and collision-avoidance hierarchy.","Keeps lookout active and does not hide behind stand-on status.","Chooses an early, visible course or speed change."],drill:"Play the rules game and skipper challenge until traffic calls clear 80%.",link:"/rules-road-game",area:"rules"},
+ {id:"emergency-cob",phase:"Emergency",promptId:"cob-first-minute",title:"Crew-overboard first-minute station",task:"Run the first minute out loud: shout, throw, point, mark, slow/control the boat, assign roles, communicate, and set up the recovery.",criteria:["Throws flotation and assigns a continuous pointer immediately.","Controls the boat before the final approach.","Keeps the person in sight and gives specific crew jobs."],drill:"Run the COB sequence trainer and recovery approach simulator.",link:"/crew-overboard",area:"safety"},
+ {id:"close-quarters",phase:"Close quarters",promptId:"docking-plan",title:"Docking, go-around, mooring, or anchor station",task:"Brief the close-quarters plan for the day: wind/current, slow speed, fenders, lines, escape route, go-around trigger, scope, or mooring pickup safety.",criteria:["Names wind/current and the force that matters most.","Keeps crew out of pinch zones and forbids jumping or foot-fending.","Calls a go-around or reset before the approach becomes unsafe."],drill:"Run docking, mooring, and anchoring simulators, then queue the weakest close-quarters rep.",link:"/docking-anchoring",area:"handling"},
+ {id:"closeout-logbook",phase:"Closeout",promptId:"closeout",title:"Return, secure, debrief, and next drill",task:"Close the boat, debrief the crew, name the weakest station, and turn the result into one next drill or logbook note.",criteria:["Secures sails, lines, fenders, hatches, power, and gear methodically.","Captures what improved and what still needs reps.","Sends the next drill to the logbook or practice-session queue."],drill:"Save a practical passport or logbook entry with exactly one next action.",link:"/logbook",area:"assessment"}
+];
+const MOCK_BY_ID={};
+MOCK_STATIONS.forEach(function(station){MOCK_BY_ID[station.id]=station});
 let state=loadState(), session=null;
 let oralTimer=null, oralRemaining=0, oralStartedAt=null, oralRecognition=null, oralVoiceBase="";
 function $(id){return document.getElementById(id)}
 function esc(value){return String(value??"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
-function loadState(){try{const raw=JSON.parse(localStorage.getItem(STORE_KEY)||"{}");return raw&&typeof raw==="object"?{sessions:Array.isArray(raw.sessions)?raw.sessions:[],misses:raw.misses&&typeof raw.misses==="object"?raw.misses:{},oralReps:Array.isArray(raw.oralReps)?raw.oralReps:[]}:{sessions:[],misses:{},oralReps:[]}}catch(err){return{sessions:[],misses:{},oralReps:[]}}}
+function emptyCheckrideState(){return{sessions:[],misses:{},oralReps:[],mockRuns:[],activeMock:null}}
+function loadState(){
+  try{
+    const raw=JSON.parse(localStorage.getItem(STORE_KEY)||"{}");
+    if(!raw||typeof raw!=="object")return emptyCheckrideState();
+    return {
+      sessions:Array.isArray(raw.sessions)?raw.sessions:[],
+      misses:raw.misses&&typeof raw.misses==="object"?raw.misses:{},
+      oralReps:Array.isArray(raw.oralReps)?raw.oralReps:[],
+      mockRuns:Array.isArray(raw.mockRuns)?raw.mockRuns:[],
+      activeMock:raw.activeMock&&typeof raw.activeMock==="object"?raw.activeMock:null
+    };
+  }catch(err){return emptyCheckrideState()}
+}
 function saveState(){try{localStorage.setItem(STORE_KEY,JSON.stringify(state))}catch(err){}}
+function readSaved(key,fallback){try{const raw=JSON.parse(localStorage.getItem(key)||"null");return raw==null?fallback:raw}catch(err){return fallback}}
+function countObject(obj){return obj&&typeof obj==="object"?Object.keys(obj).length:0}
+function bestPct(runs){return (Array.isArray(runs)?runs:[]).reduce(function(max,run){return Math.max(max,Number(run.pct)||Number(run.best)||0)},0)}
+function latestPct(runs){return Array.isArray(runs)&&runs[0]?Number(runs[0].pct)||Number(runs[0].best)||0:0}
+function evidenceSnapshot(){
+  const standards=readSaved("asa101.standardsAudit.v1",{}), standardsRatings=standards.ratings&&typeof standards.ratings==="object"?Object.values(standards.ratings).map(Number):[];
+  const practical=readSaved("asa101.practicalSkills.v1",{}), practicalRatings=practical.ratings&&typeof practical.ratings==="object"?Object.values(practical.ratings):[];
+  const drill=readSaved("asa101.drillLibrary.v1",{}), practice=readSaved("asa101.practiceSession.v1",{}), guided=Array.isArray(practice.guidedRuns)?practice.guidedRuns:[];
+  const latestGuided=guided[0]||practice.latestGuidedRun||null;
+  const simulator=readSaved("asa101.simulator.v1",{}), missions=simulator.missions&&typeof simulator.missions==="object"?Object.values(simulator.missions):[];
+  const skipper=readSaved("asa101.skipperChallenge.v1",{}), skipperRuns=Array.isArray(skipper.runs)?skipper.runs:[];
+  const points=readSaved("asa101.pointsOfSail.v1",{}), trim=readSaved("asa101.sailTrim.v1",{}), maneuvers=readSaved("asa101.maneuvers.v1",{});
+  const rules=readSaved("asa101.rulesGame.v1",{}), right=readSaved("asa101.rightOfWay.v1",{}), aids=readSaved("asa101.navigationAids.v1",{});
+  const safety=readSaved("asa101.safety.v1",{}), cob=readSaved("asa101.cob.v1",{}), docking=readSaved("asa101.dockingAnchoring.v1",{});
+  const briefing=readSaved("asa101.crewBrief.v1",{}), rigging=readSaved("asa101.rigging.v1",{}), parts=readSaved("asa101.boatParts.v1",{}), log=readSaved("asa101.logbook.v1",[]);
+  return {
+    standardsReady:standardsRatings.filter(function(v){return v>=2}).length,
+    standardsCoach:standardsRatings.filter(function(v){return v===1}).length,
+    practicalDone:practicalRatings.filter(function(v){return v==="done"}).length,
+    practicalReps:practicalRatings.filter(function(v){return v==="rep"}).length,
+    practicalPassports:Array.isArray(practical.passports)?practical.passports.length:0,
+    drillQueued:Array.isArray(drill.queue)?drill.queue.length:0,
+    drillPracticed:countObject(drill.practiced),
+    practicePlans:Array.isArray(practice.plans)?practice.plans.length:0,
+    guidedRuns:guided.length,
+    guidedPct:latestGuided?Number(latestGuided.pct)||0:0,
+    guidedNeeds:latestGuided?Number(latestGuided.needsReps)||0:0,
+    guidedTimed:latestGuided?Number(latestGuided.timedBlocks)||0:0,
+    simulatorBest:missions.reduce(function(max,m){return Math.max(max,Number(m.best)||0)},0),
+    simulatorWeak:countObject(simulator.decisionWeak)+countObject(simulator.debriefWeak),
+    skipperBest:bestPct(skipperRuns),
+    skipperWeak:countObject(skipper.misses),
+    windBest:Math.max(bestPct(points.runs),bestPct(points.shiftRuns),bestPct(trim.runs),bestPct(trim.labRuns)),
+    windWeak:countObject(points.misses)+countObject(trim.misses),
+    maneuverBest:Math.max(bestPct(maneuvers.runs),bestPct(maneuvers.controlRuns),bestPct(maneuvers.sequenceRuns)),
+    maneuverWeak:countObject(maneuvers.misses),
+    rulesBest:Math.max(bestPct(rules.runs),bestPct(rules.watchRuns),bestPct(right.runs),bestPct(aids.runs),bestPct(aids.harborRuns)),
+    rulesWeak:countObject(rules.misses)+countObject(right.misses)+countObject(aids.misses),
+    safetyBest:Math.max(bestPct(safety.runs),bestPct(safety.emergencyRuns)),
+    safetyChecks:countObject(safety.checked),
+    cobBest:Math.max(bestPct(cob.runs),bestPct(cob.recoveryRuns)),
+    cobWeak:countObject(cob.misses),
+    closeBest:Math.max(bestPct(docking.runs),bestPct(docking.simRuns),bestPct(docking.harborRuns),bestPct(docking.mooringRuns),bestPct(docking.anchorRuns)),
+    closeWeak:countObject(docking.misses),
+    briefingTopics:countObject(briefing.checked),
+    briefingBest:bestPct(briefing.runs),
+    riggingBest:Math.max(bestPct(rigging.lineRuns),bestPct(rigging.sequences),bestPct(rigging.decisionRuns),bestPct(parts.runs)),
+    riggingWeak:countObject(rigging.misses)+countObject(parts.misses),
+    logEntries:Array.isArray(log)?log.length:0
+  };
+}
+function stationEvidence(station,snap){
+  const misses=Number(state.misses[station.promptId])||0;
+  const base=["Saved checkride misses for this prompt: "+misses];
+  if(station.id==="predeparture-brief")return base.concat(["Crew briefing topics checked: "+snap.briefingTopics+"/12","Crew briefing best: "+(snap.briefingBest?snap.briefingBest+"%":"not started"),"Practice-session plans saved: "+snap.practicePlans]);
+  if(station.id==="boat-rig-tour")return base.concat(["Rigging or boat-parts best: "+(snap.riggingBest?snap.riggingBest+"%":"not started"),"Rigging/parts weak topics: "+snap.riggingWeak,"Standards ready: "+snap.standardsReady]);
+  if(station.id==="sail-trim-course")return base.concat(["Wind and trim best: "+(snap.windBest?snap.windBest+"%":"not started"),"Wind/trim weak topics: "+snap.windWeak,"Guided timed practice blocks: "+snap.guidedTimed]);
+  if(station.id==="maneuver-commands")return base.concat(["Maneuver best: "+(snap.maneuverBest?snap.maneuverBest+"%":"not started"),"Practical skills done: "+snap.practicalDone,"Guided practice latest: "+(snap.guidedRuns?snap.guidedPct+"%":"not started")]);
+  if(station.id==="rules-traffic")return base.concat(["Rules/navigation best: "+(snap.rulesBest?snap.rulesBest+"%":"not started"),"Rules/navigation weak topics: "+snap.rulesWeak,"Skipper challenge best: "+(snap.skipperBest?snap.skipperBest+"%":"not started")]);
+  if(station.id==="emergency-cob")return base.concat(["Safety/emergency best: "+(snap.safetyBest?snap.safetyBest+"%":"not started"),"COB best: "+(snap.cobBest?snap.cobBest+"%":"not started"),"Safety checks: "+snap.safetyChecks]);
+  if(station.id==="close-quarters")return base.concat(["Docking/anchoring best: "+(snap.closeBest?snap.closeBest+"%":"not started"),"Close-quarters weak topics: "+snap.closeWeak,"Simulator best: "+(snap.simulatorBest?snap.simulatorBest+"%":"not started")]);
+  return base.concat(["Drills queued: "+snap.drillQueued,"Drill types practiced: "+snap.drillPracticed,"Logbook entries: "+snap.logEntries]);
+}
+function stationEvidenceScore(station,snap){
+  const missPenalty=Math.min(3,Number(state.misses[station.promptId])||0);
+  let score=0;
+  if(station.id==="predeparture-brief")score=(snap.briefingTopics>=8?2:0)+(snap.briefingBest>=80?2:0)+(snap.practicePlans?1:0);
+  else if(station.id==="boat-rig-tour")score=(snap.riggingBest>=80?3:0)+(snap.standardsReady>=20?1:0)-(snap.riggingWeak?1:0);
+  else if(station.id==="sail-trim-course")score=(snap.windBest>=80?3:0)+(snap.guidedTimed?1:0)-(snap.windWeak?1:0);
+  else if(station.id==="maneuver-commands")score=(snap.maneuverBest>=80?2:0)+(snap.practicalDone>=12?2:0)+(snap.guidedRuns?1:0)-(snap.practicalReps?1:0);
+  else if(station.id==="rules-traffic")score=(snap.rulesBest>=80?3:0)+(snap.skipperBest>=80?1:0)-(snap.rulesWeak?1:0);
+  else if(station.id==="emergency-cob")score=(snap.safetyBest>=80?2:0)+(snap.cobBest>=80?2:0)+(snap.safetyChecks>=8?1:0)-(snap.cobWeak?1:0);
+  else if(station.id==="close-quarters")score=(snap.closeBest>=80?3:0)+(snap.simulatorBest>=80?1:0)-(snap.closeWeak?1:0);
+  else score=(snap.drillQueued>=3?1:0)+(snap.drillPracticed>=3?2:0)+(snap.logEntries?1:0)+(snap.practicalPassports?1:0);
+  return Math.max(0,Math.min(5,score-missPenalty));
+}
+function stationWeakness(station,snap){return 5-stationEvidenceScore(station,snap)}
+function chooseMockStations(mode){
+  const snap=evidenceSnapshot();
+  const ranked=MOCK_STATIONS.map(function(station){return{station:station,weakness:stationWeakness(station,snap)}}).sort(function(a,b){return b.weakness-a.weakness||MOCK_STATIONS.indexOf(a.station)-MOCK_STATIONS.indexOf(b.station)});
+  if(mode==="weak")return ranked.slice(0,6).map(function(row){return row.station.id});
+  const phases=["Dockside","Underway","Traffic","Emergency","Close quarters","Closeout"];
+  const selected=[];
+  phases.forEach(function(phase){const row=ranked.find(function(item){return item.station.phase===phase&&selected.indexOf(item.station.id)<0});if(row)selected.push(row.station.id)});
+  ranked.forEach(function(row){if(selected.length<6&&selected.indexOf(row.station.id)<0)selected.push(row.station.id)});
+  return selected.slice(0,6);
+}
+function mockPct(mock){return mock&&mock.max?Math.round((Number(mock.score)||0)/(Number(mock.max)||1)*100):0}
+function currentMockStation(){const mock=state.activeMock;return mock&&Array.isArray(mock.stations)?MOCK_BY_ID[mock.stations[mock.i]]:null}
+function startMockCheckride(mode){
+  session=null;
+  const stationIds=chooseMockStations(mode);
+  state.activeMock={id:Date.now(),mode:mode,startedAt:new Date().toISOString(),stations:stationIds,i:0,score:0,max:stationIds.length*3,answers:[],completed:false};
+  saveState();
+  render();
+  if(window.va)window.va("event","mock_checkride_started",{mode:mode,count:stationIds.length});
+}
+function gradeMockStation(points){
+  const mock=state.activeMock, station=currentMockStation();
+  if(!mock||!station||mock.completed)return;
+  const prompt=byId[station.promptId];
+  const notes=$("mockStationNotes")?$("mockStationNotes").value.trim():"";
+  mock.answers.push({stationId:station.id,promptId:station.promptId,points:points,notes:notes,date:new Date().toISOString()});
+  mock.score+=points;
+  if(points<3&&prompt)state.misses[prompt.id]=(Number(state.misses[prompt.id])||0)+1;
+  mock.i++;
+  if(mock.i>=mock.stations.length)finishMockCheckride();
+  saveState();
+  render();
+}
+function finishMockCheckride(){
+  const mock=state.activeMock;
+  if(!mock||mock.completed)return;
+  mock.completed=true;
+  mock.completedAt=new Date().toISOString();
+  mock.pct=mockPct(mock);
+  mock.weakStations=mock.answers.filter(function(answer){return Number(answer.points)<3}).map(function(answer){return answer.stationId});
+  const report={id:mock.id,date:mock.completedAt,mode:mock.mode,stations:mock.stations,answers:mock.answers,score:mock.score,max:mock.max,pct:mock.pct,weakStations:mock.weakStations,savedToLog:false,queuedToDrills:false};
+  state.mockRuns=[report].concat(Array.isArray(state.mockRuns)?state.mockRuns:[]).slice(0,10);
+  state.activeMock=null;
+  if(window.va)window.va("event","mock_checkride_completed",{mode:report.mode,pct:report.pct,weak:report.weakStations.length});
+}
+function latestMockRun(){return Array.isArray(state.mockRuns)&&state.mockRuns.length?state.mockRuns[0]:null}
+function sendMockWeakToDrills(){
+  const run=latestMockRun();
+  if(!run){setMockStatus("Run a mock checkride before queueing weak stations.");return}
+  const weak=(Array.isArray(run.answers)?run.answers:[]).filter(function(answer){return Number(answer.points)<3}).map(function(answer){return MOCK_BY_ID[answer.stationId]}).filter(Boolean);
+  if(!weak.length){setMockStatus("Latest mock has no weak stations to queue.");return}
+  let store={};
+  try{store=JSON.parse(localStorage.getItem("asa101.drillLibrary.v1")||"{}")||{}}catch(err){store={}}
+  const queue=Array.isArray(store.queue)?store.queue:[];
+  let added=0;
+  weak.forEach(function(station){
+    const id="mock-checkride-"+station.id;
+    if(queue.some(function(existing){return existing&&existing.id===id}))return;
+    queue.push({id:id,title:"Mock checkride repair: "+station.title,area:station.area,areaLabel:"Mock checkride",level:"checkride",water:station.phase==="Dockside"||station.phase==="Closeout"?"dock":"dock and underway",minutes:20,brief:station.task,setup:"Open /checkride, repeat the station out loud, then run the linked trainer before the next practice sail.",reps:station.drill,proof:"Repeat the mock checkride station and grade it ready.",link:station.link});
+    added++;
+  });
+  store.queue=queue.slice(0,12);
+  store.updatedAt=new Date().toISOString();
+  try{
+    localStorage.setItem("asa101.drillLibrary.v1",JSON.stringify(store));
+    run.queuedToDrills=true;
+    saveState();
+    renderMockCheckride();
+    setMockStatus(added+" weak station drill"+(added===1?"":"s")+" sent to the drill library.");
+    if(window.va)window.va("event","mock_checkride_drills_sent",{count:added});
+  }catch(err){setMockStatus("Could not save weak stations to the drill library in this browser.")}
+}
+function saveLatestMockToLogbook(){
+  const run=latestMockRun();
+  if(!run){setMockStatus("Run a mock checkride before saving to the logbook.");return}
+  if(run.savedToLog){setMockStatus("Latest mock checkride is already saved to the logbook.");return}
+  const weak=(Array.isArray(run.weakStations)?run.weakStations:[]).map(function(id){return MOCK_BY_ID[id]}).filter(Boolean);
+  const stations=(Array.isArray(run.stations)?run.stations:[]).map(function(id){return MOCK_BY_ID[id]}).filter(Boolean);
+  let logs=[];
+  try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}
+  logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Mock ASA 101 checkride",location:"Browser station rehearsal",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round(run.pct/20))),skills:[...new Set(stations.map(function(station){return station.area}).concat(["mock checkride"]))],notes:"Mock checkride "+run.mode+" run: "+run.score+"/"+run.max+" ("+run.pct+"%). Weak stations: "+(weak.map(function(station){return station.title}).join("; ")||"none")+".",next:weak[0]?weak[0].drill:"Run another balanced mock with fresh prompts."});
+  try{
+    localStorage.setItem(LOG_KEY,JSON.stringify(logs));
+    run.savedToLog=true;
+    saveState();
+    renderMockCheckride();
+    setMockStatus("Saved latest mock checkride to the logbook.");
+    if(window.va)window.va("event","mock_checkride_logbook_saved",{pct:run.pct});
+  }catch(err){setMockStatus("Could not save latest mock checkride to the logbook in this browser.")}
+}
+function setMockStatus(message){const box=$("mockStage");if(box)box.insertAdjacentHTML("afterbegin","<div class='callout'>"+esc(message)+"</div>")}
+function renderMockCheckride(){
+  if(!$("mockStage"))return;
+  const runs=Array.isArray(state.mockRuns)?state.mockRuns:[], best=bestPct(runs), latest=latestMockRun(), snap=evidenceSnapshot(), active=state.activeMock, station=currentMockStation();
+  $("mockRunBox").textContent=runs.length;
+  $("mockBestBox").textContent=best+"%";
+  $("mockWeakBox").textContent=latest&&Array.isArray(latest.weakStations)?latest.weakStations.length:MOCK_STATIONS.filter(function(item){return stationWeakness(item,snap)>=3}).length;
+  $("mockStationBox").textContent=active&&station?(active.i+1)+"/"+active.stations.length:"ready";
+  if(active&&station){
+    const prompt=byId[station.promptId];
+    $("mockStage").innerHTML="<article class='mock-station'><span class='pill'>"+esc(station.phase)+" station</span><h3>"+esc(station.title)+"</h3><p>"+esc(station.task)+"</p><p class='mini'><strong>Instructor prompt:</strong> "+esc(prompt?prompt.prompt:"")+"</p><ul class='mock-evidence'>"+stationEvidence(station,snap).map(function(line){return"<li>"+esc(line)+"</li>"}).join("")+"</ul><div class='callout'><strong>Pass criteria</strong><ul>"+station.criteria.map(function(item){return"<li>"+esc(item)+"</li>"}).join("")+"</ul></div><label>Station notes<br><textarea id='mockStationNotes' class='textarea' rows='4' placeholder='What you said, performed, or still need to ask an instructor.'></textarea></label><div class='score-buttons'><button onclick='gradeMockStation(3)'><strong>3 - ready</strong><br><span class='mini'>Repeatable under checkride pressure.</span></button><button onclick='gradeMockStation(2)'><strong>2 - usable</strong><br><span class='mini'>Mostly safe, minor coaching needed.</span></button><button onclick='gradeMockStation(1)'><strong>1 - needs coach</strong><br><span class='mini'>Can describe pieces, not yet skipper-ready.</span></button><button onclick='gradeMockStation(0)'><strong>0 - missed</strong><br><span class='mini'>Unsafe, blank, or wrong priority.</span></button></div><p><a class='btn secondary' href='"+esc(station.link)+"'>Open linked trainer</a></p></article>";
+  }else{
+    $("mockStage").innerHTML="<div class='callout'><strong>Mock checkride builder ready.</strong> Balanced mode rehearses dockside prep, underway handling, traffic, emergency, close-quarters, and closeout. Weak-evidence mode ranks stations from saved misses and low evidence so review starts where it matters.</div><div class='mock-grid'>"+MOCK_STATIONS.map(function(item){const weak=stationWeakness(item,snap);return"<article class='mock-station'><span class='pill'>"+esc(item.phase)+"</span><h3>"+esc(item.title)+"</h3><p class='mini'>Weakness signal: "+weak+"/5</p><p>"+esc(item.drill)+"</p><a class='pill' href='"+esc(item.link)+"'>Prep</a></article>"}).join("")+"</div>";
+  }
+  $("mockHistory").innerHTML=runs.length?"<h3>Recent mock checkrides</h3><div class='mock-grid'>"+runs.slice(0,4).map(function(run){const weak=Array.isArray(run.weakStations)?run.weakStations.length:0;return"<article class='mock-station'><span class='pill'>"+esc(String(run.date||"").slice(0,10))+" · "+esc(run.mode)+"</span><h3>"+run.pct+"%</h3><p class='mini'>"+run.score+"/"+run.max+" across "+run.stations.length+" stations · "+weak+" weak station"+(weak===1?"":"s")+"</p><p class='mini'>"+(run.queuedToDrills?"Queued to drills. ":"")+(run.savedToLog?"Saved to logbook.":"")+"</p></article>"}).join("")+"</div>":"";
+}
 function oralPool(){return PROMPTS.filter(function(prompt){return prompt.type!=="practical"})}
 function plain(value){return String(value||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim()}
 function fallbackKeywords(prompt){const seen={};return (prompt.prompt+" "+prompt.scenario+" "+prompt.rubric.join(" ")).toLowerCase().match(/[a-z][a-z-]{3,}/g).filter(function(word){word=word.replace(/-/g," ");if(ORAL_STOP_WORDS[word]||seen[word])return false;seen[word]=true;return true}).slice(0,12)}
@@ -327,11 +561,11 @@ function revealRubric(){if(!session)return;session.revealed=true;render()}
 function nextPrompt(){if(!session)return;if(!session.graded){skipPrompt();return}session.i++;session.revealed=false;session.graded=false;render()}
 function completeSession(){if(!session||session.completed)return;session.completed=true;const report={date:new Date().toISOString(),mode:session.mode,count:session.order.length,score:session.score,max:session.max,pct:pct(),missed:session.missed.map(function(miss){return miss.id})};state.sessions.unshift(report);state.sessions=state.sessions.slice(0,12);saveState();if(window.va)window.va("event","checkride_completed",{mode:session.mode,pct:report.pct,misses:report.missed.length})}
 function saveToLogbook(){if(!session||!session.completed||session.savedToLog)return;let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}const missed=session.missed.map(function(miss){return byId[miss.id]}).filter(Boolean);const practiced=session.order.map(function(id){return byId[id]}).filter(Boolean);const skills=[...new Set((missed.length?missed:practiced).map(function(prompt){return prompt.skill}))];const first=missed[0]||practiced[0];logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Checkride simulator",location:"Browser oral/practical prep",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round(pct()/20))),skills:skills,notes:"ASA 101 checkride "+session.mode+" session: "+session.score+"/"+session.max+" ("+pct()+"%). Missed: "+(missed.map(function(prompt){return prompt.prompt}).slice(0,4).join("; ")||"none")+".",next:first?first.drill:"Run a final mixed checkride."});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));session.savedToLog=true;render();if(window.va)window.va("event","checkride_saved_to_logbook",{pct:pct()})}catch(err){$("stage").insertAdjacentHTML("afterbegin","<div class='callout'>Could not save to logbook in this browser.</div>")}}
-function resetHistory(){if(!confirm("Clear checkride session history, missed prompt counts, and oral answer reps?"))return;state={sessions:[],misses:{},oralReps:[]};session=null;saveState();render()}
+function resetHistory(){if(!confirm("Clear checkride session history, mock checkrides, missed prompt counts, and oral answer reps?"))return;state=emptyCheckrideState();session=null;saveState();render()}
 function renderPrompt(){const prompt=currentPrompt();if(!prompt){$("stage").innerHTML="<div class='callout'>Prompt not found.</div>";return}const rubric=session.revealed||session.graded?"<div class='callout'><strong>Rubric</strong><ul>"+prompt.rubric.map(function(item){return"<li>"+esc(item)+"</li>"}).join("")+"</ul><p><strong>Next drill:</strong> "+esc(prompt.drill)+"</p></div>":"<p class='mini'>Answer first, then reveal the rubric.</p>";const grader=session.graded?"<div class='callout'><strong>Recorded: "+session.answers[session.answers.length-1].points+"/2.</strong> "+(session.i+1>=session.order.length?"Finish to see the report.":"Move to the next prompt when ready.")+"</div><button class='btn' onclick='nextPrompt()'>"+(session.i+1>=session.order.length?"Finish session":"Next prompt")+"</button>":"<div class='toolbar'><button onclick='revealRubric()'>Reveal rubric</button><button onclick='grade(2)'>2 - ready</button><button onclick='grade(1)'>1 - needs coach</button><button onclick='grade(0)'>0 - missed</button><button onclick='skipPrompt()'>Skip</button><a class='btn secondary' href='"+esc(prompt.link)+"'>Open trainer</a></div>";$("stage").innerHTML="<p class='mini'>"+esc(prompt.cat)+" · "+esc(prompt.type)+" · "+esc(prompt.skill)+"</p><h2 style='margin-top:0'>"+esc(prompt.prompt)+"</h2><p>"+esc(prompt.scenario)+"</p><label>Your spoken answer notes<br><textarea id='answerNotes' class='textarea' rows='4' placeholder='Optional: jot what you said before revealing the rubric.'></textarea></label>"+rubric+grader}
 function renderReport(){completeSession();const missed=session.missed.map(function(miss){return byId[miss.id]}).filter(Boolean);$("stage").innerHTML="<div class='callout'><strong>Session complete: "+session.score+"/"+session.max+" ("+pct()+"%).</strong> "+(pct()>=80?"This clears the 80% target for this self-check.":"Below 80%. Review misses and run another short session.")+"</div><p><button class='btn' onclick='saveToLogbook()'>"+(session.savedToLog?"Saved to logbook":"Save to logbook")+"</button><button class='btn secondary' onclick='startMissed()'>Review missed prompts</button><button class='btn secondary' onclick='startSession(\"final\",16)'>New final mix</button></p><h2>Missed prompts</h2>"+(missed.length?missed.map(function(prompt){return"<article class='card'><span class='pill'>"+esc(prompt.cat)+"</span><h3>"+esc(prompt.prompt)+"</h3><p>"+esc(prompt.drill)+"</p><a class='btn secondary' href='"+esc(prompt.link)+"'>Open trainer</a></article>"}).join(""):"<p>No misses recorded.</p>")}
 function renderHistory(){const misses=Object.keys(state.misses).length;$("missBox").textContent=misses;$("history").innerHTML=state.sessions.length?state.sessions.map(function(run){return"<div class='stat'><span class='mini'>"+esc(run.date.slice(0,10))+" · "+esc(run.mode)+"</span><b>"+run.pct+"%</b><p class='mini'>"+run.score+"/"+run.max+" across "+run.count+" prompts · "+run.missed.length+" missed</p></div>"}).join(""):"<div class='callout'>No saved checkride sessions yet.</div>"}
-function render(){document.getElementById("bankBox").textContent=PROMPTS.length;document.getElementById("scoreBox").textContent=session&&session.max?pct()+"%":"-";document.getElementById("promptBox").textContent=session?Math.min(session.i+1,session.order.length)+"/"+session.order.length:"-";if(!session){$("stage").innerHTML="<h2 style='margin-top:0'>Ready when you are.</h2><p>Choose a session above. Keep answers short and skipper-like: state the rule, call the risk, say the action, and mention the safety margin.</p><div class='grid'><div class='stat'><span class='mini'>Oral</span><b>Explain clearly</b><p class='mini'>Rules, weather, safety, navigation, knots, and basic boat systems.</p></div><div class='stat'><span class='mini'>Practical</span><b>Perform calmly</b><p class='mini'>Briefing, tacks, jibes, reefing, docking, anchoring, recovery, and closeout.</p></div></div>"}else if(session.i>=session.order.length){renderReport()}else{renderPrompt()}renderHistory();renderOralLab()}
+function render(){document.getElementById("bankBox").textContent=PROMPTS.length;document.getElementById("scoreBox").textContent=session&&session.max?pct()+"%":"-";document.getElementById("promptBox").textContent=session?Math.min(session.i+1,session.order.length)+"/"+session.order.length:"-";if(!session){$("stage").innerHTML="<h2 style='margin-top:0'>Ready when you are.</h2><p>Choose a session above. Keep answers short and skipper-like: state the rule, call the risk, say the action, and mention the safety margin.</p><div class='grid'><div class='stat'><span class='mini'>Oral</span><b>Explain clearly</b><p class='mini'>Rules, weather, safety, navigation, knots, and basic boat systems.</p></div><div class='stat'><span class='mini'>Practical</span><b>Perform calmly</b><p class='mini'>Briefing, tacks, jibes, reefing, docking, anchoring, recovery, and closeout.</p></div></div>"}else if(session.i>=session.order.length){renderReport()}else{renderPrompt()}renderHistory();renderMockCheckride();renderOralLab()}
 render();
 </script>
 <!-- Offline support -->
