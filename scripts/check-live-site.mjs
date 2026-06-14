@@ -22,7 +22,7 @@ const pageChecks = [
   ["/boat-parts", ["Saved boat-parts mastery", "asa101.boatParts.v1", "Save latest to logbook"]],
   ["/rigging-sail-handling", ["Saved rigging and sail-handling trainer", "asa101.rigging.v1", "Sequence builder", "Save latest to logbook"]],
   ["/sail-trim", ["Saved sail-trim mastery", "asa101.sailTrim.v1", "Save latest to logbook"]],
-  ["/reefing-heavy-weather", ["Saved reefing mastery", "asa101.reefingHeavy.v1", "Reef plan lab", "Sequence builder", "Save latest to logbook"]],
+  ["/reefing-heavy-weather", ["Saved reefing mastery", "Heavy-weather tactics simulator", "tacticRunBox", "asa101.reefingHeavy.v1", "Reef plan lab", "Sequence builder", "Save latest to logbook"]],
   ["/maneuvers", ["Saved maneuver decision drill", "Close-quarters control lab", "Maneuver sequence trainer", "sequenceViz", "Save sequence run", "asa101.maneuvers.v1", "controlStage", "Save latest to logbook"]],
   ["/knots", ["Saved knot mastery", "asa101.knotLab.v1", "Save latest to logbook"]],
   ["/docking-anchoring", ["Saved docking and anchoring mastery", "Close-quarters docking simulator", "Harbor departure and return simulator", "Anchor swing and drag simulator", "asa101.dockingAnchoring.v1", "simRunBox", "harborRunBox", "anchorRunBox", "Save anchor run", "Save latest to logbook"]],
@@ -61,6 +61,7 @@ const pageChecks = [
   ["/search?q=harbor%20departure%20return", ["Docking and anchoring trainer", "/docking-anchoring"]],
   ["/search?q=anchor%20swing%20drag", ["Docking and anchoring trainer", "/docking-anchoring"]],
   ["/search?q=night%20watch%20fog%20lights", ["Navigation lights trainer", "/navigation-lights"]],
+  ["/search?q=squall%20reef%20tactics%20heave%20to", ["Reefing and heavy weather trainer", "/reefing-heavy-weather"]],
   ["/search?q=route%20risk%20float%20plan", ["Float plan and day-sail planner", "/float-plan"]],
 ];
 
@@ -139,7 +140,7 @@ for (const route of sitemapRoutes) {
 }
 
 const serviceWorker = await textGet("/service-worker.js");
-for (const marker of ["pwa88", "/simulator", "/checkride", "/standards-audit", "/instructor-packet", "/weak-areas", "/final-sail", "/practical-skills", "/drill-library", "/practice-session", "/crew-roles", "/study-guide", "/certification-path", "/learning-map", "/mistake-clinic", "/vessel-check", "/practice-tests", "/flashcards", "/points-of-sail", "/right-of-way", "/boat-parts", "/rigging-sail-handling", "/sail-trim", "/reefing-heavy-weather", "/maneuvers", "/knots", "/docking-anchoring", "/auxiliary-power", "/boat-systems", "/safety", "/float-plan", "/crew-briefing", "/helm-commands", "/progress", "/logbook", "/gear", "/community", "/boat-buying", "/chartwork", "/weather", "/weather-trainer", "/tides-currents", "/vhf-radio", "/navigation-aids", "/navigation-lights", "/sound-signals", "/rules-road-game", "/crew-overboard", "/resources", "/sailing-terms"]) {
+for (const marker of ["pwa89", "/simulator", "/checkride", "/standards-audit", "/instructor-packet", "/weak-areas", "/final-sail", "/practical-skills", "/drill-library", "/practice-session", "/crew-roles", "/study-guide", "/certification-path", "/learning-map", "/mistake-clinic", "/vessel-check", "/practice-tests", "/flashcards", "/points-of-sail", "/right-of-way", "/boat-parts", "/rigging-sail-handling", "/sail-trim", "/reefing-heavy-weather", "/maneuvers", "/knots", "/docking-anchoring", "/auxiliary-power", "/boat-systems", "/safety", "/float-plan", "/crew-briefing", "/helm-commands", "/progress", "/logbook", "/gear", "/community", "/boat-buying", "/chartwork", "/weather", "/weather-trainer", "/tides-currents", "/vhf-radio", "/navigation-aids", "/navigation-lights", "/sound-signals", "/rules-road-game", "/crew-overboard", "/resources", "/sailing-terms"]) {
   if (!serviceWorker.includes(marker)) failures.push(`service-worker missing ${marker}`);
 }
 
