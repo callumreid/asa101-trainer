@@ -55,7 +55,7 @@ Sitemap: https://sailingtrainer.com/sitemap.xml
 ## Reference, Gear, and Next Steps
 
 - https://sailingtrainer.com/resources - interactive resource finder plus official and authoritative sources used by the site.
-- https://sailingtrainer.com/gear - beginner gear guide with class-kit finder, packing checklist, gloves, foulies, PFDs, and retailer links.
+- https://sailingtrainer.com/gear - beginner gear guide with class-kit finder, saved buy/borrow decision drill, packing checklist, gloves, foulies, PFDs, and retailer links.
 - https://sailingtrainer.com/community - next-step planner with a crew outreach builder, copyable crew-list note, podcasts, forums, Reddit communities, school finders, crew finders, and boat marketplaces.
 - https://sailingtrainer.com/boat-buying - first sailboat buying checklist with saved listing triage game, red-flag practice, and first-year budget worksheet.
 - https://sailingtrainer.com/search - topic search across the site.

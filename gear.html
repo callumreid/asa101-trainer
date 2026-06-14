@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Beginner Sailing Gear - Gloves, Foulies, PFDs, and ASA 101 Kit</title>
-<meta name="description" content="Interactive beginner sailing gear guide and class-kit finder: sailing gloves, foul weather gear, PFDs, deck shoes, sun protection, dry bags, and what to buy or borrow before ASA 101.">
+<meta name="description" content="Interactive beginner sailing gear guide with class-kit finder, buy/borrow decision drill, sailing gloves, foul weather gear, PFDs, deck shoes, sun protection, dry bags, and what to buy or borrow before ASA 101.">
 <link rel="canonical" href="https://sailingtrainer.com/gear">
 <meta property="og:title" content="Beginner Sailing Gear Guide">
-<meta property="og:description" content="Build a saved ASA 101 class kit and decide what to buy, borrow, or pack: gloves, foulies, PFDs, shoes, layers, and small safety kit.">
+<meta property="og:description" content="Build a saved ASA 101 class kit and practice what to buy, borrow, or pack: gloves, foulies, PFDs, shoes, layers, and small safety kit.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Beginner Sailing Gear Guide">
-<meta name="twitter:description" content="Build a saved ASA 101 class kit and decide what to buy, borrow, or pack: gloves, foulies, PFDs, shoes, layers, and small safety kit.">
+<meta name="twitter:description" content="Build a saved ASA 101 class kit and practice what to buy, borrow, or pack: gloves, foulies, PFDs, shoes, layers, and small safety kit.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -32,7 +32,7 @@
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/gear#learning-resource","url":"https://sailingtrainer.com/gear","name":"Beginner Sailing Gear - Gloves, Foulies, PFDs, and ASA 101 Kit","headline":"Beginner Sailing Gear - Gloves, Foulies, PFDs, and ASA 101 Kit","description":"Interactive beginner sailing gear guide and class-kit finder: sailing gloves, foul weather gear, PFDs, deck shoes, sun protection, dry bags, and what to buy or borrow before ASA 101.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Study guide","about":[{"@type":"Thing","name":"sailing gloves"},{"@type":"Thing","name":"foul weather gear"},{"@type":"Thing","name":"beginner sailing gear"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/gear#learning-resource","url":"https://sailingtrainer.com/gear","name":"Beginner Sailing Gear - Gloves, Foulies, PFDs, and ASA 101 Kit","headline":"Beginner Sailing Gear - Gloves, Foulies, PFDs, and ASA 101 Kit","description":"Interactive beginner sailing gear guide with class-kit finder, buy/borrow decision drill, sailing gloves, foul weather gear, PFDs, deck shoes, sun protection, dry bags, and what to buy or borrow before ASA 101.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Study guide","Game"],"about":[{"@type":"Thing","name":"sailing gloves"},{"@type":"Thing","name":"foul weather gear"},{"@type":"Thing","name":"beginner sailing gear"},{"@type":"Thing","name":"sailing gear checklist"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -99,6 +99,21 @@
   </div>
   <div id="gearPlan"></div>
   <p><button class="btn" onclick="saveGearProfile()">Save kit plan</button><button class="btn secondary" onclick="copyGearPlan()">Copy kit list</button></p>
+</section>
+
+<h2>Buy/borrow decision drill</h2>
+<section class="card">
+  <p class="mini">Practice the spending decisions that keep beginner sailors comfortable without buying offshore kit too early. Pick the most practical move for each class-day scenario.</p>
+  <div class="stats">
+    <div class="stat"><span class="mini">Scenario</span><b id="gearDrillStep">1/8</b></div>
+    <div class="stat"><span class="mini">Score</span><b id="gearDrillScore">0</b></div>
+    <div class="stat"><span class="mini">Best saved</span><b id="gearDrillBest">0%</b></div>
+  </div>
+  <div id="gearDrillCard" class="plan-card"></div>
+  <div id="gearDrillChoices"></div>
+  <div id="gearDrillFeedback"></div>
+  <p><button class="btn secondary" onclick="restartGearDrill()">Restart drill</button></p>
+  <div id="gearDrillHistory"></div>
 </section>
 
 <h2>ASA 101 day-pack checklist</h2>
@@ -184,10 +199,11 @@
 const gearProfileKey="asa101.gearProfile.v1";
 const gearPlanHost=document.getElementById("gearPlan");
 const gearControls=["gearPfd","gearWeather","gearRole","gearBudget"];
-const gearSaved=loadGearProfile();
+let gearSaved=loadGearProfile();
 gearControls.forEach(id=>{if(gearSaved[id]&&document.getElementById(id))document.getElementById(id).value=gearSaved[id];});
 let currentGearSummary="";
 function loadGearProfile(){try{const saved=JSON.parse(localStorage.getItem(gearProfileKey)||"{}");return saved&&typeof saved==="object"?saved:{}}catch(err){return {}}}
+function writeGearProfile(next){gearSaved={...loadGearProfile(),...next};try{localStorage.setItem(gearProfileKey,JSON.stringify(gearSaved));}catch(err){}}
 function list(items){return "<ul>"+items.map(item=>"<li>"+item+"</li>").join("")+"</ul>"}
 function gearState(){return Object.fromEntries(gearControls.map(id=>[id,document.getElementById(id).value]));}
 function gearRecommendations(state){
@@ -216,12 +232,71 @@ function renderGearAdvisor(){
 function saveGearProfile(){
   const state=gearState();
   state.savedAt=new Date().toISOString();
-  try{localStorage.setItem(gearProfileKey,JSON.stringify(state));}catch(err){}
+  writeGearProfile(state);
   if(window.va)window.va("event","gear_profile_saved",{weather:state.gearWeather,role:state.gearRole,budget:state.gearBudget});
   renderGearAdvisor();
 }
 function copyGearPlan(){navigator.clipboard&&navigator.clipboard.writeText(currentGearSummary);}
 renderGearAdvisor();
+const GEAR_DRILL=[
+  {title:"School provides PFDs",scenario:"Your ASA school says PFDs and required safety gear are provided. You have a mild-weather class next week and a small budget.",answer:0,choices:["Buy gloves and use the school PFD","Buy an offshore inflatable PFD first","Skip gloves and buy a handheld GPS"],why:"Gloves protect your hands immediately, while the school PFD covers the safety requirement for class. Try personal PFDs later when you know what fit you like."},
+  {title:"Rainy shoulder-season class",scenario:"Forecast is 54°F with rain and 12-16 kt breeze. You own cotton hoodies but no shell.",answer:1,choices:["Wear cotton and bring a towel","Bring non-cotton layers plus a rain shell or inshore foulies","Buy offshore ocean foulies before class"],why:"Warm synthetic or wool layers plus an inshore shell solve the near-term problem. Offshore gear is expensive and usually overkill for ASA 101."},
+  {title:"Hot inland lake",scenario:"Your class is on a hot inland lake with light air, high UV, and warm water.",answer:2,choices:["Prioritize heavy bibs","Bring black-soled gym shoes","Pack sun shirt, hat retainer, sunglasses retainer, water, and sunscreen"],why:"Heat, glare, dehydration, and sunburn are the real risks here. Sun protection beats cold-weather foulies."},
+  {title:"Club racing invite",scenario:"A local skipper invites you for low-pressure Wednesday racing. You will trim loaded jib sheets repeatedly.",answer:0,choices:["Use durable sailing gloves with reinforced palms","Sail barehanded to feel the line better","Bring only a notebook"],why:"Repeated loaded-sheet trimming is exactly where gloves earn their keep. A notebook helps after sailing, not during loaded line handling."},
+  {title:"PFD fit check",scenario:"You buy a PFD online. It is USCG-approved but rides up toward your ears when someone lifts the shoulders.",answer:1,choices:["Keep it because it is approved","Return or resize it before relying on it","Wear it loose so it feels comfortable"],why:"Approval is not enough. The PFD must fit the wearer and stay in place; loose or riding-up fit is a safety problem."},
+  {title:"First day on deck",scenario:"You own clean running shoes with dark soles and a pair of open-toe sandals.",answer:2,choices:["Wear the sandals for drainage","Wear the dark-soled shoes and hope","Use closed-toe non-marking shoes with wet-deck grip"],why:"Closed toes and non-marking grip matter on wet fiberglass. Sandals expose toes; dark soles can mark decks."},
+  {title:"Dry bag choice",scenario:"You are bringing a phone, wallet, notebook, spare shirt, and snacks on a small keelboat.",answer:0,choices:["Use a small dry bag","Leave everything loose in the cockpit","Use a paper grocery bag"],why:"A small dry bag is cheap, simple, and protects the things that make the rest of class workable after spray or rain."},
+  {title:"Electronics temptation",scenario:"You have enough budget for either a better foul-weather layer or a gadget you do not know how to use yet.",answer:1,choices:["Buy the gadget first","Buy comfort and safety layers first","Skip both and buy decorative flags"],why:"Comfort and safety gear extend useful learning time. Electronics come later, after you know your boat, water, and actual need."}
+];
+let gearDrill={index:0,score:0,answers:[],done:false};
+function gearDrillRuns(){return Array.isArray(gearSaved.gearDrillRuns)?gearSaved.gearDrillRuns:[];}
+function renderGearDrill(){
+  const best=gearDrillRuns().reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0);
+  document.getElementById("gearDrillBest").textContent=best+"%";
+  if(gearDrill.done){
+    const pct=Math.round(gearDrill.score/GEAR_DRILL.length*100);
+    document.getElementById("gearDrillStep").textContent=GEAR_DRILL.length+"/"+GEAR_DRILL.length;
+    document.getElementById("gearDrillScore").textContent=gearDrill.score+"/"+GEAR_DRILL.length;
+    document.getElementById("gearDrillCard").innerHTML="<h3>Run complete</h3><p>You scored "+pct+"%. Review the misses before shopping.</p>";
+    document.getElementById("gearDrillChoices").innerHTML="";
+    document.getElementById("gearDrillFeedback").innerHTML='<div class="callout"><strong>Buying rule:</strong> spend first on grip, fit, warmth, visibility, hydration, and dry storage. Buy specialized gear after local sailing shows you the real need.</div>';
+    renderGearDrillHistory();
+    return;
+  }
+  const item=GEAR_DRILL[gearDrill.index];
+  document.getElementById("gearDrillStep").textContent=(gearDrill.index+1)+"/"+GEAR_DRILL.length;
+  document.getElementById("gearDrillScore").textContent=gearDrill.score+"/"+GEAR_DRILL.length;
+  document.getElementById("gearDrillCard").innerHTML="<h3>"+item.title+"</h3><p>"+item.scenario+"</p>";
+  document.getElementById("gearDrillChoices").innerHTML=item.choices.map(function(choice,i){return"<button class='choice' onclick='answerGearDrill("+i+")'>"+choice+"</button>"}).join("");
+  document.getElementById("gearDrillFeedback").innerHTML="";
+  renderGearDrillHistory();
+}
+function answerGearDrill(choice){
+  if(gearDrill.done)return;
+  const item=GEAR_DRILL[gearDrill.index], correct=choice===item.answer;
+  if(correct)gearDrill.score++;
+  gearDrill.answers.push({title:item.title,correct:correct,answer:item.choices[item.answer]});
+  document.getElementById("gearDrillChoices").innerHTML="";
+  const nextLabel=gearDrill.index===GEAR_DRILL.length-1?"Finish drill":"Next scenario";
+  document.getElementById("gearDrillFeedback").innerHTML='<div class="callout"><strong>'+(correct?"Good gear call.":"Better move: "+item.choices[item.answer]+".")+'</strong><p>'+item.why+'</p><p><button class="btn" onclick="nextGearDrill()">'+nextLabel+'</button></p></div>';
+}
+function nextGearDrill(){
+  gearDrill.index++;
+  if(gearDrill.index>=GEAR_DRILL.length){
+    gearDrill.done=true;
+    const pct=Math.round(gearDrill.score/GEAR_DRILL.length*100);
+    const runs=[{date:new Date().toISOString().slice(0,10),score:gearDrill.score,total:GEAR_DRILL.length,pct:pct,misses:gearDrill.answers.filter(function(a){return !a.correct}).map(function(a){return a.title})}].concat(gearDrillRuns()).slice(0,10);
+    writeGearProfile({gearDrillRuns:runs});
+    if(window.va)window.va("event","gear_decision_drill_run",{pct:pct,score:gearDrill.score});
+  }
+  renderGearDrill();
+}
+function restartGearDrill(){gearDrill={index:0,score:0,answers:[],done:false};renderGearDrill();}
+function renderGearDrillHistory(){
+  const runs=gearDrillRuns().slice(0,3);
+  document.getElementById("gearDrillHistory").innerHTML=runs.length?"<h3>Saved gear drill runs</h3><ul>"+runs.map(function(run){return"<li>"+run.date+": "+run.score+"/"+run.total+" ("+run.pct+"%)"+(run.misses&&run.misses.length?" - review "+run.misses.join(", "):"")+"</li>"}).join("")+"</ul>":"";
+}
+renderGearDrill();
 const gearKey="asa101.gearpack.v1";
 const gearInputs=[...document.querySelectorAll("#gearPack input")];
 let gearPacked=new Set();
