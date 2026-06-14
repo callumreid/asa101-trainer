@@ -24,7 +24,7 @@ Core interactive practice:
 - **Progress backup** — export, import, review, and clear saved browser progress across the trainer
 - **Weather decision trainer** — saved go/no-go drills, marine forecast decoder practice, risk-cue review, and logbook export
 - **Chartwork trainer** — knots, nautical miles, ETA math, reciprocal bearings, buoyage, chart symbols, and anchor scope
-- **Rules of the road game** — mixed right-of-way, navigation lights, sound signals, fog, and traffic scenarios
+- **Rules of the road game** — saved mixed right-of-way, navigation lights, sound signals, fog, traffic, weak-topic review, and logbook export
 - **Docking and anchoring trainer** — wind/current approach lab, spring-line decisions, mooring pickup, anchor scope, swing room, and drag checks
 - **Gear and community planners** — saved class-kit finder, packing checklist, school/crew finder queue, podcasts, forums, and boat marketplace links
 - **Flashcards** — expanded spaced-review deck with hard/good/easy grading, category mastery, and due forecast

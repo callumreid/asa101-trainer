@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rules of the Road Sailing Game - Right of Way, Lights, Sound Signals</title>
-<meta name="description" content="Play mixed sailing rules-of-the-road scenarios for ASA 101: port and starboard tack, windward and leeward, overtaking, traffic, lights, sound signals, and fog.">
+<meta name="description" content="Play saved sailing rules-of-the-road scenarios for ASA 101: port and starboard tack, windward and leeward, overtaking, traffic, lights, sound signals, fog, weak-topic review, and logbook export.">
 <link rel="canonical" href="https://sailingtrainer.com/rules-road-game">
 <meta property="og:title" content="Rules of the Road Sailing Game">
-<meta property="og:description" content="Mixed ASA 101 scenarios for right of way, lights, sound signals, traffic, and fog.">
+<meta property="og:description" content="Saved ASA 101 scenarios for right of way, lights, sound signals, traffic, fog, and weak-topic review.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Rules of the Road Sailing Game">
-<meta name="twitter:description" content="Practice port/starboard, windward/leeward, overtaking, traffic, lights, sounds, and fog.">
+<meta name="twitter:description" content="Practice port/starboard, windward/leeward, overtaking, traffic, lights, sounds, fog, and weak-topic review.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -32,7 +32,7 @@
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/rules-road-game#learning-resource","url":"https://sailingtrainer.com/rules-road-game","name":"Rules of the Road Sailing Game - Right of Way, Lights, Sound Signals","headline":"Rules of the Road Sailing Game - Right of Way, Lights, Sound Signals","description":"Play mixed sailing rules-of-the-road scenarios for ASA 101: port and starboard tack, windward and leeward, overtaking, traffic, lights, sound signals, and fog.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Game","about":[{"@type":"Thing","name":"navigation rules"},{"@type":"Thing","name":"right of way sailing"},{"@type":"Thing","name":"ASA 101"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/rules-road-game#learning-resource","url":"https://sailingtrainer.com/rules-road-game","name":"Rules of the Road Sailing Game - Right of Way, Lights, Sound Signals","headline":"Rules of the Road Sailing Game - Right of Way, Lights, Sound Signals","description":"Play saved sailing rules-of-the-road scenarios for ASA 101: port and starboard tack, windward and leeward, overtaking, traffic, lights, sound signals, fog, weak-topic review, and logbook export.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Game","about":[{"@type":"Thing","name":"navigation rules"},{"@type":"Thing","name":"right of way sailing"},{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"navigation lights"},{"@type":"Thing","name":"sound signals"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -66,18 +66,30 @@
   <div class="stat"><span class="mini">Scenario</span><b id="qBox">-</b></div>
   <div class="stat"><span class="mini">Streak</span><b id="streakBox">0</b></div>
   <div class="stat"><span class="mini">Mode</span><b id="modeBox">practice</b></div>
+  <div class="stat"><span class="mini">Saved runs</span><b id="runsBox">0</b></div>
+  <div class="stat"><span class="mini">Best saved</span><b id="bestBox">-</b></div>
+  <div class="stat"><span class="mini">Weak topic</span><b id="weakTopicBox">-</b></div>
 </div>
 
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0">
   <button class="btn" onclick="startGame(10,'practice')">10-scenario run</button>
   <button class="btn secondary" onclick="startGame(20,'exam')">20-scenario run</button>
   <button class="btn secondary" onclick="startHard()">Hard mix</button>
+  <button class="btn secondary" onclick="startWeak()">Weak review</button>
+  <button class="btn secondary" onclick="saveRulesToLogbook()">Save run to logbook</button>
+  <button class="btn secondary" onclick="resetRulesProgress()">Reset saved rules</button>
   <a class="btn secondary" href="/right-of-way">Study rules</a>
   <a class="btn secondary" href="/navigation-lights">Study lights</a>
   <a class="btn secondary" href="/sound-signals">Study signals</a>
 </div>
 
 <section id="stage" class="card"></section>
+
+<section class="card">
+  <h2 style="margin-top:0">Saved rules mastery</h2>
+  <div id="rulesReview" class="grid"></div>
+  <p class="mini">Saved locally in <code>asa101.rulesGame.v1</code>. Export it from <a href="/progress">Progress backup</a> with the rest of your trainer data.</p>
+</section>
 
 <h2>Rule habits this game is trying to build</h2>
 <div class="grid">
@@ -128,13 +140,29 @@ const SCENARIOS=[
 ["crew","Before a traffic-heavy harbor exit, the skipper should:",["Assign a lookout and brief likely calls","Send crew below to reduce windage","Wait to explain until the first close crossing","Focus only on sail shape"],0,"Crew roles and lookout are part of safe navigation.","/safety",false],
 ["sound gear","A small recreational sailboat should carry:",["An efficient sound-producing device","Only navigation lights","Only a phone","No sound gear in daylight"],0,"Small boats need a sound signal device for rules and emergencies.","/safety",false]
 ];
+const RULES_KEY="asa101.rulesGame.v1", LOG_KEY="asa101.logbook.v1";
 const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
-let G={order:[],i:0,right:0,streak:0,missed:[],picked:false,mode:"practice"};
+let G={order:[],i:0,right:0,streak:0,missed:[],picked:false,mode:"practice",recorded:false};
+let rulesStore=loadRules();
+function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function loadRules(){try{const saved=JSON.parse(localStorage.getItem(RULES_KEY)||"{}");return saved&&typeof saved==="object"?Object.assign({runs:[],misses:{},latest:null},saved):{runs:[],misses:{},latest:null}}catch(err){return{runs:[],misses:{},latest:null}}}
+function saveRules(){try{localStorage.setItem(RULES_KEY,JSON.stringify(rulesStore))}catch(err){}}
+function topWeak(){return Object.entries(rulesStore.misses||{}).sort((a,b)=>b[1]-a[1]).map(([topic,count])=>({topic,count}))}
+function bestRules(){return (rulesStore.runs||[]).reduce((max,run)=>Math.max(max,Number(run.pct)||0),0)}
+function renderSavedRules(){const runs=Array.isArray(rulesStore.runs)?rulesStore.runs:[], best=bestRules(), weak=topWeak();document.getElementById("runsBox").textContent=runs.length;document.getElementById("bestBox").textContent=runs.length?best+"%":"-";document.getElementById("weakTopicBox").textContent=weak[0]?weak[0].topic:"-";document.getElementById("rulesReview").innerHTML=[
+  ["Latest run",runs[0]?runs[0].right+"/"+runs[0].total+" ("+runs[0].pct+"%) "+runs[0].mode:"No saved rules run yet"],
+  ["Weak topic",weak[0]?esc(weak[0].topic)+" - "+weak[0].count+" miss"+(weak[0].count===1?"":"es"):"No saved misses yet"],
+  ["Best score",runs.length?best+"%":"-"]
+].map(item=>"<div class='card'><h3 style='margin-top:0'>"+item[0]+"</h3><p>"+item[1]+"</p></div>").join("")}
 function itemFrom(s){const idx=shuffle([0,1,2,3]);return{topic:s[0],q:s[1],o:idx.map(i=>s[2][i]),a:idx.indexOf(s[3]),why:s[4],link:s[5],hard:s[6]}}
-function startGame(n,mode){G={order:shuffle(SCENARIOS).slice(0,n).map(itemFrom),i:0,right:0,streak:0,missed:[],picked:false,mode:mode};paint()}
-function startHard(){const hard=SCENARIOS.filter(s=>s[6]);G={order:shuffle(hard).concat(shuffle(SCENARIOS.filter(s=>!s[6])).slice(0,8)).map(itemFrom),i:0,right:0,streak:0,missed:[],picked:false,mode:"hard"};paint()}
-function paint(){document.getElementById("modeBox").textContent=G.mode;document.getElementById("scoreBox").textContent=G.order.length?G.right+"/"+G.i:"-";document.getElementById("qBox").textContent=G.order.length?Math.min(G.i+1,G.order.length)+"/"+G.order.length:"-";document.getElementById("streakBox").textContent=G.streak;if(!G.order.length){document.getElementById("stage").innerHTML="<p>Start a run. Each answer includes the rule habit and a link back to the relevant lesson.</p>";return}if(G.i>=G.order.length){const pct=Math.round(G.right/G.order.length*100);document.getElementById("stage").innerHTML="<div class='callout'><strong>Finished: "+G.right+"/"+G.order.length+" ("+pct+"%).</strong> "+(pct>=80?"Good run.":"Retake after reviewing misses.")+"</div>"+(G.missed.length?"<h2>Misses</h2>"+G.missed.map(m=>"<div class='card'><span class='pill'>"+m.topic+"</span><p><strong>"+m.q+"</strong></p><p>Answer: "+m.answer+"</p><p class='mini'>"+m.why+" <a href='"+m.link+"'>Review lesson</a></p></div>").join(""):"<p>No misses.</p>");return}const it=G.order[G.i];document.getElementById("stage").innerHTML="<span class='pill'>"+it.topic+"</span><h2 style='margin-top:8px'>"+it.q+"</h2>"+it.o.map((o,i)=>"<button class='choice' onclick='answer("+i+")'>"+o+"</button>").join("")}
-function answer(i){if(G.picked)return;G.picked=true;const it=G.order[G.i],ok=i===it.a;if(ok){G.right++;G.streak++}else{G.streak=0;G.missed.push({topic:it.topic,q:it.q,answer:it.o[it.a],why:it.why,link:it.link})}[...document.querySelectorAll(".choice")].forEach((b,j)=>{if(j===it.a)b.classList.add("ok");else if(j===i)b.classList.add("no");b.disabled=true});const fb=document.createElement("div");fb.className="callout";fb.innerHTML=(ok?"Correct. ":"Review this. ")+it.why+" <a href='"+it.link+"'>Review lesson</a>";document.getElementById("stage").appendChild(fb);const next=document.createElement("button");next.className="btn";next.textContent=G.i+1>=G.order.length?"Finish run":"Next scenario";next.onclick=()=>{G.i++;G.picked=false;paint()};document.getElementById("stage").appendChild(next);document.getElementById("scoreBox").textContent=G.right+"/"+(G.i+1);document.getElementById("streakBox").textContent=G.streak}
+function startGame(n,mode){G={order:shuffle(SCENARIOS).slice(0,n).map(itemFrom),i:0,right:0,streak:0,missed:[],picked:false,mode:mode,recorded:false};paint()}
+function startHard(){const hard=SCENARIOS.filter(s=>s[6]);G={order:shuffle(hard).concat(shuffle(SCENARIOS.filter(s=>!s[6])).slice(0,8)).map(itemFrom),i:0,right:0,streak:0,missed:[],picked:false,mode:"hard",recorded:false};paint()}
+function startWeak(){const weak=topWeak().slice(0,3).map(w=>w.topic), pool=weak.length?SCENARIOS.filter(s=>weak.includes(s[0])):SCENARIOS.filter(s=>s[6]);G={order:shuffle(pool).slice(0,Math.min(12,pool.length)).map(itemFrom),i:0,right:0,streak:0,missed:[],picked:false,mode:"weak review",recorded:false};paint()}
+function recordRun(){if(G.recorded||!G.order.length)return;G.recorded=true;const pct=Math.round(G.right/G.order.length*100), topics={};G.order.forEach(item=>{topics[item.topic]=(topics[item.topic]||0)+1});G.missed.forEach(m=>{rulesStore.misses[m.topic]=(Number(rulesStore.misses[m.topic])||0)+1});const run={date:new Date().toISOString(),mode:G.mode,right:G.right,total:G.order.length,pct,misses:G.missed.length,topics,weak:G.missed.map(m=>m.topic)};rulesStore.runs=[run].concat(Array.isArray(rulesStore.runs)?rulesStore.runs:[]).slice(0,20);rulesStore.latest=run;saveRules();renderSavedRules();if(window.va)window.va("event","rules_game_recorded",{mode:G.mode,pct,misses:G.missed.length})}
+function saveRulesToLogbook(){const latest=rulesStore.latest;if(!latest){document.getElementById("stage").insertAdjacentHTML("beforeend","<div class='callout'>Finish a rules run first, then save it to your logbook.</div>");return;}let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}const weak=topWeak().slice(0,3).map(w=>w.topic);logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Rules game",location:"Browser rules practice",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round(latest.pct/20))),skills:["navigation rules","right of way","navigation lights","sound signals"],notes:"Rules game "+latest.mode+": "+latest.right+"/"+latest.total+" ("+latest.pct+"%). Weak topics: "+(weak.join(", ")||"none saved")+".",next:latest.pct>=80?"Run a hard mix and explain each answer aloud.":"Run weak review and reread the linked lessons for missed topics."});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("stage").insertAdjacentHTML("beforeend","<div class='callout'>Saved latest rules run to local logbook.</div>");if(window.va)window.va("event","rules_saved_to_logbook",{pct:latest.pct});}catch(err){document.getElementById("stage").insertAdjacentHTML("beforeend","<div class='callout'>Could not save to logbook in this browser.</div>")}}
+function resetRulesProgress(){if(!confirm("Clear saved rules-game progress in this browser?"))return;rulesStore={runs:[],misses:{},latest:null};saveRules();renderSavedRules();paint()}
+function paint(){document.getElementById("modeBox").textContent=G.mode;document.getElementById("scoreBox").textContent=G.order.length?G.right+"/"+G.i:"-";document.getElementById("qBox").textContent=G.order.length?Math.min(G.i+1,G.order.length)+"/"+G.order.length:"-";document.getElementById("streakBox").textContent=G.streak;renderSavedRules();if(!G.order.length){document.getElementById("stage").innerHTML="<p>Start a run. Each answer includes the rule habit and a link back to the relevant lesson.</p>";return}if(G.i>=G.order.length){recordRun();const pct=Math.round(G.right/G.order.length*100);document.getElementById("stage").innerHTML="<div class='callout'><strong>Finished: "+G.right+"/"+G.order.length+" ("+pct+"%).</strong> "+(pct>=80?"Good run.":"Retake after reviewing misses.")+"</div>"+(G.missed.length?"<h2>Misses</h2>"+G.missed.map(m=>"<div class='card'><span class='pill'>"+esc(m.topic)+"</span><p><strong>"+esc(m.q)+"</strong></p><p>Answer: "+esc(m.answer)+"</p><p class='mini'>"+esc(m.why)+" <a href='"+m.link+"'>Review lesson</a></p></div>").join(""):"<p>No misses.</p>");return}const it=G.order[G.i];document.getElementById("stage").innerHTML="<span class='pill'>"+esc(it.topic)+"</span><h2 style='margin-top:8px'>"+esc(it.q)+"</h2>"+it.o.map((o,i)=>"<button class='choice' onclick='answer("+i+")'>"+esc(o)+"</button>").join("")}
+function answer(i){if(G.picked)return;G.picked=true;const it=G.order[G.i],ok=i===it.a;if(ok){G.right++;G.streak++}else{G.streak=0;G.missed.push({topic:it.topic,q:it.q,answer:it.o[it.a],why:it.why,link:it.link})}[...document.querySelectorAll(".choice")].forEach((b,j)=>{if(j===it.a)b.classList.add("ok");else if(j===i)b.classList.add("no");b.disabled=true});const fb=document.createElement("div");fb.className="callout";fb.innerHTML=(ok?"Correct. ":"Review this. ")+esc(it.why)+" <a href='"+it.link+"'>Review lesson</a>";document.getElementById("stage").appendChild(fb);const next=document.createElement("button");next.className="btn";next.textContent=G.i+1>=G.order.length?"Finish run":"Next scenario";next.onclick=()=>{G.i++;G.picked=false;paint()};document.getElementById("stage").appendChild(next);document.getElementById("scoreBox").textContent=G.right+"/"+(G.i+1);document.getElementById("streakBox").textContent=G.streak}
 paint();
 </script>
 <!-- Offline support -->
