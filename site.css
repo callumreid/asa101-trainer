@@ -36,6 +36,7 @@ a{color:var(--accent)}
 .tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:12px 0}
 .tool-grid label{display:block;font-weight:600;font-size:14px}
 .tool-grid select,.tool-grid input{width:100%;margin-top:5px;padding:9px 10px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit}
+.tool-grid select{overflow:hidden;text-overflow:ellipsis}
 .plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:14px 0}
 .plan-card{border:1px solid var(--border);border-radius:8px;background:var(--midbg);padding:12px 14px}
 .plan-card h3{margin-top:0}

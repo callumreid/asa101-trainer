@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ASA 101 Checkride Simulator - Oral and Practical Sailing Prep</title>
-<meta name="description" content="Practice ASA 101 oral and practical checkride prompts with instructor-style rubrics, self-grading, missed-prompt review, and logbook export.">
+<meta name="description" content="Practice ASA 101 oral and practical checkride prompts with instructor-style rubrics, timed oral answer lab, self-grading, missed-prompt review, and logbook export.">
 <link rel="canonical" href="https://sailingtrainer.com/checkride">
 <meta property="og:title" content="ASA 101 Checkride Simulator">
-<meta property="og:description" content="Instructor-style oral and practical prompts for ASA 101 sailing readiness, with rubrics and missed-prompt review.">
+<meta property="og:description" content="Instructor-style oral and practical prompts for ASA 101 sailing readiness, with rubrics, timed oral answer practice, and missed-prompt review.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ASA 101 Checkride Simulator">
-<meta name="twitter:description" content="Practice oral and practical ASA 101 prompts with rubrics, self-grading, missed review, and logbook export.">
+<meta name="twitter:description" content="Practice oral and practical ASA 101 prompts with rubrics, timed oral answer practice, missed review, and logbook export.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -29,10 +29,15 @@
 <link rel="apple-touch-icon" href="/icon-192.png">
 <meta name="apple-mobile-web-app-title" content="Sailing Trainer">
 <link rel="stylesheet" href="/site.css">
+<style>
+.timer-big{font-size:32px;font-weight:700;line-height:1.1}
+.keyword-hit{border-color:var(--accent2);color:var(--accent2);background:rgba(47,125,87,.10)}
+.keyword-miss{border-color:var(--border);color:var(--muted)}
+</style>
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/checkride#learning-resource","url":"https://sailingtrainer.com/checkride","name":"ASA 101 Checkride Simulator - Oral and Practical Sailing Prep","headline":"ASA 101 Checkride Simulator - Oral and Practical Sailing Prep","description":"Practice ASA 101 oral and practical checkride prompts with instructor-style rubrics, self-grading, missed-prompt review, and logbook export.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Practice activity","Assessment","Interactive tool"],"about":[{"@type":"Thing","name":"ASA 101 checkride"},{"@type":"Thing","name":"sailing oral exam"},{"@type":"Thing","name":"basic keelboat practical skills"}],"teaches":["basic keelboat sailing","sailing safety","points of sail","sail trim","navigation rules","docking","anchoring","crew overboard recovery"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/checkride#learning-resource","url":"https://sailingtrainer.com/checkride","name":"ASA 101 Checkride Simulator - Oral and Practical Sailing Prep","headline":"ASA 101 Checkride Simulator - Oral and Practical Sailing Prep","description":"Practice ASA 101 oral and practical checkride prompts with instructor-style rubrics, timed oral answer lab, self-grading, missed-prompt review, and logbook export.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Practice activity","Assessment","Interactive tool"],"about":[{"@type":"Thing","name":"ASA 101 checkride"},{"@type":"Thing","name":"sailing oral exam"},{"@type":"Thing","name":"basic keelboat practical skills"}],"teaches":["basic keelboat sailing","sailing safety","points of sail","sail trim","navigation rules","docking","anchoring","crew overboard recovery"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -75,6 +80,36 @@
   <p class="mini">Saved in this browser under <code>asa101.checkride.v1</code>. Logbook export writes to <code>asa101.logbook.v1</code>.</p>
 </section>
 
+<section class="card" id="oralLab">
+  <h2 style="margin-top:0">Timed oral answer lab</h2>
+  <p class="mini">Rehearse the instructor moment: answer a focused prompt out loud, then check whether your answer covered the key skipper words before saving the rep.</p>
+  <div class="statbar">
+    <div class="stat"><span class="mini">Oral reps</span><b id="oralRepBox">0</b></div>
+    <div class="stat"><span class="mini">Best coverage</span><b id="oralBestBox">0%</b></div>
+    <div class="stat"><span class="mini">Timer</span><b id="oralTimerBox">ready</b></div>
+  </div>
+  <div class="tool-grid">
+    <label for="oralPromptSelect">Prompt
+      <select id="oralPromptSelect" onchange="renderOralLab()"></select>
+    </label>
+    <label for="oralDuration">Timer length
+      <select id="oralDuration" onchange="renderOralTimer()">
+        <option value="60">60 seconds</option>
+        <option value="90">90 seconds</option>
+        <option value="120">120 seconds</option>
+      </select>
+    </label>
+  </div>
+  <div id="oralPromptCard" class="callout"></div>
+  <label for="oralAnswer">Answer transcript or notes
+    <textarea id="oralAnswer" class="textarea" rows="5" oninput="scoreOralDraft()" placeholder="Speak or type the answer you would give before revealing the rubric."></textarea>
+  </label>
+  <div id="oralKeywordChips" class="drill-status"></div>
+  <p><button class="btn" onclick="startOralTimer()">Start timer</button><button class="btn secondary" onclick="stopOralTimer()">Stop</button><button class="btn secondary" onclick="startVoiceCapture()">Use microphone</button><button class="btn secondary" onclick="saveOralRep()">Save oral rep</button><button class="btn secondary" onclick="saveLatestOralRepToLogbook()">Save latest to logbook</button></p>
+  <p class="mini" id="oralStatus">Choose a prompt, start the timer, and answer without looking at the rubric.</p>
+  <div id="oralRecent"></div>
+</section>
+
 <section id="stage" class="card"></section>
 
 <section class="card">
@@ -90,6 +125,13 @@
   <li>Use the <a href="/standards-audit">standards evidence audit</a> to track which ASA 101 skills are ready, need coaching, or have been instructor verified.</li>
   <li>Use this with the <a href="/practical-skills">practical skills coach</a>, <a href="/practice-tests">practice tests</a>, and <a href="/readiness">readiness dashboard</a> for final review.</li>
 </ol>
+
+<h2>Sources</h2>
+<ul class="source-list">
+  <li><a href="https://americansailing.com/certifications/asa-101-keelboat-sailing-1/">American Sailing - ASA 101 Keelboat Sailing 1</a></li>
+  <li><a href="https://www.ussailing.org/education/adult/certification-courses-endorsements/basic-keelboat/">US Sailing - Basic Keelboat</a></li>
+  <li><a href="https://www.modernsailing.com/article/challenge-an-asa-course-certification-shortcut">Modern Sailing - ASA course challenge overview</a></li>
+</ul>
 </main>
 <footer>
   <p>A free practice aid for the ASA 101 basic keelboat written exam. Not affiliated with or endorsed by the American Sailing Association. Some links on this site may be affiliate links; as an Amazon Associate this site earns from qualifying purchases.</p>
@@ -138,13 +180,141 @@ const PROMPTS=[
  {id:"closeout",type:"practical",cat:"Return",skill:"boat closeout",link:"/practical-skills",prompt:"Close the boat after a practice sail.",scenario:"The boat is back at the dock and everyone wants to leave.",rubric:["Secures sails, halyards, sheets, docklines, springs, fenders, hatches, and lockers.","Checks power/bilge/shore-power/trash as appropriate for the boat.","Captures a debrief note and next drill while the session is fresh."],drill:"Use the logbook immediately after a sail and record one next rep."},
  {id:"limits",type:"oral",cat:"Judgment",skill:"weather call",link:"/readiness",prompt:"Explain what ASA 101 readiness does not mean.",scenario:"A friend says passing the course means you can charter any sailboat anywhere.",rubric:["States beginner readiness is limited to conservative conditions and appropriate supervision/experience.","Mentions boat, weather, crew, local waters, navigation, and close-quarters limits.","Commits to continuing practice, local knowledge, and asking for coaching."],drill:"Write personal operating limits for wind, visibility, daylight, crew, and waterway complexity."}
 ];
+const ORAL_KEYWORDS={
+ "boat-rig-tour":["bow","stern","port","starboard","cockpit","mast","boom","rudder","keel","halyard","sheet","winch","cleat","loaded line"],
+ "sail-corners":["head","tack","clew","luff","leech","foot","halyard","sheet","outhaul","luffing"],
+ "points-of-sail":["no go zone","close hauled","close reach","beam reach","broad reach","run","tack","trim","wind"],
+ "trim-rule":["ease","luff","trim","telltales","reach","heading up","wind aft","sheet"],
+ "weather-go":["sustained wind","gusts","visibility","storms","temperature","current","crew","return window","turn back"],
+ "squall-cues":["dark water","wind shift","cool gust","building clouds","thunder","rain curtain","whitecaps","reef","return"],
+ "fog-call":["slow down","lookout","sound signals","position","traffic","turn back","protected water"],
+ "port-starboard":["port keeps clear","starboard","stand on","give way","early","obvious","avoid collision"],
+ "same-tack":["windward","leeward","same tack","keep clear","wind side","avoid collision"],
+ "overtaking":["overtaking","keeps clear","abaft the beam","powerboat","priority","clear pass","lookout"],
+ "narrow-channel":["large vessel","channel","constrained","do not impede","predictable","keep clear","crossing ahead"],
+ "aids-returning":["red right returning","starboard","returning","green cans","red nuns","odd","even","chart"],
+ "lights":["red port","green starboard","white stern","anchor light","all round white","motorsailing","power driven"],
+ "signals":["one short","two short","three short","five short","starboard","port","astern","danger","doubt"],
+ "vhf-mayday":["mayday","vessel name","position","distress","people aboard","help needed","channel 16","slowly"],
+ "pfd-plan":["wearable PFD","throwable","fit","accessible","wear","route","return time","shore contact","overdue"],
+ "spring-line":["spring line","fore and aft","pivot","bow","stern","loaded line","pinch point"],
+ "anchor-scope":["water depth","bow height","tide","five to one","rode","swing room","bottom","drag"],
+ "stopper-hitch":["figure eight","stopper","clove hitch","temporary","round turn","two half hitches","ring","piling"],
+ "limits":["conservative","conditions","supervision","boat","weather","crew","local waters","navigation","practice"]
+};
+const ORAL_STOP_WORDS={about:true,above:true,after:true,again:true,against:true,also:true,answer:true,asks:true,before:true,being:true,between:true,boat:true,calmly:true,check:true,chooses:true,clear:true,connects:true,could:true,course:true,each:true,explain:true,explains:true,from:true,give:true,gives:true,have:true,into:true,keeps:true,mentions:true,need:true,normal:true,ordinary:true,practice:true,prompt:true,relevant:true,rule:true,safely:true,sailing:true,scenario:true,should:true,states:true,still:true,that:true,their:true,then:true,there:true,they:true,through:true,under:true,uses:true,when:true,where:true,while:true,with:true};
 const byId={};
 PROMPTS.forEach(function(prompt){byId[prompt.id]=prompt});
 let state=loadState(), session=null;
+let oralTimer=null, oralRemaining=0, oralStartedAt=null, oralRecognition=null, oralVoiceBase="";
 function $(id){return document.getElementById(id)}
 function esc(value){return String(value??"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
-function loadState(){try{const raw=JSON.parse(localStorage.getItem(STORE_KEY)||"{}");return raw&&typeof raw==="object"?{sessions:Array.isArray(raw.sessions)?raw.sessions:[],misses:raw.misses&&typeof raw.misses==="object"?raw.misses:{}}:{sessions:[],misses:{}}}catch(err){return{sessions:[],misses:{}}}}
+function loadState(){try{const raw=JSON.parse(localStorage.getItem(STORE_KEY)||"{}");return raw&&typeof raw==="object"?{sessions:Array.isArray(raw.sessions)?raw.sessions:[],misses:raw.misses&&typeof raw.misses==="object"?raw.misses:{},oralReps:Array.isArray(raw.oralReps)?raw.oralReps:[]}:{sessions:[],misses:{},oralReps:[]}}catch(err){return{sessions:[],misses:{},oralReps:[]}}}
 function saveState(){try{localStorage.setItem(STORE_KEY,JSON.stringify(state))}catch(err){}}
+function oralPool(){return PROMPTS.filter(function(prompt){return prompt.type!=="practical"})}
+function plain(value){return String(value||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim()}
+function fallbackKeywords(prompt){const seen={};return (prompt.prompt+" "+prompt.scenario+" "+prompt.rubric.join(" ")).toLowerCase().match(/[a-z][a-z-]{3,}/g).filter(function(word){word=word.replace(/-/g," ");if(ORAL_STOP_WORDS[word]||seen[word])return false;seen[word]=true;return true}).slice(0,12)}
+function oralKeywords(prompt){return ORAL_KEYWORDS[prompt.id]||fallbackKeywords(prompt)}
+function selectedOralPrompt(){const select=$("oralPromptSelect");return byId[select&&select.value]||oralPool()[0]}
+function keywordHit(keyword,text){const haystack=" "+plain(text)+" ";const needle=plain(keyword);return needle&&haystack.indexOf(" "+needle+" ")>-1}
+function oralDraftScore(){
+  const prompt=selectedOralPrompt();
+  const text=$("oralAnswer")?$("oralAnswer").value:"";
+  const keywords=oralKeywords(prompt);
+  const hits=keywords.filter(function(keyword){return keywordHit(keyword,text)});
+  return {prompt:prompt,text:text,keywords:keywords,hits:hits,coverage:keywords.length?Math.round(hits.length/keywords.length*100):0};
+}
+function ensureOralSelect(){
+  const select=$("oralPromptSelect");
+  if(!select||select.dataset.ready)return;
+  select.innerHTML=oralPool().map(function(prompt){return "<option value='"+esc(prompt.id)+"'>"+esc(prompt.cat+" - "+prompt.prompt)+"</option>"}).join("");
+  select.dataset.ready="1";
+}
+function renderOralTimer(){
+  const box=$("oralTimerBox");
+  if(!box)return;
+  if(oralTimer){box.innerHTML="<span class='timer-big'>"+oralRemaining+"s</span>";return}
+  box.textContent=oralRemaining?oralRemaining+"s":"ready";
+}
+function scoreOralDraft(){
+  const score=oralDraftScore();
+  $("oralKeywordChips").innerHTML=score.keywords.map(function(keyword){const hit=score.hits.indexOf(keyword)>-1;return "<span class='"+(hit?"keyword-hit":"keyword-miss")+"'>"+esc(keyword)+"</span>"}).join("");
+  $("oralStatus").textContent=score.text.trim()?score.coverage+"% keyword coverage. Aim for the rule, the risk, the action, and a safety margin.":"Choose a prompt, start the timer, and answer without looking at the rubric.";
+  return score;
+}
+function renderOralLab(){
+  ensureOralSelect();
+  const prompt=selectedOralPrompt();
+  const reps=Array.isArray(state.oralReps)?state.oralReps:[];
+  const best=reps.reduce(function(max,rep){return Math.max(max,Number(rep.coverage)||0)},0);
+  $("oralRepBox").textContent=reps.length;
+  $("oralBestBox").textContent=best+"%";
+  $("oralPromptCard").innerHTML="<strong>"+esc(prompt.prompt)+"</strong><p>"+esc(prompt.scenario)+"</p><p class='mini'>Target: cover the keywords naturally, then reveal the normal checkride rubric below if you need it.</p>";
+  renderOralTimer();
+  scoreOralDraft();
+  $("oralRecent").innerHTML=reps.length?"<h3>Recent oral reps</h3><ul>"+reps.slice(0,4).map(function(rep){return "<li>"+esc(rep.date)+": "+esc(rep.prompt)+" - "+rep.coverage+"% coverage ("+rep.hits.length+"/"+rep.keywords.length+" keywords)</li>"}).join("")+"</ul>":"";
+}
+function startOralTimer(){
+  stopOralTimer();
+  oralRemaining=Number($("oralDuration").value)||60;
+  oralStartedAt=Date.now();
+  $("oralStatus").textContent="Timer started. Answer like the instructor is waiting in the cockpit.";
+  renderOralTimer();
+  oralTimer=setInterval(function(){
+    oralRemaining=Math.max(0,oralRemaining-1);
+    renderOralTimer();
+    if(!oralRemaining){stopOralTimer();$("oralStatus").textContent="Time. Save the rep or revise once, then compare against the rubric."}
+  },1000);
+  if(window.va)window.va("event","checkride_oral_timer_started",{seconds:Number($("oralDuration").value)||60});
+}
+function stopOralTimer(){
+  if(oralTimer){clearInterval(oralTimer);oralTimer=null}
+  renderOralTimer();
+}
+function startVoiceCapture(){
+  const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SpeechRecognition){$("oralStatus").textContent="Microphone capture is not available in this browser. Type notes instead.";return}
+  if(oralRecognition){oralRecognition.stop();oralRecognition=null;$("oralStatus").textContent="Microphone stopped.";return}
+  oralRecognition=new SpeechRecognition();
+  oralVoiceBase=$("oralAnswer").value.trim();
+  oralRecognition.continuous=true;
+  oralRecognition.interimResults=true;
+  oralRecognition.lang="en-US";
+  oralRecognition.onresult=function(event){
+    let finalText="",interim="";
+    for(let i=0;i<event.results.length;i++){
+      const text=event.results[i][0].transcript.trim();
+      if(event.results[i].isFinal)finalText+=" "+text;else interim+=" "+text;
+    }
+    $("oralAnswer").value=[oralVoiceBase,finalText.trim(),interim.trim()].filter(Boolean).join(" ");
+    scoreOralDraft();
+  };
+  oralRecognition.onerror=function(){ $("oralStatus").textContent="Microphone capture stopped. You can keep typing notes."; oralRecognition=null; };
+  oralRecognition.onend=function(){ if(oralRecognition)$("oralStatus").textContent="Microphone capture ended. Save the oral rep when ready."; oralRecognition=null; };
+  oralRecognition.start();
+  $("oralStatus").textContent="Microphone capture is listening. Browser speech recognition may be imperfect; use the transcript as notes, not as an official score.";
+}
+function saveOralRep(){
+  const score=scoreOralDraft();
+  if(!score.text.trim()){$("oralStatus").textContent="Add an answer transcript or notes before saving an oral rep.";return}
+  const seconds=oralStartedAt?Math.max(1,Math.round((Date.now()-oralStartedAt)/1000)):Number($("oralDuration").value)||60;
+  const rep={date:new Date().toISOString().slice(0,10),promptId:score.prompt.id,prompt:score.prompt.prompt,cat:score.prompt.cat,skill:score.prompt.skill,seconds:seconds,coverage:score.coverage,hits:score.hits,keywords:score.keywords,missed:score.keywords.filter(function(keyword){return score.hits.indexOf(keyword)<0}),notes:score.text.slice(0,800)};
+  state.oralReps=[rep].concat(Array.isArray(state.oralReps)?state.oralReps:[]).slice(0,20);
+  saveState();
+  stopOralTimer();
+  renderOralLab();
+  renderHistory();
+  $("oralStatus").textContent="Saved oral rep: "+rep.coverage+"% coverage for "+rep.prompt+".";
+  if(window.va)window.va("event","checkride_oral_rep_saved",{coverage:rep.coverage,cat:rep.cat});
+}
+function saveLatestOralRepToLogbook(){
+  const rep=state.oralReps&&state.oralReps[0];
+  if(!rep){$("oralStatus").textContent="Save an oral rep first, then send it to the logbook.";return}
+  let logs=[];
+  try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}
+  logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Checkride oral answer lab",location:"Browser oral rehearsal",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round(rep.coverage/20))),skills:[rep.skill,"oral checkride"],notes:"Oral answer rep: "+rep.prompt+" Coverage "+rep.coverage+"%. Hit: "+(rep.hits.join(", ")||"none")+".",next:rep.missed.length?"Repeat and include: "+rep.missed.slice(0,6).join(", "):"Repeat with the full checkride rubric."});
+  try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));$("oralStatus").textContent="Saved latest oral rep to the logbook.";if(window.va)window.va("event","checkride_oral_rep_logbook",{coverage:rep.coverage})}catch(err){$("oralStatus").textContent="Could not save latest oral rep to the logbook in this browser."}
+}
 function shuffle(list){return list.map(function(item){return[Math.random(),item]}).sort(function(a,b){return a[0]-b[0]}).map(function(pair){return pair[1]})}
 function poolFor(mode){if(mode==="oral")return PROMPTS.filter(function(prompt){return prompt.type!=="practical"});if(mode==="practical")return PROMPTS.filter(function(prompt){return prompt.type!=="oral"});if(mode==="missed")return Object.keys(state.misses).map(function(id){return byId[id]}).filter(Boolean);return PROMPTS}
 function startSession(mode,count){const pool=poolFor(mode);if(!pool.length){$("stage").innerHTML="<div class='callout'>No missed prompts yet. Start an oral, practical, or final mix session first.</div>";return}session={mode:mode,order:shuffle(pool).slice(0,Math.min(count,pool.length)).map(function(prompt){return prompt.id}),i:0,score:0,max:0,missed:[],answers:[],revealed:false,graded:false,completed:false,savedToLog:false,startedAt:new Date().toISOString()};render();if(window.va)window.va("event","checkride_started",{mode:mode,count:session.order.length})}
@@ -157,11 +327,11 @@ function revealRubric(){if(!session)return;session.revealed=true;render()}
 function nextPrompt(){if(!session)return;if(!session.graded){skipPrompt();return}session.i++;session.revealed=false;session.graded=false;render()}
 function completeSession(){if(!session||session.completed)return;session.completed=true;const report={date:new Date().toISOString(),mode:session.mode,count:session.order.length,score:session.score,max:session.max,pct:pct(),missed:session.missed.map(function(miss){return miss.id})};state.sessions.unshift(report);state.sessions=state.sessions.slice(0,12);saveState();if(window.va)window.va("event","checkride_completed",{mode:session.mode,pct:report.pct,misses:report.missed.length})}
 function saveToLogbook(){if(!session||!session.completed||session.savedToLog)return;let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}const missed=session.missed.map(function(miss){return byId[miss.id]}).filter(Boolean);const practiced=session.order.map(function(id){return byId[id]}).filter(Boolean);const skills=[...new Set((missed.length?missed:practiced).map(function(prompt){return prompt.skill}))];const first=missed[0]||practiced[0];logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Checkride simulator",location:"Browser oral/practical prep",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round(pct()/20))),skills:skills,notes:"ASA 101 checkride "+session.mode+" session: "+session.score+"/"+session.max+" ("+pct()+"%). Missed: "+(missed.map(function(prompt){return prompt.prompt}).slice(0,4).join("; ")||"none")+".",next:first?first.drill:"Run a final mixed checkride."});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));session.savedToLog=true;render();if(window.va)window.va("event","checkride_saved_to_logbook",{pct:pct()})}catch(err){$("stage").insertAdjacentHTML("afterbegin","<div class='callout'>Could not save to logbook in this browser.</div>")}}
-function resetHistory(){if(!confirm("Clear checkride session history and missed prompt counts?"))return;state={sessions:[],misses:{}};session=null;saveState();render()}
+function resetHistory(){if(!confirm("Clear checkride session history, missed prompt counts, and oral answer reps?"))return;state={sessions:[],misses:{},oralReps:[]};session=null;saveState();render()}
 function renderPrompt(){const prompt=currentPrompt();if(!prompt){$("stage").innerHTML="<div class='callout'>Prompt not found.</div>";return}const rubric=session.revealed||session.graded?"<div class='callout'><strong>Rubric</strong><ul>"+prompt.rubric.map(function(item){return"<li>"+esc(item)+"</li>"}).join("")+"</ul><p><strong>Next drill:</strong> "+esc(prompt.drill)+"</p></div>":"<p class='mini'>Answer first, then reveal the rubric.</p>";const grader=session.graded?"<div class='callout'><strong>Recorded: "+session.answers[session.answers.length-1].points+"/2.</strong> "+(session.i+1>=session.order.length?"Finish to see the report.":"Move to the next prompt when ready.")+"</div><button class='btn' onclick='nextPrompt()'>"+(session.i+1>=session.order.length?"Finish session":"Next prompt")+"</button>":"<div class='toolbar'><button onclick='revealRubric()'>Reveal rubric</button><button onclick='grade(2)'>2 - ready</button><button onclick='grade(1)'>1 - needs coach</button><button onclick='grade(0)'>0 - missed</button><button onclick='skipPrompt()'>Skip</button><a class='btn secondary' href='"+esc(prompt.link)+"'>Open trainer</a></div>";$("stage").innerHTML="<p class='mini'>"+esc(prompt.cat)+" · "+esc(prompt.type)+" · "+esc(prompt.skill)+"</p><h2 style='margin-top:0'>"+esc(prompt.prompt)+"</h2><p>"+esc(prompt.scenario)+"</p><label>Your spoken answer notes<br><textarea id='answerNotes' class='textarea' rows='4' placeholder='Optional: jot what you said before revealing the rubric.'></textarea></label>"+rubric+grader}
 function renderReport(){completeSession();const missed=session.missed.map(function(miss){return byId[miss.id]}).filter(Boolean);$("stage").innerHTML="<div class='callout'><strong>Session complete: "+session.score+"/"+session.max+" ("+pct()+"%).</strong> "+(pct()>=80?"This clears the 80% target for this self-check.":"Below 80%. Review misses and run another short session.")+"</div><p><button class='btn' onclick='saveToLogbook()'>"+(session.savedToLog?"Saved to logbook":"Save to logbook")+"</button><button class='btn secondary' onclick='startMissed()'>Review missed prompts</button><button class='btn secondary' onclick='startSession(\"final\",16)'>New final mix</button></p><h2>Missed prompts</h2>"+(missed.length?missed.map(function(prompt){return"<article class='card'><span class='pill'>"+esc(prompt.cat)+"</span><h3>"+esc(prompt.prompt)+"</h3><p>"+esc(prompt.drill)+"</p><a class='btn secondary' href='"+esc(prompt.link)+"'>Open trainer</a></article>"}).join(""):"<p>No misses recorded.</p>")}
 function renderHistory(){const misses=Object.keys(state.misses).length;$("missBox").textContent=misses;$("history").innerHTML=state.sessions.length?state.sessions.map(function(run){return"<div class='stat'><span class='mini'>"+esc(run.date.slice(0,10))+" · "+esc(run.mode)+"</span><b>"+run.pct+"%</b><p class='mini'>"+run.score+"/"+run.max+" across "+run.count+" prompts · "+run.missed.length+" missed</p></div>"}).join(""):"<div class='callout'>No saved checkride sessions yet.</div>"}
-function render(){document.getElementById("bankBox").textContent=PROMPTS.length;document.getElementById("scoreBox").textContent=session&&session.max?pct()+"%":"-";document.getElementById("promptBox").textContent=session?Math.min(session.i+1,session.order.length)+"/"+session.order.length:"-";if(!session){$("stage").innerHTML="<h2 style='margin-top:0'>Ready when you are.</h2><p>Choose a session above. Keep answers short and skipper-like: state the rule, call the risk, say the action, and mention the safety margin.</p><div class='grid'><div class='stat'><span class='mini'>Oral</span><b>Explain clearly</b><p class='mini'>Rules, weather, safety, navigation, knots, and basic boat systems.</p></div><div class='stat'><span class='mini'>Practical</span><b>Perform calmly</b><p class='mini'>Briefing, tacks, jibes, reefing, docking, anchoring, recovery, and closeout.</p></div></div>"}else if(session.i>=session.order.length){renderReport()}else{renderPrompt()}renderHistory()}
+function render(){document.getElementById("bankBox").textContent=PROMPTS.length;document.getElementById("scoreBox").textContent=session&&session.max?pct()+"%":"-";document.getElementById("promptBox").textContent=session?Math.min(session.i+1,session.order.length)+"/"+session.order.length:"-";if(!session){$("stage").innerHTML="<h2 style='margin-top:0'>Ready when you are.</h2><p>Choose a session above. Keep answers short and skipper-like: state the rule, call the risk, say the action, and mention the safety margin.</p><div class='grid'><div class='stat'><span class='mini'>Oral</span><b>Explain clearly</b><p class='mini'>Rules, weather, safety, navigation, knots, and basic boat systems.</p></div><div class='stat'><span class='mini'>Practical</span><b>Perform calmly</b><p class='mini'>Briefing, tacks, jibes, reefing, docking, anchoring, recovery, and closeout.</p></div></div>"}else if(session.i>=session.order.length){renderReport()}else{renderPrompt()}renderHistory();renderOralLab()}
 render();
 </script>
 <!-- Offline support -->
