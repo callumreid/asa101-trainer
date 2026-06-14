@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auxiliary Power Trainer - Engine, Fueling, and Docking Under Power</title>
+<meta name="description" content="Saved beginner auxiliary power trainer for sailboats: engine-start checklist, neutral/shift habits, cooling-water checks, fueling safety, spring-line departures, go-arounds, weak review, and logbook export.">
+<link rel="canonical" href="https://sailingtrainer.com/auxiliary-power">
+<meta property="og:title" content="Auxiliary Power Trainer">
+<meta property="og:description" content="Practice sailboat engine starts, fueling safety, shift/throttle habits, spring-line departures, go-arounds, and docking under power.">
+<meta property="og:type" content="article">
+<!-- SEO enhancements -->
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#146a8c">
+<meta property="og:site_name" content="ASA 101 Skipper Trainer">
+<meta property="og:url" content="https://sailingtrainer.com/auxiliary-power">
+<meta property="og:image" content="https://sailingtrainer.com/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Auxiliary Power Trainer">
+<meta name="twitter:description" content="Saved engine, fueling, shift/throttle, spring-line, and docking-under-power practice for beginner keelboat sailors.">
+<meta name="twitter:image" content="https://sailingtrainer.com/og.png">
+<!-- /SEO enhancements -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Sailing Trainer">
+<link rel="stylesheet" href="/site.css">
+<meta name="google-adsense-account" content="ca-pub-1188658046265173">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
+<!-- Structured data -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/auxiliary-power#learning-resource","url":"https://sailingtrainer.com/auxiliary-power","name":"Auxiliary Power Trainer - Engine, Fueling, and Docking Under Power","headline":"Auxiliary Power Trainer - Engine, Fueling, and Docking Under Power","description":"Saved beginner auxiliary power trainer for sailboats: engine-start checklist, neutral/shift habits, cooling-water checks, fueling safety, spring-line departures, go-arounds, weak review, and logbook export.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Practice activity","Simulation","Checklist"],"about":[{"@type":"Thing","name":"sailboat auxiliary power"},{"@type":"Thing","name":"boat fueling safety"},{"@type":"Thing","name":"docking under power"},{"@type":"Thing","name":"spring lines"}],"teaches":["engine-start checklist","fueling safety","neutral and shift habits","cooling-water checks","spring-line departures","go-around decisions"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<!-- /Structured data -->
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/">⛵ ASA 101 Skipper Trainer</a>
+  <a href="/simulator">Simulator</a>
+  <a href="/practice-tests">Tests</a>
+  <a href="/readiness">Readiness</a>
+  <a href="/practical-skills">Practical</a>
+  <a href="/course-plan">Plan</a>
+  <a href="/helm-commands">Commands</a>
+  <a href="/docking-anchoring">Docking</a>
+  <a href="/auxiliary-power" class="on">Aux power</a>
+  <a href="/safety">Safety</a>
+  <a href="/gear">Gear</a>
+  <a href="/resources">Resources</a>
+</header>
+<main>
+<h1>Auxiliary power trainer</h1>
+<p class="lead">Most ASA 101 sailing is about wind, trim, and conservative seamanship, but real beginner keelboats often also use an outboard or small inboard around docks. Practice the habits that keep engine use slow, deliberate, and safe.</p>
+
+<div class="statbar">
+  <div class="stat"><span class="mini">Checklist</span><b id="auxCheckBox">0/12</b></div>
+  <div class="stat"><span class="mini">Decision runs</span><b id="auxRunBox">0</b></div>
+  <div class="stat"><span class="mini">Best decision</span><b id="auxBestBox">0%</b></div>
+  <div class="stat"><span class="mini">Weak calls</span><b id="auxWeakBox">0</b></div>
+  <div class="stat"><span class="mini">Shift sim best</span><b id="auxShiftBox">0%</b></div>
+</div>
+
+<section class="card">
+  <h2 style="margin-top:0">Engine and departure checklist</h2>
+  <p class="mini">Use this as a mental model only. Follow the actual boat, instructor, marina, and manufacturer procedure every time.</p>
+  <div id="auxChecklist" class="grid"></div>
+  <p><button class="btn secondary" onclick="resetAuxChecklist()">Reset checklist</button></p>
+</section>
+
+<h2>Engine and fueling decision drill</h2>
+<section class="card">
+  <p class="mini">Choose the conservative beginner skipper call. Runs and misses save under <code>asa101.auxPower.v1</code>.</p>
+  <div class="statbar">
+    <div class="stat"><span class="mini">Scenario</span><b id="auxStepBox">1/10</b></div>
+    <div class="stat"><span class="mini">Session score</span><b id="auxScoreBox">0</b></div>
+    <div class="stat"><span class="mini">Mode</span><b id="auxModeBox">mixed</b></div>
+  </div>
+  <div id="auxCard" class="plan-card"></div>
+  <div id="auxChoices"></div>
+  <div id="auxFeedback"></div>
+  <p><button class="btn secondary" onclick="startAuxDrill('mixed')">Restart mixed</button><button class="btn secondary" onclick="startAuxDrill('weak')">Weak review</button><button class="btn secondary" onclick="saveAuxToLogbook()">Save latest to logbook</button></p>
+</section>
+
+<h2>Throttle and shift sequence lab</h2>
+<section class="card">
+  <div class="split">
+    <div>
+      <label class="mini" for="shiftScenario">Scenario</label>
+      <select id="shiftScenario" onchange="startShiftLab()" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit;margin:6px 0 12px"></select>
+      <p class="mini">This is not boat-specific docking advice. It teaches safe sequencing: brief first, shift at idle, pause in neutral, use small bursts, and abort early.</p>
+      <p><button class="btn" onclick="startShiftLab()">Restart sequence</button><button class="btn secondary" onclick="saveAuxToLogbook()">Save latest to logbook</button></p>
+    </div>
+    <div id="shiftBoard"></div>
+  </div>
+  <div id="shiftStage"></div>
+</section>
+
+<h2>Beginner power habits</h2>
+<div class="grid">
+  <div class="card"><h3>Neutral is your friend</h3><p>Shift only at idle, pause through neutral, and let the boat coast while you think. Do not solve uncertainty with throttle.</p></div>
+  <div class="card"><h3>Look before shifting</h3><p>Check crew, dock lines, swimmers, mooring pendants, floating debris, and the prop area before going ahead or astern.</p></div>
+  <div class="card"><h3>Cooling water matters</h3><p>If an outboard telltale or inboard exhaust water flow is missing, shut down and investigate before overheating the engine.</p></div>
+  <div class="card"><h3>Fuel vapors are serious</h3><p>No smoking, no sparks, clean spills immediately, ventilate as required, and never start if you smell fuel.</p></div>
+  <div class="card"><h3>Lines control the boat</h3><p>At the dock, a spring line can be the primary control. Engines push water; lines decide pivots.</p></div>
+  <div class="card"><h3>Abort early</h3><p>A go-around or reset is a good skipper call. A forced approach in tight water removes options.</p></div>
+</div>
+
+<h2>Sources</h2>
+<ul class="source-list">
+  <li><a href="https://americansailing.com/certifications/asa-101-keelboat-sailing-1/">American Sailing ASA 101 Keelboat Sailing 1</a> - public course scope notes auxiliary power operation as an added bonus.</li>
+  <li><a href="https://www.ussailing.org/education/adult/certification-courses-endorsements/basic-keelboat/">US Sailing Basic Keelboat</a> - beginner keelboat outcomes and responsible skipper/crew framing.</li>
+  <li><a href="https://boatus.org/preserving-clean-water/fueling/tips/">BoatUS Foundation - Fueling Tips</a> - portable container grounding, nozzle contact, absorbent pads, and clean-water fueling habits.</li>
+  <li><a href="https://boatus.org/study-guide/boating-equipment/required-equipment/">BoatUS Foundation - Required Equipment</a> - ventilation/blower context, PFDs, fire extinguishers, and safety equipment.</li>
+  <li><a href="https://safeboatingcampaign.com/news/boat-fueling-safety-tips-2/">Safe Boating Campaign - Boat Fueling Safety Tips</a> - portable tank, spill, reporting, and no-start safety reminders.</li>
+  <li><a href="https://boatus.org/study-guide/navigation-maneuvering/docking/">BoatUS Foundation - Docking</a> - docking, spring lines, and close-quarters control.</li>
+  <li><a href="https://sailing-blog.nauticed.org/using-spring-lines-for-docking/">NauticEd - Using Spring Lines for Docking</a> - spring-line pivot concepts and line-control examples.</li>
+</ul>
+
+<p><a class="btn" href="/docking-anchoring">Practice docking</a><a class="btn secondary" href="/safety">Review safety</a><a class="btn secondary" href="/course-plan">Back to learning plan</a></p>
+</main>
+<footer>
+  <p>A free practice aid for the ASA 101 basic keelboat written exam. Not affiliated with or endorsed by the American Sailing Association. Some links on this site may be affiliate links; as an Amazon Associate this site earns from qualifying purchases.</p>
+  <p><a href="/">Trainer</a> · <a href="/auxiliary-power">Auxiliary power</a> · <a href="/docking-anchoring">Docking and anchoring</a> · <a href="/safety">Safety</a> · <a href="/resources">Resources</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/callumreid/asa101-trainer">GitHub</a></p>
+</footer>
+<script>
+const AUX_KEY="asa101.auxPower.v1";
+const LOG_KEY="asa101.logbook.v1";
+let auxState=loadJson(AUX_KEY,{checked:{},runs:[],misses:{},shiftRuns:[]});
+let auxSession={mode:"mixed",order:[],index:0,score:0,answers:[],answered:false,done:false};
+let shiftSession=null;
+function loadJson(key,fallback){try{const raw=JSON.parse(localStorage.getItem(key)||"null");return raw==null?fallback:raw}catch(err){return fallback}}
+function saveAuxState(){try{localStorage.setItem(AUX_KEY,JSON.stringify(auxState))}catch(err){}}
+function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function shuf(arr){return arr.map(function(v){return[Math.random(),v]}).sort(function(a,b){return a[0]-b[0]}).map(function(v){return v[1]})}
+function bestPct(runs){return(Array.isArray(runs)?runs:[]).reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0)}
+
+const AUX_CHECKS=[
+  ["fuel","Fuel level checked; portable tank vent open only as directed."],
+  ["odor","Fuel odor check complete; no fuel smell before start."],
+  ["blower","Gasoline inboard blower/ventilation used as required before start."],
+  ["neutral","Throttle/shift lever confirmed neutral before starting."],
+  ["kill","Kill switch/lanyard or stop control identified if fitted."],
+  ["cooling","Cooling-water intake/telltale/exhaust-water check understood."],
+  ["prop","Prop area clear of swimmers, lines, weeds, and mooring pendants."],
+  ["crew","Crew briefed: seated, hands clear, no jumping, one line job each."],
+  ["lines","Dock lines and fenders rigged before entering tight water."],
+  ["spring","Spring-line plan picked for wind/current at the dock."],
+  ["test","Forward, neutral, reverse tested gently only where there is room."],
+  ["abort","Go-around/reset point chosen before the approach begins."]
+];
+const AUX_DRILL=[
+  {id:"fuel-odor",topic:"Fuel vapor",prompt:"After fueling a small gasoline inboard, you smell fuel near the companionway before starting.",best:1,choices:["Start quickly so the blower can clear it underway","Do not start; ventilate, investigate, and clean/report any spill before engine use","Open the throttle wider while cranking","Ask crew to sit below and confirm the smell"],why:"Fuel vapor is a no-start condition. Ventilate and investigate before any ignition source."},
+  {id:"portable-tank",topic:"Portable fuel tank",prompt:"A portable outboard tank needs fuel before class. The pump is ashore and the tank is removable.",best:2,choices:["Fill it while it sits in the cockpit","Top it off until fuel reaches the cap","Remove it, fill on a grounded surface, keep nozzle contact, and wipe spills","Leave the vent open in the cabin"],why:"Portable tanks should be handled away from ignition sources, kept grounded, and cleaned up immediately."},
+  {id:"neutral-start",topic:"Starting",prompt:"You are ready to start the engine and the shift lever was last used in reverse.",best:0,choices:["Return to neutral before starting","Start in reverse so the boat backs away early","Advance throttle first, then check gear","Have a crew member hold the propeller clear"],why:"Starting in gear is a control and injury hazard. Neutral comes before start."},
+  {id:"cooling-water",topic:"Cooling water",prompt:"Your outboard starts but there is no telltale cooling stream after a short check.",best:1,choices:["Run it harder to force water through","Shut down and check intake/telltale before continuing","Ignore it if the dock is close","Pour drinking water over the cover"],why:"No cooling flow can overheat an engine quickly. Stop and investigate before relying on it."},
+  {id:"shift-habit",topic:"Shifting",prompt:"You need to change from forward to reverse while approaching a dock.",best:3,choices:["Slam straight through at high throttle","Hold both directions halfway","Shift at cruising rpm for faster response","Throttle down, pause in neutral, then shift at idle"],why:"The safe habit is idle, neutral pause, then the next gear. It gives the boat and gearbox time."},
+  {id:"line-in-water",topic:"Prop awareness",prompt:"A dock line falls into the water near the stern while the engine is running in neutral.",best:2,choices:["Shift reverse before it reaches the prop","Tell crew to pull it with bare hands while you shift","Keep neutral, recover the line, and keep it clear before using gear","Add throttle in forward to blow it away"],why:"Lines near props are serious. Stay neutral and clear the hazard before shifting."},
+  {id:"too-fast",topic:"Approach speed",prompt:"On final approach under power, you are closing faster than planned and the first line is not ready.",best:0,choices:["Neutral/reverse early or go around while there is room","Keep coming and ask crew to jump","Use the dock to stop","Add forward throttle to improve steering"],why:"Use neutral, reverse, or an early go-around. Crew and docks are not brakes."},
+  {id:"spring-depart",topic:"Spring line",prompt:"Wind is pinning the boat onto the dock and you have a spring line rigged.",best:1,choices:["Release every line and throttle up","Use gentle engine thrust against the spring to pivot as briefed, with fenders and hands clear","Have the strongest crew push the hull off by hand","Motor hard astern with the bow line still tied"],why:"A spring line can turn the boat under control. Use gentle power and clear communication."},
+  {id:"engine-stall",topic:"Stall recovery",prompt:"The engine stalls in the fairway after sails are down. You still have steerage and room.",best:3,choices:["Panic-start in gear","Tell crew to stand on the bow","Drop anchor immediately without checking traffic","Stay neutral, maintain lookout, restart calmly, and prepare sail/anchor/tow options if needed"],why:"Keep control first: lookout, neutral, restart steps, and backup options."},
+  {id:"outboard-vent",topic:"Outboard fuel vent",prompt:"A small outboard runs for a minute then dies. The portable tank vent is closed.",best:2,choices:["Open throttle fully and crank longer","Assume the spark plug failed","Open the vent as directed, restart from neutral, and monitor the engine","Shake the tank while in gear"],why:"Portable tanks need proper venting during use. Restart from neutral and monitor for recurrence."}
+];
+const SHIFT_ACTIONS={
+  prep:"Brief crew; lines and hands clear",
+  neutral:"Pause in neutral",
+  spring:"Idle forward against spring",
+  idleF:"Idle forward",
+  idleR:"Idle reverse",
+  burst:"Large throttle burst",
+  fend:"Crew fends or jumps",
+  abort:"Neutral and reset/go around"
+};
+const SHIFT_SCENARIOS=[
+  {id:"spring-off",title:"Spring-line departure from a pinned dock",steps:[
+    {prompt:"Before using the engine, what comes first?",actions:["prep","spring","burst"],best:"prep",scores:{prep:3,spring:1,burst:0},why:{prep:"Crew roles, fenders, spring line, and hands-clear language come before thrust.",spring:"Spring thrust may be correct later, but not before the crew is briefed.",burst:"Big throttle near a dock removes margin."},pos:[104,258,4]},
+    {prompt:"The spring is rigged and crew are clear. Wind pins you gently on.",actions:["spring","idleR","fend"],best:"spring",scores:{spring:3,idleR:1,fend:0},why:{spring:"Gentle thrust against the spring creates a controlled pivot.",idleR:"Reverse may not pivot the right part of the boat yet.",fend:"Crew bodies are not fenders."},pos:[260,220,14]},
+    {prompt:"The stern is clear and the line is ready to release.",actions:["neutral","burst","fend"],best:"neutral",scores:{neutral:3,burst:0,fend:0},why:{neutral:"Pause in neutral before line release and gear change.",burst:"A burst while a line is changing hands can overload the setup.",fend:"Hands and feet stay out of the pinch zone."},pos:[404,188,24]},
+    {prompt:"The spring is aboard and the boat has room astern.",actions:["idleR","burst","spring"],best:"idleR",scores:{idleR:3,burst:1,spring:0},why:{idleR:"Idle reverse keeps control while you leave the dock slowly.",burst:"Large bursts can surprise crew and neighbors.",spring:"The spring has done its job and should be clear."},pos:[558,156,10]}
+  ]},
+  {id:"fuel-dock-approach",title:"Slow approach to a fuel dock",steps:[
+    {prompt:"You are outside the fairway with a light headwind and fuel dock traffic.",actions:["prep","burst","fend"],best:"prep",scores:{prep:3,burst:0,fend:0},why:{prep:"Fenders, lines, roles, and abort plan happen outside the tight area.",burst:"Speed is not preparation.",fend:"Crew should not be the plan."},pos:[96,260,-4]},
+    {prompt:"You are lined up but starting to close faster than planned.",actions:["neutral","burst","idleF"],best:"neutral",scores:{neutral:3,idleF:2,burst:0},why:{neutral:"Neutral early lets the boat coast and gives you thinking time.",idleF:"Idle forward may keep steerage, but closing speed is already rising.",burst:"A burst increases the problem."},pos:[270,220,-2]},
+    {prompt:"Current has spoiled the angle and the first line cannot be passed safely.",actions:["abort","fend","burst"],best:"abort",scores:{abort:3,fend:0,burst:0},why:{abort:"Go around while the mistake is still small.",fend:"No jumping or body-stopping.",burst:"Throttle will not fix the bad setup."},pos:[430,184,14]},
+    {prompt:"Second pass is controlled and the bow line is ready.",actions:["idleF","neutral","burst"],best:"neutral",scores:{neutral:3,idleF:2,burst:0},why:{neutral:"Near contact, shift to neutral and let lines finish the job.",idleF:"A touch of idle may be needed on some boats, but neutral is the safest beginner default at the dock.",burst:"Bursts near people and docks are poor margin."},pos:[580,150,2]}
+  ]}
+];
+
+function renderChecklist(){
+  const checked=auxState.checked&&typeof auxState.checked==="object"?auxState.checked:{};
+  document.getElementById("auxChecklist").innerHTML=AUX_CHECKS.map(function(item){return"<label class='choice' style='cursor:pointer'><input type='checkbox' "+(checked[item[0]]?"checked":"")+" onchange='toggleAuxCheck(\""+item[0]+"\",this.checked)'> <strong>"+esc(item[1])+"</strong></label>"}).join("");
+}
+function toggleAuxCheck(id,value){auxState.checked=auxState.checked&&typeof auxState.checked==="object"?auxState.checked:{};if(value)auxState.checked[id]=true;else delete auxState.checked[id];saveAuxState();renderStats();}
+function resetAuxChecklist(){if(!confirm("Clear the saved auxiliary-power checklist?"))return;auxState.checked={};saveAuxState();renderChecklist();renderStats();}
+function renderStats(){
+  const checked=auxState.checked&&typeof auxState.checked==="object"?Object.keys(auxState.checked).length:0;
+  const runs=Array.isArray(auxState.runs)?auxState.runs:[];
+  const shiftRuns=Array.isArray(auxState.shiftRuns)?auxState.shiftRuns:[];
+  const weak=auxState.misses&&typeof auxState.misses==="object"?Object.keys(auxState.misses).length:0;
+  document.getElementById("auxCheckBox").textContent=checked+"/"+AUX_CHECKS.length;
+  document.getElementById("auxRunBox").textContent=runs.length;
+  document.getElementById("auxBestBox").textContent=bestPct(runs)+"%";
+  document.getElementById("auxWeakBox").textContent=weak;
+  document.getElementById("auxShiftBox").textContent=bestPct(shiftRuns)+"%";
+}
+function startAuxDrill(mode){
+  const weakIds=auxState.misses&&typeof auxState.misses==="object"?Object.keys(auxState.misses):[];
+  let order=AUX_DRILL.map(function(_,i){return i});
+  if(mode==="weak"&&weakIds.length){order=AUX_DRILL.map(function(item,i){return weakIds.includes(item.id)?i:null}).filter(function(i){return i!==null})}
+  auxSession={mode:mode==="weak"&&weakIds.length?"weak":"mixed",order:shuf(order),index:0,score:0,answers:[],answered:false,done:false};
+  renderAuxDrill();
+  if(window.va)window.va("event","aux_power_drill_started",{mode:auxSession.mode});
+}
+function renderAuxDrill(){
+  document.getElementById("auxModeBox").textContent=auxSession.mode;
+  if(auxSession.done){return}
+  const item=AUX_DRILL[auxSession.order[auxSession.index]];
+  document.getElementById("auxStepBox").textContent=(auxSession.index+1)+"/"+auxSession.order.length;
+  document.getElementById("auxScoreBox").textContent=auxSession.score+"/"+auxSession.answers.length;
+  document.getElementById("auxCard").innerHTML="<p class='mini'>"+esc(item.topic)+"</p><h3>"+esc(item.title||item.topic)+"</h3><p>"+esc(item.prompt)+"</p>";
+  document.getElementById("auxChoices").innerHTML=item.choices.map(function(choice,i){return"<button class='choice' onclick='answerAux("+i+")'>"+esc(choice)+"</button>"}).join("");
+  document.getElementById("auxFeedback").innerHTML="";
+}
+function answerAux(choice){
+  if(auxSession.answered||auxSession.done)return;
+  auxSession.answered=true;
+  const item=AUX_DRILL[auxSession.order[auxSession.index]], ok=choice===item.best;
+  if(ok)auxSession.score++;
+  auxSession.answers.push({id:item.id,topic:item.topic,prompt:item.prompt,ok:ok});
+  [...document.querySelectorAll("#auxChoices .choice")].forEach(function(button,i){if(i===item.best)button.classList.add("ok");else if(i===choice)button.classList.add("no");button.disabled=true});
+  const nextLabel=auxSession.index+1>=auxSession.order.length?"Save drill run":"Next scenario";
+  document.getElementById("auxFeedback").innerHTML="<div class='callout'><strong>"+(ok?"Correct.":"Better call: "+esc(item.choices[item.best])+".")+"</strong> "+esc(item.why)+"</div><p><button class='btn' onclick='nextAux()'>"+nextLabel+"</button></p>";
+}
+function nextAux(){
+  if(!auxSession.answered)return;
+  if(auxSession.index+1>=auxSession.order.length){finishAuxDrill();return}
+  auxSession.index++;
+  auxSession.answered=false;
+  renderAuxDrill();
+}
+function finishAuxDrill(){
+  if(auxSession.done)return;
+  auxSession.done=true;
+  const total=auxSession.answers.length, pct=total?Math.round(auxSession.score/total*100):0;
+  auxState.misses=auxState.misses&&typeof auxState.misses==="object"?auxState.misses:{};
+  auxSession.answers.forEach(function(answer){if(answer.ok){delete auxState.misses[answer.id]}else{const old=auxState.misses[answer.id]||{};auxState.misses[answer.id]={topic:answer.topic,prompt:answer.prompt,count:(Number(old.count)||0)+1,lastMiss:new Date().toISOString()}}});
+  const run={date:new Date().toISOString(),mode:auxSession.mode,pct:pct,score:auxSession.score,total:total,misses:auxSession.answers.filter(function(a){return !a.ok}).map(function(a){return a.id})};
+  auxState.runs=Array.isArray(auxState.runs)?auxState.runs:[];
+  auxState.runs.unshift(run);
+  auxState.runs=auxState.runs.slice(0,12);
+  auxState.latest={type:"decision",run:run};
+  saveAuxState();
+  document.getElementById("auxStepBox").textContent="done";
+  document.getElementById("auxScoreBox").textContent=auxSession.score+"/"+total;
+  document.getElementById("auxCard").innerHTML="<h3>Drill saved</h3><p>You scored "+pct+"%. "+(run.misses.length?run.misses.length+" weak calls were saved for review.":"No weak calls were saved.")+"</p>";
+  document.getElementById("auxChoices").innerHTML="";
+  document.getElementById("auxFeedback").innerHTML="<div class='callout'><strong>Auxiliary-power rule:</strong> slow down early, shift at idle, check for fuel and cooling problems, keep crew clear, and use lines as control tools.</div>";
+  renderStats();
+  if(window.va)window.va("event","aux_power_drill_saved",{pct:pct,misses:run.misses.length});
+}
+
+function arrow(x1,y1,x2,y2,label,color){const ang=Math.atan2(y2-y1,x2-x1),head=12,ax=x2-Math.cos(ang)*head,ay=y2-Math.sin(ang)*head,lx=ax+Math.cos(ang+Math.PI/2)*head*.55,ly=ay+Math.sin(ang+Math.PI/2)*head*.55,rx=ax+Math.cos(ang-Math.PI/2)*head*.55,ry=ay+Math.sin(ang-Math.PI/2)*head*.55;return"<line x1='"+x1+"' y1='"+y1+"' x2='"+x2+"' y2='"+y2+"' stroke='"+color+"' stroke-width='4' stroke-linecap='round'/><path d='M"+x2+" "+y2+" L"+lx+" "+ly+" L"+rx+" "+ry+" Z' fill='"+color+"'/><text x='"+(x2+8)+"' y='"+(y2-8)+"' fill='"+color+"' font-size='14'>"+label+"</text>"}
+function boatIcon(x,y,rot){return"<g transform='translate("+x+" "+y+") rotate("+rot+")'><path d='M0 -28 C15 -15 18 12 10 34 L-10 34 C-18 12 -15 -15 0 -28 Z' fill='#f2eee2' stroke='#20313b' stroke-width='2'/><rect x='-5' y='21' width='10' height='14' rx='2' fill='#20313b'/><path d='M-7 38 C-2 44 2 44 7 38' fill='none' stroke='#fff' stroke-width='2'/></g>"}
+function drawShiftBoard(pos){
+  const p=pos||[105,258,0];
+  document.getElementById("shiftBoard").innerHTML="<svg width='100%' viewBox='0 0 700 340' role='img' aria-label='Throttle and shift training diagram'><rect x='0' y='0' width='700' height='340' rx='8' fill='#2b6e91'/><rect x='590' y='52' width='58' height='240' fill='#9a8567'/><rect x='510' y='86' width='88' height='30' fill='#9a8567'/><rect x='510' y='174' width='88' height='30' fill='#9a8567'/><rect x='510' y='252' width='88' height='30' fill='#9a8567'/><path d='M82 278 C210 238 334 204 454 176 C520 160 570 138 620 112' fill='none' stroke='rgba(255,255,255,.55)' stroke-width='3' stroke-dasharray='9 8'/>"+boatIcon(p[0],p[1],p[2])+arrow(150,76,330,76,'wind','#fff')+arrow(142,120,285,120,'current','#f0c36a')+"<rect x='42' y='38' width='88' height='86' rx='8' fill='rgba(255,255,255,.16)' stroke='rgba(255,255,255,.5)'/><text x='58' y='64' fill='#fff' font-size='13'>shift</text><text x='58' y='88' fill='#fff' font-size='16'>idle</text><text x='58' y='110' fill='#fff' font-size='13'>neutral pause</text></svg>";
+}
+function renderShiftSelect(){document.getElementById("shiftScenario").innerHTML=SHIFT_SCENARIOS.map(function(s){return"<option value='"+s.id+"'>"+esc(s.title)+"</option>"}).join("")}
+function shiftById(id){return SHIFT_SCENARIOS.find(function(s){return s.id===id})||SHIFT_SCENARIOS[0]}
+function startShiftLab(){
+  const sim=shiftById(document.getElementById("shiftScenario").value);
+  shiftSession={sim:sim,step:0,points:0,max:sim.steps.length*3,answers:[],answered:false,done:false};
+  renderShiftLab();
+  if(window.va)window.va("event","aux_shift_lab_started",{id:sim.id});
+}
+function renderShiftLab(){
+  if(!shiftSession)return;
+  const step=shiftSession.sim.steps[shiftSession.step];
+  drawShiftBoard(step.pos);
+  document.getElementById("shiftStage").innerHTML="<div class='callout'><strong>"+esc(shiftSession.sim.title)+"</strong><br>Checkpoint "+(shiftSession.step+1)+"/"+shiftSession.sim.steps.length+": "+esc(step.prompt)+"</div>"+step.actions.map(function(id){return"<button class='choice' data-action='"+id+"' onclick='answerShift(\""+id+"\")'>"+esc(SHIFT_ACTIONS[id])+"</button>"}).join("");
+}
+function answerShift(action){
+  if(!shiftSession||shiftSession.answered||shiftSession.done)return;
+  shiftSession.answered=true;
+  const step=shiftSession.sim.steps[shiftSession.step], score=Number(step.scores[action])||0, best=Number(step.scores[step.best])||3;
+  shiftSession.points+=score;
+  shiftSession.answers.push({action:action,score:score,best:step.best,ok:score===best});
+  [...document.querySelectorAll("#shiftStage .choice")].forEach(function(button){const id=button.getAttribute("data-action");if(id===step.best)button.classList.add("ok");else if(id===action)button.classList.add("no");button.disabled=true});
+  document.getElementById("shiftStage").insertAdjacentHTML("beforeend","<div class='callout'><strong>"+(score===best?"Best sequence.":score>=2?"Usable, but watch the margin.":"Review this checkpoint.")+"</strong> "+esc(step.why[action]||step.why[step.best])+"</div><p><button class='btn' onclick='nextShift()'>"+(shiftSession.step+1>=shiftSession.sim.steps.length?"Save shift run":"Next checkpoint")+"</button></p>");
+}
+function nextShift(){
+  if(!shiftSession||!shiftSession.answered)return;
+  if(shiftSession.step+1>=shiftSession.sim.steps.length){finishShiftLab();return}
+  shiftSession.step++;
+  shiftSession.answered=false;
+  renderShiftLab();
+}
+function finishShiftLab(){
+  if(!shiftSession||shiftSession.done)return;
+  shiftSession.done=true;
+  const pct=Math.round(shiftSession.points/shiftSession.max*100);
+  const run={date:new Date().toISOString(),id:shiftSession.sim.id,title:shiftSession.sim.title,pct:pct,points:shiftSession.points,max:shiftSession.max,misses:shiftSession.answers.filter(function(a){return !a.ok}).length};
+  auxState.shiftRuns=Array.isArray(auxState.shiftRuns)?auxState.shiftRuns:[];
+  auxState.shiftRuns.unshift(run);
+  auxState.shiftRuns=auxState.shiftRuns.slice(0,12);
+  auxState.latest={type:"shift",run:run};
+  saveAuxState();
+  drawShiftBoard(shiftSession.sim.steps[shiftSession.sim.steps.length-1].pos);
+  document.getElementById("shiftStage").innerHTML="<div class='callout'><strong>Shift sequence saved: "+pct+"%.</strong> "+(pct>=85?"Good slow-power sequence.":pct>=65?"Repeat once and clean up the weak checkpoint.":"Repeat before using this as a mental script near docks.")+"</div><p><button class='btn' onclick='startShiftLab()'>Run again</button><button class='btn secondary' onclick='saveAuxToLogbook()'>Save to logbook</button></p>";
+  renderStats();
+  if(window.va)window.va("event","aux_shift_lab_saved",{id:run.id,pct:pct});
+}
+function saveAuxToLogbook(){
+  const latest=auxState.latest&&auxState.latest.run?auxState.latest:null;
+  const target=latest||(Array.isArray(auxState.runs)&&auxState.runs[0]?{type:"decision",run:auxState.runs[0]}:Array.isArray(auxState.shiftRuns)&&auxState.shiftRuns[0]?{type:"shift",run:auxState.shiftRuns[0]}:null);
+  if(!target){document.getElementById("auxFeedback").insertAdjacentHTML("beforeend","<p class='callout'>Finish a decision drill or shift sequence first.</p>");return}
+  let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}
+  const run=target.run;
+  logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Auxiliary power trainer",location:"Browser engine and docking-under-power practice",hours:0,weather:"",confidence:run.pct>=85?4:run.pct>=70?3:2,skills:["auxiliary power","engine start","fueling safety","shift and throttle","spring lines"],notes:(target.type==="shift"?"Shift sequence":"Auxiliary-power decision drill")+": "+run.pct+"%.",next:run.pct>=85?"Practice the checklist aloud on a real boat with an instructor.":"Repeat the weak engine, fueling, or shift/throttle checkpoints."});
+  try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));const host=target.type==="shift"?document.getElementById("shiftStage"):document.getElementById("auxFeedback");host.insertAdjacentHTML("beforeend","<p class='callout'><strong>Saved auxiliary-power practice to local logbook.</strong></p>");if(window.va)window.va("event","aux_power_saved_to_logbook",{type:target.type,pct:run.pct});}catch(err){document.getElementById("auxFeedback").insertAdjacentHTML("beforeend","<p class='callout'>Could not save to logbook in this browser.</p>")}
+}
+
+renderChecklist();
+renderStats();
+startAuxDrill("mixed");
+renderShiftSelect();
+startShiftLab();
+</script>
+<!-- Offline support -->
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("/service-worker.js").catch(function () {});
+  });
+}
+</script>
+<!-- /Offline support -->
+<!-- Vercel Web Analytics -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+<!-- /Vercel Web Analytics -->
+</body>
+</html>
