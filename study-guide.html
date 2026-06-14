@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ASA 101 Lesson Book and Study Guide - Complete Basic Keelboat Course</title>
-<meta name="description" content="Saved ASA 101 lesson book with 10 self-contained Basic Keelboat chapters, linked drills, proof tasks, official source links, lesson progress, and logbook export.">
+<meta name="description" content="Saved ASA 101 lesson book with 10 self-contained Basic Keelboat chapters, linked drills, recall checks, proof tasks, official source links, lesson progress, and logbook export.">
 <link rel="canonical" href="https://sailingtrainer.com/study-guide">
 <meta property="og:title" content="ASA 101 Lesson Book and Study Guide">
-<meta property="og:description" content="A complete chapter-style ASA 101 study guide with saved progress, linked practice drills, and proof tasks for every Basic Keelboat skill area.">
+<meta property="og:description" content="A complete chapter-style ASA 101 study guide with saved progress, recall checks, linked practice drills, and proof tasks for every Basic Keelboat skill area.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ASA 101 Lesson Book and Study Guide">
-<meta name="twitter:description" content="Ten self-contained Basic Keelboat chapters with saved lesson progress, linked drills, proof tasks, and official source links.">
+<meta name="twitter:description" content="Ten self-contained Basic Keelboat chapters with saved lesson progress, recall checks, linked drills, proof tasks, and official source links.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -32,7 +32,7 @@
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/study-guide#learning-resource","url":"https://sailingtrainer.com/study-guide","name":"ASA 101 Lesson Book and Study Guide","headline":"ASA 101 Lesson Book and Study Guide - Complete Basic Keelboat Course","description":"Saved ASA 101 lesson book with 10 self-contained Basic Keelboat chapters, linked drills, proof tasks, official source links, lesson progress, and logbook export.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Study guide","Lesson","Practice activity"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"Basic Keelboat Sailing"},{"@type":"Thing","name":"learn to sail"},{"@type":"Thing","name":"sailing curriculum"}],"teaches":["basic sailing terminology","boat parts and rigging","points of sail","sail trim","helm commands","navigation rules","aids to navigation","vessel safety checks","weather planning","crew overboard","docking and anchoring","auxiliary power","ASA 101 exam preparation"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/study-guide#learning-resource","url":"https://sailingtrainer.com/study-guide","name":"ASA 101 Lesson Book and Study Guide","headline":"ASA 101 Lesson Book and Study Guide - Complete Basic Keelboat Course","description":"Saved ASA 101 lesson book with 10 self-contained Basic Keelboat chapters, linked drills, chapter recall checks, proof tasks, official source links, lesson progress, and logbook export.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Study guide","Lesson","Practice activity"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"Basic Keelboat Sailing"},{"@type":"Thing","name":"learn to sail"},{"@type":"Thing","name":"sailing curriculum"},{"@type":"Thing","name":"retrieval practice"}],"teaches":["basic sailing terminology","boat parts and rigging","points of sail","sail trim","helm commands","navigation rules","aids to navigation","vessel safety checks","weather planning","crew overboard","docking and anchoring","auxiliary power","ASA 101 exam preparation"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -50,10 +50,11 @@
 </header>
 <main>
 <h1>ASA 101 lesson book</h1>
-<p class="lead">A chapter-style route through the whole Basic Keelboat map: read the core idea, run the linked trainer, then prove the skill with a concrete dockside, simulator, written, or on-water task.</p>
+<p class="lead">A chapter-style route through the whole Basic Keelboat map: read the core idea, answer a quick recall check, run the linked trainer, then prove the skill with a concrete dockside, simulator, written, or on-water task.</p>
 
 <div class="statbar">
   <div class="stat"><span class="mini">Lesson progress</span><b id="lessonProgress">0/10</b></div>
+  <div class="stat"><span class="mini">Recall checks</span><b id="recallProgress">0/10</b></div>
   <div class="stat"><span class="mini">Proof tasks</span><b id="proofProgress">0/10</b></div>
   <div class="stat"><span class="mini">Next chapter</span><b id="nextChapter">Start</b></div>
   <div class="stat"><span class="mini">Official sources</span><b>4</b></div>
@@ -100,19 +101,42 @@ const CHAPTERS=[
   {id:"systems-next",title:"9. Boat systems and next-course awareness",area:"Systems",summary:"ASA 101 is basic keelboat, but modern training boats often expose systems that become essential in ASA 103 and ASA 104: batteries, bilge pumps, seacocks, fuel, cooling water, marine heads, freshwater, galley, steering, and shore power.",know:["Bilge pumps buy time; they do not replace finding the leak.","Seacocks control openings through the hull.","A fuel shutoff and raw-water intake should be known before trouble starts."],do:["Run boat-systems fault calls.","Build a systems briefing.","Compare ASA 103/104/105/114 and US Sailing next steps."],prove:"Name five systems you would brief before bareboat or coastal cruising and the failure sign for each.",links:[["Boat systems","/boat-systems"],["Certification path","/certification-path"],["Resources","/resources"]]},
   {id:"assessment",title:"10. Written, practical, and final-sail assessment",area:"Assessment",summary:"Final prep should mix written recall, scenario judgment, and boat-control proof. Use timed tests, missed-question review, checkride prompts, final-sail scenarios, simulator missions, practical skills, and the logbook to find the last weak links.",know:["A timed written score above 80% is necessary but not enough by itself.","Misses are useful only when they become targeted reps.","Logbook notes turn a practice day into the next concrete drill."],do:["Take a timed 50-minute exam.","Run checkride prompts and a final-sail scenario.","Save one logbook note with the next drill."],prove:"Score 80%+ on a timed test, complete one final-sail or simulator mission, and explain your weakest remaining skill.",links:[["Practice tests","/practice-tests"],["Checkride","/checkride"],["Final sail","/final-sail"],["Logbook","/logbook"]]}
 ];
+const CHAPTER_CHECKS={
+  "skipper-scope":{q:"What does ASA 101 readiness require beyond a written score?",o:["A conservative skipper loop: prepare, command, sail, avoid traffic, recover, and return","A full offshore passage plan","Only memorizing the glossary"],a:0,why:"ASA 101 is a beginner skipper standard, so written knowledge must connect to practical boat control and safety decisions."},
+  "language-boat":{q:"Which line normally raises or lowers a sail?",o:["Sheet","Halyard","Spring line"],a:1,why:"Halyards raise and lower sails; sheets trim sail angle."},
+  "wind-trim":{q:"If the sail is trimmed in and still luffing close-hauled, what is the likely fix?",o:["Bear away until the sail fills","Trim harder forever","Jibe immediately"],a:0,why:"A trimmed-in sail that still luffs is usually pinching or inside the edge of the no-go zone. Bear away and rebuild flow."},
+  "maneuvers-commands":{q:"What should the skipper do when a crewmember says not ready before a tack?",o:["Hold the tack until the issue is clear","Continue the tack to stay on schedule","Tell the crew to duck"],a:0,why:"Honoring not-ready calls is part of safe maneuver communication."},
+  "rules-traffic":{q:"A steady bearing with decreasing range means:",o:["Collision risk","The other vessel is anchored","You are automatically stand-on"],a:0,why:"Steady bearing plus decreasing range is the classic collision-risk cue; act early with margin."},
+  "safety-vessel":{q:"Fuel smell before starting a gasoline auxiliary means:",o:["Start quickly to clear fumes","Stop and investigate before starting","Ignore it if the blower is loud"],a:1,why:"Gasoline fumes are an explosion risk. Stop, ventilate, and identify the source before starting."},
+  "weather-plan":{q:"What makes a float plan useful?",o:["Current route, ETA, overdue trigger, and shore contact","A pretty map only","A plan saved after returning"],a:0,why:"A shore contact needs current route and overdue information before it can help."},
+  "close-quarters":{q:"When a docking approach is going wrong while there is still room, the best beginner habit is:",o:["Commit because the approach started","Abort and go around","Have crew fend off with hands or feet"],a:1,why:"A controlled go-around is seamanship and protects crew, boat, and dock."},
+  "systems-next":{q:"Bilge pumps should be treated as:",o:["Time-buying tools while you find the leak","A reason to ignore rising water","A substitute for seacocks"],a:0,why:"A pump buys time; the skipper still needs to find and control the source."},
+  "assessment":{q:"What should happen after a missed test or simulator question?",o:["Turn it into a targeted rep or proof task","Forget it once the score is saved","Only reread the whole book"],a:0,why:"Misses create value when they become focused practice, not when they are just stored."}
+};
 let lessonStore=loadLessonStore();
 function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
-function loadLessonStore(){try{const saved=JSON.parse(localStorage.getItem(LESSON_KEY)||"{}");return saved&&typeof saved==="object"?Object.assign({read:{},proved:{},plans:0,lastPlan:""},saved):{read:{},proved:{},plans:0,lastPlan:""}}catch(err){return{read:{},proved:{},plans:0,lastPlan:""}}}
+function loadLessonStore(){try{const saved=JSON.parse(localStorage.getItem(LESSON_KEY)||"{}");return saved&&typeof saved==="object"?Object.assign({read:{},proved:{},checks:{},plans:0,lastPlan:""},saved):{read:{},proved:{},checks:{},plans:0,lastPlan:""}}catch(err){return{read:{},proved:{},checks:{},plans:0,lastPlan:""}}}
 function saveLessonStore(eventName){lessonStore.updatedAt=new Date().toISOString();localStorage.setItem(LESSON_KEY,JSON.stringify(lessonStore));if(window.va&&eventName)window.va("event",eventName,{read:Object.keys(lessonStore.read||{}).length,proved:Object.keys(lessonStore.proved||{}).length})}
 function isRead(id){return !!(lessonStore.read&&lessonStore.read[id])}
 function isProved(id){return !!(lessonStore.proved&&lessonStore.proved[id])}
+function checkRecord(id){return lessonStore.checks&&lessonStore.checks[id]?lessonStore.checks[id]:null}
+function checkStats(){const checks=lessonStore.checks&&typeof lessonStore.checks==="object"?Object.values(lessonStore.checks):[];return{attempted:checks.length,correct:checks.filter(function(row){return row&&row.correct}).length,total:CHAPTERS.length}}
 function toggleLesson(kind,id){if(!lessonStore[kind])lessonStore[kind]={};if(lessonStore[kind][id])delete lessonStore[kind][id];else lessonStore[kind][id]=new Date().toISOString();saveLessonStore(kind==="read"?"lesson_marked_read":"lesson_marked_proved");renderLessonBook()}
+function answerCheck(id,answer){const check=CHAPTER_CHECKS[id];if(!check)return;if(!lessonStore.checks)lessonStore.checks={};lessonStore.checks[id]={answer:answer,correct:answer===check.a,date:new Date().toISOString(),why:check.why};saveLessonStore("lesson_recall_answered");renderLessonBook()}
 function completeCount(){return CHAPTERS.filter(ch=>isRead(ch.id)&&isProved(ch.id)).length}
 function nextChapters(){const open=CHAPTERS.filter(ch=>!isRead(ch.id)||!isProved(ch.id));return(open.length?open:CHAPTERS).slice(0,3)}
 function statusFor(ch){if(isRead(ch.id)&&isProved(ch.id))return["solid","complete"];if(isRead(ch.id)||isProved(ch.id))return["rep","in progress"];return["","new"]}
+function recallMarkup(ch){
+  const check=CHAPTER_CHECKS[ch.id], saved=checkRecord(ch.id);
+  if(!check)return"";
+  const buttons=check.o.map(function(option,i){const picked=saved&&Number(saved.answer)===i, cls="btn"+(picked?"":" secondary");return"<button type='button' class='"+cls+"' onclick='answerCheck(\""+ch.id+"\","+i+")'>"+esc(option)+"</button>"}).join(" ");
+  const result=saved?"<p class='mini'><strong>"+(saved.correct?"Correct.":"Review this.")+"</strong> "+esc(saved.why)+"</p>":"<p class='mini'>Answer from memory before opening the linked drill.</p>";
+  return"<div class='callout'><h3 style='margin-top:0'>Chapter recall check</h3><p>"+esc(check.q)+"</p><p class='mini-actions'>"+buttons+"</p>"+result+"</div>";
+}
 function renderLessonBook(){
-  const readCount=CHAPTERS.filter(ch=>isRead(ch.id)).length, provedCount=CHAPTERS.filter(ch=>isProved(ch.id)).length, next=nextChapters()[0];
+  const readCount=CHAPTERS.filter(ch=>isRead(ch.id)).length, provedCount=CHAPTERS.filter(ch=>isProved(ch.id)).length, checks=checkStats(), next=nextChapters()[0];
   document.getElementById("lessonProgress").textContent=readCount+"/"+CHAPTERS.length;
+  document.getElementById("recallProgress").textContent=checks.correct+"/"+checks.total;
   document.getElementById("proofProgress").textContent=provedCount+"/"+CHAPTERS.length;
   document.getElementById("nextChapter").textContent=next?next.title.replace(/^\d+\.\s*/,""):"Review";
   document.getElementById("todayPlan").innerHTML=nextChapters().map(function(ch,index){
@@ -120,12 +144,12 @@ function renderLessonBook(){
   }).join("");
   document.getElementById("chapterList").innerHTML=CHAPTERS.map(function(ch){
     const st=statusFor(ch), links=ch.links.map(function(link){return"<a class='btn secondary' href='"+link[1]+"'>"+esc(link[0])+"</a>"}).join("");
-    return"<section id='"+ch.id+"' class='card'><div class='coverage-top'><div><span class='pill'>"+esc(ch.area)+"</span><h2 style='margin-top:8px'>"+esc(ch.title)+"</h2></div><span class='pill "+st[0]+"'>"+esc(st[1])+"</span></div><p>"+esc(ch.summary)+"</p><div class='grid'><div><h3>Know</h3><ul>"+ch.know.map(item=>"<li>"+esc(item)+"</li>").join("")+"</ul></div><div><h3>Do</h3><ul>"+ch.do.map(item=>"<li>"+esc(item)+"</li>").join("")+"</ul></div><div><h3>Prove</h3><p>"+esc(ch.prove)+"</p></div></div><p>"+links+"</p><p><button class='btn"+(isRead(ch.id)?" secondary":"")+"' onclick='toggleLesson(\"read\",\""+ch.id+"\")'>"+(isRead(ch.id)?"Read saved":"Mark read")+"</button><button class='btn"+(isProved(ch.id)?" secondary":"")+"' onclick='toggleLesson(\"proved\",\""+ch.id+"\")'>"+(isProved(ch.id)?"Proof saved":"Mark proved")+"</button></p></section>";
+    return"<section id='"+ch.id+"' class='card'><div class='coverage-top'><div><span class='pill'>"+esc(ch.area)+"</span><h2 style='margin-top:8px'>"+esc(ch.title)+"</h2></div><span class='pill "+st[0]+"'>"+esc(st[1])+"</span></div><p>"+esc(ch.summary)+"</p><div class='grid'><div><h3>Know</h3><ul>"+ch.know.map(item=>"<li>"+esc(item)+"</li>").join("")+"</ul></div><div><h3>Do</h3><ul>"+ch.do.map(item=>"<li>"+esc(item)+"</li>").join("")+"</ul></div><div><h3>Prove</h3><p>"+esc(ch.prove)+"</p></div></div>"+recallMarkup(ch)+"<p>"+links+"</p><p><button class='btn"+(isRead(ch.id)?" secondary":"")+"' onclick='toggleLesson(\"read\",\""+ch.id+"\")'>"+(isRead(ch.id)?"Read saved":"Mark read")+"</button><button class='btn"+(isProved(ch.id)?" secondary":"")+"' onclick='toggleLesson(\"proved\",\""+ch.id+"\")'>"+(isProved(ch.id)?"Proof saved":"Mark proved")+"</button></p></section>";
   }).join("");
 }
-function planText(){return["ASA 101 lesson plan",new Date().toISOString(),""].concat(nextChapters().map(function(ch,index){return(index+1)+". "+ch.title+" - "+ch.prove+" Drill: "+ch.links.map(link=>link[0]).join(", ")})).join("\n")}
+function planText(){return["ASA 101 lesson plan",new Date().toISOString(),""].concat(nextChapters().map(function(ch,index){const check=CHAPTER_CHECKS[ch.id];return(index+1)+". "+ch.title+" - "+ch.prove+" Recall: "+(check?check.q:"review the chapter")+" Drill: "+ch.links.map(link=>link[0]).join(", ")})).join("\n")}
 function copyPlan(){const text=planText();if(navigator.clipboard)navigator.clipboard.writeText(text);lessonStore.lastPlan=text;lessonStore.plans=(Number(lessonStore.plans)||0)+1;saveLessonStore("lesson_plan_copied");renderLessonBook()}
-function savePlanToLogbook(){const text=planText();let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}const next=nextChapters()[0];logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"ASA 101 lesson book",location:"Browser study",hours:0,weather:"",confidence:Math.max(1,Math.min(5,completeCount()>=8?4:3)),skills:["lesson plan","ASA 101 study","proof tasks"],notes:text,next:next?"Complete proof task: "+next.prove:"Run final review and readiness dashboard."});localStorage.setItem(LOG_KEY,JSON.stringify(logs));lessonStore.lastPlan=text;lessonStore.plans=(Number(lessonStore.plans)||0)+1;saveLessonStore("lesson_plan_saved_to_logbook");renderLessonBook()}
+function savePlanToLogbook(){const text=planText();let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}const next=nextChapters()[0];logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"ASA 101 lesson book",location:"Browser study",hours:0,weather:"",confidence:Math.max(1,Math.min(5,completeCount()>=8?4:3)),skills:["lesson plan","ASA 101 study","chapter recall","proof tasks"],notes:text,next:next?"Answer recall check and complete proof task: "+next.prove:"Run final review and readiness dashboard."});localStorage.setItem(LOG_KEY,JSON.stringify(logs));lessonStore.lastPlan=text;lessonStore.plans=(Number(lessonStore.plans)||0)+1;saveLessonStore("lesson_plan_saved_to_logbook");renderLessonBook()}
 renderLessonBook();
 </script>
 <!-- Offline support -->

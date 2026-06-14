@@ -209,15 +209,17 @@ function savedRouteSnapshot(){
   const cob=readJson("asa101.cob.v1",{});
   const checkride=readJson("asa101.checkride.v1",{});
   const finalSail=readJson("asa101.finalSail.v1",{});
-  const lesson=readJson("asa101.lessonBook.v1",{read:{},proved:{}});
+  const lesson=readJson("asa101.lessonBook.v1",{read:{},proved:{},checks:{}});
   const lessonRead=countObject(lesson.read);
   const lessonProved=countObject(lesson.proved);
+  const lessonChecks=Object.values(lesson.checks&&typeof lesson.checks==="object"?lesson.checks:{}).filter(function(row){return row&&row.correct}).length;
   const drillLibrary=readJson("asa101.drillLibrary.v1",{});
   const practiceSession=readJson("asa101.practiceSession.v1",{});
   const logs=readJson("asa101.logbook.v1",[]);
   return {
     lessonRead,
     lessonProved,
+    lessonChecks,
     lessonComplete:Math.min(lessonRead,lessonProved),
     drillQueued:Array.isArray(drillLibrary.queue)?drillLibrary.queue.length:0,
     drillPracticed:countObject(drillLibrary.practiced),
@@ -273,7 +275,7 @@ function savedRouteSnapshot(){
 function adaptiveRoute(){
   const p=savedRouteSnapshot();
   const route=[];
-  if(p.lessonRead<4||p.lessonProved<2)route.push({title:"Work the lesson-book spine",why:"Lesson book "+p.lessonRead+"/10 read, "+p.lessonProved+"/10 proof tasks. Pair the next chapter with one drill before branching into random practice.",links:[["Lesson book","/study-guide"],["Learning map","/learning-map"],["Checklist","/checklist"]]});
+  if(p.lessonRead<4||p.lessonProved<2||p.lessonChecks<2)route.push({title:"Work the lesson-book spine",why:"Lesson book "+p.lessonRead+"/10 read, "+p.lessonChecks+"/10 recall checks, "+p.lessonProved+"/10 proof tasks. Pair the next chapter with recall and one drill before branching into random practice.",links:[["Lesson book","/study-guide"],["Learning map","/learning-map"],["Checklist","/checklist"]]});
   if(p.drillQueued<3&&p.drillPracticed<4)route.push({title:"Queue focused on-water drills",why:"Drill library has "+p.drillQueued+" queued drills and "+p.drillPracticed+" practiced drill types. Pick tacks, trim, safety, docking, and rules reps before building the practice sail.",links:[["Drill library","/drill-library"],["Practice session","/practice-session"],["Practical skills","/practical-skills"]]});
   if(p.practiceSessionRuns<1||p.practiceSessionGates<4)route.push({title:"Plan one on-water practice sail",why:"Saved practice sessions "+p.practiceSessionRuns+", safety gates "+p.practiceSessionGates+"/6. Convert dryland study into a dock-to-dock drill plan.",links:[["Practice session","/practice-session"],["Practical skills","/practical-skills"],["Float plan","/float-plan"]]});
   if(p.checklistDone<16||p.riggingRuns<2||p.riggingBest<80)route.push({title:"Build the boat and rig base",why:"Checklist "+p.checklistDone+"/40; rigging best "+(p.riggingRuns?p.riggingBest+"%":"not started")+".",links:[["Checklist","/checklist"],["Boat parts","/boat-parts"],["Rigging","/rigging-sail-handling"]]});
@@ -296,7 +298,7 @@ function renderAdaptiveRoute(){
 function briefSavedToday(){return Array.isArray(dailyState.briefs)&&dailyState.briefs.some(function(brief){return brief&&brief.date===todayKey()})}
 function dailyReviewItems(){
   const p=savedRouteSnapshot(), items=[];
-  if(p.lessonRead<10||p.lessonProved<10)items.push({id:"lesson-book-next",title:"Advance the lesson book",why:p.lessonRead+"/10 chapters read and "+p.lessonProved+"/10 proof tasks saved. Turn one chapter into a drill and proof task.",href:"/study-guide"});
+  if(p.lessonRead<10||p.lessonChecks<10||p.lessonProved<10)items.push({id:"lesson-book-next",title:"Advance the lesson book",why:p.lessonRead+"/10 chapters read, "+p.lessonChecks+"/10 recall checks correct, and "+p.lessonProved+"/10 proof tasks saved. Turn one chapter into recall, a drill, and a proof task.",href:"/study-guide"});
   if(!p.dailyDone)items.push({id:"daily-test",title:"Run today's 10-question sail check",why:"Daily challenge is open. Use mixed recall before longer study; current streak is "+p.dailyStreak+" day"+(p.dailyStreak===1?"":"s")+".",href:"/practice-tests"});
   else if(p.dailyPct<80)items.push({id:"daily-repair",title:"Repair today's daily misses",why:"Daily challenge is saved at "+p.dailyPct+"%. Review the explanation and rerun the weakest written category while the miss is fresh.",href:"/practice-tests"});
   if(!briefSavedToday())items.push({id:"daily-skipper-brief",title:"Save today's skipper brief",why:"Write one skipper call that connects written recall to a boat-handling or safety decision before you drill.",href:"#skipperBrief"});
