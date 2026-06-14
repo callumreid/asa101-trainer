@@ -12,7 +12,7 @@ const pageChecks = [
   ["/boat-parts", ["Saved boat-parts mastery", "asa101.boatParts.v1", "Save latest to logbook"]],
   ["/sail-trim", ["Saved sail-trim mastery", "asa101.sailTrim.v1", "Save latest to logbook"]],
   ["/maneuvers", ["Saved maneuver decision drill", "asa101.maneuvers.v1", "Save latest to logbook"]],
-  ["/knots", ["Visual tying lab", "asa101.knotLab.v1", "Start 60-second drill"]],
+  ["/knots", ["Saved knot mastery", "asa101.knotLab.v1", "Save latest to logbook"]],
   ["/docking-anchoring", ["Saved docking and anchoring mastery", "asa101.dockingAnchoring.v1", "Save latest to logbook"]],
   ["/safety", ["Saved pre-departure safety check", "asa101.safety.v1", "Save latest to logbook"]],
   ["/float-plan", ["Saved day-sail planning checklist", "asa101.floatplan.v1", "Trip planning lab", "Save latest to logbook"]],
@@ -91,7 +91,7 @@ for (const route of sitemapRoutes) {
 }
 
 const serviceWorker = await textGet("/service-worker.js");
-for (const marker of ["pwa37", "/simulator", "/checkride", "/practical-skills", "/practice-tests", "/flashcards", "/points-of-sail", "/right-of-way", "/boat-parts", "/sail-trim", "/maneuvers", "/knots", "/docking-anchoring", "/safety", "/float-plan", "/crew-briefing", "/progress", "/logbook", "/gear", "/community", "/chartwork", "/weather-trainer", "/vhf-radio", "/navigation-aids", "/navigation-lights", "/sound-signals", "/rules-road-game", "/crew-overboard", "/resources", "/sailing-terms"]) {
+for (const marker of ["pwa38", "/simulator", "/checkride", "/practical-skills", "/practice-tests", "/flashcards", "/points-of-sail", "/right-of-way", "/boat-parts", "/sail-trim", "/maneuvers", "/knots", "/docking-anchoring", "/safety", "/float-plan", "/crew-briefing", "/progress", "/logbook", "/gear", "/community", "/chartwork", "/weather-trainer", "/vhf-radio", "/navigation-aids", "/navigation-lights", "/sound-signals", "/rules-road-game", "/crew-overboard", "/resources", "/sailing-terms"]) {
   if (!serviceWorker.includes(marker)) failures.push(`service-worker missing ${marker}`);
 }
 
