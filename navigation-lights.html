@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Navigation Lights Trainer - ASA 101 Red Green White Light Practice</title>
-<meta name="description" content="Practice ASA 101 navigation light recognition: red port, green starboard, white stern and anchor lights, sailing vessels, power-driven vessels, and restricted visibility.">
+<title>Saved Navigation Lights Trainer - ASA 101 Red Green White Practice</title>
+<meta name="description" content="Practice and save ASA 101 navigation light recognition: red port, green starboard, white stern and anchor lights, sailing vessels, power-driven vessels, repeated misses, and restricted visibility.">
 <link rel="canonical" href="https://sailingtrainer.com/navigation-lights">
 <meta property="og:title" content="Navigation Lights Trainer">
-<meta property="og:description" content="Interactive red, green, and white navigation light practice for ASA 101 sailors.">
+<meta property="og:description" content="Saved red, green, and white navigation light practice for ASA 101 sailors.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Navigation Lights Trainer">
-<meta name="twitter:description" content="Interactive red, green, and white navigation light practice for ASA 101 sailors.">
+<meta name="twitter:description" content="Saved red, green, and white navigation light practice for ASA 101 sailors.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -41,7 +41,7 @@
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/navigation-lights#learning-resource","url":"https://sailingtrainer.com/navigation-lights","name":"Navigation Lights Trainer - ASA 101 Red Green White Light Practice","headline":"Navigation Lights Trainer - ASA 101 Red Green White Light Practice","description":"Practice ASA 101 navigation light recognition: red port, green starboard, white stern and anchor lights, sailing vessels, power-driven vessels, and restricted visibility.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Simulation","about":[{"@type":"Thing","name":"navigation lights"},{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"COLREGS Rule 25"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/navigation-lights#learning-resource","url":"https://sailingtrainer.com/navigation-lights","name":"Saved Navigation Lights Trainer - ASA 101 Red Green White Practice","headline":"Saved Navigation Lights Trainer - ASA 101 Red Green White Practice","description":"Practice and save ASA 101 navigation light recognition: red port, green starboard, white stern and anchor lights, sailing vessels, power-driven vessels, repeated misses, and restricted visibility.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Simulation","about":[{"@type":"Thing","name":"navigation lights"},{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"COLREGS Rule 25"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -72,13 +72,22 @@
 <div class="statbar">
   <div class="stat"><span class="mini">Card</span><b id="cardBox">1/12</b></div>
   <div class="stat"><span class="mini">Score</span><b id="scoreBox">0</b></div>
+  <div class="stat"><span class="mini">Saved runs</span><b id="savedBox">0</b></div>
+  <div class="stat"><span class="mini">Best saved</span><b id="bestBox">-</b></div>
+  <div class="stat"><span class="mini">Weak light</span><b id="weakBox">-</b></div>
   <div class="stat"><span class="mini">Core memory</span><b>red port / green starboard</b></div>
   <div class="stat"><span class="mini">Use lights</span><b>sunset to sunrise</b></div>
 </div>
 
 <section id="stage" class="card" aria-live="polite"></section>
 
-<p><button class="btn" onclick="nextCard()">Next card</button><button class="btn secondary" onclick="restart()">Restart</button><a class="btn secondary" href="/navigation-aids">Back to aids</a></p>
+<p><button class="btn" onclick="nextCard()">Next card</button><button class="btn secondary" onclick="restart()">Restart</button><button class="btn secondary" onclick="saveLightsToLogbook()">Save latest to logbook</button><a class="btn secondary" href="/navigation-aids">Back to aids</a></p>
+
+<section>
+  <h2 style="margin-top:0">Saved light mastery</h2>
+  <div id="lightReview" class="grid"></div>
+  <p class="mini">Saved locally in <code>asa101.navLights.v1</code>. Export it from <a href="/progress">Progress backup</a> with the rest of your trainer data.</p>
+</section>
 
 <h2>Light rules this drill reinforces</h2>
 <ul>
@@ -116,13 +125,26 @@ const CARDS=[
  {lights:["red","green","white"], caption:"You see a light combination you do not understand", q:"Best beginner response?", best:2, choices:["Keep the same speed and hope","Guess based on color you like","Slow down, keep clear, and verify the situation","Turn toward the lights"], why:"Uncertainty is a reason to slow, open CPA, and gather more information."},
  {lights:["red","green"], caption:"Optional sailing vessel recognition", q:"A sailing vessel may show red over green all-round lights at the masthead in addition to normal sailing lights. What memory aid fits?", best:1, choices:["White over red, pilot ahead","Red over green, sailing machine","Green over white, anchored right","Blue over red, vessel dead"], why:"The old memory aid is 'red over green, sailing machine.' It is extra recognition, not the core ASA 101 light set."}
 ];
-let order=[], idx=0, score=0, answered=false;
+const LIGHT_KEY="asa101.navLights.v1", LOG_KEY="asa101.logbook.v1";
+let order=[], idx=0, score=0, answered=false, recorded=false, missed=[];
+let lightStore=loadLights();
 const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
-function restart(){order=shuf(CARDS.map((_,i)=>i));idx=0;score=0;answered=false;paint();}
+function loadLights(){try{const saved=JSON.parse(localStorage.getItem(LIGHT_KEY)||"{}");return saved&&typeof saved==="object"?Object.assign({runs:[],misses:{},latest:null},saved):{runs:[],misses:{},latest:null}}catch(err){return{runs:[],misses:{},latest:null}}}
+function saveLights(){try{localStorage.setItem(LIGHT_KEY,JSON.stringify(lightStore))}catch(err){}}
+function bestLightRun(){return (lightStore.runs||[]).reduce((max,run)=>Math.max(max,Number(run.pct)||0),0)}
+function topLightMiss(){return Object.entries(lightStore.misses||{}).map(([topic,count])=>({topic,count:Number(count)||0})).sort((a,b)=>b.count-a.count)[0]}
+function renderSavedLights(){const runs=Array.isArray(lightStore.runs)?lightStore.runs:[], best=bestLightRun(), weak=topLightMiss();document.getElementById("savedBox").textContent=runs.length;document.getElementById("bestBox").textContent=runs.length?best+"%":"-";document.getElementById("weakBox").textContent=weak?weak.topic:"-";document.getElementById("lightReview").innerHTML=[
+ ["Latest run",runs[0]?runs[0].score+"/"+runs[0].total+" ("+runs[0].pct+"%)":"No saved runs yet"],
+ ["Weak light",weak?weak.topic+" - "+weak.count+" misses":"No repeated misses yet"],
+ ["Best saved",runs.length?best+"%":"-"]
+].map(function(item){return"<div class='card'><h3 style='margin-top:0'>"+item[0]+"</h3><p>"+item[1]+"</p></div>"}).join("")}
+function recordLightRun(){if(recorded||!order.length)return;recorded=true;const pct=Math.round(score/CARDS.length*100), session={date:new Date().toISOString(),mode:"navigation-lights quiz",score,total:CARDS.length,pct,missed:missed.length};missed.forEach(function(label){lightStore.misses[label]=(Number(lightStore.misses[label])||0)+1});lightStore.runs=[session].concat(Array.isArray(lightStore.runs)?lightStore.runs:[]).slice(0,20);lightStore.latest=session;saveLights();renderSavedLights();if(window.va)window.va("event","navigation_lights_recorded",{pct,missed:missed.length})}
+function saveLightsToLogbook(){const latest=lightStore.latest;if(!latest){document.getElementById("stage").insertAdjacentHTML("beforeend","<div class='callout'>Finish a navigation-lights run first, then save it to your logbook.</div>");return;}let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}const weak=topLightMiss();logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Navigation lights trainer",location:"Browser light recognition practice",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round(latest.pct/20))),skills:["navigation lights","navigation rules","night recognition"],notes:"Navigation-lights quiz: "+latest.score+"/"+latest.total+" ("+latest.pct+"%). Weak light: "+(weak?weak.topic:"none saved")+".",next:latest.pct>=80?"Retake once and explain each light picture aloud.":"Repeat the lights trainer and reread red/green/white recognition notes."});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("stage").insertAdjacentHTML("beforeend","<div class='callout'>Saved latest navigation-lights practice to local logbook.</div>");if(window.va)window.va("event","navigation_lights_saved_to_logbook",{pct:latest.pct});}catch(err){document.getElementById("stage").insertAdjacentHTML("beforeend","<div class='callout'>Could not save to logbook in this browser.</div>")}}
+function restart(){order=shuf(CARDS.map((_,i)=>i));idx=0;score=0;answered=false;recorded=false;missed=[];paint();}
 function lightHtml(colors){return "<div class='light-scene'><div class='light-row'>"+colors.map(c=>"<span class='nav-light "+c+"' aria-label='"+c+" light'></span>").join("")+"</div><div class='light-caption'>"+CARDS[order[idx]].caption+"</div></div>";}
-function nextCard(){if(idx<order.length-1){idx++;answered=false;paint();}else{document.getElementById("stage").innerHTML="<div class='callout'><strong>Drill complete.</strong> Score: "+score+"/"+CARDS.length+". Retake it until red, green, white, sail, power, and anchor light clues are automatic.</div>";}}
-function answer(i){if(answered)return;answered=true;const card=CARDS[order[idx]];if(i===card.best)score++;paint(i);}
-function paint(picked){const card=CARDS[order[idx]];document.getElementById("cardBox").textContent=(idx+1)+"/"+order.length;document.getElementById("scoreBox").textContent=score;let html=lightHtml(card.lights)+"<h2 style='margin-top:0'>"+card.q+"</h2>"+card.choices.map((choice,i)=>{let cls="choice";if(answered){if(i===card.best)cls+=" ok";else if(i===picked)cls+=" no";}return "<button class='"+cls+"' onclick='answer("+i+")'>"+choice+"</button>";}).join("");if(answered){html+="<div class='callout'><strong>"+(picked===card.best?"Correct.":"Better answer: "+card.choices[card.best]+".")+"</strong> "+card.why+"</div>";}document.getElementById("stage").innerHTML=html;}
+function nextCard(){if(idx<order.length-1){idx++;answered=false;paint();}else{recordLightRun();document.getElementById("stage").innerHTML="<div class='callout'><strong>Drill complete.</strong> Score: "+score+"/"+CARDS.length+". Retake it until red, green, white, sail, power, and anchor light clues are automatic.</div><p><button class='btn' onclick='saveLightsToLogbook()'>Save latest to logbook</button></p>";}}
+function answer(i){if(answered)return;answered=true;const card=CARDS[order[idx]];if(i===card.best)score++;else missed.push(card.caption);paint(i);}
+function paint(picked){renderSavedLights();const card=CARDS[order[idx]];document.getElementById("cardBox").textContent=(idx+1)+"/"+order.length;document.getElementById("scoreBox").textContent=score;let html=lightHtml(card.lights)+"<h2 style='margin-top:0'>"+card.q+"</h2>"+card.choices.map((choice,i)=>{let cls="choice";if(answered){if(i===card.best)cls+=" ok";else if(i===picked)cls+=" no";}return "<button class='"+cls+"' onclick='answer("+i+")'>"+choice+"</button>";}).join("");if(answered){html+="<div class='callout'><strong>"+(picked===card.best?"Correct.":"Better answer: "+card.choices[card.best]+".")+"</strong> "+card.why+"</div>";}document.getElementById("stage").innerHTML=html;}
 restart();
 </script>
 <!-- Offline support -->
