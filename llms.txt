@@ -33,6 +33,7 @@ Sitemap: https://sailingtrainer.com/sitemap.xml
 - https://sailingtrainer.com/weather-trainer - marine weather decision trainer.
 - https://sailingtrainer.com/crew-overboard - crew overboard trainer.
 - https://sailingtrainer.com/docking-anchoring - docking and anchoring trainer.
+- https://sailingtrainer.com/knots - visual tying lab, timed practice, and knot-use trainer for ASA 101 knots.
 - https://sailingtrainer.com/float-plan - printable float plan builder.
 - https://sailingtrainer.com/vhf-radio - marine VHF trainer and call script builder.
 

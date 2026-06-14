@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sailing Knots for ASA 101 - Bowline, Cleat Hitch, Figure Eight, Clove Hitch</title>
-<meta name="description" content="Learn the six knots and hitches in the ASA 101 standard: figure-eight, square knot, clove hitch, round turn and two half hitches, cleat hitch, and bowline.">
+<meta name="description" content="Learn the six knots and hitches in the ASA 101 standard with a visual tying lab, timed practice, and knot-use quiz: figure-eight, square knot, clove hitch, round turn and two half hitches, cleat hitch, and bowline.">
 <link rel="canonical" href="https://sailingtrainer.com/knots">
 <meta property="og:title" content="Sailing Knots for ASA 101">
-<meta property="og:description" content="The six Basic Keelboat knots, what they are for, and how to practice them.">
+<meta property="og:description" content="The six Basic Keelboat knots, what they are for, how to tie them, and how to practice them.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sailing Knots for ASA 101">
-<meta name="twitter:description" content="The six Basic Keelboat knots, what they are for, and how to practice them.">
+<meta name="twitter:description" content="The six Basic Keelboat knots, what they are for, how to tie them, and how to practice them.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -32,7 +32,7 @@
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/knots#learning-resource","url":"https://sailingtrainer.com/knots","name":"Sailing Knots for ASA 101 - Bowline, Cleat Hitch, Figure Eight, Clove Hitch","headline":"Sailing Knots for ASA 101 - Bowline, Cleat Hitch, Figure Eight, Clove Hitch","description":"Learn the six knots and hitches in the ASA 101 standard: figure-eight, square knot, clove hitch, round turn and two half hitches, cleat hitch, and bowline.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Study guide","about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"basic keelboat sailing"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/knots#learning-resource","url":"https://sailingtrainer.com/knots","name":"Sailing Knots for ASA 101 - Bowline, Cleat Hitch, Figure Eight, Clove Hitch","headline":"Sailing Knots for ASA 101 - Bowline, Cleat Hitch, Figure Eight, Clove Hitch","description":"Learn the six knots and hitches in the ASA 101 standard with a visual tying lab, timed practice, and knot-use quiz: figure-eight, square knot, clove hitch, round turn and two half hitches, cleat hitch, and bowline.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Study guide","Interactive tool","Practice activity"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"basic keelboat sailing"},{"@type":"Thing","name":"sailing knots"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -59,6 +59,20 @@
 <main>
 <h1>ASA 101 sailing knots</h1>
 <p class="lead">The written test asks what each knot is for. Your instructor may also ask you to tie them cleanly without coaching.</p>
+
+<h2>Visual tying lab</h2>
+<div class="statbar">
+  <div class="stat"><span class="mini">Clean ties</span><b id="labClean">0</b></div>
+  <div class="stat"><span class="mini">Needs reps</span><b id="labReps">0</b></div>
+  <div class="stat"><span class="mini">Timed drill</span><b id="labTimer">ready</b></div>
+</div>
+<section class="card">
+  <label for="labSelect" class="mini">Choose a knot to tie with real line</label>
+  <select id="labSelect" onchange="renderTieLab()" style="width:100%;max-width:360px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit;margin:6px 0 12px"></select>
+  <div id="tieLab"></div>
+  <p><button class="btn" onclick="markTie('clean')">I tied it cleanly</button><button class="btn secondary" onclick="markTie('rep')">Needs reps</button><button class="btn secondary" onclick="startTimedTie()">Start 60-second drill</button><button class="btn secondary" onclick="resetTieLab()">Reset knot lab</button></p>
+  <p class="mini">The diagram is a memory aid, not a substitute for real line. A clean tie means you can tie it, inspect it, load it lightly, and untie it without coaching.</p>
+</section>
 
 <div class="table-wrap">
 <table>
@@ -113,7 +127,7 @@
 
 <div class="callout">A website can teach purpose and recognition. You still need a piece of line in your hands. Keep one near your desk and tie three knots every time you study.</div>
 
-<p><a class="btn" href="/#safety">Practice knots in the safety drill</a><a class="btn secondary" href="/checklist">Back to checklist</a></p>
+<p><a class="btn" href="/#safety">Practice knots in the safety drill</a><a class="btn secondary" href="/practical-skills">Add to practical skills</a><a class="btn secondary" href="/checklist">Back to checklist</a></p>
 </main>
 <footer>
   <p>A free practice aid for the ASA 101 basic keelboat written exam. Not affiliated with or endorsed by the American Sailing Association. Some links on this site may be affiliate links; as an Amazon Associate this site earns from qualifying purchases.</p>
@@ -133,13 +147,32 @@ const KNOTS=[
  {job:"Choose the knot you should not use for a critical load.", best:"Square / reef knot", why:"A square knot can capsize, slip, or jam when misused. Keep it for light-duty joining."}
 ];
 const KNOT_CHOICES=["Figure-eight","Bowline","Cleat hitch","Clove hitch","Round turn and two half hitches","Square / reef knot"];
+const LAB_KEY="asa101.knotLab.v1";
+const KNOT_LAB=[
+ {id:"figure-eight",name:"Figure-eight stopper",use:"Stop a sheet or halyard from running through a block.",warning:"Dress it bulky and leave a clear tail.",steps:["Make a loop near the bitter end.","Pass the tail around the standing part.","Bring the tail back through the first loop.","Dress the knot into a clean figure eight and snug it."]},
+ {id:"bowline",name:"Bowline",use:"Make a fixed loop for a sheet, halyard, dockline, or temporary attachment.",warning:"Leave a long tail and inspect that it will not capsize.",steps:["Make a small loop in the standing part.","Pass the tail up through the loop.","Take the tail around the standing part.","Bring the tail back down through the loop.","Dress the knot and load the standing part."]},
+ {id:"cleat",name:"Cleat hitch",use:"Secure a dock line to a cleat so it is readable and quick to release.",warning:"Do not bury the cleat under extra wraps.",steps:["Take one full turn around the base of the cleat.","Cross over the cleat in a figure eight.","Cross back the other way.","Add one locking half turn if needed.","Leave the tail tidy and clear of feet."]},
+ {id:"clove",name:"Clove hitch",use:"Fast temporary attachment to a rail, post, or fender line.",warning:"It can slip if unloaded or loaded poorly; back it up when it matters.",steps:["Wrap the line around the rail or post.","Cross over the standing part.","Wrap around again in the same direction.","Tuck the tail under the crossing turn.","Snug both turns so they bite evenly."]},
+ {id:"round-turn",name:"Round turn and two half hitches",use:"Secure to a ring, rail, or piling with friction before the hitches take load.",warning:"Do not skip the full round turn.",steps:["Take a full round turn around the object.","Make the first half hitch around the standing part.","Make a second half hitch in the same direction.","Dress the hitches tight against the round turn.","Check that load sits on the round turn first."]},
+ {id:"square",name:"Square / reef knot",use:"Join two similar light-duty lines briefly.",warning:"Never trust it for critical loads, different-size lines, or slippery rope.",steps:["Right over left and tuck under.","Left over right and tuck under.","Pull all four parts to dress it flat.","Inspect that both tails exit on the same side.","Untie and retie if it looks like a granny knot."]}
+];
+let labState=loadLab(), labTimer=null, labRemaining=0;
 let knotOrder=[], knotIdx=0, knotScore=0, knotAnswered=false;
 const knotShuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+function loadLab(){try{const raw=JSON.parse(localStorage.getItem(LAB_KEY)||"{}");return raw&&typeof raw==="object"?{ratings:raw.ratings||{},timed:raw.timed||{}}:{ratings:{},timed:{}}}catch(err){return{ratings:{},timed:{}}}}
+function saveLab(){try{localStorage.setItem(LAB_KEY,JSON.stringify(labState))}catch(err){}}
+function knotSvg(id){const rope="fill='none' stroke='#146a8c' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'";const accent="fill='none' stroke='#ad5b2b' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'";if(id==="bowline")return "<svg width='100%' viewBox='0 0 520 180' role='img' aria-label='Bowline memory diagram'><path "+rope+" d='M55 130 C135 130 150 40 225 54 C310 70 282 142 212 124 C150 108 165 40 236 38 M236 38 C325 35 375 88 465 82'/><path "+accent+" d='M205 122 C242 142 286 134 315 106'/></svg>";if(id==="cleat")return "<svg width='100%' viewBox='0 0 520 180' role='img' aria-label='Cleat hitch diagram'><path d='M150 75 L370 75 M180 55 L135 95 M340 55 L385 95' stroke='#60707b' stroke-width='16' stroke-linecap='round'/><path "+rope+" d='M45 125 C125 105 135 78 205 78 C278 78 290 126 360 120 C420 116 446 88 480 64'/><path "+accent+" d='M200 78 C260 42 318 42 372 76'/></svg>";if(id==="clove")return "<svg width='100%' viewBox='0 0 520 180' role='img' aria-label='Clove hitch diagram'><path d='M250 25 L250 155' stroke='#60707b' stroke-width='28' stroke-linecap='round'/><path "+rope+" d='M55 62 C150 50 178 112 250 112 C322 112 358 54 465 62'/><path "+accent+" d='M60 122 C154 134 176 70 250 70 C324 70 358 132 462 120'/></svg>";if(id==="round-turn")return "<svg width='100%' viewBox='0 0 520 180' role='img' aria-label='Round turn and two half hitches diagram'><circle cx='154' cy='88' r='44' fill='none' stroke='#60707b' stroke-width='14'/><path "+rope+" d='M40 92 C92 44 178 42 202 86 C226 130 152 148 112 105 C75 64 126 36 200 54 C275 73 292 118 340 116 C386 114 390 72 342 74'/><path "+accent+" d='M338 116 C402 154 438 112 384 88 C438 48 474 84 430 126'/></svg>";if(id==="square")return "<svg width='100%' viewBox='0 0 520 180' role='img' aria-label='Square knot diagram'><path "+rope+" d='M48 70 C140 80 180 120 260 90 C342 58 388 92 472 106'/><path "+accent+" d='M48 112 C140 100 182 58 260 88 C342 122 388 86 472 70'/></svg>";return "<svg width='100%' viewBox='0 0 520 180' role='img' aria-label='Figure-eight stopper diagram'><path "+rope+" d='M48 94 C122 18 226 20 258 86 C294 160 390 160 472 84'/><path "+accent+" d='M244 86 C204 132 144 126 132 84 C118 34 194 24 250 88'/></svg>";}
+function renderLabSelect(){const sel=document.getElementById("labSelect");sel.innerHTML=KNOT_LAB.map(k=>"<option value='"+k.id+"'>"+k.name+"</option>").join("");}
+function renderTieLab(){const sel=document.getElementById("labSelect");const item=KNOT_LAB.find(k=>k.id===sel.value)||KNOT_LAB[0];const rating=labState.ratings[item.id]||"open";document.getElementById("tieLab").innerHTML="<div class='grid'><div>"+knotSvg(item.id)+"</div><div><span class='pill'>"+rating+"</span><h3 style='margin-top:8px'>"+item.name+"</h3><p><strong>Use:</strong> "+item.use+"</p><p><strong>Watch:</strong> "+item.warning+"</p></div></div><ol>"+item.steps.map(step=>"<li>"+step+"</li>").join("")+"</ol>";renderLabStats();}
+function renderLabStats(){const ratings=Object.values(labState.ratings);document.getElementById("labClean").textContent=ratings.filter(v=>v==="clean").length+"/"+KNOT_LAB.length;document.getElementById("labReps").textContent=ratings.filter(v=>v==="rep").length;document.getElementById("labTimer").textContent=labRemaining?labRemaining+"s":"ready";}
+function markTie(kind){const id=document.getElementById("labSelect").value;labState.ratings[id]=kind;saveLab();renderTieLab();}
+function startTimedTie(){clearInterval(labTimer);labRemaining=60;renderLabStats();labTimer=setInterval(()=>{labRemaining--;renderLabStats();if(labRemaining<=0){clearInterval(labTimer);labTimer=null;labRemaining=0;document.getElementById("labTimer").textContent="time";}},1000);}
+function resetTieLab(){if(!confirm("Clear saved knot lab progress?"))return;clearInterval(labTimer);labTimer=null;labRemaining=0;labState={ratings:{},timed:{}};saveLab();renderTieLab();}
 function restartKnots(){knotOrder=knotShuffle(KNOTS.map((_,i)=>i));knotIdx=0;knotScore=0;knotAnswered=false;paintKnot();}
 function nextKnot(){if(knotIdx<knotOrder.length-1){knotIdx++;knotAnswered=false;paintKnot();}else{document.getElementById("knotStage").innerHTML="<div class='callout'><strong>Knot trainer complete.</strong> Score: "+knotScore+"/"+KNOTS.length+". Now tie the ones you missed with real line.</div>";}}
 function answerKnot(choice){if(knotAnswered)return;knotAnswered=true;const item=KNOTS[knotOrder[knotIdx]];if(choice===item.best)knotScore++;paintKnot(choice);}
 function paintKnot(picked){const item=KNOTS[knotOrder[knotIdx]];document.getElementById("knotQ").textContent=(knotIdx+1)+"/"+knotOrder.length;document.getElementById("knotScore").textContent=knotScore;let html="<p class='mini'>Choose the best ASA 101 knot for this job.</p><h3 style='margin-top:0'>"+item.job+"</h3>"+knotShuffle(KNOT_CHOICES).map(choice=>{let cls="choice";if(knotAnswered){if(choice===item.best)cls+=" ok";else if(choice===picked)cls+=" no";}return "<button class='"+cls+"' onclick='answerKnot(\""+choice.replace(/"/g,"&quot;")+"\")'>"+choice+"</button>";}).join("");if(knotAnswered){html+="<div class='callout'><strong>"+(picked===item.best?"Correct.":"Better knot: "+item.best+".")+"</strong> "+item.why+"</div>";}document.getElementById("knotStage").innerHTML=html;}
-restartKnots();
+renderLabSelect();renderTieLab();restartKnots();
 </script>
 <!-- Offline support -->
 <script>
