@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sailing Podcasts, Forums, Reddit, and Sailboats for Sale</title>
-<meta name="description" content="Good next stops for new sailors: sailing podcasts, Reddit communities, forums, crewing boards, boat marketplaces, and buyer cautions for first sailboats.">
+<meta name="description" content="Interactive next-step planner for new sailors: sailing podcasts, Reddit communities, forums, school finders, crew finders, boat marketplaces, and first-boat cautions.">
 <link rel="canonical" href="https://sailingtrainer.com/community">
 <meta property="og:title" content="Sailing Community and Boat Buying Links">
-<meta property="og:description" content="Podcasts, forums, Reddit, clubs, crewing boards, and sailboat marketplaces for new sailors.">
+<meta property="og:description" content="Pick a sailing goal and get a practical queue of school finders, crew finders, podcasts, forums, Reddit communities, and boat marketplaces.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sailing Community and Boat Buying Links">
-<meta name="twitter:description" content="Podcasts, forums, Reddit, clubs, crewing boards, and sailboat marketplaces for new sailors.">
+<meta name="twitter:description" content="Pick a sailing goal and get a practical queue of school finders, crew finders, podcasts, forums, Reddit communities, and boat marketplaces.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -32,7 +32,7 @@
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/community#learning-resource","url":"https://sailingtrainer.com/community","name":"Sailing Podcasts, Forums, Reddit, and Sailboats for Sale","headline":"Sailing Podcasts, Forums, Reddit, and Sailboats for Sale","description":"Good next stops for new sailors: sailing podcasts, Reddit communities, forums, crewing boards, boat marketplaces, and buyer cautions for first sailboats.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Study guide","about":[{"@type":"Thing","name":"sailing podcasts"},{"@type":"Thing","name":"sailing forums"},{"@type":"Thing","name":"sailboats for sale"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/community#learning-resource","url":"https://sailingtrainer.com/community","name":"Sailing Podcasts, Forums, Reddit, and Sailboats for Sale","headline":"Sailing Podcasts, Forums, Reddit, and Sailboats for Sale","description":"Interactive next-step planner for new sailors: sailing podcasts, Reddit communities, forums, school finders, crew finders, boat marketplaces, and first-boat cautions.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Study guide","about":[{"@type":"Thing","name":"sailing podcasts"},{"@type":"Thing","name":"sailing forums"},{"@type":"Thing","name":"sailboats for sale"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -60,6 +60,33 @@
 <h1>Sailing community and next steps</h1>
 <p class="lead">You learn the vocabulary here, then you learn judgment from instructors, crew days, dock talk, forums, podcasts, and looking at real boats with people who know what they are seeing.</p>
 
+<h2>Next-step planner</h2>
+<section class="card">
+  <p class="mini">Pick what you want next. The planner turns the link directory into a short queue you can actually act on this week.</p>
+  <div class="tool-grid">
+    <label for="communityGoal">Primary goal
+      <select id="communityGoal" onchange="renderCommunityPlan()">
+        <option value="more-water">Get more time on the water</option>
+        <option value="course">Find instruction</option>
+        <option value="race">Try racing or crew work</option>
+        <option value="cruise">Move toward cruising</option>
+        <option value="buy">Research a first boat</option>
+      </select>
+    </label>
+    <label for="communityRegion">Best-fit region
+      <select id="communityRegion" onchange="renderCommunityPlan()">
+        <option value="anywhere">Anywhere / online</option>
+        <option value="west">West Coast</option>
+        <option value="chesapeake">Chesapeake</option>
+        <option value="greatlakes">Great Lakes / inland</option>
+        <option value="coastal">Coastal U.S.</option>
+      </select>
+    </label>
+  </div>
+  <div id="communityPlan"></div>
+  <p><button class="btn" onclick="saveCommunityPlan()">Save resource queue</button><button class="btn secondary" onclick="copyCommunityPlan()">Copy queue</button></p>
+</section>
+
 <h2>Podcasts worth queueing</h2>
 <div class="link-list">
   <div class="card"><a href="https://archive.59-north.com/podcast">On the Wind by 59 North</a><p>Long-form seamanship, offshore passages, professional-skipper thinking, and big-picture sailing culture. Good once the ASA 101 basics start to click.</p></div>
@@ -76,6 +103,12 @@
 
 <h2>Find crew time before buying a boat</h2>
 <p>Before shopping seriously, get on more boats. Ask your ASA school about practice sails, local yacht clubs about crew lists, and race committees about beginner-friendly crew calls. Crewing teaches trim, docking, communication, and boat handling faster than owning a project boat too early.</p>
+
+<div class="card">
+  <div class="resource-row"><div><strong>Find instruction</strong><div class="tagline">Course first</div></div><div><a href="https://americansailing.com/find-a-school/">American Sailing school finder</a> and <a href="https://www.ussailing.org/education/adult/certification-courses-endorsements/find-a-school/">US Sailing school finder</a> are the cleanest starting points when you want structured lessons.</div></div>
+  <div class="resource-row"><div><strong>Find crew</strong><div class="tagline">Seat time</div></div><div><a href="https://www.latitude38.com/crew-list-home/">Latitude 38 Crew List</a> is especially useful on the West Coast. <a href="https://www.spinsheet.com/crew-finder">SpinSheet Crew Finder</a> is a Chesapeake-focused option. Local yacht clubs and community sailing centers often have their own lists.</div></div>
+  <div class="resource-row"><div><strong>Ask better questions</strong><div class="tagline">Forums</div></div><div>Use <a href="https://www.reddit.com/r/sailing/">r/sailing</a>, <a href="https://www.reddit.com/r/SailboatCruising/">r/SailboatCruising</a>, <a href="https://www.cruisersforum.com/">Cruisers Forum</a>, and <a href="https://www.sailnet.com/">SailNet</a> for owner experience, repair vocabulary, and reality checks. Search before posting.</div></div>
+</div>
 
 <h2>Boats for sale and buyer homework</h2>
 <div class="link-list">
@@ -103,6 +136,47 @@
   <p>A free practice aid for the ASA 101 basic keelboat written exam. Not affiliated with or endorsed by the American Sailing Association. Some links on this site may be affiliate links; as an Amazon Associate this site earns from qualifying purchases.</p>
   <p><a href="/">Trainer</a> · <a href="/simulator">Simulator</a> · <a href="/practice-tests">Practice tests</a> · <a href="/flashcards">Flashcards</a> · <a href="/gear">Gear</a> · <a href="/community">Community</a> · <a href="/checklist">Checklist</a> · <a href="/resources">Resources</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/callumreid/asa101-trainer">GitHub</a></p>
 </footer>
+<script>
+const communityKey="asa101.communityPlan.v1";
+const communityControls=["communityGoal","communityRegion"];
+let communitySummary="";
+const savedCommunity=loadCommunityPlan();
+communityControls.forEach(id=>{if(savedCommunity[id]&&document.getElementById(id))document.getElementById(id).value=savedCommunity[id];});
+function loadCommunityPlan(){try{const saved=JSON.parse(localStorage.getItem(communityKey)||"{}");return saved&&typeof saved==="object"?saved:{}}catch(err){return {}}}
+function communityState(){return Object.fromEntries(communityControls.map(id=>[id,document.getElementById(id).value]));}
+function communityRows(state){
+  const rows=[
+    ["Keep studying","Run one practical drill and one simulator mission before the next real sail.","/practical-skills"],
+    ["Listen","On the Wind for seamanship interviews; The Quarterdeck for technical planning and weather habits.","https://archive.59-north.com/podcast"],
+    ["Ask questions","Search r/sailing and SailNet before posting beginner questions; note the boat size, local water, and conditions.","https://www.reddit.com/r/sailing/"]
+  ];
+  if(state.communityGoal==="course")rows.unshift(["Find a school","Search ASA and US Sailing school finders, then ask about boat type, class size, PFD policy, and practice sails.","https://americansailing.com/find-a-school/"]);
+  if(state.communityGoal==="more-water")rows.unshift(["Crew before buying","Ask your school, a community sailing center, or a local club for beginner crew days and supervised practice sails.","https://www.ussailing.org/education/adult/certification-courses-endorsements/find-a-school/"]);
+  if(state.communityGoal==="race")rows.unshift(["Try low-pressure racing","Look for beer-can racing, club crew lists, and beginner-friendly race committees; be honest about experience and reliability.","https://www.latitude38.com/crew-list-home/"]);
+  if(state.communityGoal==="cruise")rows.unshift(["Build cruising judgment","Queue The Boat Galley and Cruisers Forum, then log questions about systems, anchoring, provisioning, and weather windows.","https://theboatgalley.com/podcast/"]);
+  if(state.communityGoal==="buy")rows.unshift(["Slow the purchase down","Browse listings for vocabulary, then use the first-boat worksheet before contacting brokers or sellers.","/boat-buying"]);
+  if(state.communityRegion==="west")rows.splice(1,0,["West Coast crew list","Use Latitude 38's Crew List and Good Jibes to connect with West Coast sailing culture.","https://www.latitude38.com/crew-list-home/"]);
+  if(state.communityRegion==="chesapeake")rows.splice(1,0,["Chesapeake crew finder","Use SpinSheet's Crew Finder and crew parties to find boats looking for crew around the Bay.","https://www.spinsheet.com/crew-finder"]);
+  if(state.communityRegion==="greatlakes")rows.splice(1,0,["Local club route","Search nearby yacht clubs and community sailing centers; Great Lakes programs often run local crew lists and intro nights.","https://www.ussailing.org/"]);
+  if(state.communityRegion==="coastal")rows.splice(1,0,["Coastal practice path","Prioritize schools and clubs that offer practice sails, crew lists, and local weather briefings after ASA 101.","https://americansailing.com/find-a-school/"]);
+  return rows.slice(0,5);
+}
+function renderCommunityPlan(){
+  const state=communityState();
+  const rows=communityRows(state);
+  communitySummary=rows.map((row,i)=>(i+1)+". "+row[0]+" - "+row[1]+" ("+row[2]+")").join("\n");
+  document.getElementById("communityPlan").innerHTML='<div class="link-list">'+rows.map(row=>'<div class="card"><span class="pill">next step</span><h3 style="margin-top:8px">'+row[0]+'</h3><p>'+row[1]+'</p><a class="btn secondary" href="'+row[2]+'">Open</a></div>').join("")+'</div>';
+}
+function saveCommunityPlan(){
+  const state=communityState();
+  state.savedAt=new Date().toISOString();
+  try{localStorage.setItem(communityKey,JSON.stringify(state));}catch(err){}
+  if(window.va)window.va("event","community_plan_saved",{goal:state.communityGoal,region:state.communityRegion});
+  renderCommunityPlan();
+}
+function copyCommunityPlan(){navigator.clipboard&&navigator.clipboard.writeText(communitySummary);}
+renderCommunityPlan();
+</script>
 <!-- Offline support -->
 <script>
 if ("serviceWorker" in navigator) {

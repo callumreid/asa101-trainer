@@ -40,8 +40,8 @@ Sitemap: https://sailingtrainer.com/sitemap.xml
 ## Reference, Gear, and Next Steps
 
 - https://sailingtrainer.com/resources - official and authoritative sources used by the site.
-- https://sailingtrainer.com/gear - beginner gear guide.
-- https://sailingtrainer.com/community - podcasts, forums, Reddit communities, crewing, and boat marketplaces.
+- https://sailingtrainer.com/gear - beginner gear guide with class-kit finder, packing checklist, gloves, foulies, PFDs, and retailer links.
+- https://sailingtrainer.com/community - next-step planner with podcasts, forums, Reddit communities, school finders, crew finders, and boat marketplaces.
 - https://sailingtrainer.com/boat-buying - first sailboat buying checklist and budget worksheet.
 - https://sailingtrainer.com/search - topic search across the site.
 - https://sailingtrainer.com/faq - ASA 101 study questions and answers.

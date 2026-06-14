@@ -33,6 +33,16 @@ a{color:var(--accent)}
 .toolbar button{border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);padding:8px 12px;font:inherit;cursor:pointer}
 .toolbar button:hover{border-color:var(--accent)}
 .toolbar button.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:12px 0}
+.tool-grid label{display:block;font-weight:600;font-size:14px}
+.tool-grid select,.tool-grid input{width:100%;margin-top:5px;padding:9px 10px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit}
+.plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:14px 0}
+.plan-card{border:1px solid var(--border);border-radius:8px;background:var(--midbg);padding:12px 14px}
+.plan-card h3{margin-top:0}
+.plan-card ul{padding-left:20px;margin:8px 0}
+.plan-card li{margin:5px 0}
+.resource-row{display:grid;grid-template-columns:minmax(145px,.32fr) minmax(0,.68fr);gap:12px;border-top:1px solid var(--border);padding:12px 0}
+.resource-row:first-child{border-top:0}
 .coach-card{border:1px solid var(--border);border-radius:8px;background:var(--card);padding:18px;margin:16px 0}
 .coach-card h2{margin-top:0}
 .drill-status{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
@@ -61,4 +71,5 @@ button.btn{border:0;cursor:pointer;font:inherit}
 .btn.secondary{background:transparent;color:var(--accent) !important;border:1px solid var(--accent)}
 .adslot{margin:22px 0}
 @media(max-width:760px){.split{grid-template-columns:1fr}.buy-row{grid-template-columns:1fr}.nav{gap:5px 10px}}
+@media(max-width:760px){.resource-row{grid-template-columns:1fr}}
 @media(max-width:520px){h1{font-size:23px}}
