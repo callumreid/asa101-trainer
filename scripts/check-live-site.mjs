@@ -11,6 +11,7 @@ const pageChecks = [
   ["/docking-anchoring", ["Docking approach lab", "approachMode", "wind/current"]],
   ["/readiness", ["Practical drills", "Class kit", "Recommended next actions"]],
   ["/progress", ["Progress backup", "asa101.checkride.v1", "asa101.rulesGame.v1", "asa101.cob.v1", "asa101.testSessions.v1", "Download JSON backup"]],
+  ["/exam-cram", ["Personalized final review", "cramStatusBox", "Save review to logbook"]],
   ["/logbook", ["Practice intelligence", "Next drill queue", "Skill depth map"]],
   ["/gear", ["Class kit finder", "asa101.gearProfile.v1", "gloves"]],
   ["/community", ["Next-step planner", "asa101.communityPlan.v1", "Crew Finder"]],
@@ -68,7 +69,7 @@ for (const route of sitemapRoutes) {
 }
 
 const serviceWorker = await textGet("/service-worker.js");
-for (const marker of ["pwa21", "/simulator", "/checkride", "/practical-skills", "/practice-tests", "/flashcards", "/knots", "/docking-anchoring", "/progress", "/logbook", "/gear", "/community", "/weather-trainer", "/vhf-radio", "/rules-road-game", "/crew-overboard", "/resources", "/sailing-terms"]) {
+for (const marker of ["pwa22", "/simulator", "/checkride", "/practical-skills", "/practice-tests", "/flashcards", "/knots", "/docking-anchoring", "/progress", "/logbook", "/gear", "/community", "/weather-trainer", "/vhf-radio", "/rules-road-game", "/crew-overboard", "/resources", "/sailing-terms"]) {
   if (!serviceWorker.includes(marker)) failures.push(`service-worker missing ${marker}`);
 }
 

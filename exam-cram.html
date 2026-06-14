@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ASA 101 Exam Cram Sheet - Last-Minute Basic Keelboat Review</title>
-<meta name="description" content="A printable ASA 101 exam cram sheet covering points of sail, right of way, aids to navigation, lights, safety, weather, docking, anchoring, and knots.">
+<title>ASA 101 Exam Cram Sheet - Personalized Final Review</title>
+<meta name="description" content="A printable and personalized ASA 101 exam cram sheet. Review points of sail, rules, aids, lights, safety, weather, docking, anchoring, knots, and saved weak areas before test day.">
 <link rel="canonical" href="https://sailingtrainer.com/exam-cram">
 <meta property="og:title" content="ASA 101 Exam Cram Sheet">
-<meta property="og:description" content="Printable last-minute Basic Keelboat review: points of sail, rules, aids, lights, safety, weather, docking, anchoring, and knots.">
+<meta property="og:description" content="Printable and personalized Basic Keelboat review: points of sail, rules, aids, lights, safety, weather, docking, anchoring, knots, and saved weak areas.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ASA 101 Exam Cram Sheet">
-<meta name="twitter:description" content="Printable last-minute Basic Keelboat review for ASA 101 students.">
+<meta name="twitter:description" content="Printable and personalized last-minute Basic Keelboat review for ASA 101 students.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -35,7 +35,7 @@
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/exam-cram#learning-resource","url":"https://sailingtrainer.com/exam-cram","name":"ASA 101 Exam Cram Sheet - Last-Minute Basic Keelboat Review","headline":"ASA 101 Exam Cram Sheet - Last-Minute Basic Keelboat Review","description":"A printable ASA 101 exam cram sheet covering points of sail, right of way, aids to navigation, lights, safety, weather, docking, anchoring, and knots.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Cheat sheet","about":[{"@type":"Thing","name":"ASA 101 exam review"},{"@type":"Thing","name":"basic keelboat sailing"},{"@type":"Thing","name":"sailing test preparation"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/exam-cram#learning-resource","url":"https://sailingtrainer.com/exam-cram","name":"ASA 101 Exam Cram Sheet - Personalized Final Review","headline":"ASA 101 Exam Cram Sheet - Personalized Final Review","description":"A printable and personalized ASA 101 exam cram sheet. Review points of sail, rules, aids, lights, safety, weather, docking, anchoring, knots, and saved weak areas before test day.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Cheat sheet","about":[{"@type":"Thing","name":"ASA 101 exam review"},{"@type":"Thing","name":"basic keelboat sailing"},{"@type":"Thing","name":"sailing test preparation"},{"@type":"Thing","name":"personalized study plan"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -61,7 +61,24 @@
 </header>
 <main>
 <h1>ASA 101 exam cram sheet</h1>
-<p class="lead">Use this as the last pass before the written test. If any line feels fuzzy, follow the link and drill that topic until it is automatic.</p>
+<p class="lead">Use this as the last pass before the written test. The top section reads your saved trainer progress and turns it into a short final-review plan; the rest is the printable memory sheet.</p>
+
+<section>
+  <h2>Personalized final review</h2>
+  <p class="mini">This reads local progress in your browser only: saved tests, weak questions, checkride, practical skills, rules, crew-overboard, weather, VHF, flashcards, terms, checklist, and logbook.</p>
+  <div class="statbar">
+    <div class="stat"><span class="mini">Review status</span><b id="cramStatusBox">checking</b></div>
+    <div class="stat"><span class="mini">Best saved test</span><b id="cramTestBox">-</b></div>
+    <div class="stat"><span class="mini">Weak queue</span><b id="cramWeakBox">0</b></div>
+    <div class="stat"><span class="mini">Practical done</span><b id="cramPracticalBox">0/0</b></div>
+    <div class="stat"><span class="mini">High priorities</span><b id="cramPriorityBox">0</b></div>
+  </div>
+  <div id="cramStatus" class="callout"></div>
+  <div id="priorityGrid" class="grid"></div>
+  <div id="finalPlan" class="callout"></div>
+  <p class="no-print"><button class="btn" onclick="renderCram()">Refresh saved review</button><button class="btn secondary" onclick="saveCramToLogbook()">Save review to logbook</button><a class="btn secondary" href="/readiness">Open readiness</a><button class="btn secondary" onclick="window.print()">Print</button></p>
+</section>
+
 <p class="no-print"><button class="btn" onclick="window.print()">Print cram sheet</button><a class="btn secondary" href="/practice-tests">Take a category drill</a><a class="btn secondary" href="/flashcards">Review flashcards</a></p>
 
 <h2>Points of sail</h2>
@@ -138,6 +155,51 @@
   <p>A free practice aid for the ASA 101 basic keelboat written exam. Not affiliated with or endorsed by the American Sailing Association. Some links on this site may be affiliate links; as an Amazon Associate this site earns from qualifying purchases.</p>
   <p><a href="/">Trainer</a> · <a href="/simulator">Simulator</a> · <a href="/practice-tests">Practice tests</a> · <a href="/flashcards">Flashcards</a> · <a href="/gear">Gear</a> · <a href="/community">Community</a> · <a href="/checklist">Checklist</a> · <a href="/exam-cram">Exam cram</a> · <a href="/resources">Resources</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/callumreid/asa101-trainer">GitHub</a></p>
 </footer>
+<script>
+const LOG_KEY="asa101.logbook.v1";
+let currentPriorities=[];
+function loadJson(key,fallback){try{const raw=JSON.parse(localStorage.getItem(key)||"null");return raw==null?fallback:raw}catch(err){return fallback}}
+function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function bestPct(runs){return (Array.isArray(runs)?runs:[]).reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0)}
+function latestPct(runs){return Array.isArray(runs)&&runs[0]?Number(runs[0].pct)||0:0}
+function countObject(obj){return obj&&typeof obj==="object"?Object.keys(obj).length:0}
+function testStats(){const saved=loadJson("asa101.testSessions.v1",{}), sessions=Array.isArray(saved.sessions)?saved.sessions:[];return{sessions:sessions.length,best:bestPct(sessions),latest:latestPct(sessions),categories:countObject(saved.categories)}}
+function checkrideStats(){const saved=loadJson("asa101.checkride.v1",{}), sessions=Array.isArray(saved.sessions)?saved.sessions:[];return{sessions:sessions.length,best:bestPct(sessions),latest:latestPct(sessions),misses:countObject(saved.misses)}}
+function practicalStats(){const saved=loadJson("asa101.practicalSkills.v1",{}), ratings=saved.ratings&&typeof saved.ratings==="object"?saved.ratings:{}, vals=Object.values(ratings), total=Number(saved.total)||33;return{done:vals.filter(function(v){return v==="done"}).length,reps:vals.filter(function(v){return v==="rep"}).length,total}}
+function checklistStats(){const arr=loadJson("asa101.checklist.v1",[]);return{done:Array.isArray(arr)?arr.length:0,total:40}}
+function planStats(){const saved=loadJson("asa101.coursePlan.v1",{});return{done:countObject(saved),total:34}}
+function weakStats(){const arr=loadJson("asa101.weak.v1",[]);return{count:Array.isArray(arr)?arr.length:0}}
+function logStats(){const logs=loadJson("asa101.logbook.v1",[]), entries=Array.isArray(logs)?logs:[];return{entries:entries.length,hours:entries.reduce(function(sum,e){return sum+(Number(e.hours)||0)},0)}}
+function flashStats(){const saved=loadJson("asa101.flashcards.v1",{}), recs=Object.values(saved||{}), now=Date.now();return{started:recs.length,known:recs.filter(function(r){return Number(r.stage)>=3}).length,due:recs.filter(function(r){return !Number(r.due)||Number(r.due)<=now}).length}}
+function termStats(){const saved=loadJson("asa101.terms.v1",{}), vals=Object.values(saved||{});return{known:vals.filter(function(v){return v==="known"}).length,practice:vals.filter(function(v){return v==="practice"}).length}}
+function rulesStats(){const saved=loadJson("asa101.rulesGame.v1",{}), runs=Array.isArray(saved.runs)?saved.runs:[];return{runs:runs.length,best:bestPct(runs),misses:countObject(saved.misses)}}
+function weatherStats(){const saved=loadJson("asa101.weather.v1",{}), runs=Array.isArray(saved.runs)?saved.runs:[], decoder=saved.decoder&&typeof saved.decoder==="object"?saved.decoder:{};return{runs:runs.length,best:bestPct(runs),decoderAttempts:Number(decoder.attempts)||0}}
+function vhfStats(){const saved=loadJson("asa101.vhf.v1",{}), runs=Array.isArray(saved.runs)?saved.runs:[], rehearsal=saved.rehearsal&&typeof saved.rehearsal==="object"?saved.rehearsal:{};return{runs:runs.length,best:bestPct(runs),rehearsals:Number(rehearsal.attempts)||0,exact:Number(rehearsal.exact)||0}}
+function cobStats(){const saved=loadJson("asa101.cob.v1",{}), runs=Array.isArray(saved.runs)?saved.runs:[], sequence=saved.sequence&&typeof saved.sequence==="object"?saved.sequence:{};return{runs:runs.length,best:bestPct(runs),sequenceAttempts:Number(sequence.attempts)||0,exact:Number(sequence.exact)||0}}
+function addPriority(list,level,title,detail,action,url){list.push({level,title,detail,action,url})}
+function renderCram(){const ts=testStats(), ch=checkrideStats(), pr=practicalStats(), ck=checklistStats(), pl=planStats(), wk=weakStats(), lg=logStats(), fl=flashStats(), terms=termStats(), rules=rulesStats(), wt=weatherStats(), vf=vhfStats(), cob=cobStats();const priorities=[];
+ if(!ts.sessions||ts.best<80)addPriority(priorities,3,"Written-test pass line","Your best saved practice test is "+(ts.sessions?ts.best+"%":"not started")+". Finish at least one 50-question or full-bank run above 80%.","Run a saved practice test","/practice-tests");
+ if(wk.count>0)addPriority(priorities,wk.count>12?3:2,"Saved weak questions",wk.count+" missed questions are still in the weak-area queue. Clear the cluster before test day.","Run weak-area review","/practice-tests");
+ if(!ch.sessions||ch.best<80)addPriority(priorities,3,"Oral and practical checkride prompts","The checkride simulator is "+(ch.sessions?ch.best+"% best":"not started")+". Answer prompts aloud and save a clean run.","Open checkride simulator","/checkride");
+ if(pr.done<Math.ceil(pr.total*.6)||pr.reps>0)addPriority(priorities,3,"On-water practical skills",pr.done+"/"+pr.total+" practical drills are marked done and "+pr.reps+" still need reps.","Review practical skills","/practical-skills");
+ if(rules.runs<2||rules.best<80)addPriority(priorities,2,"Navigation rules and signals","Rules-game best is "+(rules.runs?rules.best+"%":"not started")+". Mix right-of-way, lights, fog, and sound signals.","Play rules scenarios","/rules-road-game");
+ if(cob.sequenceAttempts<1||cob.best<80)addPriority(priorities,2,"Crew-overboard first minute","COB sequence attempts: "+cob.sequenceAttempts+". Make shout, throw, point, mark, return, recover automatic.","Drill crew overboard","/crew-overboard");
+ if(wt.decoderAttempts<2||wt.best<70)addPriority(priorities,2,"Weather decision making","Weather decoder attempts: "+wt.decoderAttempts+". Practice gusts, advisories, fog, storms, cold water, and lee shores.","Decode weather forecast","/weather-trainer");
+ if(vf.rehearsals<1||vf.best<80)addPriority(priorities,2,"VHF call order","VHF rehearsal attempts: "+vf.rehearsals+". Practice distress, urgency, safety, routine hailing, and radio-check order.","Rehearse VHF calls","/vhf-radio");
+ if(fl.started<30||fl.due>15)addPriority(priorities,1,"Flashcard recall",fl.started+" flashcards started, "+fl.due+" due. Use hard/good/easy grading for terms that still hesitate.","Review due flashcards","/flashcards");
+ if(terms.practice>0||terms.known<40)addPriority(priorities,1,"Sailing vocabulary",terms.known+" terms known and "+terms.practice+" marked for practice. Clean up any vocabulary that still feels fuzzy.","Review term trainer","/sailing-terms");
+ if(ck.done<ck.total*.75)addPriority(priorities,1,"Checklist coverage",ck.done+"/"+ck.total+" checklist items are done. Skim untouched sections for gaps.","Open checklist","/checklist");
+ if(pl.done<10)addPriority(priorities,1,"Study pacing",pl.done+"/"+pl.total+" learning-plan tasks are done. Pick a short final path for the time you have left.","Open learning plan","/course-plan");
+ priorities.sort(function(a,b){return b.level-a.level||a.title.localeCompare(b.title)});currentPriorities=priorities.slice(0,6);
+ const high=priorities.filter(function(p){return p.level>=3}).length, status=high?"focus":priorities.length?"polish":"ready";
+ document.getElementById("cramStatusBox").textContent=status;document.getElementById("cramTestBox").textContent=ts.sessions?ts.best+"%":"none";document.getElementById("cramWeakBox").textContent=wk.count;document.getElementById("cramPracticalBox").textContent=pr.done+"/"+pr.total;document.getElementById("cramPriorityBox").textContent=high;
+ document.getElementById("cramStatus").innerHTML="<strong>"+(status==="ready"?"Final polish mode.":status==="polish"?"Good base; clean up the loose ends.":"High-priority gaps first.")+"</strong> "+(status==="ready"?"Run one final mixed test, one simulator mission, and one checkride session.":"Work the first few cards below before rereading the static cram sheet.")+" Saved logbook: "+lg.entries+" entries / "+lg.hours.toFixed(lg.hours%1?1:0)+" hours.";
+ document.getElementById("priorityGrid").innerHTML=(currentPriorities.length?currentPriorities:[{level:1,title:"No major saved gaps",detail:"Your saved browser data does not show a major gap. Keep the review active: one full-bank test, one checkride session, one simulator mission, one weather drill, and one COB sequence.",action:"Open readiness",url:"/readiness"}]).map(function(p){return"<a class='card' href='"+p.url+"' style='text-decoration:none;color:var(--text)'><span class='pill'>priority "+p.level+"</span><h3 style='margin-top:8px'>"+esc(p.title)+"</h3><p>"+esc(p.detail)+"</p><p><strong>"+esc(p.action)+"</strong></p></a>"}).join("");
+ document.getElementById("finalPlan").innerHTML="<strong>Final 45-minute loop:</strong><ol><li>"+(currentPriorities[0]?esc(currentPriorities[0].action):"Run a full-bank practice test")+"</li><li>Read the matching section of this cram sheet out loud.</li><li>Explain one mistake in skipper language: rule, risk, action, margin.</li><li>Finish with one practical or simulator drill, then save the result to your logbook.</li></ol>";
+}
+function saveCramToLogbook(){renderCram();let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}const top=currentPriorities.slice(0,4);logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Exam cram",location:"Browser final review",hours:0,weather:"",confidence:top.some(function(p){return p.level>=3})?3:4,skills:["final review","ASA 101 knowledge","test preparation"],notes:"Final review priorities: "+(top.map(function(p){return p.title}).join("; ")||"no major saved gaps")+".",next:top[0]?top[0].action:"Run one full-bank test and one simulator mission."});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("cramStatus").insertAdjacentHTML("beforeend","<p><strong>Saved final review note to local logbook.</strong></p>");if(window.va)window.va("event","exam_cram_saved_to_logbook",{priorities:top.length});}catch(err){document.getElementById("cramStatus").insertAdjacentHTML("beforeend","<p><strong>Could not save to logbook in this browser.</strong></p>")}}
+renderCram();
+</script>
 <!-- Offline support -->
 <script>
 if ("serviceWorker" in navigator) {

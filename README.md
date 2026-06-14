@@ -22,6 +22,7 @@ Core interactive practice:
 - **Crew briefing builder** — pre-departure skipper script for safety gear, movement, docking roles, weather limits, VHF, and crew overboard
 - **Practice logbook** — saved browser log for sailing hours, conditions, skills practiced, confidence, weak spots, skill analytics, stale gaps, next-drill queue, and CSV export
 - **Progress backup** — export, import, review, and clear saved browser progress across the trainer
+- **Personalized exam cram** — printable final review that turns saved tests, weak areas, checkride, practical skills, weather, VHF, rules, COB, flashcards, and logbook data into final priorities
 - **Weather decision trainer** — saved go/no-go drills, marine forecast decoder practice, risk-cue review, and logbook export
 - **Chartwork trainer** — knots, nautical miles, ETA math, reciprocal bearings, buoyage, chart symbols, and anchor scope
 - **Rules of the road game** — saved mixed right-of-way, navigation lights, sound signals, fog, traffic, weak-topic review, and logbook export
