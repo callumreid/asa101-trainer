@@ -162,7 +162,7 @@ function standardsStats(){
   const gaps=STANDARD_ITEMS.filter(item=>(Number(ratings[item[0]])||0)<2).slice(0,10).map(item=>({label:item[1],drill:item[2],rating:Number(ratings[item[0]])||0}));
   return {ready,signed,coach,total:52,gaps};
 }
-function testStats(){const saved=readJson("asa101.testSessions.v1",{});const sessions=Array.isArray(saved.sessions)?saved.sessions:[];return{count:sessions.length,best:bestPct(sessions),latest:sessions[0]?Number(sessions[0].pct)||0:0}}
+function testStats(){const saved=readJson("asa101.testSessions.v1",{});const sessions=Array.isArray(saved.sessions)?saved.sessions:[], certRuns=Array.isArray(saved.certRuns)?saved.certRuns:[], latestCert=certRuns[0]||null;return{count:sessions.length,best:bestPct(sessions),latest:sessions[0]?Number(sessions[0].pct)||0:0,certRuns:certRuns.length,certBest:bestPct(certRuns),certLatest:latestCert?Number(latestCert.pct)||0:0,certPassed:certRuns.some(function(run){return Number(run.pct)>=80&&!run.timeExpired})}}
 function checkrideStats(){const saved=readJson("asa101.checkride.v1",{});const sessions=Array.isArray(saved.sessions)?saved.sessions:[];return{count:sessions.length,best:bestPct(sessions),latest:sessions[0]?Number(sessions[0].pct)||0:0,misses:saved.misses&&typeof saved.misses==="object"?Object.keys(saved.misses).length:0}}
 function finalSailStats(){const saved=readJson("asa101.finalSail.v1",{});const runs=Array.isArray(saved.runs)?saved.runs:[];return{count:runs.length,best:bestPct(runs),latest:runs[0]?Number(runs[0].pct)||0:0}}
 function drillStats(){const saved=readJson("asa101.drillLibrary.v1",{});return{queue:Array.isArray(saved.queue)?saved.queue:[],practiced:saved.practiced&&typeof saved.practiced==="object"?Object.keys(saved.practiced).length:0}}
@@ -206,7 +206,7 @@ function packetText(){
     gapLines.length?gapLines.join("\n"):"- No unrated standards gaps in the saved audit.",
     "",
     "Written and scenario prep",
-    `- Practice tests: ${t.count ? `${t.best}% best (${t.latest}% latest)` : "none saved"}`,
+    `- Practice tests: ${t.count ? `${t.best}% best (${t.latest}% latest)` : "none saved"}; certification rehearsal: ${t.certRuns ? `${t.certLatest}% latest / ${t.certBest}% best${t.certPassed ? " (pass line met)" : " (needs retest)"}` : "none saved"}`,
     `- Checkride prompts: ${c.count ? `${c.best}% best (${c.latest}% latest), ${c.misses} missed prompt topics` : "none saved"}`,
     `- Final sail scenarios: ${f.count ? `${f.best}% best (${f.latest}% latest)` : "none saved"}`,
     weak.length?"- Saved weak written topics: "+weak.map(item=>item.topic||item.cat||item.id||"weak item").join(", "):"- No saved written weak queue.",
@@ -238,7 +238,7 @@ function render(){
   $("packetPreview").textContent=packetText();
   $("sourceGrid").innerHTML=[
     ["Standards audit",s.ready+"/"+s.total+" ready, "+s.coach+" need coach","/standards-audit"],
-    ["Practice tests",t.count?t.best+"% best across "+t.count+" sessions":"no saved tests","/practice-tests"],
+    ["Practice tests",(t.count?t.best+"% best across "+t.count+" sessions":"no saved tests")+(t.certRuns?"; cert rehearsal "+t.certLatest+"%"+(t.certPassed?" pass":" retest"):"; no cert rehearsal"),"/practice-tests"],
     ["Checkride",c.count?c.best+"% best, "+c.misses+" misses":"no saved checkride","/checkride"],
     ["Practical passport",p.passports?p.passports+" saved, "+p.done+"/"+p.total+" done":p.done+"/"+p.total+" done, no passport yet","/practical-skills"],
     ["Drill library",d.queue.length+" queued, "+d.practiced+" practiced","/drill-library"],
@@ -259,7 +259,7 @@ function savePacketToLogbook(){
   const logs=readJson(LOG_KEY,[]);
   const safeLogs=Array.isArray(logs)?logs:[];
   const s=standardsStats(), t=testStats(), c=checkrideStats(), p=practicalStats();
-  safeLogs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Instructor packet",location:"ASA 101 prep handoff",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round((s.ready/s.total)*5))),skills:["instructor packet","checkride prep","standards audit","practical passport"],notes:`Instructor packet generated: ${s.ready}/${s.total} standards ready, practical passport ${p.passports} saved / ${p.done}/${p.total} done, test best ${t.best||0}%, checkride best ${c.best||0}%.`,next:s.gaps[0]?s.gaps[0].drill:"Ask instructor for one next on-water correction."});
+  safeLogs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Instructor packet",location:"ASA 101 prep handoff",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round((s.ready/s.total)*5))),skills:["instructor packet","checkride prep","standards audit","practical passport"],notes:`Instructor packet generated: ${s.ready}/${s.total} standards ready, practical passport ${p.passports} saved / ${p.done}/${p.total} done, test best ${t.best||0}%, cert rehearsal ${t.certRuns?t.certLatest+"%":"none"}, checkride best ${c.best||0}%.`,next:s.gaps[0]?s.gaps[0].drill:"Ask instructor for one next on-water correction."});
   localStorage.setItem(LOG_KEY,JSON.stringify(safeLogs));
   if(window.va)window.va("event","instructor_packet_logbook_saved",{ready:s.ready});
   alert("Saved packet note to logbook.");
