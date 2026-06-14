@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASA 101 Instructor Packet - Sailing Progress and Checkride Handoff</title>
+<meta name="description" content="Generate a printable ASA 101 instructor packet from saved Sailing Trainer progress: standards audit, checkride, practice tests, drill queue, practice-session plan, logbook hours, weak areas, and questions.">
+<link rel="canonical" href="https://sailingtrainer.com/instructor-packet">
+<meta property="og:title" content="ASA 101 Instructor Packet">
+<meta property="og:description" content="Create a concise handoff sheet from saved ASA 101 standards, test, drill, practice sail, and logbook progress.">
+<meta property="og:type" content="article">
+<!-- SEO enhancements -->
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#146a8c">
+<meta property="og:site_name" content="ASA 101 Skipper Trainer">
+<meta property="og:url" content="https://sailingtrainer.com/instructor-packet">
+<meta property="og:image" content="https://sailingtrainer.com/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ASA 101 Instructor Packet">
+<meta name="twitter:description" content="Printable ASA 101 checkride handoff from saved standards, tests, drills, and logbook progress.">
+<meta name="twitter:image" content="https://sailingtrainer.com/og.png">
+<!-- /SEO enhancements -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Sailing Trainer">
+<link rel="stylesheet" href="/site.css">
+<style>
+.packet-preview{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.55;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow:auto}
+.packet-section{break-inside:avoid}
+@media print{.nav,.toolbar,footer,.no-print{display:none !important}body{background:#fff;color:#111}main{max-width:none}.card,.packet-preview{border:0;padding:0}.packet-preview{font-size:11px}}
+</style>
+<meta name="google-adsense-account" content="ca-pub-1188658046265173">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
+<!-- Structured data -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/instructor-packet#learning-resource","url":"https://sailingtrainer.com/instructor-packet","name":"ASA 101 Instructor Packet - Sailing Progress and Checkride Handoff","headline":"ASA 101 Instructor Packet - Sailing Progress and Checkride Handoff","description":"Generate a printable ASA 101 instructor packet from saved Sailing Trainer progress: standards audit, checkride, practice tests, drill queue, practice-session plan, logbook hours, weak areas, and questions.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Worksheet","Assessment","Progress report"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"sailing instructor handoff"},{"@type":"Thing","name":"sailing checkride prep"},{"@type":"Thing","name":"basic keelboat sailing"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<!-- /Structured data -->
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/">⛵ ASA 101 Skipper Trainer</a>
+  <a href="/instructor-packet" class="on">Instructor packet</a>
+  <a href="/standards-audit">Standards</a>
+  <a href="/readiness">Readiness</a>
+  <a href="/checkride">Checkride</a>
+  <a href="/drill-library">Drills</a>
+  <a href="/practice-session">Practice sail</a>
+  <a href="/logbook">Logbook</a>
+  <a href="/resources">Resources</a>
+</header>
+<main>
+<h1>ASA 101 instructor packet</h1>
+<p class="lead">Bring one clean handoff to your instructor: what you have practiced, which standards still need coaching, what you want watched on the water, and the next drills you plan to run.</p>
+
+<div class="statbar">
+  <div class="stat"><span class="mini">Standards ready</span><b id="standardsBox">0/52</b></div>
+  <div class="stat"><span class="mini">Best written test</span><b id="testBox">none</b></div>
+  <div class="stat"><span class="mini">Checkride best</span><b id="checkrideBox">none</b></div>
+  <div class="stat"><span class="mini">Logged hours</span><b id="hoursBox">0</b></div>
+  <div class="stat"><span class="mini">Queued drills</span><b id="drillBox">0</b></div>
+</div>
+
+<section class="card no-print">
+  <h2 style="margin-top:0">Packet actions</h2>
+  <p class="mini">This page reads existing saved progress. It saves only if you choose "Save packet snapshot" or "Save packet to logbook". Storage key: <code>asa101.instructorPacket.v1</code>.</p>
+  <div class="toolbar">
+    <button class="btn" onclick="copyPacket()">Copy packet</button>
+    <button class="btn secondary" onclick="savePacket()">Save packet snapshot</button>
+    <button class="btn secondary" onclick="savePacketToLogbook()">Save packet to logbook</button>
+    <button class="btn secondary" onclick="window.print()">Print packet</button>
+    <a class="btn secondary" href="/standards-audit">Update standards audit</a>
+    <a class="btn secondary" href="/practice-session">Build practice sail</a>
+  </div>
+</section>
+
+<section class="card packet-section">
+  <h2 style="margin-top:0">Instructor handoff preview</h2>
+  <div id="packetPreview" class="packet-preview"></div>
+</section>
+
+<section class="card no-print">
+  <h2 style="margin-top:0">Where the packet pulls from</h2>
+  <div id="sourceGrid" class="grid"></div>
+</section>
+</main>
+<footer>
+  <p>A free practice aid for the ASA 101 basic keelboat written exam. Not affiliated with or endorsed by the American Sailing Association. Some links on this site may be affiliate links; as an Amazon Associate this site earns from qualifying purchases.</p>
+  <p><a href="/">Trainer</a> · <a href="/instructor-packet">Instructor packet</a> · <a href="/standards-audit">Standards audit</a> · <a href="/readiness">Readiness</a> · <a href="/progress">Progress</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/callumreid/asa101-trainer">GitHub</a></p>
+</footer>
+<script>
+const PACKET_KEY="asa101.instructorPacket.v1";
+const LOG_KEY="asa101.logbook.v1";
+const STANDARD_ITEMS=[
+  ["hull-deck-rig","Boat parts and functions","Walk the boat and explain each part's job."],
+  ["sails-controls","Sails, sail parts, and controls","Trace every control from hand to sail."],
+  ["direction-crew-terms","Directional and crew terms","Give a 90-second boat-language briefing."],
+  ["points-maneuvers","Points of sail and maneuver names","Draw the wind clock and name every point."],
+  ["helm-commands","Helm commands and crew responses","Run dry command sequences with crew responses."],
+  ["lookout","Lookout responsibility","Call traffic and closest-point concerns early."],
+  ["opposite-tacks","Sailboats on opposite tacks","Drill port/starboard cases."],
+  ["same-tack","Sailboats on same tack","Draw windward/leeward cases."],
+  ["overtaking","Overtaking","Practice mixed rules with overtaking overrides."],
+  ["power-head-on","Power-driven vessels head-on","Identify head-on power traffic early."],
+  ["power-crossing","Power-driven vessels crossing","Draw crossing cases."],
+  ["sail-power-crossing","Sailboat crossing powerboat","Run traffic simulator reps."],
+  ["commercial-traffic","Commercial traffic and danger signal","Plan a harbor route outside constrained channels."],
+  ["lateral-aids","Lateral aids to navigation","Trace a harbor entrance and call marks."],
+  ["non-lateral-aids","Safe-water, special, and regulatory markers","Build a mark briefing."],
+  ["federal-equipment","Required safety equipment","Run the vessel safety check."],
+  ["nav-lights","Navigation lights","Point to each real fixture."],
+  ["float-plan","Float plan","Build route, crew, return-time, and overdue triggers."],
+  ["accident-reporting","Accident reporting basics","Find local reporting triggers."],
+  ["bac-limit","Alcohol and operating limits","Write personal impairment and fatigue limits."],
+  ["pfd-use","PFD use","Fit every crew member and explain the wear rule."],
+  ["halyards-furlers","Halyards and furling gear","Run a slow hoist and lower sequence."],
+  ["downhaul-cunningham","Downhaul or Cunningham","Explain the sail-shape change."],
+  ["outhaul","Outhaul","Compare loose and tight foot tension."],
+  ["boom-vang","Boom vang","Explain leech and boom-height control."],
+  ["mainsheet","Mainsheet","Practice ease-until-luff, trim-until-quiet."],
+  ["jibsheets","Jibsheets","Rehearse release, trim, winch safety, and tailing."],
+  ["winches","Winches","Dry-practice wraps and controlled easing."],
+  ["traveler","Traveler","Explain traveler versus mainsheet."],
+  ["depart-dock","Depart dock or mooring","Brief departure, abort point, and line roles."],
+  ["maintain-course","Select and maintain tack and course","Sail a short triangle and announce each leg."],
+  ["irons","Get out of irons","Practice one intentional irons recovery."],
+  ["head-up","Head up","Call heading up and name the new point of sail."],
+  ["bear-away","Bear away","Ease progressively while bearing away."],
+  ["close-hauled","Sail close-hauled","Hold close-hauled without pinching."],
+  ["close-reach","Sail close reach","Call sheet changes from close-hauled to close reach."],
+  ["beam-reach","Sail beam reach","Avoid overtrim on a beam reach."],
+  ["broad-reach","Sail broad reach","Brief boom zone and vang awareness."],
+  ["run","Sail on a run","Explain broad reach versus dead run risk."],
+  ["tack","Tack","Run five tacks with full crew responses."],
+  ["jibe","Jibe","Practice controlled dry-jibe commands."],
+  ["crew-actions","Crew responses and actions","Rotate helm, trim, lookout, and safety roles."],
+  ["man-overboard","Crew overboard under sail","Rehearse shout, throw, point, mark, return, recover."],
+  ["stow-sails-lines","Lower, furl, stow sails and lines","Close the boat and inspect every line."],
+  ["return-dock","Return to dock or mooring","Brief approach, abort point, lines, and fenders."],
+  ["secure-vessel","Secure vessel","Finish with closeout checklist and debrief note."],
+  ["figure-eight","Figure-8 knot","Tie five clean figure-8 knots."],
+  ["square-reef","Square or reef knot","Tie and state limits."],
+  ["clove","Clove hitch","Tie and say when to back it up."],
+  ["round-turn","Round turn and two half hitches","Tie and inspect the half hitches."],
+  ["cleat-hitch","Cleat hitch","Tie on a cleat with a control turn and lock."],
+  ["bowline","Bowline","Tie five dressed bowlines."]
+];
+const standardById=Object.fromEntries(STANDARD_ITEMS.map(item=>[item[0],{label:item[1],drill:item[2]}]));
+function $(id){return document.getElementById(id)}
+function esc(value){return String(value??"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function readJson(key,fallback){try{const raw=JSON.parse(localStorage.getItem(key)||"null");return raw==null?fallback:raw}catch(err){return fallback}}
+function bestPct(list){return(Array.isArray(list)?list:[]).reduce((max,item)=>Math.max(max,Number(item.pct)||Number(item.score)||0),0)}
+function standardsStats(){
+  const saved=readJson("asa101.standardsAudit.v1",{});
+  const ratings=saved.ratings&&typeof saved.ratings==="object"?saved.ratings:{};
+  const values=Object.values(ratings).map(Number);
+  const ready=values.filter(v=>v>=2).length, signed=values.filter(v=>v===3).length, coach=values.filter(v=>v===1).length;
+  const gaps=STANDARD_ITEMS.filter(item=>(Number(ratings[item[0]])||0)<2).slice(0,10).map(item=>({label:item[1],drill:item[2],rating:Number(ratings[item[0]])||0}));
+  return {ready,signed,coach,total:52,gaps};
+}
+function testStats(){const saved=readJson("asa101.testSessions.v1",{});const sessions=Array.isArray(saved.sessions)?saved.sessions:[];return{count:sessions.length,best:bestPct(sessions),latest:sessions[0]?Number(sessions[0].pct)||0:0}}
+function checkrideStats(){const saved=readJson("asa101.checkride.v1",{});const sessions=Array.isArray(saved.sessions)?saved.sessions:[];return{count:sessions.length,best:bestPct(sessions),latest:sessions[0]?Number(sessions[0].pct)||0:0,misses:saved.misses&&typeof saved.misses==="object"?Object.keys(saved.misses).length:0}}
+function finalSailStats(){const saved=readJson("asa101.finalSail.v1",{});const runs=Array.isArray(saved.runs)?saved.runs:[];return{count:runs.length,best:bestPct(runs),latest:runs[0]?Number(runs[0].pct)||0:0}}
+function drillStats(){const saved=readJson("asa101.drillLibrary.v1",{});return{queue:Array.isArray(saved.queue)?saved.queue:[],practiced:saved.practiced&&typeof saved.practiced==="object"?Object.keys(saved.practiced).length:0}}
+function sessionStats(){const saved=readJson("asa101.practiceSession.v1",{});return{plans:Array.isArray(saved.plans)?saved.plans.length:0,sessions:Array.isArray(saved.sessions)?saved.sessions.length:0,gates:saved.checked&&typeof saved.checked==="object"?Object.keys(saved.checked).length:0,rolePlan:saved.rolePlan||null}}
+function logStats(){const logs=readJson("asa101.logbook.v1",[]);const entries=Array.isArray(logs)?logs:[];const hours=entries.reduce((sum,e)=>sum+(Number(e.hours)||0),0);const skills=[...new Set(entries.flatMap(e=>Array.isArray(e.skills)?e.skills:[]))];return{entries,hours,skills}}
+function weakQueue(){const weak=readJson("asa101.weak.v1",[]);return Array.isArray(weak)?weak.slice(0,8):[]}
+function packetText(){
+  const s=standardsStats(), t=testStats(), c=checkrideStats(), f=finalSailStats(), d=drillStats(), ps=sessionStats(), l=logStats(), weak=weakQueue();
+  const drillLines=d.queue.slice(0,8).map((item,i)=>`${i+1}. ${item.title||item.id} - ${item.proof||item.brief||"practice and debrief"}`);
+  const gapLines=s.gaps.map((gap,i)=>`${i+1}. ${gap.label} (${gap.rating===1?"needs coach":"not ready"}) - ${gap.drill}`);
+  const questionLines=s.gaps.slice(0,5).map((gap,i)=>`${i+1}. Please watch my ${gap.label.toLowerCase()} and give one correction I can drill next.`);
+  return [
+    "ASA 101 INSTRUCTOR PACKET",
+    "Generated: "+new Date().toLocaleString(),
+    "",
+    "Goal",
+    "- Use class time for observed skill correction, not basic orientation.",
+    "- Please verify what is actually ready on the water and downgrade anything that is shaky.",
+    "",
+    "Standards evidence",
+    `- Ready or instructor verified: ${s.ready}/${s.total}`,
+    `- Instructor verified: ${s.signed}`,
+    `- Marked needs coach: ${s.coach}`,
+    "",
+    "Top standards gaps",
+    gapLines.length?gapLines.join("\n"):"- No unrated standards gaps in the saved audit.",
+    "",
+    "Written and scenario prep",
+    `- Practice tests: ${t.count ? `${t.best}% best (${t.latest}% latest)` : "none saved"}`,
+    `- Checkride prompts: ${c.count ? `${c.best}% best (${c.latest}% latest), ${c.misses} missed prompt topics` : "none saved"}`,
+    `- Final sail scenarios: ${f.count ? `${f.best}% best (${f.latest}% latest)` : "none saved"}`,
+    weak.length?"- Saved weak written topics: "+weak.map(item=>item.topic||item.cat||item.id||"weak item").join(", "):"- No saved written weak queue.",
+    "",
+    "On-water practice plan",
+    `- Practice-session plans: ${ps.plans}; completed sessions: ${ps.sessions}; safety gates checked: ${ps.gates}/6`,
+    `- Drill-library queued drills: ${d.queue.length}; practiced drill types: ${d.practiced}`,
+    ps.rolePlan?`- Crew role plan saved for: ${(ps.rolePlan.crew||[]).join(", ") || "crew not named"}`:"- No crew role plan copied into the practice-session planner yet.",
+    drillLines.length?drillLines.join("\n"):"- No queued drills yet.",
+    "",
+    "Logbook snapshot",
+    `- Entries: ${l.entries.length}; hours: ${l.hours.toFixed(l.hours%1?1:0)}; skill areas: ${l.skills.slice(0,12).join(", ") || "none saved"}`,
+    "",
+    "Questions for instructor",
+    questionLines.length?questionLines.join("\n"):"1. Please choose one real on-water habit I should drill next.",
+    "",
+    "Student closeout",
+    "- After class: log one skill improved, one weak spot, one instructor correction, and one next drill."
+  ].join("\n");
+}
+function render(){
+  const s=standardsStats(), t=testStats(), c=checkrideStats(), d=drillStats(), l=logStats(), ps=sessionStats();
+  $("standardsBox").textContent=s.ready+"/"+s.total;
+  $("testBox").textContent=t.count?t.best+"%":"none";
+  $("checkrideBox").textContent=c.count?c.best+"%":"none";
+  $("hoursBox").textContent=l.hours.toFixed(l.hours%1?1:0);
+  $("drillBox").textContent=d.queue.length;
+  $("packetPreview").textContent=packetText();
+  $("sourceGrid").innerHTML=[
+    ["Standards audit",s.ready+"/"+s.total+" ready, "+s.coach+" need coach","/standards-audit"],
+    ["Practice tests",t.count?t.best+"% best across "+t.count+" sessions":"no saved tests","/practice-tests"],
+    ["Checkride",c.count?c.best+"% best, "+c.misses+" misses":"no saved checkride","/checkride"],
+    ["Drill library",d.queue.length+" queued, "+d.practiced+" practiced","/drill-library"],
+    ["Practice session",ps.plans+" plans, "+ps.sessions+" sessions, "+ps.gates+"/6 gates","/practice-session"],
+    ["Logbook",l.entries.length+" entries, "+l.hours.toFixed(l.hours%1?1:0)+" hours","/logbook"]
+  ].map(card=>"<a class='card' href='"+card[2]+"' style='text-decoration:none;color:var(--text)'><h3 style='margin-top:0'>"+esc(card[0])+"</h3><p>"+esc(card[1])+"</p></a>").join("");
+}
+async function copyPacket(){try{await navigator.clipboard.writeText(packetText());alert("Copied instructor packet.")}catch(err){alert(packetText())}}
+function savePacket(){
+  const saved=readJson(PACKET_KEY,{packets:[]});
+  const packets=Array.isArray(saved.packets)?saved.packets:[];
+  packets.unshift({date:new Date().toISOString(),text:packetText()});
+  localStorage.setItem(PACKET_KEY,JSON.stringify({packets:packets.slice(0,8),updatedAt:new Date().toISOString()}));
+  if(window.va)window.va("event","instructor_packet_saved",{packets:packets.length});
+  alert("Saved packet snapshot.");
+}
+function savePacketToLogbook(){
+  const logs=readJson(LOG_KEY,[]);
+  const safeLogs=Array.isArray(logs)?logs:[];
+  const s=standardsStats(), t=testStats(), c=checkrideStats();
+  safeLogs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Instructor packet",location:"ASA 101 prep handoff",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round((s.ready/s.total)*5))),skills:["instructor packet","checkride prep","standards audit"],notes:`Instructor packet generated: ${s.ready}/${s.total} standards ready, test best ${t.best||0}%, checkride best ${c.best||0}%.`,next:s.gaps[0]?s.gaps[0].drill:"Ask instructor for one next on-water correction."});
+  localStorage.setItem(LOG_KEY,JSON.stringify(safeLogs));
+  if(window.va)window.va("event","instructor_packet_logbook_saved",{ready:s.ready});
+  alert("Saved packet note to logbook.");
+}
+render();
+</script>
+<!-- Offline support -->
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("/service-worker.js").catch(function () {});
+  });
+}
+</script>
+<!-- /Offline support -->
+<!-- Vercel Web Analytics -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+<!-- /Vercel Web Analytics -->
+</body>
+</html>
