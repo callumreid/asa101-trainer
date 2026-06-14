@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ASA 101 Weak-Area Coach - Targeted Sailing Remediation Plan</title>
-<meta name="description" content="Turn saved ASA 101 weak areas into a targeted remediation plan. Reads missed tests, standards gaps, simulator decisions, checkride misses, weak drills, and logbook evidence, then creates learn, rehearse, and prove steps.">
+<meta name="description" content="Turn saved ASA 101 weak areas into targeted remediation sprints. Reads missed tests, standards gaps, simulator decisions, checkride misses, weak drills, and logbook evidence, then creates learn, rehearse, prove, and retest steps.">
 <link rel="canonical" href="https://sailingtrainer.com/weak-areas">
 <meta property="og:title" content="ASA 101 Weak-Area Coach">
-<meta property="og:description" content="A saved weak-area remediation coach for ASA 101 written knowledge and on-water sailing skills.">
+<meta property="og:description" content="A saved weak-area remediation coach and repair sprint for ASA 101 written knowledge and on-water sailing skills.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ASA 101 Weak-Area Coach">
-<meta name="twitter:description" content="Convert saved sailing misses into learn, rehearse, and prove steps.">
+<meta name="twitter:description" content="Convert saved sailing misses into learn, rehearse, prove, and retest steps.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -34,13 +34,19 @@
 .repair-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .repair-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .repair-step{border:1px solid var(--border);border-radius:8px;padding:9px;background:var(--midbg)}
+.sprint-panel{display:grid;gap:10px}
+.sprint-meta{display:flex;gap:8px;flex-wrap:wrap}
+.sprint-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sprint-check{border:1px solid var(--border);border-radius:8px;padding:10px;background:var(--midbg);display:grid;gap:8px;align-content:start}
+.sprint-check.done{border-color:rgba(46,125,50,.45);background:rgba(46,125,50,.08)}
+.sprint-note{min-height:74px}
 .plan-text{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.55;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px;overflow:auto}
-@media(max-width:680px){.repair-top{display:block}.repair-steps{grid-template-columns:1fr}}
+@media(max-width:680px){.repair-top{display:block}.repair-steps,.sprint-track{grid-template-columns:1fr}}
 </style>
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/weak-areas#learning-resource","url":"https://sailingtrainer.com/weak-areas","name":"ASA 101 Weak-Area Coach - Targeted Sailing Remediation Plan","headline":"ASA 101 Weak-Area Coach - Targeted Sailing Remediation Plan","description":"Turn saved ASA 101 weak areas into a targeted remediation plan. Reads missed tests, standards gaps, simulator decisions, checkride misses, weak drills, and logbook evidence, then creates learn, rehearse, and prove steps.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Assessment","Study guide","Practice activity"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"sailing remediation"},{"@type":"Thing","name":"retrieval practice"},{"@type":"Thing","name":"basic keelboat sailing"}],"teaches":["ASA 101 weak-area review","targeted sailing practice","retrieval practice","on-water proof tasks","sailing checkride preparation"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/weak-areas#learning-resource","url":"https://sailingtrainer.com/weak-areas","name":"ASA 101 Weak-Area Coach - Targeted Sailing Remediation Plan","headline":"ASA 101 Weak-Area Coach - Targeted Sailing Remediation Plan","description":"Turn saved ASA 101 weak areas into a targeted remediation sprint. Reads missed tests, standards gaps, simulator decisions, checkride misses, weak drills, and logbook evidence, then creates learn, rehearse, prove, and retest steps.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Assessment","Study guide","Practice activity"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"sailing remediation"},{"@type":"Thing","name":"retrieval practice"},{"@type":"Thing","name":"basic keelboat sailing"}],"teaches":["ASA 101 weak-area review","targeted sailing practice","retrieval practice","on-water proof tasks","sailing checkride preparation"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -67,11 +73,12 @@
   <div class="stat"><span class="mini">Written misses</span><b id="writtenBox">0</b></div>
   <div class="stat"><span class="mini">On-water misses</span><b id="waterBox">0</b></div>
   <div class="stat"><span class="mini">Saved plans</span><b id="savedBox">0</b></div>
+  <div class="stat"><span class="mini">Repair sprints</span><b id="sprintBox">0</b></div>
 </div>
 
 <section class="card">
   <h2 style="margin-top:0">Repair actions</h2>
-  <p class="mini">Passive visits only read known Sailing Trainer progress keys. This page writes only when you save a plan, send top repairs to the drill library, or save a logbook note. Storage key: <code>asa101.weakCoach.v1</code>.</p>
+  <p class="mini">Passive visits only read known Sailing Trainer progress keys. This page writes only when you save a plan, start or finish a repair sprint, send repairs to the drill library, or save a logbook note. Storage key: <code>asa101.weakCoach.v1</code>.</p>
   <div class="toolbar" id="filters"></div>
   <div class="toolbar">
     <button class="btn" onclick="sendRepairsToDrills()">Send top repairs to drill library</button>
@@ -80,6 +87,12 @@
     <button class="btn secondary" onclick="copyPlan()">Copy plan</button>
     <a class="btn secondary" href="/instructor-packet">Open instructor packet</a>
   </div>
+</section>
+
+<section class="card" id="repairSprint">
+  <h2 style="margin-top:0">Repair sprint</h2>
+  <p class="mini">Work three to five weak topics at a time. Mark the recall step, the boat-habit rehearsal, and the proof attempt separately so readiness can tell whether a miss was only planned or actually repaired.</p>
+  <div id="sprintStage" class="sprint-panel"></div>
 </section>
 
 <section class="card">
@@ -110,6 +123,8 @@ const DRILL_KEY="asa101.drillLibrary.v1";
 const LOG_KEY="asa101.logbook.v1";
 const FILTERS=[["all","All"],["written","Written"],["rules","Rules"],["handling","Handling"],["safety","Safety"],["planning","Planning"],["assessment","Assessment"]];
 let activeFilter="all";
+let activeSprint=null;
+let sprintMessage="";
 const CAT_META={
   Boat:{area:"handling",href:"/boat-parts",learn:"Review boat language and point to each part on a real boat.",rehearse:"Walk bow to stern and say each part's job and hazard.",prove:"Run boat-parts trainer above 80% or rate the linked standards ready."},
   Wind:{area:"handling",href:"/points-of-sail",learn:"Redraw the wind clock from memory.",rehearse:"Sail or simulate close-hauled, reaches, and run while calling trim changes.",prove:"Run points of sail or simulator until the weak angle stops repeating."},
@@ -144,6 +159,14 @@ const STANDARD_LABELS={
 function $(id){return document.getElementById(id)}
 function esc(value){return String(value??"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
 function readJson(key,fallback){try{const raw=JSON.parse(localStorage.getItem(key)||"null");return raw==null?fallback:raw}catch(err){return fallback}}
+function readCoachStore(){
+  const saved=readJson(STORE_KEY,{});
+  saved.plans=Array.isArray(saved.plans)?saved.plans:[];
+  saved.sprints=Array.isArray(saved.sprints)?saved.sprints:[];
+  saved.latestSprint=saved.latestSprint&&typeof saved.latestSprint==="object"?saved.latestSprint:null;
+  return saved;
+}
+function writeCoachStore(saved){saved.updatedAt=new Date().toISOString();localStorage.setItem(STORE_KEY,JSON.stringify(saved))}
 function bestPct(list){return(Array.isArray(list)?list:[]).reduce(function(max,item){return Math.max(max,Number(item.pct)||Number(item.score)||0)},0)}
 function countObject(value){return value&&typeof value==="object"?Object.keys(value).length:0}
 function slug(value){return String(value||"repair").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,70)||"repair"}
@@ -271,23 +294,128 @@ function planText(){
 function renderFilters(){ $("filters").innerHTML=FILTERS.map(function(pair){return"<button class='"+(activeFilter===pair[0]?"on":"")+"' onclick='activeFilter=\""+pair[0]+"\";render()'>"+esc(pair[1])+"</button>"}).join("")}
 function render(){
   renderFilters();
-  const repairs=filteredRepairs(), all=collectAllRepairs(), saved=readJson(STORE_KEY,{});
+  const repairs=filteredRepairs(), all=collectAllRepairs(), saved=readCoachStore();
   $("topicBox").textContent=all.length;
   $("priorityBox").textContent=all.filter(function(item){return item.score>=6}).length;
   $("writtenBox").textContent=all.filter(function(item){return item.area==="written"}).length;
   $("waterBox").textContent=all.filter(function(item){return item.area!=="written"}).length;
-  $("savedBox").textContent=Array.isArray(saved.plans)?saved.plans.length:0;
+  $("savedBox").textContent=saved.plans.length;
+  $("sprintBox").textContent=saved.sprints.length;
   $("planPreview").textContent=planText();
   $("repairStage").innerHTML=repairs.length?repairs.map(function(item,i){
     return "<article class='card repair-card'><div class='repair-top'><div><span class='pill'>priority "+esc(item.score)+"</span><span class='pill'>"+esc(item.area)+"</span><h2 style='margin-top:6px'>"+esc(item.title)+"</h2><p class='mini'>"+esc(item.source)+"</p></div><a class='btn secondary' href='"+item.href+"'>Open trainer</a></div><p>"+esc(item.detail)+"</p><div class='repair-steps'><div class='repair-step'><strong>Learn</strong><p>"+esc(item.learn)+"</p></div><div class='repair-step'><strong>Rehearse</strong><p>"+esc(item.rehearse)+"</p></div><div class='repair-step'><strong>Prove</strong><p>"+esc(item.prove)+"</p></div></div></article>";
   }).join(""):"<section class='card'><h2 style='margin-top:0'>No saved weak areas yet</h2><p>Run a practice test, standards audit, simulator mission, vessel safety check, or mistake clinic. Misses will appear here as repair topics.</p><p><a class='btn' href='/practice-tests'>Start practice test</a><a class='btn secondary' href='/standards-audit'>Open standards audit</a><a class='btn secondary' href='/simulator'>Run simulator</a></p></section>";
+  renderSprint();
 }
 function topRepairs(){return collectAllRepairs().slice(0,6)}
+function sprintRepairs(){const repairs=filteredRepairs().slice(0,5);return repairs.length?repairs:collectAllRepairs().slice(0,5)}
+function sprintRepairSnapshot(item){return{id:item.id,title:item.title,area:item.area,source:item.source,score:item.score,detail:item.detail,href:item.href,learn:item.learn,rehearse:item.rehearse,prove:item.prove,learnDone:false,rehearseDone:false,proveDone:false,stillWeak:false,note:""}}
+function sprintSummary(sprint){
+  const repairs=Array.isArray(sprint&&sprint.repairs)?sprint.repairs:[];
+  const complete=repairs.filter(function(item){return item.learnDone&&item.rehearseDone&&item.proveDone}).length;
+  const weak=repairs.filter(function(item){return item.stillWeak||!item.proveDone}).length;
+  return{total:repairs.length,complete,weak,pct:repairs.length?Math.round(complete/repairs.length*100):0,learned:repairs.filter(function(item){return item.learnDone}).length,rehearsed:repairs.filter(function(item){return item.rehearseDone}).length,proved:repairs.filter(function(item){return item.proveDone}).length};
+}
+function currentSprintRepair(){return activeSprint&&activeSprint.repairs?activeSprint.repairs[activeSprint.index]:null}
+function startRepairSprint(){
+  const repairs=sprintRepairs();
+  if(!repairs.length){alert("No saved weak areas to sprint yet.");return}
+  activeSprint={id:Date.now(),date:new Date().toISOString(),filter:activeFilter,index:0,repairs:repairs.map(sprintRepairSnapshot)};
+  sprintMessage="";
+  if(window.va)window.va("event","weak_coach_sprint_started",{repairs:repairs.length,filter:activeFilter});
+  renderSprint();
+}
+function setSprintStep(field){
+  const item=currentSprintRepair();
+  if(!item)return;
+  item[field]=!item[field];
+  if(item.learnDone&&item.rehearseDone&&item.proveDone)item.stillWeak=false;
+  renderSprint();
+}
+function setSprintStillWeak(){
+  const item=currentSprintRepair();
+  if(!item)return;
+  item.stillWeak=!item.stillWeak;
+  renderSprint();
+}
+function setSprintNote(value){const item=currentSprintRepair();if(item)item.note=value}
+function moveSprint(delta){
+  if(!activeSprint)return;
+  activeSprint.index=Math.max(0,Math.min(activeSprint.repairs.length-1,activeSprint.index+delta));
+  renderSprint();
+}
+function finishRepairSprint(){
+  if(!activeSprint)return;
+  const finished=Object.assign({},activeSprint,{finishedAt:new Date().toISOString(),summary:sprintSummary(activeSprint)});
+  delete finished.index;
+  const saved=readCoachStore();
+  saved.sprints.unshift(finished);
+  saved.sprints=saved.sprints.slice(0,12);
+  saved.latestSprint=finished;
+  writeCoachStore(saved);
+  sprintMessage="Saved repair sprint: "+finished.summary.complete+"/"+finished.summary.total+" topics proved, "+finished.summary.weak+" still weak.";
+  activeSprint=null;
+  if(window.va)window.va("event","weak_coach_sprint_finished",{repairs:finished.summary.total,proved:finished.summary.complete,weak:finished.summary.weak});
+  render();
+}
+function sprintWeakRepairs(sprint){
+  const repairs=Array.isArray(sprint&&sprint.repairs)?sprint.repairs:[];
+  return repairs.filter(function(item){return item.stillWeak||!item.proveDone});
+}
+function activeOrLatestSprint(){return activeSprint||readCoachStore().latestSprint}
+function sendSprintWeakToDrills(){
+  const sprint=activeOrLatestSprint(), repairs=sprintWeakRepairs(sprint);
+  if(!repairs.length){alert("No still-weak sprint repairs to send.");return}
+  const store=readJson(DRILL_KEY,{});
+  const queue=Array.isArray(store.queue)?store.queue:[];
+  repairs.forEach(function(item){
+    const id="weak-sprint-"+slug(item.id);
+    if(queue.some(function(existing){return existing&&existing.id===id}))return;
+    queue.push({id:id,title:"Sprint repair: "+item.title,area:item.area==="written"?"assessment":item.area,areaLabel:"Repair sprint",level:"targeted",water:item.area==="written"?"dock":"dock and underway",minutes:20,brief:item.detail,setup:item.learn,reps:item.rehearse,proof:item.prove,link:item.href});
+  });
+  store.queue=queue.slice(0,12);
+  store.updatedAt=new Date().toISOString();
+  localStorage.setItem(DRILL_KEY,JSON.stringify(store));
+  if(window.va)window.va("event","weak_coach_sprint_sent_to_drills",{count:repairs.length});
+  alert("Sent still-weak sprint repairs to the drill library.");
+}
+function saveSprintToLogbook(){
+  const sprint=activeOrLatestSprint();
+  if(!sprint){alert("No repair sprint to save yet.");return}
+  const summary=sprint.summary||sprintSummary(sprint), weak=sprintWeakRepairs(sprint);
+  const logs=readJson(LOG_KEY,[]);
+  const safeLogs=Array.isArray(logs)?logs:[];
+  const notes=(sprint.repairs||[]).filter(function(item){return item.note}).map(function(item){return item.title+": "+item.note}).join(" ");
+  safeLogs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Weak-area repair sprint",location:"ASA 101 targeted review",hours:0,weather:"",confidence:summary.weak?3:4,skills:["weak-area sprint","retrieval practice","targeted proof"].concat(Array.from(new Set((sprint.repairs||[]).map(function(item){return item.area})))),notes:"Repair sprint: "+summary.complete+"/"+summary.total+" topics proved; still weak: "+(weak.map(function(item){return item.title}).join("; ")||"none")+". "+notes,next:weak[0]?weak[0].prove:"Retest with a mixed practice test or simulator mission."});
+  localStorage.setItem(LOG_KEY,JSON.stringify(safeLogs));
+  if(window.va)window.va("event","weak_coach_sprint_logbook_saved",{weak:summary.weak});
+  alert("Saved repair sprint to logbook.");
+}
+function renderSprint(){
+  const stage=$("sprintStage");
+  if(!stage)return;
+  if(activeSprint){
+    const item=currentSprintRepair(), summary=sprintSummary(activeSprint), pos=activeSprint.index+1;
+    stage.innerHTML="<div class='sprint-meta'><span class='pill'>topic "+pos+"/"+activeSprint.repairs.length+"</span><span class='pill'>"+summary.pct+"% proved</span><span class='pill'>"+summary.weak+" still weak</span><span class='pill'>"+esc(activeSprint.filter)+" filter</span></div>"+
+      "<article class='repair-card'><div class='repair-top'><div><span class='pill'>priority "+esc(item.score)+"</span><span class='pill'>"+esc(item.area)+"</span><h3 style='margin-top:6px'>"+esc(item.title)+"</h3><p class='mini'>"+esc(item.source)+"</p></div><a class='btn secondary' href='"+item.href+"'>Open trainer</a></div><p>"+esc(item.detail)+"</p>"+
+      "<div class='sprint-track'><div class='sprint-check "+(item.learnDone?"done":"")+"'><strong>Learn</strong><p>"+esc(item.learn)+"</p><button class='btn secondary' onclick='setSprintStep(\"learnDone\")'>"+(item.learnDone?"Learn done":"Mark learn done")+"</button></div>"+
+      "<div class='sprint-check "+(item.rehearseDone?"done":"")+"'><strong>Rehearse</strong><p>"+esc(item.rehearse)+"</p><button class='btn secondary' onclick='setSprintStep(\"rehearseDone\")'>"+(item.rehearseDone?"Rehearsed":"Mark rehearsed")+"</button></div>"+
+      "<div class='sprint-check "+(item.proveDone?"done":"")+"'><strong>Prove</strong><p>"+esc(item.prove)+"</p><button class='btn secondary' onclick='setSprintStep(\"proveDone\")'>"+(item.proveDone?"Proved":"Mark proved")+"</button></div></div>"+
+      "<label class='mini' for='sprintNote'>Sprint note</label><textarea id='sprintNote' class='textarea sprint-note' oninput='setSprintNote(this.value)' placeholder='What was the miss, correction, or proof evidence?'>"+esc(item.note||"")+"</textarea>"+
+      "<div class='toolbar'><button class='btn secondary' onclick='moveSprint(-1)' "+(activeSprint.index===0?"disabled":"")+">Previous</button><button class='btn secondary' onclick='moveSprint(1)' "+(activeSprint.index>=activeSprint.repairs.length-1?"disabled":"")+">Next</button><button class='btn secondary' onclick='setSprintStillWeak()'>"+(item.stillWeak?"Still weak marked":"Mark still weak")+"</button><button class='btn secondary' onclick='sendSprintWeakToDrills()'>Send weak to drills</button><button class='btn secondary' onclick='saveSprintToLogbook()'>Save to logbook</button><button class='btn' onclick='finishRepairSprint()'>Finish sprint</button></div></article>";
+    return;
+  }
+  const saved=readCoachStore(), latest=saved.latestSprint, summary=latest?(latest.summary||sprintSummary(latest)):null, repairs=sprintRepairs();
+  stage.innerHTML=(sprintMessage?"<div class='callout'>"+esc(sprintMessage)+"</div>":"")+
+    (latest?"<div class='callout'><strong>Latest sprint:</strong> "+summary.complete+"/"+summary.total+" topics proved, "+summary.pct+"% complete, "+summary.weak+" still weak. <span class='mini'>Finished "+esc((latest.finishedAt||latest.date||"").slice(0,10))+"</span></div>":"<div class='callout'>No repair sprint saved yet. Start with the highest-priority weak topics above.</div>")+
+    "<div class='toolbar'><button class='btn' onclick='startRepairSprint()'>Start repair sprint</button><button class='btn secondary' onclick='sendSprintWeakToDrills()' "+(!latest?"disabled":"")+">Send still-weak to drills</button><button class='btn secondary' onclick='saveSprintToLogbook()' "+(!latest?"disabled":"")+">Save sprint to logbook</button></div>"+
+    "<p class='mini'>Next sprint will use "+repairs.length+" topic"+(repairs.length===1?"":"s")+" from the current filter.</p>";
+}
 function savePlan(){
-  const saved=readJson(STORE_KEY,{plans:[]});
-  const plans=Array.isArray(saved.plans)?saved.plans:[];
-  plans.unshift({date:new Date().toISOString(),repairs:topRepairs(),text:planText()});
-  localStorage.setItem(STORE_KEY,JSON.stringify({plans:plans.slice(0,10),updatedAt:new Date().toISOString()}));
+  const saved=readCoachStore();
+  saved.plans.unshift({date:new Date().toISOString(),repairs:topRepairs(),text:planText()});
+  saved.plans=saved.plans.slice(0,10);
+  writeCoachStore(saved);
   if(window.va)window.va("event","weak_coach_plan_saved",{repairs:topRepairs().length});
   render();
   alert("Saved weak-area repair plan.");
