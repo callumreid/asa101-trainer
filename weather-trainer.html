@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sailing Weather Decision Trainer - ASA 101 Go/No-Go Practice</title>
-<meta name="description" content="Practice beginner sailing weather decisions: go, reef, shorten the plan, turn back, or stay at the dock based on wind, gusts, waves, visibility, advisories, and daylight.">
+<title>Sailing Weather Decision Trainer - ASA 101 Forecast Decoder</title>
+<meta name="description" content="Practice beginner sailing weather decisions and forecast decoding: go, reef, shorten the plan, turn back, or stay at the dock based on wind, gusts, waves, visibility, advisories, storms, and daylight.">
 <link rel="canonical" href="https://sailingtrainer.com/weather-trainer">
 <meta property="og:title" content="Sailing Weather Decision Trainer">
-<meta property="og:description" content="Go/no-go weather practice for ASA 101 sailors: wind, gusts, waves, fog, advisories, storms, and daylight.">
+<meta property="og:description" content="Go/no-go weather practice and forecast decoder games for ASA 101 sailors: wind, gusts, waves, fog, advisories, storms, and daylight.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sailing Weather Decision Trainer">
-<meta name="twitter:description" content="Go/no-go weather practice for ASA 101 sailors: wind, gusts, waves, fog, advisories, storms, and daylight.">
+<meta name="twitter:description" content="Go/no-go weather practice and forecast decoder games for ASA 101 sailors: wind, gusts, waves, fog, advisories, storms, and daylight.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -29,10 +29,16 @@
 <link rel="apple-touch-icon" href="/icon-192.png">
 <meta name="apple-mobile-web-app-title" content="Sailing Trainer">
 <link rel="stylesheet" href="/site.css">
+<style>
+.forecast-text{white-space:pre-wrap;background:var(--mid);border:1px solid var(--border);border-radius:8px;padding:12px;font-size:14px}
+.hazard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:10px 0}
+.hazard-grid label{display:block;border:1px solid var(--border);border-radius:8px;padding:9px;background:var(--card)}
+.weather-review{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+</style>
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/weather-trainer#learning-resource","url":"https://sailingtrainer.com/weather-trainer","name":"Sailing Weather Decision Trainer - ASA 101 Go/No-Go Practice","headline":"Sailing Weather Decision Trainer - ASA 101 Go/No-Go Practice","description":"Practice beginner sailing weather decisions: go, reef, shorten the plan, turn back, or stay at the dock based on wind, gusts, waves, visibility, advisories, and daylight.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Simulation","about":[{"@type":"Thing","name":"marine weather"},{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"sailing safety"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/weather-trainer#learning-resource","url":"https://sailingtrainer.com/weather-trainer","name":"Sailing Weather Decision Trainer - ASA 101 Forecast Decoder","headline":"Sailing Weather Decision Trainer - ASA 101 Forecast Decoder","description":"Practice beginner sailing weather decisions and forecast decoding: go, reef, shorten the plan, turn back, or stay at the dock based on wind, gusts, waves, visibility, advisories, storms, and daylight.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Simulation","about":[{"@type":"Thing","name":"marine weather"},{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"sailing safety"},{"@type":"Thing","name":"marine forecast"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -58,12 +64,15 @@
 </header>
 <main>
 <h1>Sailing weather decision trainer</h1>
-<p class="lead">ASA 101 sailing is daylight, familiar waters, and light-to-moderate conditions. This drill trains the skipper habit: read the whole forecast, then choose the safest beginner plan.</p>
+<p class="lead">ASA 101 sailing is daylight, familiar waters, and light-to-moderate conditions. Train the skipper habit: read the whole forecast, spot the real risk cues, then choose the safest beginner plan.</p>
 
 <div class="statbar">
   <div class="stat"><span class="mini">Scenario</span><b id="scenarioBox">1/12</b></div>
   <div class="stat"><span class="mini">Score</span><b id="scoreBox">0</b></div>
   <div class="stat"><span class="mini">Streak</span><b id="streakBox">0</b></div>
+  <div class="stat"><span class="mini">Saved reps</span><b id="savedBox">0</b></div>
+  <div class="stat"><span class="mini">Best saved</span><b id="bestBox">-</b></div>
+  <div class="stat"><span class="mini">Decoder accuracy</span><b id="decodeBox">-</b></div>
   <div class="stat"><span class="mini">Beginner envelope</span><b>daylight / moderate</b></div>
 </div>
 
@@ -72,8 +81,22 @@
 <div class="controls" style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0">
   <button class="btn" onclick="nextScenario()">Next scenario</button>
   <button class="btn secondary" onclick="restart()">Restart drill</button>
+  <button class="btn secondary" onclick="saveWeatherToLogbook()">Save latest to logbook</button>
   <a class="btn secondary" href="/weather">Read weather guide</a>
 </div>
+
+<section class="card">
+  <h2 style="margin-top:0">Forecast decoder lab</h2>
+  <p class="mini">Read a marine-forecast-style brief, mark every cue that affects a beginner ASA 101 plan, then choose the conservative skipper action.</p>
+  <div id="decoderStage"></div>
+  <p><button class="btn" onclick="nextForecast()">Next forecast</button><button class="btn secondary" onclick="resetWeatherProgress()">Reset weather progress</button></p>
+</section>
+
+<section class="card">
+  <h2 style="margin-top:0">Saved weather practice</h2>
+  <div id="weatherReview" class="weather-review"></div>
+  <p class="mini">Saved locally in <code>asa101.weather.v1</code>. Export it from <a href="/progress">Progress backup</a> with the rest of your trainer data.</p>
+</section>
 
 <h2>Decision rules this drill reinforces</h2>
 <div class="grid">
@@ -96,6 +119,23 @@
   <p><a href="/">Trainer</a> · <a href="/simulator">Simulator</a> · <a href="/practice-tests">Practice tests</a> · <a href="/flashcards">Flashcards</a> · <a href="/gear">Gear</a> · <a href="/community">Community</a> · <a href="/checklist">Checklist</a> · <a href="/weather-trainer">Weather trainer</a> · <a href="/resources">Resources</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/callumreid/asa101-trainer">GitHub</a></p>
 </footer>
 <script>
+const WEATHER_KEY="asa101.weather.v1", LOG_KEY="asa101.logbook.v1";
+const HAZARDS=[
+ {id:"gusts",label:"Gusts or overpowered boat"},
+ {id:"advisory",label:"Small Craft Advisory"},
+ {id:"thunder",label:"Thunderstorm / squall risk"},
+ {id:"visibility",label:"Fog, dark, or poor visibility"},
+ {id:"waves",label:"Steep waves or wind against current"},
+ {id:"cold",label:"Cold water or exposure"},
+ {id:"lee",label:"Lee shore / hard return"},
+ {id:"daylight",label:"Daylight or current timing"}
+];
+const ACTIONS=[
+ {id:"go",label:"Go with normal practice plan"},
+ {id:"reef",label:"Go smaller: reef, protected water, short route"},
+ {id:"shorten",label:"Shorten or return early"},
+ {id:"dock",label:"Stay docked / postpone"}
+];
 const SCENARIOS=[
  {forecast:"NW wind 6 to 10 kt. Seas 1 ft. Sunny. Good visibility. Return before 1500.", setting:"Two-hour ASA practice sail in familiar protected water with rested crew.", best:0, choices:["Go practice tacks and sail trim","Stay at the dock","Reef before leaving","Wait until sunset"], why:"This fits the beginner envelope: daylight, familiar water, light wind, low seas, clear visibility, and a short plan."},
  {forecast:"S wind 10 to 14 kt, gusts to 22 kt by afternoon. Seas 2 to 3 ft.", setting:"New crew, first day after ASA 101, open bay route with a long downwind return.", best:2, choices:["Full-sail open-bay loop","Stay on a reefed protected-water route","Ignore gusts because sustained wind is moderate","Leave late and see what happens"], why:"The gust number drives the beginner decision. A reefed, protected, easy-exit plan is the safer training choice."},
@@ -110,13 +150,45 @@ const SCENARIOS=[
  {forecast:"Dark line on the water, sudden cool air, and a fast wind shift while already sailing.", setting:"You are 15 minutes from the harbor entrance.", best:0, choices:["Shorten sail and head in now","Keep practicing until rain starts","Sail deeper downwind","Anchor in the channel"], why:"Those are classic squall/front cues. Reduce sail and return before the crew is fighting the boat."},
  {forecast:"Wind 8 kt, sunset 1930, current turns foul at 1845.", setting:"It is 1715 and the planned route normally takes two hours in fair current.", best:1, choices:["Start anyway because wind is light","Build a shorter plan or stay at the dock","Skip navigation lights because it is not night yet","Motor out farther to save time"], why:"Daylight and current are part of weather planning. Do not start a route that requires rushing the return."}
 ];
-let order=[], idx=0, score=0, streak=0, answered=false;
+const DECODERS=[
+ {name:"Protected morning",forecast:"REST OF TODAY\nNW winds 5 to 10 kt. Waves 1 ft or less. Sunny. Visibility unrestricted. High tide slack around 1100.",setting:"Two-hour skills practice in familiar protected water with an instructor nearby.",hazards:[],action:"go",why:"This fits a beginner practice envelope: low wind, low waves, daylight, visibility, and a short route."},
+ {name:"Gusty afternoon",forecast:"TODAY\nS winds 10 to 15 kt with gusts up to 25 kt. Waves 1 to 3 ft. Isolated showers after 1500.",setting:"First post-ASA solo practice with two new crew and a long downwind return.",hazards:["gusts"],action:"reef",why:"The gust number matters more than the average. Reef, stay in protected water, or shorten the plan."},
+ {name:"Advisory day",forecast:"SMALL CRAFT ADVISORY IN EFFECT FROM NOON THROUGH THIS EVENING\nSW winds 15 to 20 kt with gusts up to 30 kt. Waves 3 to 4 ft. Showers likely.",setting:"Casual practice sail with no heavy-weather objective.",hazards:["advisory","gusts","waves"],action:"dock",why:"For a beginner skipper, the advisory and gusts make this a dockside training day."},
+ {name:"Fog in traffic",forecast:"MORNING\nDense fog. Visibility one quarter mile or less, improving after 1300. Light and variable wind.",setting:"Busy harbor with ferries and tour boats.",hazards:["visibility"],action:"shorten",why:"Fog changes lookout, sound signals, navigation, and traffic risk. Delay until visibility improves."},
+ {name:"Wind against current",forecast:"AFTERNOON\nE winds 12 to 16 kt. Strong ebb at the inlet. Short steep chop reported near the channel mouth.",setting:"Crew is comfortable in flat water but new to chop.",hazards:["waves"],action:"reef",why:"Wind against current can turn moderate wind into steep, tiring waves. Keep the route protected or postpone the inlet."},
+ {name:"Cold-water warm day",forecast:"TODAY\nAir 72 F, water 49 F. W winds 6 to 9 kt. Sunny.",setting:"Everyone is dressed for a warm picnic sail.",hazards:["cold"],action:"go",why:"The weather can be sail-able, but cold water changes clothing, PFD, and recovery planning. Dress for immersion risk."},
+ {name:"Squall line",forecast:"NOWCAST\nDark line west of the harbor. Sudden cool air and a 30 degree wind shift. Thunder heard in the distance.",setting:"You are already sailing 15 minutes from the marina.",hazards:["thunder","gusts"],action:"shorten",why:"Those are return-now cues. Reduce sail, head in, and keep the crew organized before the squall arrives."},
+ {name:"Offshore build",forecast:"TODAY\nN winds 8 to 12 kt increasing to 18 kt late. Clear sky.",setting:"N wind is offshore for your lake. The far shore is a lee shore with limited landing options.",hazards:["gusts","lee"],action:"reef",why:"Offshore wind and a hard return reduce margin. Stay close to the upwind shore, reef early, or postpone."},
+ {name:"Late start",forecast:"EVENING\nW winds 7 to 10 kt. Sunset 1930. Current turns foul at 1845.",setting:"It is 1715 and the planned route normally takes two hours in fair current.",hazards:["daylight"],action:"shorten",why:"Daylight and current are part of weather planning. Pick a shorter loop or stay at the dock."},
+ {name:"Thunder window",forecast:"MORNING\nSW winds 5 to 8 kt. Thunderstorms possible after 1500. Hot and humid.",setting:"You can be back by 1230 with a short route or 1600 with the full route.",hazards:["thunder","daylight"],action:"shorten",why:"A short early sail can be reasonable; stretching toward the thunderstorm window is the mistake."}
+];
+let order=[], idx=0, score=0, streak=0, answered=false, runRecorded=false;
+let decoderOrder=[], decoderIdx=0, decoderAnswered=false;
 const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
-function restart(){order=shuf(SCENARIOS.map((_,i)=>i));idx=0;score=0;streak=0;answered=false;paint();}
-function nextScenario(){if(idx<order.length-1){idx++;answered=false;paint();}else{document.getElementById("stage").innerHTML="<div class='callout'><strong>Drill complete.</strong> Final score: "+score+"/"+SCENARIOS.length+". Retake it until the conservative calls feel automatic.</div>";}}
+function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function loadWeather(){try{const saved=JSON.parse(localStorage.getItem(WEATHER_KEY)||"{}");return saved&&typeof saved==="object"?Object.assign({runs:[],decoder:{attempts:0,exact:0,totalScore:0},latest:null},saved):{runs:[],decoder:{attempts:0,exact:0,totalScore:0},latest:null}}catch(err){return{runs:[],decoder:{attempts:0,exact:0,totalScore:0},latest:null}}}
+let weatherStore=loadWeather();
+function saveWeather(){try{localStorage.setItem(WEATHER_KEY,JSON.stringify(weatherStore))}catch(err){}}
+function recordWeatherRun(mode,points,total,label,notes){const pct=Math.round(points/Math.max(1,total)*100);const run={mode,points,total,pct,label,notes,date:new Date().toISOString()};weatherStore.runs=[run].concat(Array.isArray(weatherStore.runs)?weatherStore.runs:[]).slice(0,20);weatherStore.latest=run;saveWeather();renderSavedWeather();if(window.va)window.va("event","weather_trainer_recorded",{mode,pct});return run}
+function renderSavedWeather(){const runs=Array.isArray(weatherStore.runs)?weatherStore.runs:[];const best=runs.reduce((max,run)=>Math.max(max,Number(run.pct)||0),0);const decoder=weatherStore.decoder||{attempts:0,totalScore:0,exact:0};document.getElementById("savedBox").textContent=runs.length;document.getElementById("bestBox").textContent=runs.length?best+"%":"-";document.getElementById("decodeBox").textContent=decoder.attempts?Math.round(decoder.totalScore/decoder.attempts)+"%":"-";document.getElementById("weatherReview").innerHTML=[
+  ["Latest run",runs[0]?esc(runs[0].label)+" - "+runs[0].pct+"%":"No saved weather run yet"],
+  ["Forecast decoder",decoder.attempts?decoder.attempts+" attempts, "+decoder.exact+" exact calls":"No decoder attempts yet"],
+  ["Best score",runs.length?best+"%":"-"]
+].map(item=>"<div class='card'><h3 style='margin-top:0'>"+item[0]+"</h3><p>"+item[1]+"</p></div>").join("")}
+function resetWeatherProgress(){if(!confirm("Clear saved weather trainer progress in this browser?"))return;weatherStore={runs:[],decoder:{attempts:0,exact:0,totalScore:0},latest:null};saveWeather();renderSavedWeather();paintDecoder();}
+function restart(){order=shuf(SCENARIOS.map((_,i)=>i));idx=0;score=0;streak=0;answered=false;runRecorded=false;paint();}
+function finishDecisionDrill(){if(!runRecorded){recordWeatherRun("decision",score,SCENARIOS.length,"Weather decision drill",score+"/"+SCENARIOS.length+" go/no-go calls correct");runRecorded=true;}document.getElementById("stage").innerHTML="<div class='callout'><strong>Drill complete.</strong> Final score: "+score+"/"+SCENARIOS.length+". Retake it until conservative weather calls feel automatic, then run the forecast decoder.</div>";}
+function nextScenario(){if(idx<order.length-1){idx++;answered=false;paint();}else{finishDecisionDrill();}}
 function answer(i){if(answered)return;answered=true;const s=SCENARIOS[order[idx]], ok=i===s.best;if(ok){score++;streak++;}else{streak=0;}paint(i);}
 function paint(picked){const s=SCENARIOS[order[idx]];document.getElementById("scenarioBox").textContent=(idx+1)+"/"+order.length;document.getElementById("scoreBox").textContent=score;document.getElementById("streakBox").textContent=streak;let html="<p class='mini'>Forecast</p><h2 style='margin-top:0'>"+s.forecast+"</h2><p><strong>Setting:</strong> "+s.setting+"</p><p class='mini'>Choose the best beginner skipper call.</p>";html+=s.choices.map((c,i)=>{let cls="choice";if(answered){if(i===s.best)cls+=" ok";else if(i===picked)cls+=" no";}return "<button class='"+cls+"' onclick='answer("+i+")'>"+c+"</button>";}).join("");if(answered){const ok=picked===s.best;html+="<div class='callout'><strong>"+(ok?"Good call.":"Better call: "+s.choices[s.best]+".")+"</strong> "+s.why+"</div>";}document.getElementById("stage").innerHTML=html;}
+function currentDecoder(){return DECODERS[decoderOrder[decoderIdx]]}
+function nextForecast(){if(!decoderOrder.length)decoderOrder=shuf(DECODERS.map((_,i)=>i));if(decoderIdx<decoderOrder.length-1)decoderIdx++;else{decoderOrder=shuf(DECODERS.map((_,i)=>i));decoderIdx=0;}decoderAnswered=false;paintDecoder();}
+function submitDecoder(){if(decoderAnswered)return;decoderAnswered=true;const d=currentDecoder();const selected=HAZARDS.filter(h=>document.getElementById("haz_"+h.id).checked).map(h=>h.id);const action=(document.querySelector("input[name='decoderAction']:checked")||{}).value||"";const missing=d.hazards.filter(h=>!selected.includes(h));const extra=selected.filter(h=>!d.hazards.includes(h));const hazardScore=Math.max(0,HAZARDS.length-missing.length-extra.length)/HAZARDS.length;const actionOk=action===d.action;const pct=Math.round(hazardScore*55+(actionOk?45:0));const exact=missing.length===0&&extra.length===0&&actionOk;weatherStore.decoder=weatherStore.decoder||{attempts:0,exact:0,totalScore:0};weatherStore.decoder.attempts++;weatherStore.decoder.totalScore+=pct;if(exact)weatherStore.decoder.exact++;recordWeatherRun("decoder",pct,100,d.name,(exact?"Exact forecast decode. ":"Forecast decode practice. ")+d.why);paintDecoder({selected,action,missing,extra,pct,exact,actionOk});}
+function paintDecoder(result){if(!decoderOrder.length)decoderOrder=shuf(DECODERS.map((_,i)=>i));const d=currentDecoder();const hazards=HAZARDS.map(h=>"<label><input id='haz_"+h.id+"' type='checkbox' "+(result&&result.selected.includes(h.id)?"checked":"")+" "+(decoderAnswered?"disabled":"")+"> "+h.label+"</label>").join("");const actions=ACTIONS.map(a=>"<label class='choice' style='cursor:pointer'><input type='radio' name='decoderAction' value='"+a.id+"' "+(result&&result.action===a.id?"checked":"")+" "+(decoderAnswered?"disabled":"")+"> "+a.label+"</label>").join("");let feedback="";if(result){const missing=result.missing.map(id=>HAZARDS.find(h=>h.id===id).label);const extra=result.extra.map(id=>HAZARDS.find(h=>h.id===id).label);const actionLabel=(ACTIONS.find(a=>a.id===d.action)||{}).label||d.action;feedback="<div class='callout'><strong>"+(result.exact?"Exact decode.":"Decoder score "+result.pct+"%.")+"</strong> Best action: "+esc(actionLabel)+". "+esc(d.why)+"</div>";if(missing.length||extra.length){feedback+="<p class='mini'>Missed: "+(missing.length?esc(missing.join(", ")):"none")+". Extra: "+(extra.length?esc(extra.join(", ")):"none")+".</p>";}}document.getElementById("decoderStage").innerHTML="<p class='mini'>"+esc(d.name)+"</p><div class='forecast-text'>"+esc(d.forecast)+"</div><p><strong>Setting:</strong> "+esc(d.setting)+"</p><h3>Risk cues</h3><div class='hazard-grid'>"+hazards+"</div><h3>Skipper action</h3>"+actions+"<p><button class='btn' onclick='submitDecoder()' "+(decoderAnswered?"disabled":"")+">Check forecast read</button></p>"+feedback;renderSavedWeather();}
+function saveWeatherToLogbook(){const latest=weatherStore.latest;if(!latest){document.getElementById("stage").insertAdjacentHTML("beforeend","<div class='callout'>Finish a weather drill or forecast decode first, then save it to your logbook.</div>");return;}let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Weather trainer",location:"Browser forecast practice",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round(latest.pct/20))),skills:["weather","reefing","go/no-go planning"],notes:latest.label+": "+latest.notes,next:latest.pct>=80?"Run a live marine forecast briefing before your next sail.":"Repeat the forecast decoder and identify every risk cue before choosing a plan."});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("stage").insertAdjacentHTML("beforeend","<div class='callout'>Saved latest weather practice to local logbook.</div>");if(window.va)window.va("event","weather_saved_to_logbook",{pct:latest.pct});}catch(err){document.getElementById("stage").insertAdjacentHTML("beforeend","<div class='callout'>Could not save to logbook in this browser.</div>");}}
 restart();
+paintDecoder();
+renderSavedWeather();
 </script>
 <!-- Offline support -->
 <script>

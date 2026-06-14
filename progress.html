@@ -101,7 +101,8 @@ const PROGRESS_KEYS=[
   ["asa101.gearpack.v1","Packing list","/gear"],
   ["asa101.communityPlan.v1","Community plan","/community"],
   ["asa101.crewBrief.v1","Crew briefing","/crew-briefing"],
-  ["asa101.floatplan.v1","Float plan","/float-plan"]
+  ["asa101.floatplan.v1","Float plan","/float-plan"],
+  ["asa101.weather.v1","Weather practice","/weather-trainer"]
 ];
 function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
 function readValue(key){const raw=localStorage.getItem(key);if(raw==null)return null;try{return JSON.parse(raw)}catch(err){return raw}}
