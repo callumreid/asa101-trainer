@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sound Signals Trainer - ASA 101 Horn, Whistle, and Fog Signal Practice</title>
-<meta name="description" content="Practice ASA 101 and beginner navigation sound signals: one short, two short, three short, five short danger signal, prolonged blasts, fog signals, and anchor signals.">
+<title>Saved Sound Signals Trainer - ASA 101 Horn, Whistle, and Fog Practice</title>
+<meta name="description" content="Practice and save ASA 101 navigation sound-signal mastery: one short, two short, three short, five short danger signal, prolonged blasts, fog signals, anchor signals, and builder drills.">
 <link rel="canonical" href="https://sailingtrainer.com/sound-signals">
 <meta property="og:title" content="Sound Signals Trainer">
-<meta property="og:description" content="Interactive horn, whistle, maneuvering, danger, fog, and anchor signal practice for beginner sailors.">
+<meta property="og:description" content="Saved horn, whistle, maneuvering, danger, fog, and anchor signal practice for beginner sailors.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sound Signals Trainer">
-<meta name="twitter:description" content="Interactive ASA 101 sound signal practice for horn, whistle, fog, danger, and anchor signals.">
+<meta name="twitter:description" content="Saved ASA 101 sound signal practice for horn, whistle, fog, danger, and anchor signals.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -43,7 +43,7 @@
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/sound-signals#learning-resource","url":"https://sailingtrainer.com/sound-signals","name":"Sound Signals Trainer - ASA 101 Horn, Whistle, and Fog Signal Practice","headline":"Sound Signals Trainer - ASA 101 Horn, Whistle, and Fog Signal Practice","description":"Practice ASA 101 and beginner navigation sound signals: one short, two short, three short, five short danger signal, prolonged blasts, fog signals, and anchor signals.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Simulation","about":[{"@type":"Thing","name":"navigation sound signals"},{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"COLREGS Rule 34"},{"@type":"Thing","name":"COLREGS Rule 35"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/sound-signals#learning-resource","url":"https://sailingtrainer.com/sound-signals","name":"Saved Sound Signals Trainer - ASA 101 Horn, Whistle, and Fog Practice","headline":"Saved Sound Signals Trainer - ASA 101 Horn, Whistle, and Fog Practice","description":"Practice and save ASA 101 navigation sound-signal mastery: one short, two short, three short, five short danger signal, prolonged blasts, fog signals, anchor signals, and builder drills.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Simulation","about":[{"@type":"Thing","name":"navigation sound signals"},{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"COLREGS Rule 34"},{"@type":"Thing","name":"COLREGS Rule 35"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -76,13 +76,22 @@
 <div class="statbar">
   <div class="stat"><span class="mini">Quiz card</span><b id="cardBox">1/12</b></div>
   <div class="stat"><span class="mini">Score</span><b id="scoreBox">0</b></div>
+  <div class="stat"><span class="mini">Saved runs</span><b id="savedBox">0</b></div>
+  <div class="stat"><span class="mini">Best saved</span><b id="bestBox">-</b></div>
+  <div class="stat"><span class="mini">Exact builds</span><b id="buildBox">0/0</b></div>
   <div class="stat"><span class="mini">Short blast</span><b>about 1 sec</b></div>
   <div class="stat"><span class="mini">Prolonged blast</span><b>4 to 6 sec</b></div>
 </div>
 
 <section id="stage" class="card" aria-live="polite"></section>
 
-<p><button class="btn" onclick="playCurrent()">Play this signal</button><button class="btn secondary" onclick="nextCard()">Next card</button><button class="btn secondary" onclick="restart()">Restart quiz</button></p>
+<p><button class="btn" onclick="playCurrent()">Play this signal</button><button class="btn secondary" onclick="nextCard()">Next card</button><button class="btn secondary" onclick="restart()">Restart quiz</button><button class="btn secondary" onclick="saveSignalsToLogbook()">Save latest to logbook</button></p>
+
+<section>
+  <h2 style="margin-top:0">Saved signal mastery</h2>
+  <div id="signalReview" class="grid"></div>
+  <p class="mini">Saved locally in <code>asa101.soundSignals.v1</code>. Export it from <a href="/progress">Progress backup</a> with the rest of your trainer data.</p>
+</section>
 
 <h2>Build the signal</h2>
 <section class="card" aria-live="polite">
@@ -156,16 +165,28 @@ const BUILD=[
  {topic:"Restricted visibility",prompt:"Build the fog signal for a power-driven vessel stopped and making no way.",pattern:["P","P"],answer:"Two prolonged blasts."},
  {topic:"Docking",prompt:"Build the signal for leaving a dock or berth.",pattern:["P"],answer:"One prolonged blast."}
 ];
+const SIGNAL_KEY="asa101.soundSignals.v1", LOG_KEY="asa101.logbook.v1";
 const label=t=>t==="P"?"prolonged":t==="S"?"short":"bell";
 const tokenClass=t=>t==="P"?"prolonged":t==="S"?"short":"bell";
 const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
-let order=[], idx=0, score=0, answered=false, buildIdx=0, built=[], audioCtx=null;
+let order=[], idx=0, score=0, answered=false, recorded=false, buildIdx=0, built=[], audioCtx=null;
+let signalStore=loadSignals();
+function loadSignals(){try{const saved=JSON.parse(localStorage.getItem(SIGNAL_KEY)||"{}");return saved&&typeof saved==="object"?Object.assign({runs:[],builder:{attempts:0,exact:0},latest:null},saved):{runs:[],builder:{attempts:0,exact:0},latest:null}}catch(err){return{runs:[],builder:{attempts:0,exact:0},latest:null}}}
+function saveSignals(){try{localStorage.setItem(SIGNAL_KEY,JSON.stringify(signalStore))}catch(err){}}
+function bestSignalRun(){return (signalStore.runs||[]).reduce((max,run)=>Math.max(max,Number(run.pct)||0),0)}
+function renderSavedSignals(){const runs=Array.isArray(signalStore.runs)?signalStore.runs:[], best=bestSignalRun(), builder=signalStore.builder||{attempts:0,exact:0};document.getElementById("savedBox").textContent=runs.length;document.getElementById("bestBox").textContent=runs.length?best+"%":"-";document.getElementById("buildBox").textContent=(Number(builder.exact)||0)+"/"+(Number(builder.attempts)||0);document.getElementById("signalReview").innerHTML=[
+ ["Latest run",runs[0]?runs[0].score+"/"+runs[0].total+" ("+runs[0].pct+"%)":"No saved runs yet"],
+ ["Best saved",runs.length?best+"%":"-"],
+ ["Builder accuracy",builder.attempts?Math.round((Number(builder.exact)||0)/(Number(builder.attempts)||1)*100)+"% exact":"No builder attempts yet"]
+].map(function(item){return"<div class='card'><h3 style='margin-top:0'>"+item[0]+"</h3><p>"+item[1]+"</p></div>"}).join("")}
+function recordSignalRun(){if(recorded||!order.length)return;recorded=true;const pct=Math.round(score/SIGNALS.length*100), session={date:new Date().toISOString(),mode:"sound-signal quiz",score,total:SIGNALS.length,pct};signalStore.runs=[session].concat(Array.isArray(signalStore.runs)?signalStore.runs:[]).slice(0,20);signalStore.latest=session;saveSignals();renderSavedSignals();if(window.va)window.va("event","sound_signals_recorded",{pct})}
+function saveSignalsToLogbook(){const latest=signalStore.latest;if(!latest){document.getElementById("stage").insertAdjacentHTML("beforeend","<div class='callout'>Finish a sound-signal quiz first, then save it to your logbook.</div>");return;}let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}const builder=signalStore.builder||{attempts:0,exact:0};logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Sound signals trainer",location:"Browser navigation rules practice",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round(latest.pct/20))),skills:["sound signals","navigation rules","restricted visibility"],notes:"Sound-signals quiz: "+latest.score+"/"+latest.total+" ("+latest.pct+"%). Builder exact: "+(Number(builder.exact)||0)+"/"+(Number(builder.attempts)||0)+".",next:latest.pct>=80?"Repeat the builder prompts and say each signal meaning aloud.":"Retake maneuvering, fog, danger, and anchor sound-signal cards."});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("stage").insertAdjacentHTML("beforeend","<div class='callout'>Saved latest sound-signal practice to local logbook.</div>");if(window.va)window.va("event","sound_signals_saved_to_logbook",{pct:latest.pct});}catch(err){document.getElementById("stage").insertAdjacentHTML("beforeend","<div class='callout'>Could not save to logbook in this browser.</div>")}}
 function renderPattern(pattern){return "<div class='signal-panel'><div class='signal-row'>"+pattern.map(t=>"<span class='blast "+tokenClass(t)+"'>"+label(t)+"</span>").join("")+"</div><div class='signal-caption'>Practice durations are visually compressed. A real prolonged blast is 4 to 6 seconds.</div></div>";}
 function current(){return SIGNALS[order[idx]];}
-function restart(){order=shuf(SIGNALS.map((_,i)=>i));idx=0;score=0;answered=false;paint();}
-function nextCard(){if(idx<order.length-1){idx++;answered=false;paint();}else{document.getElementById("stage").innerHTML="<div class='callout'><strong>Quiz complete.</strong> Score: "+score+"/"+SIGNALS.length+". Retake until maneuvering, fog, danger, and anchor signals feel automatic.</div>";}}
+function restart(){order=shuf(SIGNALS.map((_,i)=>i));idx=0;score=0;answered=false;recorded=false;paint();}
+function nextCard(){if(idx<order.length-1){idx++;answered=false;paint();}else{recordSignalRun();document.getElementById("stage").innerHTML="<div class='callout'><strong>Quiz complete.</strong> Score: "+score+"/"+SIGNALS.length+". Retake until maneuvering, fog, danger, and anchor signals feel automatic.</div><p><button class='btn' onclick='saveSignalsToLogbook()'>Save latest to logbook</button></p>";}}
 function answer(i){if(answered)return;answered=true;if(i===current().best)score++;paint(i);}
-function paint(picked){const card=current();document.getElementById("cardBox").textContent=(idx+1)+"/"+order.length;document.getElementById("scoreBox").textContent=score;let html="<p class='mini'>"+card.topic+"</p>"+renderPattern(card.pattern)+"<h2 style='margin-top:0'>"+card.q+"</h2>"+card.choices.map((choice,i)=>{let cls="choice";if(answered){if(i===card.best)cls+=" ok";else if(i===picked)cls+=" no";}return "<button class='"+cls+"' onclick='answer("+i+")'>"+choice+"</button>";}).join("");if(answered){html+="<div class='callout'><strong>"+(picked===card.best?"Correct.":"Better answer: "+card.choices[card.best]+".")+"</strong> "+card.why+"</div>";}document.getElementById("stage").innerHTML=html;}
+function paint(picked){renderSavedSignals();const card=current();document.getElementById("cardBox").textContent=(idx+1)+"/"+order.length;document.getElementById("scoreBox").textContent=score;let html="<p class='mini'>"+card.topic+"</p>"+renderPattern(card.pattern)+"<h2 style='margin-top:0'>"+card.q+"</h2>"+card.choices.map((choice,i)=>{let cls="choice";if(answered){if(i===card.best)cls+=" ok";else if(i===picked)cls+=" no";}return "<button class='"+cls+"' onclick='answer("+i+")'>"+choice+"</button>";}).join("");if(answered){html+="<div class='callout'><strong>"+(picked===card.best?"Correct.":"Better answer: "+card.choices[card.best]+".")+"</strong> "+card.why+"</div>";}document.getElementById("stage").innerHTML=html;}
 function ensureAudio(){if(!window.AudioContext&&!window.webkitAudioContext)return null;if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();return audioCtx;}
 function beepAt(ctx,start,duration,freq,type){const osc=ctx.createOscillator();const gain=ctx.createGain();osc.type=type||"sine";osc.frequency.value=freq;gain.gain.setValueAtTime(0.0001,start);gain.gain.exponentialRampToValueAtTime(0.18,start+0.02);gain.gain.exponentialRampToValueAtTime(0.0001,start+duration);osc.connect(gain).connect(ctx.destination);osc.start(start);osc.stop(start+duration+0.03);}
 function playPattern(pattern){const ctx=ensureAudio();if(!ctx)return;let t=ctx.currentTime+0.05;pattern.forEach(token=>{if(token==="BELL"){for(let i=0;i<7;i++){beepAt(ctx,t+i*0.13,0.06,980,"triangle");}t+=1.05;}else{const dur=token==="P"?0.9:0.25;beepAt(ctx,t,dur,440,"sine");t+=dur+0.22;}});}
@@ -174,7 +195,7 @@ function paintBuild(){const item=BUILD[buildIdx];document.getElementById("buildT
 function addToken(token){built.push(token);paintBuild();}
 function clearBuild(){built=[];paintBuild();}
 function samePattern(a,b){return a.length===b.length&&a.every((v,i)=>v===b[i]);}
-function checkBuild(){const item=BUILD[buildIdx];const ok=samePattern(built,item.pattern);const fb=document.getElementById("buildFeedback");fb.style.display="block";fb.innerHTML="<strong>"+(ok?"Correct.":"Not yet.")+"</strong> "+item.answer+" "+renderPattern(item.pattern);if(ok)playPattern(item.pattern);}
+function checkBuild(){const item=BUILD[buildIdx];const ok=samePattern(built,item.pattern);signalStore.builder=signalStore.builder||{attempts:0,exact:0};signalStore.builder.attempts=(Number(signalStore.builder.attempts)||0)+1;if(ok)signalStore.builder.exact=(Number(signalStore.builder.exact)||0)+1;saveSignals();renderSavedSignals();const fb=document.getElementById("buildFeedback");fb.style.display="block";fb.innerHTML="<strong>"+(ok?"Correct.":"Not yet.")+"</strong> "+item.answer+" "+renderPattern(item.pattern);if(ok)playPattern(item.pattern);}
 function nextBuild(){buildIdx=(buildIdx+1)%BUILD.length;built=[];paintBuild();}
 restart();
 paintBuild();

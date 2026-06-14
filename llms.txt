@@ -31,7 +31,7 @@ Sitemap: https://sailingtrainer.com/sitemap.xml
 - https://sailingtrainer.com/rules-road-game - saved rules-of-the-road scenario game with weak-topic review and logbook export.
 - https://sailingtrainer.com/chartwork - chartwork, ETA, bearing, buoyage, and anchor-scope trainer.
 - https://sailingtrainer.com/navigation-lights - navigation lights trainer.
-- https://sailingtrainer.com/sound-signals - sound signals trainer.
+- https://sailingtrainer.com/sound-signals - saved sound signals trainer with quiz runs, builder exactness, and logbook export.
 - https://sailingtrainer.com/weather-trainer - saved marine weather decision trainer and forecast decoder.
 - https://sailingtrainer.com/crew-overboard - saved crew overboard decision and first-minute sequence trainer.
 - https://sailingtrainer.com/docking-anchoring - docking and anchoring trainer with wind/current approach lab, scope calculator, and close-quarters decision scenarios.
