@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ASA 101 Exam Cram Sheet - Personalized Final Review</title>
-<meta name="description" content="A printable and personalized ASA 101 exam cram sheet. Review points of sail, rules, aids, lights, safety, weather, docking, anchoring, auxiliary power, knots, simulator weak decisions, and saved weak areas before test day.">
+<meta name="description" content="A printable and personalized ASA 101 exam cram sheet. Review points of sail, rules, aids, lights, safety, weather, docking, anchoring, auxiliary power, knots, mistake-clinic symptoms, simulator weak decisions, and saved weak areas before test day.">
 <link rel="canonical" href="https://sailingtrainer.com/exam-cram">
 <meta property="og:title" content="ASA 101 Exam Cram Sheet">
-<meta property="og:description" content="Printable and personalized Basic Keelboat review: points of sail, rules, aids, lights, safety, weather, docking, anchoring, auxiliary power, knots, simulator weak decisions, and saved weak areas.">
+<meta property="og:description" content="Printable and personalized Basic Keelboat review: points of sail, rules, aids, lights, safety, weather, docking, anchoring, auxiliary power, knots, mistake-clinic symptoms, simulator weak decisions, and saved weak areas.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ASA 101 Exam Cram Sheet">
-<meta name="twitter:description" content="Printable and personalized last-minute Basic Keelboat review for ASA 101 students, including simulator weak decisions.">
+<meta name="twitter:description" content="Printable and personalized last-minute Basic Keelboat review for ASA 101 students, including mistake-clinic symptoms and simulator weak decisions.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -35,7 +35,7 @@
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/exam-cram#learning-resource","url":"https://sailingtrainer.com/exam-cram","name":"ASA 101 Exam Cram Sheet - Personalized Final Review","headline":"ASA 101 Exam Cram Sheet - Personalized Final Review","description":"A printable and personalized ASA 101 exam cram sheet. Review points of sail, rules, aids, lights, safety, weather, docking, anchoring, auxiliary power, knots, simulator weak decisions, and saved weak areas before test day.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Cheat sheet","about":[{"@type":"Thing","name":"ASA 101 exam review"},{"@type":"Thing","name":"basic keelboat sailing"},{"@type":"Thing","name":"sailing test preparation"},{"@type":"Thing","name":"personalized study plan"},{"@type":"Thing","name":"simulator weak decisions"},{"@type":"Thing","name":"auxiliary power"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/exam-cram#learning-resource","url":"https://sailingtrainer.com/exam-cram","name":"ASA 101 Exam Cram Sheet - Personalized Final Review","headline":"ASA 101 Exam Cram Sheet - Personalized Final Review","description":"A printable and personalized ASA 101 exam cram sheet. Review points of sail, rules, aids, lights, safety, weather, docking, anchoring, auxiliary power, knots, mistake-clinic symptoms, simulator weak decisions, and saved weak areas before test day.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Cheat sheet","about":[{"@type":"Thing","name":"ASA 101 exam review"},{"@type":"Thing","name":"basic keelboat sailing"},{"@type":"Thing","name":"sailing test preparation"},{"@type":"Thing","name":"sailing troubleshooting"},{"@type":"Thing","name":"personalized study plan"},{"@type":"Thing","name":"simulator weak decisions"},{"@type":"Thing","name":"auxiliary power"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -45,6 +45,7 @@
   <a href="/practice-tests">Tests</a>
   <a href="/flashcards">Cards</a>
   <a href="/certification-path">Path</a>
+  <a href="/mistake-clinic">Mistakes</a>
   <a href="/gear">Gear</a>
   <a href="/community">Community</a>
   <a href="/study-guide">Study</a>
@@ -66,7 +67,7 @@
 
 <section>
   <h2>Personalized final review</h2>
-  <p class="mini">This reads local progress in your browser only: saved tests, weak questions, checkride, practical skills, points of sail, navigation aids, rigging and sail handling, maneuvers, safety, crew briefing, sail trim, docking and anchoring, auxiliary power, chartwork, rules, crew-overboard, weather, VHF, flashcards, terms, checklist, and logbook.</p>
+  <p class="mini">This reads local progress in your browser only: saved tests, weak questions, mistake clinic, checkride, practical skills, points of sail, navigation aids, rigging and sail handling, maneuvers, safety, crew briefing, sail trim, docking and anchoring, auxiliary power, chartwork, rules, crew-overboard, weather, VHF, flashcards, terms, checklist, and logbook.</p>
   <div class="statbar">
     <div class="stat"><span class="mini">Review status</span><b id="cramStatusBox">checking</b></div>
     <div class="stat"><span class="mini">Best saved test</span><b id="cramTestBox">-</b></div>
@@ -188,6 +189,7 @@ function countObject(obj){return obj&&typeof obj==="object"?Object.keys(obj).len
 function testStats(){const saved=loadJson("asa101.testSessions.v1",{}), sessions=Array.isArray(saved.sessions)?saved.sessions:[];return{sessions:sessions.length,best:bestPct(sessions),latest:latestPct(sessions),categories:countObject(saved.categories)}}
 function checkrideStats(){const saved=loadJson("asa101.checkride.v1",{}), sessions=Array.isArray(saved.sessions)?saved.sessions:[];return{sessions:sessions.length,best:bestPct(sessions),latest:latestPct(sessions),misses:countObject(saved.misses)}}
 function finalSailStats(){const saved=loadJson("asa101.finalSail.v1",{}), runs=Array.isArray(saved.runs)?saved.runs:[];return{runs:runs.length,best:bestPct(runs),latest:latestPct(runs),misses:countObject(saved.misses)}}
+function mistakeClinicStats(){const saved=loadJson("asa101.mistakeClinic.v1",{}), runs=Array.isArray(saved.runs)?saved.runs:[];return{runs:runs.length,best:bestPct(runs),latest:latestPct(runs),weak:countObject(saved.weak)}}
 function simulatorStats(){const saved=loadJson("asa101.simulator.v1",{}), missions=saved.missions&&typeof saved.missions==="object"?Object.values(saved.missions):[];return{attempts:missions.reduce(function(sum,m){return sum+(Number(m.attempts)||0)},0),completed:missions.reduce(function(sum,m){return sum+(Number(m.completed)||0)},0),best:missions.reduce(function(max,m){return Math.max(max,Number(m.best)||0)},0),weak:countObject(saved.decisionWeak),assessments:Array.isArray(saved.assessments)?saved.assessments.length:0}}
 function practicalStats(){const saved=loadJson("asa101.practicalSkills.v1",{}), ratings=saved.ratings&&typeof saved.ratings==="object"?saved.ratings:{}, vals=Object.values(ratings), total=Number(saved.total)||33;return{done:vals.filter(function(v){return v==="done"}).length,reps:vals.filter(function(v){return v==="rep"}).length,total}}
 function checklistStats(){const arr=loadJson("asa101.checklist.v1",[]);return{done:Array.isArray(arr)?arr.length:0,total:40}}
@@ -220,11 +222,13 @@ function crewBriefStats(){const saved=loadJson("asa101.crewBrief.v1",{}), checke
 function cobStats(){const saved=loadJson("asa101.cob.v1",{}), runs=Array.isArray(saved.runs)?saved.runs:[], sequence=saved.sequence&&typeof saved.sequence==="object"?saved.sequence:{};return{runs:runs.length,best:bestPct(runs),sequenceAttempts:Number(sequence.attempts)||0,exact:Number(sequence.exact)||0}}
 function knotStats(){const saved=loadJson("asa101.knotLab.v1",{}), ratings=saved.ratings&&typeof saved.ratings==="object"?Object.values(saved.ratings):[], runs=Array.isArray(saved.runs)?saved.runs:[];return{clean:ratings.filter(function(v){return v==="clean"}).length,reps:ratings.filter(function(v){return v==="rep"}).length,total:6,runs:runs.length,best:bestPct(runs),misses:countObject(saved.misses)}}
 function addPriority(list,level,title,detail,action,url){list.push({level,title,detail,action,url})}
-function renderCram(){const ts=testStats(), ch=checkrideStats(), fs=finalSailStats(), sm=simulatorStats(), pr=practicalStats(), ck=checklistStats(), ps=pointsOfSailStats(), rw=rightOfWayStats(), bp=boatPartsStats(), ri=riggingStats(), na=navigationAidStats(), pl=planStats(), wk=weakStats(), lg=logStats(), fl=flashStats(), terms=termStats(), rules=rulesStats(), wt=weatherStats(), tc=tideCurrentStats(), hc=helmCommandStats(), vf=vhfStats(), ss=soundSignalStats(), nl=navLightStats(), cw=chartworkStats(), st=sailTrimStats(), rf=reefingStats(), dk=dockingStats(), ax=auxPowerStats(), mn=maneuverStats(), sf=safetyStats(), fp=floatPlanStats(), cb=crewBriefStats(), cob=cobStats(), kt=knotStats();const priorities=[];
+function renderCram(){const ts=testStats(), ch=checkrideStats(), fs=finalSailStats(), mc=mistakeClinicStats(), sm=simulatorStats(), pr=practicalStats(), ck=checklistStats(), ps=pointsOfSailStats(), rw=rightOfWayStats(), bp=boatPartsStats(), ri=riggingStats(), na=navigationAidStats(), pl=planStats(), wk=weakStats(), lg=logStats(), fl=flashStats(), terms=termStats(), rules=rulesStats(), wt=weatherStats(), tc=tideCurrentStats(), hc=helmCommandStats(), vf=vhfStats(), ss=soundSignalStats(), nl=navLightStats(), cw=chartworkStats(), st=sailTrimStats(), rf=reefingStats(), dk=dockingStats(), ax=auxPowerStats(), mn=maneuverStats(), sf=safetyStats(), fp=floatPlanStats(), cb=crewBriefStats(), cob=cobStats(), kt=knotStats();const priorities=[];
  if(!ts.sessions||ts.best<80)addPriority(priorities,3,"Written-test pass line","Your best saved practice test is "+(ts.sessions?ts.best+"%":"not started")+". Finish at least one 50-question or full-bank run above 80%.","Run a saved practice test","/practice-tests");
  if(wk.count>0)addPriority(priorities,wk.count>12?3:2,"Saved weak questions",wk.count+" missed questions are still in the weak-area queue. Clear the cluster before test day.","Run weak-area review","/practice-tests");
  if(!ch.sessions||ch.best<80)addPriority(priorities,3,"Oral and practical checkride prompts","The checkride simulator is "+(ch.sessions?ch.best+"% best":"not started")+". Answer prompts aloud and save a clean run.","Open checkride simulator","/checkride");
  if(fs.runs<1||fs.best<80||fs.misses>0)addPriority(priorities,3,"Integrated final-sail scenario","Final-sail runs: "+fs.runs+", best: "+(fs.runs?fs.best+"%":"not started")+", weak decisions: "+fs.misses+". Connect weather, crew briefing, helm commands, rules, current, COB, docking, and closeout in one skipper loop.","Run final-sail trainer","/final-sail");
+ if(mc.weak>0)addPriority(priorities,3,"Mistake-clinic symptoms",mc.weak+" weak mistake symptom"+(mc.weak===1?" is":"s are")+" saved. Diagnose the symptom, say the skipper fix out loud, then open the linked drill.","Review mistake clinic","/mistake-clinic");
+ else if(mc.runs<1)addPriority(priorities,1,"Sailing mistake diagnosis","The mistake clinic is not started. Run one mixed diagnostic so common misses like failed tacks, overtrim, docking speed, fuel smell, and weak VHF calls have a named fix.","Run mistake clinic","/mistake-clinic");
  if(sm.weak>0)addPriority(priorities,4,"Simulator skipper decisions",sm.weak+" weak simulator decision topic"+(sm.weak===1?" is":"s are")+" saved. Review the weak-decision deck, then rerun the mission so the rule, risk, and action happen under time pressure.","Review simulator decisions","/simulator");
  else if(sm.attempts<2||sm.best<80)addPriority(priorities,2,"Simulator mission reps","Simulator missions: "+sm.attempts+", best: "+(sm.attempts?sm.best:"not started")+", assessments: "+sm.assessments+". Run course-gate missions for wind, trim, current, reefing, traffic, and skipper decisions.","Run simulator missions","/simulator");
  if(pr.done<Math.ceil(pr.total*.6)||pr.reps>0)addPriority(priorities,3,"On-water practical skills",pr.done+"/"+pr.total+" practical drills are marked done and "+pr.reps+" still need reps.","Review practical skills","/practical-skills");

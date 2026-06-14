@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASA 101 Sailing Mistake Clinic - Troubleshooting Drills</title>
+<meta name="description" content="Saved ASA 101 sailing mistake clinic for diagnosing common beginner problems: failed tacks, overtrim, accidental jibes, docking speed, dragging anchors, fuel smell, cooling water, crew overboard, rules uncertainty, and VHF calls.">
+<link rel="canonical" href="https://sailingtrainer.com/mistake-clinic">
+<meta property="og:title" content="ASA 101 Sailing Mistake Clinic">
+<meta property="og:description" content="Troubleshoot common beginner sailing mistakes with saved diagnostic drills, weak-symptom review, and links to the right practice module.">
+<meta property="og:type" content="article">
+<!-- SEO enhancements -->
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#146a8c">
+<meta property="og:site_name" content="ASA 101 Skipper Trainer">
+<meta property="og:url" content="https://sailingtrainer.com/mistake-clinic">
+<meta property="og:image" content="https://sailingtrainer.com/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ASA 101 Sailing Mistake Clinic">
+<meta name="twitter:description" content="Diagnose failed tacks, overtrim, docking mistakes, safety misses, and other beginner sailing problems.">
+<meta name="twitter:image" content="https://sailingtrainer.com/og.png">
+<!-- /SEO enhancements -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Sailing Trainer">
+<link rel="stylesheet" href="/site.css">
+<meta name="google-adsense-account" content="ca-pub-1188658046265173">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
+<!-- Structured data -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/mistake-clinic#learning-resource","url":"https://sailingtrainer.com/mistake-clinic","name":"ASA 101 Sailing Mistake Clinic - Troubleshooting Drills","headline":"ASA 101 Sailing Mistake Clinic - Troubleshooting Drills","description":"Saved ASA 101 sailing mistake clinic for diagnosing common beginner problems: failed tacks, overtrim, accidental jibes, docking speed, dragging anchors, fuel smell, cooling water, crew overboard, rules uncertainty, and VHF calls.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Practice activity","Troubleshooting guide","Assessment"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"sailing mistakes"},{"@type":"Thing","name":"basic keelboat sailing"},{"@type":"Thing","name":"sailing troubleshooting"}],"teaches":["failed tack recovery","sail trim mistakes","accidental jibe prevention","docking go-around decisions","anchoring drag checks","fueling safety","cooling water checks","crew overboard first actions","navigation rules uncertainty","VHF call order"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<!-- /Structured data -->
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/">ASA 101 Skipper Trainer</a>
+  <a href="/mistake-clinic" class="on">Mistake clinic</a>
+  <a href="/learning-map">Map</a>
+  <a href="/simulator">Simulator</a>
+  <a href="/practical-skills">Practical</a>
+  <a href="/maneuvers">Maneuvers</a>
+  <a href="/sail-trim">Trim</a>
+  <a href="/docking-anchoring">Docking</a>
+  <a href="/safety">Safety</a>
+  <a href="/readiness">Readiness</a>
+  <a href="/practice-tests">Tests</a>
+  <a href="/resources">Resources</a>
+</header>
+<main>
+<h1>ASA 101 sailing mistake clinic</h1>
+<p class="lead">A diagnostic drill for the moment after something goes wrong. Read the symptom, choose the skipper fix, then open the exact trainer that prevents the same miss next time.</p>
+
+<div class="callout">Beginner sailing improves fastest when every mistake becomes a named habit: symptom, likely cause, immediate action, next drill. This page is a practice aid, not an emergency checklist or substitute for instruction.</div>
+
+<div class="statbar">
+  <div class="stat"><span class="mini">Saved runs</span><b id="runBox">0</b></div>
+  <div class="stat"><span class="mini">Best score</span><b id="bestBox">0%</b></div>
+  <div class="stat"><span class="mini">Weak symptoms</span><b id="weakBox">0</b></div>
+  <div class="stat"><span class="mini">Latest</span><b id="latestBox">none</b></div>
+</div>
+
+<section class="card">
+  <h2 style="margin-top:0">Start a diagnostic run</h2>
+  <p class="mini">Runs save in this browser under <code>asa101.mistakeClinic.v1</code>. Empty visits do not create a progress key.</p>
+  <div class="toolbar">
+    <button onclick="startRun('all')">Mixed clinic</button>
+    <button onclick="startRun('sail')">Sail handling</button>
+    <button onclick="startRun('close')">Docking and anchoring</button>
+    <button onclick="startRun('safety')">Safety and systems</button>
+    <button onclick="startWeakReview()">Weak symptoms</button>
+  </div>
+</section>
+
+<section id="runStage"></section>
+
+<section class="card">
+  <h2 style="margin-top:0">Symptom finder</h2>
+  <p class="mini">Pick the problem you remember from class or a simulator run. This does not save progress.</p>
+  <select id="symptomSelect" onchange="renderSymptom()" style="width:100%;max-width:520px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit"></select>
+  <div id="symptomResult"></div>
+</section>
+
+<section class="card">
+  <h2 style="margin-top:0">Weak symptom review</h2>
+  <div id="weakList"></div>
+  <p><button class="btn secondary" onclick="clearWeakSymptoms()">Clear weak symptoms</button><button class="btn secondary" onclick="saveLatestToLogbook()">Save latest run to logbook</button><a class="btn secondary" href="/logbook">Open logbook</a></p>
+  <p class="mini" id="statusLine"></p>
+</section>
+
+<section class="card">
+  <h2 style="margin-top:0">Source-backed practice links</h2>
+  <ul class="source-list">
+    <li><a href="https://americansailing.com/learn-to-sail/certifications/asa-101-keelboat-sailing-1/">American Sailing ASA 101 Keelboat Sailing 1</a> - public scope for beginner keelboat knowledge and practical skills.</li>
+    <li><a href="https://www.ussailing.org/education/adult/certification-courses-endorsements/basic-keelboat/">US Sailing Basic Keelboat</a> - beginner keelboat outcomes and certification context.</li>
+    <li><a href="https://boatus.org/study-guide/navigation-maneuvering/docking/">BoatUS Foundation - Docking</a> - close-quarters control and docking basics.</li>
+    <li><a href="https://boatus.org/study-guide/navigation-maneuvering/anchoring-mooring/">BoatUS Foundation - Anchoring and Mooring</a> - scope, swing room, and dragging-anchor checks.</li>
+    <li><a href="https://www.navcen.uscg.gov/navigation-rules-amalgamated">USCG Navigation Rules</a> - primary reference for stand-on, give-way, overtaking, and sound signals.</li>
+    <li><a href="https://boatus.org/study-guide/boating-equipment/required-equipment/">BoatUS Foundation - Required Equipment</a> - required safety gear and equipment reminders.</li>
+  </ul>
+</section>
+</main>
+<footer>
+  <p>A free practice aid for the ASA 101 basic keelboat written exam and on-water preparation. Not affiliated with or endorsed by the American Sailing Association. Some links on this site may be affiliate links; as an Amazon Associate this site earns from qualifying purchases.</p>
+  <p><a href="/">Trainer</a> · <a href="/mistake-clinic">Mistake clinic</a> · <a href="/learning-map">Learning map</a> · <a href="/simulator">Simulator</a> · <a href="/practical-skills">Practical skills</a> · <a href="/readiness">Readiness</a> · <a href="/progress">Progress</a> · <a href="/resources">Resources</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/callumreid/asa101-trainer">GitHub</a></p>
+</footer>
+<script>
+const STORE_KEY="asa101.mistakeClinic.v1";
+const LOG_KEY="asa101.logbook.v1";
+const CASES=[
+  {id:"tack-stall",cat:"sail",title:"Tack stalls in irons",symptom:"The bow turns into the wind, speed dies, and the boat stops before completing the tack.",fix:"Bear away to rebuild flow, avoid pinching, and practice a smoother turn with speed before starting.",why:"A rudder only works with water flow. If the boat enters the no-go zone too slowly or stays there too long, steerage fades and the sails cannot refill.",avoid:"Keep the helm hard over and wait for the boat to spin by itself.",drill:"Practice tacks and irons recovery.",link:"/maneuvers",choices:["Bear away, rebuild speed, and retry with a smooth tack.","Sheet the main harder and keep pointing higher.","Have crew push the mast while the helm stays hard over."]},
+  {id:"jib-flog",cat:"sail",title:"Jib flogs after the tack",symptom:"The tack finishes, but the jib keeps flogging and the boat feels slow.",fix:"Settle on the new close-hauled course, release the old sheet fully, and trim the new sheet promptly.",why:"After the bow crosses the wind, the old sheet must run and the new sheet must trim before the sail can drive.",avoid:"Turn farther downwind until the jib fills without trimming.",drill:"Practice helm commands and tack sequence.",link:"/helm-commands",choices:["Release the old sheet, trim the new sheet, and settle the new course.","Head back through the wind immediately.","Ignore the jib and keep steering by the telltales on the main only."]},
+  {id:"accidental-jibe",cat:"sail",title:"Boom slams across",symptom:"Running deep downwind, the boom crosses hard with no crew warning.",fix:"Call the jibe, control or center the main, turn slowly, keep heads clear, then ease on the new side.",why:"A downwind course near by-the-lee can trigger an accidental jibe. The boom must be controlled before the stern crosses the wind.",avoid:"Hold the same course and tell crew to duck faster next time.",drill:"Practice controlled jibe sequence.",link:"/maneuvers",choices:["Control the main, warn crew, turn slowly, and ease after the boom crosses.","Trim the jib harder and keep sailing by the lee.","Let the boom fly so it crosses quickly."]},
+  {id:"overtrim-reach",cat:"sail",title:"Slow reach with stalled telltales",symptom:"On a reach the boat feels sticky, the sail looks tight, and the inside telltales stall.",fix:"Ease until the luff or telltales complain, then trim just enough for flow.",why:"Beginners often keep close-hauled trim on a reach. Overtrim stalls airflow and wastes power.",avoid:"Trim harder because the boat feels slow.",drill:"Practice telltales and sail trim.",link:"/sail-trim",choices:["Ease to restore airflow, then trim only until the sail draws.","Sheet in until the boom is centered.","Head up until the tight trim matches the course."]},
+  {id:"round-up",cat:"sail",title:"Boat rounds up in gusts",symptom:"A gust hits, heel increases, helm loads up, and the boat rounds toward the wind.",fix:"Ease the main or traveler, feather if safe, depower, and reef earlier next time.",why:"Excess heel and weather helm are control warnings. Reducing power protects steering and crew confidence.",avoid:"Fight the helm harder and keep all sail up until the gust passes.",drill:"Practice reefing and heavy-weather decisions.",link:"/reefing-heavy-weather",choices:["Ease or depower, regain control, and reef early if the pattern continues.","Hold the tiller harder and ask crew to hike without changing sail power.","Bear away sharply with full main loaded."]},
+  {id:"cant-point",cat:"sail",title:"Cannot point high",symptom:"The boat is aimed near the mark but sails luff and speed drops.",fix:"Bear away slightly, build speed, trim for close-hauled, then make progress with tacks if needed.",why:"A sailboat cannot sail in the no-go zone. Trying to point too high makes leeway and stalls the boat.",avoid:"Keep pinching because the mark is straight ahead.",drill:"Practice points of sail.",link:"/points-of-sail",choices:["Bear away to a real close-hauled angle and use tacks to gain ground.","Pinch higher until the mark is on the bow.","Ease every sail fully while still aiming at the mark."]},
+  {id:"dock-fast",cat:"close",title:"Dock approach is too fast",symptom:"The dock is close, the boat still has speed, and the line handler is bracing.",fix:"Go around early, reset fenders and lines, and approach no faster than you are willing to touch.",why:"A controlled abort is normal seamanship. Speed turns a small mistake into damage or injury.",avoid:"Keep coming in and rely on crew to stop the boat by hand.",drill:"Practice docking go-arounds.",link:"/docking-anchoring",choices:["Call go-around early and reset the approach.","Tell crew to jump and stop the boat with the bow line.","Shift hard reverse at the last second regardless of line location."]},
+  {id:"pinned-dock",cat:"close",title:"Pinned onto the dock",symptom:"Wind is pressing the boat alongside and the crew wants to push off hard.",fix:"Use a planned spring line or controlled release, keep limbs clear, and pause if the angle is not working.",why:"Spring lines and patient setup give control. Pushing with hands or feet invites injury.",avoid:"Have the strongest crew shove the lifelines while the helm powers ahead.",drill:"Practice spring-line departure.",link:"/auxiliary-power",choices:["Use a spring line or controlled release and keep bodies out of the gap.","Drop all lines and hope the boat drifts clear.","Ask crew to fend off with feet while the engine is in gear."]},
+  {id:"anchor-drag",cat:"close",title:"Anchor drags",symptom:"The boat slowly moves backward after anchoring and shore bearings change.",fix:"Add scope if there is room, reset the anchor, verify holding, or choose a safer spot.",why:"A set must be checked. Too little scope, poor holding, or no swing room can make a lunch stop unsafe.",avoid:"Assume the anchor will dig in eventually and leave the cockpit.",drill:"Practice anchoring and scope math.",link:"/docking-anchoring",choices:["Check bearings, add scope or reset, and keep swing room in mind.","Ignore it unless the anchor alarm sounds.","Start the engine in reverse harder until it stops moving."]},
+  {id:"moor-pendant",cat:"close",title:"Mooring pendant under the bow",symptom:"The boat overruns the mooring ball and the pendant disappears under the hull.",fix:"Stay neutral or depowered, keep the prop clear, drift or back away safely, and re-approach slower.",why:"Mooring lines near the prop or keel can create a bigger problem than a missed pickup.",avoid:"Shift ahead to pull the pendant out from under the boat.",drill:"Practice mooring pickup.",link:"/docking-anchoring",choices:["Stay neutral, keep the line clear of the prop, and re-approach slowly.","Power ahead to stretch the pendant clear.","Send crew outside the lifelines to reach farther."]},
+  {id:"fuel-smell",cat:"safety",title:"Fuel smell before start",symptom:"Before starting the engine, someone smells gasoline or fuel vapor.",fix:"Do not start. Ventilate, investigate, stop ignition sources, and get instructor or marina help.",why:"Fuel vapor plus spark can be catastrophic. The correct beginner habit is stop, ventilate, and solve the cause.",avoid:"Start quickly so the blower or exhaust clears the smell.",drill:"Practice auxiliary-power safety.",link:"/auxiliary-power",choices:["Do not start; ventilate and investigate before any ignition source.","Start the engine and leave the hatch open.","Spray air freshener and continue the departure."]},
+  {id:"no-cooling-water",cat:"safety",title:"No cooling water after start",symptom:"The engine starts, but no cooling water appears where it normally should and an alarm may sound.",fix:"Shut down promptly and check intake, seacock, strainer, or instructor procedure before running again.",why:"Running without cooling water can damage the engine quickly.",avoid:"Increase throttle until water appears.",drill:"Practice engine-start checks.",link:"/auxiliary-power",choices:["Shut down and investigate the cooling-water path.","Rev the engine to force water through.","Ignore it for a short harbor departure."]},
+  {id:"cob-freeze",cat:"safety",title:"Crew overboard freeze",symptom:"A crew member falls overboard and everyone looks at the water without assigned jobs.",fix:"Shout crew overboard, throw flotation, assign a pointer, mark position, slow the boat, and organize the return.",why:"The first seconds are about sight, flotation, and control. A spotter who never looks away matters more than a perfect speech.",avoid:"Start a long discussion about which recovery method to use.",drill:"Practice crew-overboard first minute.",link:"/crew-overboard",choices:["Shout, throw, point, mark, slow, and organize the return.","Have everyone search lockers for the boat hook first.","Keep sailing the course until the skipper chooses a method."]},
+  {id:"rules-uncertain",cat:"safety",title:"Uncertain crossing situation",symptom:"Another boat is converging and you are not sure who is stand-on.",fix:"Keep a lookout, slow or alter early if needed, communicate if appropriate, and avoid collision regardless of rights.",why:"The stand-on vessel still has a collision-avoidance duty. Uncertainty is a reason to create room early.",avoid:"Hold course because sailboats usually have right of way.",drill:"Practice right-of-way decisions.",link:"/right-of-way",choices:["Create room early and avoid collision even if you might be stand-on.","Assume sail always beats power and keep going.","Make a late hard turn when the boats are already close."]},
+  {id:"five-short",cat:"safety",title:"Five short blasts",symptom:"A nearby vessel gives five or more short blasts.",fix:"Treat it as danger or doubt: slow, look, clarify intentions, and take early avoiding action.",why:"Five short blasts mean the other vessel doubts your action or sees danger. It is not a routine greeting.",avoid:"Wave back and keep the same course.",drill:"Practice sound signals.",link:"/sound-signals",choices:["Treat it as danger or doubt and make the situation safer immediately.","Answer with five short blasts and continue.","Ignore it unless you are in fog."]},
+  {id:"red-green-confusion",cat:"safety",title:"Buoy side confusion",symptom:"You see red and green lateral marks but are not sure which side to leave them on.",fix:"Find the direction of return or local channel context, use the chart, and slow down before committing.",why:"Red right returning depends on returning from sea or moving upstream in the marked system.",avoid:"Always put red on starboard because that phrase is familiar.",drill:"Practice aids to navigation.",link:"/navigation-aids",choices:["Confirm direction of return or chart context before choosing a side.","Always keep red to starboard in every direction.","Aim between the marks without checking depth or channel."]},
+  {id:"vhf-story",cat:"safety",title:"VHF call starts with a story",symptom:"During an urgent call, the speaker explains everything before saying where the boat is.",fix:"State station called, vessel name, position, nature of problem, people aboard, and assistance needed early.",why:"Position and problem let others respond even if the transmission ends early.",avoid:"Tell the full timeline first so rescuers understand the context.",drill:"Practice VHF call order.",link:"/vhf-radio",choices:["Give position and problem early, then details.","Explain the backstory first, then location after questions.","Switch channels repeatedly until someone answers."]},
+  {id:"storm-building",cat:"safety",title:"Thunderstorm building",symptom:"Clouds build quickly, wind shifts, and distant thunder is possible.",fix:"Shorten sail or return early, avoid exposed water, and do not wait for the lesson plan to finish.",why:"Beginner sailing is about conservative margins. Weather exits should happen before the boat feels overwhelmed.",avoid:"Keep sailing because the forecast looked fine at breakfast.",drill:"Practice weather go/no-go calls.",link:"/weather-trainer",choices:["Return or shorten early and preserve a safe exit.","Finish the planned drill before changing course.","Run downwind farther because it feels faster."]},
+  {id:"lee-shore",cat:"safety",title:"Drifting toward a lee shore",symptom:"The boat is losing margin toward shore or hazards with wind pushing it down.",fix:"Act early: sail away if possible, start engine only if safe, anchor before the danger zone, and call for help if margin is shrinking.",why:"Lee-shore problems punish delay. The skipper's job is to preserve options while there is still room.",avoid:"Keep troubleshooting quietly until the boat is close to shore.",drill:"Practice safety emergency sequences.",link:"/safety",choices:["Act early, preserve sea room, anchor or call for help before options disappear.","Wait until the boat is near shore so the problem is obvious.","Turn beam-on to the waves and discuss every option."]},
+  {id:"line-bight",cat:"safety",title:"Hand in a loaded line",symptom:"A crew member reaches into a loop or wraps a sheet around a hand as load comes on.",fix:"Unload the line if possible, stop the maneuver, communicate, and reteach hands clear of bights, winches, blocks, and cleats.",why:"Loaded lines can injure fast. A clean maneuver is not worth a hand injury.",avoid:"Tell crew to hold tighter so the line does not run.",drill:"Practice rigging and loaded-line safety.",link:"/rigging-sail-handling",choices:["Stop or unload, clear hands, and reset the line-handling habit.","Tell crew to grip harder until the tack finishes.","Let the sheet run through closed fingers to slow it down."]}
+];
+let state=loadState();
+let activeRun=null;
+function $(id){return document.getElementById(id)}
+function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function shuffle(list){return list.map(function(v){return [Math.random(),v]}).sort(function(a,b){return a[0]-b[0]}).map(function(pair){return pair[1]})}
+function loadState(){try{const raw=JSON.parse(localStorage.getItem(STORE_KEY)||"{}");return raw&&typeof raw==="object"?{runs:Array.isArray(raw.runs)?raw.runs:[],weak:raw.weak&&typeof raw.weak==="object"?raw.weak:{}}:{runs:[],weak:{}}}catch(err){return{runs:[],weak:{}}}}
+function saveState(){try{localStorage.setItem(STORE_KEY,JSON.stringify(state))}catch(err){}}
+function bestRun(){return state.runs.reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0)}
+function renderStats(){const latest=state.runs[0];$("runBox").textContent=state.runs.length;$("bestBox").textContent=bestRun()+"%";$("weakBox").textContent=Object.keys(state.weak).length;$("latestBox").textContent=latest?latest.pct+"%":"none";renderWeakList()}
+function caseById(id){return CASES.find(function(item){return item.id===id})}
+function startRun(cat){const source=cat==="all"?CASES:CASES.filter(function(item){return item.cat===cat});activeRun={queue:shuffle(source).slice(0,8),index:0,score:0,answered:false,answers:[],filter:cat};renderRun()}
+function startWeakReview(){const ids=Object.keys(state.weak).sort(function(a,b){return (state.weak[b].count||0)-(state.weak[a].count||0)});if(!ids.length){$("runStage").innerHTML='<div class="callout">No weak symptoms saved yet. Run a mixed clinic first.</div>';return}activeRun={queue:ids.map(caseById).filter(Boolean),index:0,score:0,answered:false,answers:[],filter:"weak"};renderRun()}
+function renderRun(){if(!activeRun){$("runStage").innerHTML="";return}if(activeRun.index>=activeRun.queue.length){finishRun();return}const item=activeRun.queue[activeRun.index];const choices=shuffle(item.choices.map(function(choice,i){return{text:choice,ok:i===0}}));$("runStage").innerHTML='<article class="coach-card"><div class="drill-status"><span>'+esc(item.cat)+'</span><span>'+(activeRun.index+1)+'/'+activeRun.queue.length+'</span></div><h2>'+esc(item.title)+'</h2><p class="lead" style="font-size:17px">'+esc(item.symptom)+'</p><p>'+esc(item.why)+'</p><div id="choiceBox">'+choices.map(function(choice,i){return'<button class="choice" onclick="chooseAnswer('+i+','+(choice.ok?'true':'false')+',&quot;'+item.id+'&quot;)">'+esc(choice.text)+'</button>'}).join("")+'</div><div id="feedbackBox"></div></article>'}
+function chooseAnswer(index,ok,id){if(!activeRun||activeRun.answered)return;activeRun.answered=true;const item=caseById(id);activeRun.answers.push({id:id,ok:ok});if(ok)activeRun.score++;else{const prev=state.weak[id]||{count:0,title:item.title,cat:item.cat};state.weak[id]=Object.assign(prev,{count:(prev.count||0)+1,last:new Date().toISOString()})}Array.from(document.querySelectorAll("#choiceBox .choice")).forEach(function(btn,i){btn.disabled=true;if(i===index)btn.classList.add(ok?"ok":"no");else if(!ok&&btn.getAttribute("onclick").indexOf(",true,")>-1)btn.classList.add("ok")});const nextLabel=activeRun.index>=activeRun.queue.length-1?"Finish run":"Next symptom";$("feedbackBox").innerHTML='<div class="callout"><p><strong>Skipper fix:</strong> '+esc(item.fix)+'</p><p><strong>Avoid:</strong> '+esc(item.avoid)+'</p><p><a class="btn secondary" href="'+item.link+'">'+esc(item.drill)+'</a><button class="btn" onclick="nextCase()">'+nextLabel+'</button></p></div>';saveState();renderStats()}
+function nextCase(){if(!activeRun)return;activeRun.index++;activeRun.answered=false;renderRun()}
+function finishRun(){const total=activeRun.queue.length;const pct=Math.round(activeRun.score/total*100);const misses=activeRun.answers.filter(function(a){return !a.ok}).map(function(a){return a.id});state.runs.unshift({date:new Date().toISOString(),filter:activeRun.filter,score:activeRun.score,total:total,pct:pct,misses:misses});state.runs=state.runs.slice(0,20);saveState();const missedText=misses.length?misses.map(function(id){return caseById(id).title}).join("; "):"No misses saved.";activeRun=null;renderStats();$("runStage").innerHTML='<section class="card"><h2 style="margin-top:0">Run complete</h2><p class="lead">'+pct+'% ('+state.runs[0].score+'/'+total+')</p><p><strong>Missed symptoms:</strong> '+esc(missedText)+'</p><p><button class="btn" onclick="startRun(&quot;all&quot;)">Run another mixed clinic</button><button class="btn secondary" onclick="startWeakReview()">Review weak symptoms</button><button class="btn secondary" onclick="saveLatestToLogbook()">Save to logbook</button></p></section>'}
+function renderSymptomOptions(){$("symptomSelect").innerHTML='<option value="">Choose a symptom...</option>'+CASES.map(function(item){return'<option value="'+item.id+'">'+esc(item.title)+'</option>'}).join("")}
+function renderSymptom(){const id=$("symptomSelect").value;if(!id){$("symptomResult").innerHTML="";return}const item=caseById(id);$("symptomResult").innerHTML='<div class="card"><span class="pill">'+esc(item.cat)+'</span><h3>'+esc(item.title)+'</h3><p><strong>Symptom:</strong> '+esc(item.symptom)+'</p><p><strong>Skipper fix:</strong> '+esc(item.fix)+'</p><p><strong>Why:</strong> '+esc(item.why)+'</p><p><strong>Avoid:</strong> '+esc(item.avoid)+'</p><p><a class="btn secondary" href="'+item.link+'">'+esc(item.drill)+'</a></p></div>'}
+function renderWeakList(){const ids=Object.keys(state.weak).sort(function(a,b){return (state.weak[b].count||0)-(state.weak[a].count||0)});$("weakList").innerHTML=ids.length?ids.map(function(id){const item=caseById(id), weak=state.weak[id];return'<div class="card"><span class="pill">'+(weak.count||0)+' misses</span><h3>'+esc(item?item.title:weak.title||id)+'</h3><p class="mini">Last missed '+esc((weak.last||"").slice(0,10)||"unknown")+'</p>'+(item?'<p>'+esc(item.fix)+'</p><p><a class="btn secondary" href="'+item.link+'">'+esc(item.drill)+'</a></p>':"")+'</div>'}).join(""):'<p class="mini">No weak symptoms saved yet.</p>'}
+function clearWeakSymptoms(){if(!confirm("Clear saved mistake-clinic weak symptoms?"))return;state.weak={};saveState();renderStats();$("statusLine").textContent="Weak symptoms cleared."}
+function saveLatestToLogbook(){const latest=state.runs[0];if(!latest){$("statusLine").textContent="No saved mistake-clinic run yet.";return}let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}const misses=latest.misses.map(function(id){const item=caseById(id);return item?item.title:id});logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Mistake clinic",location:"Sailing Trainer",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round(latest.pct/20)||1)),skills:["troubleshooting","sail trim","docking","safety","rules"],notes:"Mistake clinic run: "+latest.pct+"% ("+latest.score+"/"+latest.total+"). Misses: "+(misses.join("; ")||"none")+".",next:misses.slice(0,3).join("; ")||"Run a mixed simulator mission"});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));$("statusLine").textContent="Saved latest mistake-clinic run to logbook."}catch(err){$("statusLine").textContent="Could not save to logbook in this browser."}}
+renderSymptomOptions();renderStats();
+</script>
+<!-- Offline support -->
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("/service-worker.js").catch(function () {});
+  });
+}
+</script>
+<!-- /Offline support -->
+<!-- Vercel Web Analytics -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+<!-- /Vercel Web Analytics -->
+</body>
+</html>
