@@ -44,7 +44,7 @@ Core interactive practice:
 - **Weather decision trainer** — saved go/no-go drills, marine forecast decoder practice, risk-cue review, and logbook export
 - **Chartwork trainer** — saved navigation-math drills and visual route-planning challenge for knots, nautical miles, ETA, reciprocal bearings, current set/drift, buoyage, chart symbols, anchor scope, shoals, weak-topic review, and logbook export
 - **Tides and currents trainer** — saved depth-under-keel planner, flood/ebb/slack drill, set/drift calculator, weak-topic review, NOAA source links, and logbook export
-- **Rules of the road game** — saved mixed right-of-way, navigation lights, sound signals, fog, traffic, weak-topic review, and logbook export
+- **Rules of the road game** — saved mixed right-of-way quiz plus visual collision-risk watch simulator for CPA, lookout, safe speed, lights, sound signals, fog, traffic, weak-topic review, and logbook export
 - **Reefing and heavy weather trainer** — saved reef timing, depowering, heaving-to, small craft advisory, gust/heel/weather-helm drills, reef plan lab, exact sequence practice, weak review, and logbook export
 - **Docking and anchoring trainer** — saved visual docking simulator, harbor departure and return loop, anchor swing/drag simulator, wind/current approach lab, spring-line decisions, fairway traffic timing, mooring pickup, anchor scope, swing room, weak-call review, drag checks, and logbook export
 - **Auxiliary power trainer** — saved engine-start checklist, fueling safety decisions, neutral/shift habits, cooling-water checks, spring-line departures, go-arounds, docking under power, weak review, and logbook export
