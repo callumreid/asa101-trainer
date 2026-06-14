@@ -8,8 +8,8 @@ Sitemap: https://sailingtrainer.com/sitemap.xml
 
 ## Primary Learning Pages
 
-- https://sailingtrainer.com/course-plan - step-by-step ASA 101 learning plan with saved progress, adaptive study route, and daily review queue from saved tests, flashcards, safety practice, simulator reps, and logbook gaps.
-- https://sailingtrainer.com/readiness - readiness dashboard and next-action recommendations from saved progress.
+- https://sailingtrainer.com/course-plan - step-by-step ASA 101 learning plan with saved progress, adaptive study route, and daily review queue from saved tests, flashcards, safety practice, simulator reps, weak simulator decisions, and logbook gaps.
+- https://sailingtrainer.com/readiness - readiness dashboard and next-action recommendations from saved progress, including simulator missions and weak skipper decisions.
 - https://sailingtrainer.com/progress - export/import backup tool for saved browser progress across the trainer.
 - https://sailingtrainer.com/practical-skills - on-water practical skills coach with checkride-style scoring and logbook-ready debriefs.
 - https://sailingtrainer.com/crew-briefing - saved pre-departure crew briefing builder, rehearsal check, weak review, safety script, and logbook export.
