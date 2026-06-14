@@ -218,7 +218,7 @@ function renderRoutePanel(){const host=$("routePanel");if(!host)return;const p=w
   {name:"Assessment",pct:routePct(Math.max(p.testBest,p.accuracy)*.5+p.finalBest*.35+Math.min(15,p.logHours*5)),detail:(p.testRuns?p.testBest+"% test":"no saved test")+", "+p.finalRuns+" final reps"}
 ];const coverageHtml=coverage.map(function(item){return'<div class="barRow"><span>'+htmlSafe(item.name)+'</span><div class="barTrack" title="'+htmlSafe(item.detail)+'"><span style="width:'+item.pct+'%"></span></div><span class="muted">'+item.pct+'%</span></div>'}).join("");const routeCards=[
   {title:"Start here",body:"Lesson, map, plan",href:p.lessonProved<1?"/study-guide":"/learning-map",primary:p.lessonProved<1||p.planDone<2},
-  {title:"Written test",body:"260+ questions",href:"/practice-tests",primary:p.testRuns>0&&p.testBest<80},
+  {title:"Written test",body:"300+ questions",href:"/practice-tests",primary:p.testRuns>0&&p.testBest<80},
 	  {title:"Boat skills",body:"Practical and simulator",href:"/practical-skills",primary:p.practicalDone<6&&p.planDone>=2},
 	  {title:"Drills",body:"Queue on-water reps",href:"/drill-library",primary:p.drillQueued<3&&p.lessonProved>=1},
 	  {title:"Practice sail",body:"Dock-to-dock drill plan",href:"/practice-session",primary:p.practiceSessionRuns<1&&p.lessonProved>=1},
