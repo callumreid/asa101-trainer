@@ -1,7 +1,7 @@
 const base = (process.argv[2] || "https://sailingtrainer.com").replace(/\/$/, "");
 
 const pageChecks = [
-  ["/", ["coachPanel", "Next best action", "Review simulator skipper calls", "Simulator", "/_vercel/insights/script.js", "/_vercel/speed-insights/script.js"]],
+  ["/", ["routePanel", "Training cockpit", "Complete ASA 101 in balanced reps", "coachPanel", "Next best action", "Review simulator skipper calls", "Simulator", "/_vercel/insights/script.js", "/_vercel/speed-insights/script.js"]],
   ["/simulator", ["Assessment", "asa101.simulator.v1", "Telltales", "VMG", "Leeway", "Gates", "Course gates", "Crab for current", "Sandbox controls", "Reset trail", "Auto sail", "keyboard controls", "Decision review", "decisionWeak", "Review weak simulator decisions", "Save to logbook"]],
   ["/checkride", ["Checkride", "asa101.checkride.v1", "Save to logbook"]],
   ["/final-sail", ["Integrated skipper scenario", "asa101.finalSail.v1", "Save latest to logbook"]],
@@ -115,7 +115,7 @@ for (const route of sitemapRoutes) {
 }
 
 const serviceWorker = await textGet("/service-worker.js");
-for (const marker of ["pwa70", "/simulator", "/checkride", "/final-sail", "/practical-skills", "/certification-path", "/learning-map", "/practice-tests", "/flashcards", "/points-of-sail", "/right-of-way", "/boat-parts", "/rigging-sail-handling", "/sail-trim", "/reefing-heavy-weather", "/maneuvers", "/knots", "/docking-anchoring", "/auxiliary-power", "/boat-systems", "/safety", "/float-plan", "/crew-briefing", "/helm-commands", "/progress", "/logbook", "/gear", "/community", "/boat-buying", "/chartwork", "/weather", "/weather-trainer", "/tides-currents", "/vhf-radio", "/navigation-aids", "/navigation-lights", "/sound-signals", "/rules-road-game", "/crew-overboard", "/resources", "/sailing-terms"]) {
+for (const marker of ["pwa71", "/simulator", "/checkride", "/final-sail", "/practical-skills", "/certification-path", "/learning-map", "/practice-tests", "/flashcards", "/points-of-sail", "/right-of-way", "/boat-parts", "/rigging-sail-handling", "/sail-trim", "/reefing-heavy-weather", "/maneuvers", "/knots", "/docking-anchoring", "/auxiliary-power", "/boat-systems", "/safety", "/float-plan", "/crew-briefing", "/helm-commands", "/progress", "/logbook", "/gear", "/community", "/boat-buying", "/chartwork", "/weather", "/weather-trainer", "/tides-currents", "/vhf-radio", "/navigation-aids", "/navigation-lights", "/sound-signals", "/rules-road-game", "/crew-overboard", "/resources", "/sailing-terms"]) {
   if (!serviceWorker.includes(marker)) failures.push(`service-worker missing ${marker}`);
 }
 
