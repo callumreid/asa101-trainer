@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helm Commands Trainer - ASA 101 Tacking, Jibing, Crew Calls</title>
+<meta name="description" content="Saved ASA 101 helm commands trainer for Ready about, Helm's alee, Ready to jibe, Jibe-ho, crew responses, not-ready holds, boom safety, docking calls, and logbook export.">
+<link rel="canonical" href="https://sailingtrainer.com/helm-commands">
+<meta property="og:title" content="Helm Commands Trainer">
+<meta property="og:description" content="Practice ASA 101 skipper commands and crew responses for tacks, jibes, docking, safety, and crew overboard.">
+<meta property="og:type" content="article">
+<!-- SEO enhancements -->
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#146a8c">
+<meta property="og:site_name" content="ASA 101 Skipper Trainer">
+<meta property="og:url" content="https://sailingtrainer.com/helm-commands">
+<meta property="og:image" content="https://sailingtrainer.com/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Helm Commands Trainer">
+<meta name="twitter:description" content="Saved ASA 101 command-sequence practice for tacks, jibes, crew responses, and safety calls.">
+<meta name="twitter:image" content="https://sailingtrainer.com/og.png">
+<!-- /SEO enhancements -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Sailing Trainer">
+<link rel="stylesheet" href="/site.css">
+<meta name="google-adsense-account" content="ca-pub-1188658046265173">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
+<!-- Structured data -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/helm-commands#learning-resource","url":"https://sailingtrainer.com/helm-commands","name":"Helm Commands Trainer - ASA 101 Tacking, Jibing, Crew Calls","headline":"Helm Commands Trainer - ASA 101 Tacking, Jibing, Crew Calls","description":"Saved ASA 101 helm commands trainer for Ready about, Helm's alee, Ready to jibe, Jibe-ho, crew responses, not-ready holds, boom safety, docking calls, and logbook export.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Interactive tool","Practice activity"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"helm commands"},{"@type":"Thing","name":"tacking"},{"@type":"Thing","name":"jibing"},{"@type":"Thing","name":"crew communication"}],"teaches":["Ready about","Helm's alee","Ready to jibe","Jibe-ho","crew responses","docking line commands","crew overboard commands"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<!-- /Structured data -->
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/">⛵ ASA 101 Skipper Trainer</a>
+  <a href="/simulator">Simulator</a>
+  <a href="/practice-tests">Tests</a>
+  <a href="/practical-skills">Practical</a>
+  <a href="/crew-briefing">Briefing</a>
+  <a href="/helm-commands" class="on">Commands</a>
+  <a href="/maneuvers">Maneuvers</a>
+  <a href="/crew-overboard">COB</a>
+  <a href="/docking-anchoring">Docking</a>
+  <a href="/resources">Resources</a>
+</header>
+<main>
+<h1>Helm commands and crew calls</h1>
+<p class="lead">Clear cockpit language prevents rushed tacks, surprise jibes, missed lines, and confused guests. Drill the command sequence until you can say the next safe word without thinking.</p>
+
+<div class="statbar">
+  <div class="stat"><span class="mini">Sequence reps</span><b id="seqBox">0</b></div>
+  <div class="stat"><span class="mini">Exact sequences</span><b id="exactBox">0</b></div>
+  <div class="stat"><span class="mini">Decision best</span><b id="bestBox">0%</b></div>
+  <div class="stat"><span class="mini">Weak topics</span><b id="weakBox">0</b></div>
+</div>
+
+<section class="card" id="sequenceLab">
+  <h2 style="margin-top:0">Command sequence lab</h2>
+  <p class="mini">Saved locally in <code>asa101.helmCommands.v1</code>. Click the command cards in the order you would use them on the boat.</p>
+  <div class="split">
+    <div>
+      <label class="mini" for="sequenceSelect">Scenario</label>
+      <select id="sequenceSelect" onchange="loadSequence()" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit">
+        <option value="tack">Tack from close-hauled</option>
+        <option value="jibe">Controlled jibe</option>
+        <option value="not-ready">Crew says not ready</option>
+        <option value="cob">Crew overboard first minute</option>
+        <option value="dock">Docking line commands</option>
+      </select>
+      <div id="sequencePrompt" class="callout"></div>
+      <div id="sequencePicked" class="callout"></div>
+      <p><button class="btn" onclick="checkSequence()">Check sequence</button><button class="btn secondary" onclick="clearSequence()">Clear</button><button class="btn secondary" onclick="saveCommandToLogbook()">Save latest to logbook</button></p>
+    </div>
+    <div id="sequenceChoices"></div>
+  </div>
+  <div id="sequenceFeedback"></div>
+</section>
+
+<section class="card" id="decisionLab">
+  <h2 style="margin-top:0">Saved command decision drill</h2>
+  <p class="mini">Practice what the skipper should say or do when timing, readiness, or crew safety changes.</p>
+  <p><button class="btn" onclick="startCommandRun('mixed')">Start command drill</button><button class="btn secondary" onclick="startCommandRun('weak')">Weak review</button></p>
+  <div id="decisionStage"></div>
+  <div id="commandHistory" class="grid"></div>
+</section>
+
+<h2>Core command patterns</h2>
+<div class="grid">
+  <div class="card"><h3>Tack</h3><p><strong>Ready about?</strong> Crew answers <strong>Ready</strong>. Skipper turns and calls <strong>Helm's alee</strong> or <strong>Tacking</strong>. Release old jib sheet, trim new sheet, settle the course.</p></div>
+  <div class="card"><h3>Jibe</h3><p><strong>Ready to jibe?</strong> Crew answers <strong>Ready</strong>. Control the mainsheet, warn the crew, call <strong>Jibe-ho</strong>, turn smoothly, ease and trim on the new side.</p></div>
+  <div class="card"><h3>Not ready</h3><p>If any crew says not ready, hold course and fix the problem. Do not treat the command script as more important than actual readiness.</p></div>
+  <div class="card"><h3>Beginner guests</h3><p>Plain language beats tradition when guests are new: "Stay seated, heads low, boom coming across" is better than a perfect phrase nobody understands.</p></div>
+</div>
+
+<h2>What to say before common maneuvers</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Situation</th><th>Skipper language</th><th>Crew response</th></tr></thead>
+<tbody>
+<tr><td>Normal tack</td><td>Ready about? Helm's alee / Tacking.</td><td>Ready. Release and trim jib when called.</td></tr>
+<tr><td>Normal jibe</td><td>Ready to jibe? Heads down. Jibe-ho.</td><td>Ready. Keep low. Watch the boom and mainsheet.</td></tr>
+<tr><td>Crew not ready</td><td>Hold the tack. Tell me when ready.</td><td>Say not ready early and clearly.</td></tr>
+<tr><td>Docking</td><td>Stand by bow line. Step off when safe. Do not jump.</td><td>Repeat assignment and keep limbs inside.</td></tr>
+<tr><td>Crew overboard</td><td>Crew overboard. Throw flotation. Point at them. Mark position.</td><td>Throw, point, keep sight, report distance.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Sources</h2>
+<ul class="source-list">
+  <li><a href="https://americansailing.com/wp-content/uploads/2025/01/Certification-ASA-101-Standards.pdf">American Sailing - ASA 101 Standards PDF</a></li>
+  <li><a href="https://lakestclairsailingschool.com/asa-101-basic-sailing-terminology/">Lake St. Clair Sailing School - ASA 101 Basic Sailing Terminology</a></li>
+  <li><a href="https://www.cityofventura.ca.gov/DocumentCenter/View/13760/Leo-Robbins-Community-Sailing-Center-Jibing-A-Sailboat-PDF?bidId=">Ventura Community Sailing Center - Jibing a Sailboat PDF</a></li>
+  <li><a href="https://www.bluewaterfoundation.org/sites/default/files/2024-11/sailing_Instruction_terminology_2012.pdf">Blue Water Foundation Sailing Terminology PDF</a></li>
+  <li><a href="https://www.spinsheet.com/start-sailing-now/talk-sailor-22-terms-all-sailors-know">SpinSheet - Talk Like a Sailor</a></li>
+</ul>
+
+<p><a class="btn" href="#sequenceLab">Practice command sequence</a><a class="btn secondary" href="/crew-briefing">Build crew briefing</a><a class="btn secondary" href="/maneuvers">Review maneuvers</a><a class="btn secondary" href="/simulator">Open simulator</a></p>
+</main>
+<footer>
+  <p>A free practice aid for the ASA 101 basic keelboat written exam. Not affiliated with or endorsed by the American Sailing Association. Some links on this site may be affiliate links; as an Amazon Associate this site earns from qualifying purchases.</p>
+  <p><a href="/">Trainer</a> · <a href="/practical-skills">Practical skills</a> · <a href="/crew-briefing">Crew briefing</a> · <a href="/helm-commands">Commands</a> · <a href="/maneuvers">Maneuvers</a> · <a href="/resources">Resources</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/callumreid/asa101-trainer">GitHub</a></p>
+</footer>
+<script>
+const COMMAND_KEY="asa101.helmCommands.v1", LOG_KEY="asa101.logbook.v1";
+const SEQS={
+  tack:{title:"Tack from close-hauled",prompt:"Build the cockpit sequence for a normal tack.",expected:["Ready about?","Ready","Helm's alee / tacking","Release old jib sheet","Trim new jib sheet","Settle and trim"],why:"A tack needs warning, crew acknowledgement, execution call, jib transfer, and a settled trim."},
+  jibe:{title:"Controlled jibe",prompt:"Build the sequence for a beginner controlled jibe.",expected:["Ready to jibe?","Ready","Trim/control mainsheet","Heads down, boom coming","Jibe-ho","Ease main on new side"],why:"A safe jibe warns crew, controls the boom before it crosses, and eases again on the new side."},
+  "not-ready":{title:"Crew says not ready",prompt:"One crew member says not ready during a tack setup.",expected:["Hold course","Acknowledge not ready","Fix line or crew issue","Ask ready again","Ready","Helm's alee / tacking"],why:"A not-ready response stops the maneuver until the problem is fixed."},
+  cob:{title:"Crew overboard first minute",prompt:"Build the first spoken actions after someone falls overboard.",expected:["Crew overboard","Throw flotation","Point continuously","Press MOB / mark position","Assign lookout","Prepare controlled return"],why:"The first minute is about alerting, flotation, keeping sight, marking, and organizing the recovery."},
+  dock:{title:"Docking line commands",prompt:"Build a simple docking communication sequence.",expected:["Rig fenders and lines","Assign bow and stern lines","Stand by, do not jump","Step off when safe","Secure spring line","Report lines fast"],why:"Docking calls should prepare lines early, keep crew safe, and confirm which line is controlling the boat."}
+};
+const CHOICES=[...new Set(Object.values(SEQS).flatMap(s=>s.expected).concat(["Jibe-ho","Start engine before briefing","Jump to dock","Ignore not ready","Duck under loaded sheet"]))];
+const QUESTIONS=[
+ {id:"tack-order",topic:"tacking",prompt:"Which sequence fits a normal tack?",choices:["Ready about? Ready. Helm's alee.","Jibe-ho. Ready about? Ready.","Throw flotation. Trim main. Jump.","Ready? Anchor down."],answer:0,why:"The tack sequence warns crew, gets acknowledgement, then executes."},
+ {id:"not-ready",topic:"crew readiness",prompt:"A crew member says 'not ready' after Ready about. What should the skipper do?",choices:["Hold course and fix the issue","Tack anyway","Tell them to duck after the turn","Release both sheets"],answer:0,why:"Readiness is the safety gate. Hold until the crew is actually ready."},
+ {id:"jibe-warning",topic:"jibing",prompt:"Which call matters most for guest safety before a jibe?",choices:["Heads down, boom coming","Stand on the cockpit seat","Hold the boom by hand","Jump across early"],answer:0,why:"The boom is the hazard in a jibe. Warn clearly and keep heads low."},
+ {id:"jibe-main",topic:"jibing",prompt:"Before a planned jibe, what should happen to the mainsheet?",choices:["Trim/control it so the boom cannot slam across","Ease it fully and ignore it","Uncleat every line","Tie it to the rail"],answer:0,why:"Controlling the main reduces boom speed and force."},
+ {id:"plain-language",topic:"crew briefing",prompt:"Guests do not understand 'Helm's alee.' What is the best skipper response?",choices:["Use plain language they understand","Use only traditional phrases","Stop communicating","Make them guess"],answer:0,why:"Clear shared meaning matters more than perfect tradition."},
+ {id:"dock-jump",topic:"docking",prompt:"What should a skipper tell crew during a dock approach?",choices:["Step off only when safe; do not jump","Jump early with the bow line","Put hands between hull and dock","Stand outside lifelines"],answer:0,why:"Crew safety beats saving a docking approach."},
+ {id:"cob-first",topic:"crew overboard",prompt:"First spoken command after a person falls overboard:",choices:["Crew overboard - throw flotation - point","Ready about?","Jibe-ho","Radio check"],answer:0,why:"Immediate alert, flotation, and pointing protect the recovery."},
+ {id:"loaded-lines",topic:"line safety",prompt:"A line is under heavy load. What should the skipper remind crew?",choices:["Keep fingers clear of blocks, winches, and loaded bights","Stand in the loop","Wrap it around a hand","Let it run through bare fingers"],answer:0,why:"Loaded lines can injure hands quickly. Keep clear of bights and pinch points."},
+ {id:"turning-call",topic:"helm",prompt:"What should happen before the helm turns through a tack or jibe?",choices:["Lookout and crew warning","Only look at the compass","Close eyes and turn","Ask after the boom crosses"],answer:0,why:"Lookout and crew warning come before the turn."},
+ {id:"docking-report",topic:"docking",prompt:"After a line is secured, what should crew do?",choices:["Report the line is fast","Leave silently","Untie it again","Stand on it"],answer:0,why:"Closed-loop communication helps the helm know what is controlling the boat."}
+];
+let store=loadStore(), picked=[], session=null, answered=false;
+function loadStore(){try{const raw=JSON.parse(localStorage.getItem(COMMAND_KEY)||"{}");return raw&&typeof raw==="object"?Object.assign({sequences:[],runs:[],misses:{},latest:null},raw):{sequences:[],runs:[],misses:{},latest:null}}catch(err){return{sequences:[],runs:[],misses:{},latest:null}}}
+function saveStore(){try{localStorage.setItem(COMMAND_KEY,JSON.stringify(store))}catch(err){}renderStats()}
+function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function loadSequence(){picked=[];renderSequence()}
+function clearSequence(){picked=[];renderSequence()}
+function renderSequence(){const seq=SEQS[document.getElementById("sequenceSelect").value];document.getElementById("sequencePrompt").innerHTML="<strong>"+esc(seq.title)+"</strong><br>"+esc(seq.prompt);document.getElementById("sequencePicked").innerHTML="<strong>Your sequence:</strong> "+(picked.length?picked.map(esc).join(" -> "):"none yet");document.getElementById("sequenceChoices").innerHTML=CHOICES.map(function(choice,i){return"<button class='choice' onclick='pickStep("+i+")'>"+esc(choice)+"</button>"}).join("");}
+function pickStep(index){picked.push(CHOICES[index]);renderSequence()}
+function checkSequence(){const key=document.getElementById("sequenceSelect").value, seq=SEQS[key], exact=seq.expected.length===picked.length&&seq.expected.every(function(step,i){return step===picked[i]});const correct=seq.expected.filter(function(step,i){return step===picked[i]}).length;const pct=Math.round(correct/seq.expected.length*100);const entry={date:new Date().toISOString(),key,title:seq.title,pct,exact,chosen:picked.slice(),expected:seq.expected.slice()};store.sequences=[entry].concat(Array.isArray(store.sequences)?store.sequences:[]).slice(0,20);store.latest={kind:"sequence",title:seq.title,pct,summary:(exact?"Exact sequence. ":"Sequence score "+pct+"%. ")+seq.why};saveStore();document.getElementById("sequenceFeedback").innerHTML="<div class='callout'><strong>"+(exact?"Exact sequence.":"Sequence score "+pct+"%.")+"</strong> "+esc(seq.why)+"</div><p class='mini'>Expected: "+seq.expected.map(esc).join(" -> ")+"</p>";if(window.va)window.va("event","helm_command_sequence_saved",{key,pct,exact});}
+function shuffle(list){return list.map(function(item){return{item,sort:Math.random()}}).sort(function(a,b){return a.sort-b.sort}).map(function(row){return row.item})}
+function startCommandRun(mode){let pool=QUESTIONS.slice();if(mode==="weak"){const ids=store.misses&&typeof store.misses==="object"?Object.keys(store.misses):[];pool=QUESTIONS.filter(q=>ids.includes(q.id));if(!pool.length)pool=QUESTIONS.slice()}session={mode,order:shuffle(pool),index:0,correct:0,total:0,answers:[]};answered=false;renderDecision();if(window.va)window.va("event","helm_command_run_started",{mode})}
+function renderDecision(){if(!session)return;if(session.index>=session.order.length){finishRun();return}const q=session.order[session.index];document.getElementById("decisionStage").innerHTML="<p class='mini'>"+esc(q.topic)+" - "+(session.index+1)+"/"+session.order.length+"</p><h3 style='margin-top:0'>"+esc(q.prompt)+"</h3>"+q.choices.map(function(choice,i){return"<button class='choice' onclick='answerDecision("+i+")'>"+esc(choice)+"</button>"}).join("");}
+function answerDecision(i){if(answered||!session)return;answered=true;const q=session.order[session.index], ok=i===q.answer;session.total++;if(ok)session.correct++;session.answers.push({id:q.id,topic:q.topic,prompt:q.prompt,ok});Array.from(document.querySelectorAll("#decisionStage .choice")).forEach(function(button,j){if(j===q.answer)button.classList.add("ok");else if(j===i)button.classList.add("no");button.disabled=true});document.getElementById("decisionStage").insertAdjacentHTML("beforeend","<div class='callout'><strong>"+(ok?"Correct.":"Review this.")+"</strong> "+esc(q.why)+"</div><p><button class='btn' onclick='nextDecision()'>"+(session.index+1>=session.order.length?"Save report":"Next command")+"</button></p>");}
+function nextDecision(){session.index++;answered=false;renderDecision()}
+function finishRun(){const pct=Math.round(session.correct/session.total*100);session.answers.forEach(function(a){if(a.ok){if(store.misses&&store.misses[a.id])delete store.misses[a.id]}else{store.misses=store.misses&&typeof store.misses==="object"?store.misses:{};const old=store.misses[a.id]||{};store.misses[a.id]={topic:a.topic,prompt:a.prompt,count:(Number(old.count)||0)+1,lastMiss:new Date().toISOString()}}});const run={date:new Date().toISOString(),mode:session.mode,correct:session.correct,total:session.total,pct,misses:session.answers.filter(a=>!a.ok).map(a=>a.id)};store.runs=[run].concat(Array.isArray(store.runs)?store.runs:[]).slice(0,12);store.latest={kind:"run",title:"Command decision drill",pct,summary:"Command drill "+pct+"% ("+run.correct+"/"+run.total+")."};saveStore();document.getElementById("decisionStage").innerHTML="<div class='callout'><strong>Command drill saved: "+pct+"%.</strong> "+(run.misses.length?run.misses.length+" weak topics saved.":"No weak topics saved.")+"</div><p><button class='btn' onclick='startCommandRun(\"mixed\")'>Run another</button><button class='btn secondary' onclick='startCommandRun(\"weak\")'>Weak review</button><button class='btn secondary' onclick='saveCommandToLogbook()'>Save latest to logbook</button></p>";session=null;if(window.va)window.va("event","helm_command_run_saved",{pct,misses:run.misses.length});}
+function renderStats(){const seqs=Array.isArray(store.sequences)?store.sequences:[], runs=Array.isArray(store.runs)?store.runs:[], weak=store.misses&&typeof store.misses==="object"?Object.values(store.misses):[];document.getElementById("seqBox").textContent=seqs.length;document.getElementById("exactBox").textContent=seqs.filter(s=>s.exact).length;document.getElementById("bestBox").textContent=(runs.reduce((m,r)=>Math.max(m,Number(r.pct)||0),0))+"%";document.getElementById("weakBox").textContent=weak.length;document.getElementById("commandHistory").innerHTML="<div class='card'><h3 style='margin-top:0'>Recent reps</h3>"+(seqs.length||runs.length?seqs.slice(0,3).map(s=>"<p><strong>"+s.pct+"%</strong> "+esc(s.title)+"</p>").concat(runs.slice(0,3).map(r=>"<p><strong>"+r.pct+"%</strong> "+esc(r.mode)+" drill</p>")).join(""):"<p>No saved command reps yet.</p>")+"</div><div class='card'><h3 style='margin-top:0'>Weak command topics</h3>"+(weak.length?weak.sort((a,b)=>b.count-a.count).slice(0,5).map(w=>"<p><strong>"+esc(w.topic)+"</strong>: "+esc(w.prompt)+"</p>").join(""):"<p>No weak topics saved.</p>")+"</div>"}
+function saveCommandToLogbook(){const latest=store.latest;if(!latest){document.getElementById("sequenceFeedback").insertAdjacentHTML("beforeend","<p class='callout'>Save a sequence or command drill first.</p>");return}let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Helm commands trainer",location:"Browser command drill",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round(latest.pct/20))),skills:["helm commands","crew communication","tacking","jibing"],notes:latest.title+": "+latest.summary,next:latest.pct>=90?"Say the same commands aloud during the next sail and require crew acknowledgement.":"Repeat command sequences, especially any not-ready, jibe, or crew-overboard calls."});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("sequenceFeedback").insertAdjacentHTML("beforeend","<p class='callout'><strong>Saved helm-command practice to local logbook.</strong></p>");if(window.va)window.va("event","helm_commands_saved_to_logbook",{pct:latest.pct});}catch(err){document.getElementById("sequenceFeedback").insertAdjacentHTML("beforeend","<p class='callout'><strong>Could not save to logbook in this browser.</strong></p>")}}
+loadSequence();renderStats();
+</script>
+<!-- Offline support -->
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("/service-worker.js").catch(function () {});
+  });
+}
+</script>
+<!-- /Offline support -->
+<!-- Vercel Web Analytics -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+<!-- /Vercel Web Analytics -->
+</body>
+</html>
