@@ -3,6 +3,7 @@ const base = (process.argv[2] || "https://sailingtrainer.com").replace(/\/$/, ""
 const pageChecks = [
   ["/", ["coachPanel", "Next best action", "/_vercel/insights/script.js", "/_vercel/speed-insights/script.js"]],
   ["/simulator", ["Assessment", "asa101.simulator.v1", "Save to logbook"]],
+  ["/checkride", ["Checkride", "asa101.checkride.v1", "Save to logbook"]],
   ["/practical-skills", ["ASA 101 practical skills coach", "asa101.practicalSkills.v1", "Got it"]],
   ["/practice-tests", ["Bank size", "140+ question", "Practical", "asa101.weak.v1"]],
   ["/knots", ["Visual tying lab", "asa101.knotLab.v1", "Start 60-second drill"]],
@@ -17,6 +18,7 @@ const pageChecks = [
 const sitemapRoutes = [
   "/",
   "/simulator",
+  "/checkride",
   "/practical-skills",
   "/practice-tests",
   "/knots",
@@ -51,7 +53,7 @@ for (const route of sitemapRoutes) {
 }
 
 const serviceWorker = await textGet("/service-worker.js");
-for (const marker of ["pwa10", "/simulator", "/practical-skills", "/practice-tests", "/knots", "/docking-anchoring", "/logbook", "/gear", "/community"]) {
+for (const marker of ["pwa11", "/simulator", "/checkride", "/practical-skills", "/practice-tests", "/knots", "/docking-anchoring", "/logbook", "/gear", "/community"]) {
   if (!serviceWorker.includes(marker)) failures.push(`service-worker missing ${marker}`);
 }
 

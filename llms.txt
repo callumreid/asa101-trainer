@@ -22,6 +22,7 @@ Sitemap: https://sailingtrainer.com/sitemap.xml
 
 - https://sailingtrainer.com/ - main trainer with points of sail, helm and trim, right-of-way, parts, aids, safety, knots, and written quiz stations.
 - https://sailingtrainer.com/simulator - mission-based sailing simulator with saved bests, decision debriefs, five-mission skipper assessment, and logbook export.
+- https://sailingtrainer.com/checkride - oral and practical ASA 101 checkride simulator with rubrics, self-grading, missed-prompt review, and logbook export.
 - https://sailingtrainer.com/practice-tests - 141-question randomized practice tests, category drills, practical-skills review, and weak-area review.
 - https://sailingtrainer.com/practical-skills - practical drills for dockside prep, departure, tacking, jibing, reefing, heaving-to, rules, crew overboard, docking, anchoring, and securing the boat.
 - https://sailingtrainer.com/flashcards - spaced flashcards.

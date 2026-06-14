@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ASA 101 Readiness Dashboard - Sailing Test and Skills Prep</title>
-<meta name="description" content="Check ASA 101 readiness from your saved progress: checklist completion, learning plan, practical skills, class kit, practice logs, quiz stats, weak areas, and final test-day actions.">
+<meta name="description" content="Check ASA 101 readiness from your saved progress: checklist completion, learning plan, checkride sessions, practical skills, class kit, practice logs, quiz stats, weak areas, and final test-day actions.">
 <link rel="canonical" href="https://sailingtrainer.com/readiness">
 <meta property="og:title" content="ASA 101 Readiness Dashboard">
 <meta property="og:description" content="Turn saved trainer progress into next-step recommendations before ASA 101 class or test day.">
@@ -32,13 +32,14 @@
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/readiness#learning-resource","url":"https://sailingtrainer.com/readiness","name":"ASA 101 Readiness Dashboard - Sailing Test and Skills Prep","headline":"ASA 101 Readiness Dashboard - Sailing Test and Skills Prep","description":"Check ASA 101 readiness from your saved progress: checklist completion, learning plan, practice logs, quiz stats, weak areas, and final test-day actions.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Assessment","about":[{"@type":"Thing","name":"ASA 101 readiness"},{"@type":"Thing","name":"sailing test prep"},{"@type":"Thing","name":"basic keelboat sailing"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/readiness#learning-resource","url":"https://sailingtrainer.com/readiness","name":"ASA 101 Readiness Dashboard - Sailing Test and Skills Prep","headline":"ASA 101 Readiness Dashboard - Sailing Test and Skills Prep","description":"Check ASA 101 readiness from your saved progress: checklist completion, learning plan, checkride sessions, practice logs, quiz stats, weak areas, and final test-day actions.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Assessment","about":[{"@type":"Thing","name":"ASA 101 readiness"},{"@type":"Thing","name":"sailing test prep"},{"@type":"Thing","name":"basic keelboat sailing"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
 <header class="nav">
   <a class="brand" href="/">⛵ ASA 101 Skipper Trainer</a>
   <a href="/readiness" class="on">Readiness</a>
+  <a href="/checkride">Checkride</a>
   <a href="/practical-skills">Practical</a>
   <a href="/course-plan">Plan</a>
   <a href="/practice-tests">Tests</a>
@@ -65,7 +66,7 @@
 <section class="card">
   <h2 style="margin-top:0">Your saved progress</h2>
   <div id="progressGrid" class="grid"></div>
-  <p class="mini">The dashboard reads localStorage keys created by the trainer, checklist, learning plan, practical skills coach, class-kit planner, logbook, and practice tests. No account and no server storage.</p>
+  <p class="mini">The dashboard reads localStorage keys created by the trainer, checklist, learning plan, checkride simulator, practical skills coach, class-kit planner, logbook, and practice tests. No account and no server storage.</p>
 </section>
 
 <section class="card">
@@ -82,7 +83,7 @@
 <h2>Final 24-hour checklist</h2>
 <ul class="checklist">
   <li>Pass a 50-question or full-bank <a href="/practice-tests">practice test</a> above 80% without repeating the same misses.</li>
-  <li>Run one <a href="/practical-skills">practical skills</a> review, one <a href="/simulator">simulator</a> mission, one <a href="/rules-road-game">rules game</a>, and one <a href="/weather-trainer">weather decision</a> drill.</li>
+  <li>Run one <a href="/checkride">checkride simulator</a> session, one <a href="/practical-skills">practical skills</a> review, one <a href="/simulator">simulator</a> mission, one <a href="/rules-road-game">rules game</a>, and one <a href="/weather-trainer">weather decision</a> drill.</li>
   <li>Print or save your <a href="/crew-briefing">crew briefing</a>, <a href="/float-plan">float plan</a>, and any instructor questions from the <a href="/checklist">checklist</a>.</li>
   <li>Pack class gear from the <a href="/gear">gear guide</a>: layers, gloves, shoes, sun protection, water, notebook, and foul-weather layer if needed.</li>
   <li>Sleep, hydrate, and show up early enough to rig slowly and ask questions before leaving the dock.</li>
@@ -91,7 +92,7 @@
 <h2>What readiness does not mean</h2>
 <p>ASA 101 readiness does not mean you are ready for every boat, harbor, weather pattern, or crew. It means you can explain the basics, make conservative decisions, and execute beginner keelboat skills under instructor supervision in light-to-moderate conditions.</p>
 
-<p><a class="btn" href="/practice-tests">Run a practice test</a><a class="btn secondary" href="/practical-skills">Open practical skills</a><a class="btn secondary" href="/course-plan">Open learning plan</a><a class="btn secondary" href="/logbook">Open logbook</a></p>
+<p><a class="btn" href="/practice-tests">Run a practice test</a><a class="btn secondary" href="/checkride">Open checkride</a><a class="btn secondary" href="/practical-skills">Open practical skills</a><a class="btn secondary" href="/course-plan">Open learning plan</a><a class="btn secondary" href="/logbook">Open logbook</a></p>
 </main>
 <footer>
   <p>A free practice aid for the ASA 101 basic keelboat written exam. Not affiliated with or endorsed by the American Sailing Association. Some links on this site may be affiliate links; as an Amazon Associate this site earns from qualifying purchases.</p>
@@ -120,18 +121,20 @@ function logStats(){const logs=loadJson("asa101.logbook.v1",[]);const entries=Ar
 function practicalStats(){const practical=loadJson("asa101.practicalSkills.v1",{});const ratings=practical&&practical.ratings?practical.ratings:{};const values=Object.values(ratings);const total=Number(practical.total)||33;return{done:values.filter(v=>v==="done").length,reps:values.filter(v=>v==="rep").length,total}}
 function weakStats(){const weak=loadJson("asa101.weak.v1",[]);return{count:Array.isArray(weak)?weak.length:0}}
 function gearStats(){const packed=loadJson("asa101.gearpack.v1",[]);const profile=loadJson("asa101.gearProfile.v1",{});const packedCount=Array.isArray(packed)?packed.length:0;const profileDone=!!(profile&&profile.savedAt);return{packed:packedCount,total:9,profileDone}}
+function checkrideStats(){const saved=loadJson("asa101.checkride.v1",{});const sessions=Array.isArray(saved.sessions)?saved.sessions:[];const latest=sessions[0]||null;const best=sessions.reduce((max,run)=>Math.max(max,Number(run.pct)||0),0);const misses=saved.misses&&typeof saved.misses==="object"?Object.keys(saved.misses).length:0;return{sessions:sessions.length,latest:latest?Number(latest.pct)||0:0,best,misses}}
 function renderGates(){document.getElementById("gateList").innerHTML=gates.map((g,i)=>"<label class='choice' style='cursor:pointer'><input type='checkbox' "+(gateState[i]?"checked":"")+" onchange='toggleGate("+i+",this.checked)'> <strong>"+g[0]+"</strong><br><span class='mini'>"+g[1]+"</span></label>").join("")}
 function toggleGate(i,val){if(val)gateState[i]=true;else delete gateState[i];saveGates();render()}
-function render(){const tr=trainerStats(), ck=checklistStats(), pl=planStats(), lg=logStats(), pr=practicalStats(), wk=weakStats(), gr=gearStats();const gateDone=Object.keys(gateState).length;const gearReady=(gr.profileDone?2:0)+Math.min(3,gr.packed/gr.total*3);const parts=[Math.min(20,ck.done/ck.total*20),Math.min(15,pl.done/pl.total*15),Math.min(15,gateDone/gates.length*15),Math.min(20,pr.done/pr.total*20),Math.min(15,tr.accuracy/80*15),Math.min(6,lg.hours/6*6),Math.min(4,Math.max(0,4-wk.count/8*4)),gearReady];const score=Math.round(parts.reduce((a,b)=>a+b,0));document.getElementById("scoreBox").textContent=score+"%";document.getElementById("statusBox").textContent=score>=85?"test-ready":score>=65?"close":score>=35?"building":"start";document.getElementById("hoursBox").textContent=lg.hours.toFixed(lg.hours%1?1:0);document.getElementById("practicalBox").textContent=pr.done+"/"+pr.total;document.getElementById("weakBox").textContent=wk.count;document.getElementById("progressGrid").innerHTML=[
+function render(){const tr=trainerStats(), ck=checklistStats(), pl=planStats(), lg=logStats(), pr=practicalStats(), wk=weakStats(), gr=gearStats(), ch=checkrideStats();const gateDone=Object.keys(gateState).length;const gearReady=(gr.profileDone?2:0)+Math.min(3,gr.packed/gr.total*3);const parts=[Math.min(20,ck.done/ck.total*20),Math.min(15,pl.done/pl.total*15),Math.min(15,gateDone/gates.length*15),Math.min(20,pr.done/pr.total*20),Math.min(15,tr.accuracy/80*15),Math.min(6,lg.hours/6*6),Math.min(4,Math.max(0,4-wk.count/8*4)),gearReady];const score=Math.round(parts.reduce((a,b)=>a+b,0));document.getElementById("scoreBox").textContent=score+"%";document.getElementById("statusBox").textContent=score>=85?"test-ready":score>=65?"close":score>=35?"building":"start";document.getElementById("hoursBox").textContent=lg.hours.toFixed(lg.hours%1?1:0);document.getElementById("practicalBox").textContent=pr.done+"/"+pr.total;document.getElementById("weakBox").textContent=wk.count;document.getElementById("progressGrid").innerHTML=[
 ["Checklist",ck.done+"/"+ck.total+" items","/checklist"],
 ["Learning plan",pl.done+"/"+pl.total+" tasks","/course-plan"],
+["Checkride",ch.sessions?ch.latest+"% latest, "+ch.best+"% best, "+ch.misses+" misses":"no sessions yet","/checkride"],
 ["Practical skills",pr.done+"/"+pr.total+" done, "+pr.reps+" needs reps","/practical-skills"],
 ["Trainer accuracy",tr.tries?tr.accuracy+"% over "+tr.tries+" tries":"no reps yet","/"],
 ["Logbook",lg.entries+" entries, "+lg.skills+" skill areas","/logbook"],
 ["Class kit",gr.profileDone?"kit plan saved, "+gr.packed+"/"+gr.total+" packed":gr.packed+"/"+gr.total+" packed, no kit plan","/gear"],
 ["Self-check gates",gateDone+"/"+gates.length+" confident","/readiness"],
 ["Weak-area queue",wk.count+" saved misses","/practice-tests"]
-].map(card=>"<a class='card' href='"+card[2]+"' style='text-decoration:none;color:var(--text)'><h3 style='margin-top:0'>"+card[0]+"</h3><p>"+card[1]+"</p></a>").join("");const actions=[];if(ck.done<ck.total*.75)actions.push(["Finish checklist coverage","Open the saved checklist and mark the next unanswered knowledge or skill item.","/checklist"]);if(pr.done<pr.total*.5||pr.reps>0)actions.push(["Rehearse practical skills","Run checkride-style drills for dockside prep, sail handling, emergencies, docking, anchoring, and securing the boat.","/practical-skills"]);if(pl.done<10)actions.push(["Follow the learning plan","Pick weekend, one-week, or four-week pacing and work the next task.","/course-plan"]);if(!gr.profileDone||gr.packed<5)actions.push(["Pack class kit","Use the gear finder and packing list so shoes, layers, gloves, sun protection, water, and PFD questions are handled before class.","/gear"]);if(tr.tries<40||tr.accuracy<80)actions.push(["Build quiz accuracy","Run a 25-question or 50-question test and review every miss.","/practice-tests"]);if(wk.count>12)actions.push(["Clear weak-area queue","Use weak-area review until repeated misses stop clustering.","/practice-tests"]);if(gateDone<gates.length)actions.push(["Finish self-check gates","Mark only the gates you can explain and perform calmly.","/readiness"]);if(lg.hours<4)actions.push(["Get real or simulated reps","Log an on-water session, simulator run, or dockside drill with notes and next action.","/logbook"]);if(!actions.length)actions.push(["Do final rehearsal","Run one practical review, one full-bank test, one simulator mission, one rules game, one weather drill, and one class-kit review.","/practical-skills"]);document.getElementById("actions").innerHTML=actions.slice(0,4).map(a=>"<div class='card'><h3>"+a[0]+"</h3><p>"+a[1]+"</p><a class='btn secondary' href='"+a[2]+"'>Open</a></div>").join("")}
+].map(card=>"<a class='card' href='"+card[2]+"' style='text-decoration:none;color:var(--text)'><h3 style='margin-top:0'>"+card[0]+"</h3><p>"+card[1]+"</p></a>").join("");const actions=[];if(ck.done<ck.total*.75)actions.push(["Finish checklist coverage","Open the saved checklist and mark the next unanswered knowledge or skill item.","/checklist"]);if(!ch.sessions||ch.latest<80)actions.push(["Run a checkride session","Answer oral and practical prompts, reveal the rubric, and save the report to your logbook.","/checkride"]);if(pr.done<pr.total*.5||pr.reps>0)actions.push(["Rehearse practical skills","Run checkride-style drills for dockside prep, sail handling, emergencies, docking, anchoring, and securing the boat.","/practical-skills"]);if(pl.done<10)actions.push(["Follow the learning plan","Pick weekend, one-week, or four-week pacing and work the next task.","/course-plan"]);if(!gr.profileDone||gr.packed<5)actions.push(["Pack class kit","Use the gear finder and packing list so shoes, layers, gloves, sun protection, water, and PFD questions are handled before class.","/gear"]);if(tr.tries<40||tr.accuracy<80)actions.push(["Build quiz accuracy","Run a 25-question or 50-question test and review every miss.","/practice-tests"]);if(wk.count>12)actions.push(["Clear weak-area queue","Use weak-area review until repeated misses stop clustering.","/practice-tests"]);if(gateDone<gates.length)actions.push(["Finish self-check gates","Mark only the gates you can explain and perform calmly.","/readiness"]);if(lg.hours<4)actions.push(["Get real or simulated reps","Log an on-water session, simulator run, or dockside drill with notes and next action.","/logbook"]);if(!actions.length)actions.push(["Do final rehearsal","Run one checkride session, one practical review, one full-bank test, one simulator mission, one rules game, one weather drill, and one class-kit review.","/checkride"]);document.getElementById("actions").innerHTML=actions.slice(0,4).map(a=>"<div class='card'><h3>"+a[0]+"</h3><p>"+a[1]+"</p><a class='btn secondary' href='"+a[2]+"'>Open</a></div>").join("")}
 renderGates();render();
 </script>
 <!-- Offline support -->
