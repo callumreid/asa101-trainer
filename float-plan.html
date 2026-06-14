@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Float Plan Builder - Printable Sailing Safety Plan for ASA 101</title>
-<meta name="description" content="Create a printable beginner sailing float plan: boat description, crew, route, return time, emergency contacts, communications, and safety gear.">
+<title>Float Plan and Day-Sail Planner for ASA 101 - Route, Weather, Safety</title>
+<meta name="description" content="Saved ASA 101 float plan and day-sail planning lab: route, return time, weather, tides and currents, safety gear, shore contact, go/no-go decisions, weak review, and logbook export.">
 <link rel="canonical" href="https://sailingtrainer.com/float-plan">
-<meta property="og:title" content="Float Plan Builder">
-<meta property="og:description" content="Create a printable sailing float plan to leave with a reliable shore contact before a practice sail.">
+<meta property="og:title" content="Float Plan and Day-Sail Planner">
+<meta property="og:description" content="Saved float plan, planning checklist, and go/no-go scenario drill for beginner practice sails.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -20,8 +20,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Float Plan Builder">
-<meta name="twitter:description" content="Create a printable sailing float plan before a beginner practice sail.">
+<meta name="twitter:title" content="Float Plan and Day-Sail Planner">
+<meta name="twitter:description" content="Saved float plan, day-sail checklist, planning drill, weak review, and logbook export.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -35,12 +35,14 @@ input,textarea{width:100%;padding:10px 12px;border:1px solid var(--border);borde
 textarea{min-height:78px;resize:vertical}
 .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .plan-output{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+.check-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:12px 0}
+.check-grid label{font-weight:400;margin:0}
 @media print{.nav,.no-print,footer,.source-list{display:none}main{max-width:100%;padding:0}.card{border:0;padding:0}.plan-output{font-size:12px}}
 </style>
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/float-plan#learning-resource","url":"https://sailingtrainer.com/float-plan","name":"Float Plan Builder - Printable Sailing Safety Plan for ASA 101","headline":"Float Plan Builder - Printable Sailing Safety Plan for ASA 101","description":"Create a printable beginner sailing float plan: boat description, crew, route, return time, emergency contacts, communications, and safety gear.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Worksheet","about":[{"@type":"Thing","name":"float plan"},{"@type":"Thing","name":"sailing safety"},{"@type":"Thing","name":"ASA 101"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/float-plan#learning-resource","url":"https://sailingtrainer.com/float-plan","name":"Float Plan and Day-Sail Planner for ASA 101 - Route, Weather, Safety","headline":"Float Plan and Day-Sail Planner for ASA 101 - Route, Weather, Safety","description":"Saved ASA 101 float plan and day-sail planning lab: route, return time, weather, tides and currents, safety gear, shore contact, go/no-go decisions, weak review, and logbook export.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Worksheet","Practice activity"],"about":[{"@type":"Thing","name":"float plan"},{"@type":"Thing","name":"sailing safety"},{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"marine weather"},{"@type":"Thing","name":"tides and currents"}],"teaches":["float plans","day-sail planning","go/no-go decisions","weather limits","tide and current checks","shore contact instructions"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -59,10 +61,31 @@ textarea{min-height:78px;resize:vertical}
   <a href="/faq">FAQ</a>
 </header>
 <main>
-<h1>Float plan builder</h1>
-<p class="lead">Before a practice sail, leave a clear plan with a reliable shore contact. Do not file this with the Coast Guard as a routine matter; give it to the person who will call for help if you are overdue.</p>
+<h1>Float plan and day-sail planner</h1>
+<p class="lead">Before a practice sail, leave a clear plan with a reliable shore contact, then make the skipper decision: route, return time, weather, tide/current, crew, gear, communications, and turn-back limits.</p>
 
 <div class="callout"><strong>Use the plan:</strong> send or print it before leaving, update your contact if plans change, and tell them when you are safely back.</div>
+
+<div class="statbar">
+  <div class="stat"><span class="mini">Plan fields</span><b id="planFieldsBox">0/0</b></div>
+  <div class="stat"><span class="mini">Checklist</span><b id="planChecksBox">0/0</b></div>
+  <div class="stat"><span class="mini">Best drill</span><b id="planBestBox">0%</b></div>
+  <div class="stat"><span class="mini">Weak calls</span><b id="planWeakBox">0</b></div>
+</div>
+
+<section>
+  <h2>Saved day-sail planning checklist</h2>
+  <p class="mini">Mark each item only when you can point to the source or decision. Progress is saved locally as <code>asa101.floatplan.v1</code>.</p>
+  <div id="tripChecklist" class="check-grid"></div>
+</section>
+
+<section>
+  <h2>Trip planning lab</h2>
+  <p>Practice the pre-departure go/no-go judgment that connects your float plan to weather, navigation, safety gear, crew limits, and shore-contact instructions.</p>
+  <p class="no-print"><button class="btn" onclick="startPlanDrill('mixed')">Start planning drill</button><button class="btn secondary" onclick="startPlanDrill('weak')">Weak review</button><button class="btn secondary" onclick="savePlanDrillToLogbook()">Save latest to logbook</button></p>
+  <div id="planLabStage" aria-live="polite"></div>
+  <div id="planLabHistory" class="grid"></div>
+</section>
 
 <form id="floatForm" class="card" oninput="renderPlan()">
   <h2 style="margin-top:0">Boat and operator</h2>
@@ -99,7 +122,7 @@ textarea{min-height:78px;resize:vertical}
 <section class="card">
   <h2 style="margin-top:0">Generated plan</h2>
   <div id="planOutput" class="plan-output"></div>
-  <p class="no-print"><button class="btn" onclick="copyPlan()">Copy plan</button><button class="btn secondary" onclick="window.print()">Print</button><button class="btn secondary" onclick="clearPlan()">Clear saved plan</button></p>
+  <p class="no-print"><button class="btn" onclick="copyPlan()">Copy plan</button><button class="btn secondary" onclick="savePlanBriefToLogbook()">Save plan brief to logbook</button><button class="btn secondary" onclick="window.print()">Print</button><button class="btn secondary" onclick="clearPlan()">Clear saved plan</button></p>
   <p id="copyStatus" class="mini no-print"></p>
 </section>
 
@@ -108,6 +131,9 @@ textarea{min-height:78px;resize:vertical}
   <li><a href="https://uscgboating.org/recreational-boaters/floating-plan.php">USCG Boating Safety - Floating Plan</a></li>
   <li><a href="https://floatplancentral.cgaux.org/">USCG Auxiliary Float Plan Central</a></li>
   <li><a href="https://www.boatus.com/expert-advice/expert-advice-archive/2020/june/why-you-should-use-a-float-plan">BoatUS - Why You Should Use a Float Plan</a></li>
+  <li><a href="https://tidesandcurrents.noaa.gov/">NOAA Tides and Currents</a></li>
+  <li><a href="https://www.weather.gov/safety/safeboating-marine">National Weather Service - Safe Boating Marine Forecasts</a></li>
+  <li><a href="https://boatus.org/study-guide/trip-planning-preparation/weather-for-boating/">BoatUS Foundation - Weather for Boating</a></li>
 </ul>
 </main>
 <footer>
@@ -116,7 +142,37 @@ textarea{min-height:78px;resize:vertical}
 </footer>
 <script>
 const KEY="asa101.floatplan.v1";
+const LOG_KEY="asa101.logbook.v1";
 const IDS=["operator","boat","color","registration","crew","shore","emergency","depart","return","route","weather","comms","gear","late"];
+const TRIP_CHECKS=[
+["forecast","Marine forecast checked","Forecast source, issue time, wind, gusts, visibility, storms, advisory status, and waves/seas reviewed."],
+["limits","Beginner limits set","Hard wind/gust, daylight, crew fatigue, cold-water, and turn-back limits written down."],
+["tide","Tide/current checked","Tide, current, wind-against-current, depth, bridge, and channel timing reviewed where relevant."],
+["route","Protected route chosen","Practice area, bailout harbor/dock, lee shore, shoals, traffic lanes, and no-go boundaries identified."],
+["return","Return window realistic","Return/check-in time leaves margin for current, light air, docking delay, and daylight."],
+["crew","Crew brief complete","PFDs, movement, boom, lines, docking roles, VHF, and crew-overboard first actions briefed."],
+["gear","Safety gear verified","PFDs, throwable, sound device, lights, VDS/fire extinguisher where required, first aid, water, and exposure layers checked."],
+["comms","Comms plan ready","Phone/VHF status, channel, hailing plan, emergency call script, and backup communication reviewed."],
+["shore","Shore contact briefed","A real person has the plan, overdue steps, and instructions to expect a safe-return check-in."],
+["update","Change plan ready","Crew knows to update the shore contact if route, destination, crew, or return time changes."]
+];
+const PLAN_Q=[
+{id:"green-plan",topic:"Go plan",prompt:"Forecast is 6-10 kt, clear visibility, daylight return, protected water, crew brief complete, and shore contact has the plan. What is the skipper decision?",choices:["Go with the plan and check in when back","Stay docked because any wind is unsafe","Ignore the return time now that the plan exists","Cancel the crew briefing"],answer:0,why:"This is inside a beginner practice envelope. The float plan still needs a return check-in."},
+{id:"gusty-return",topic:"Weather limits",prompt:"Forecast is 12 kt gusting 24 kt by afternoon. New crew, long downwind return, and cold water. What is the planning move?",choices:["Run the full route under full sail","Shorten to protected water, reef early, or postpone","Leave late to avoid thinking about it","Tell crew PFDs make the route normal"],answer:1,why:"Plan for gusts and crew margin. PFDs help consequences; they do not make a marginal plan good."},
+{id:"foul-current",topic:"Current timing",prompt:"The planned channel return hits a strong foul current near sunset. Wind is forecast to go light late. What should change?",choices:["Keep the route because the departure is easy","Plan to motor faster without telling shore contact","Shorten or retime the route so return has current/daylight margin","Remove the return time from the float plan"],answer:2,why:"Tide/current timing and daylight are part of the plan, not afterthoughts."},
+{id:"no-contact",topic:"Shore contact",prompt:"The boat is ready but no reliable shore contact has the route or overdue instructions. What is the correct departure call?",choices:["Leave because the marina saw you","Text a vague photo from the dock","Ask the newest crew to remember everything","Complete the float plan with a shore contact first"],answer:3,why:"A float plan only works when a responsible person knows what to do if you are overdue."},
+{id:"fog-no-gear",topic:"Restricted visibility",prompt:"Fog is expected to build, navigation lights are not working, and the handheld VHF battery is dead. What is the beginner skipper call?",choices:["Go because it is daytime","Stay docked or fix gear and choose a clearer window","Sail farther offshore to avoid traffic","Use phone flashlight instead of navigation lights"],answer:1,why:"Restricted visibility raises the bar for lights, lookout, communications, and conservative routing."},
+{id:"lee-shore",topic:"Route margin",prompt:"The only planned practice area puts the boat near a lee shore with no bailout dock and building onshore wind. What is the better plan?",choices:["Accept it because it is close to home","Sail closer to shore so rescue is easier","Choose a protected route with bailouts or postpone","Remove the lee shore from the brief"],answer:2,why:"Good planning creates exits before the crew needs them."},
+{id:"changed-plan",topic:"Plan changes",prompt:"After departure, the crew decides to stop at a different cove and return an hour later. What should happen?",choices:["Update the shore contact if possible","Keep the original float plan untouched","Only tell the most experienced crew member","Wait until overdue to explain"],answer:0,why:"A useful float plan tracks the real route and return window."},
+{id:"missing-throwable",topic:"Required gear",prompt:"On a 25-foot practice sailboat, the throwable device is missing and the route leaves the dock area. What is the planning decision?",choices:["Go because everyone has a wearable PFD","Borrow one only if someone falls in","Get required safety gear aboard before departing","Put it on the post-trip checklist"],answer:2,why:"Required and useful emergency gear belongs aboard before the risk starts."},
+{id:"crew-care",topic:"Crew limits",prompt:"Crew is hot, under-hydrated, and one person is motion sick before departure. The planned route is three hours with no easy stop. What is the skipper move?",choices:["Push through so they gain experience","Solve crew care or choose a shorter protected route","Tell them seasickness is not part of planning","Make the sick crew steer all day"],answer:1,why:"Crew condition is a safety input. Shorten the plan before small problems stack up."},
+{id:"thunder-window",topic:"Weather window",prompt:"Thunderstorms are possible after 1500. You can sail a protected loop and be back by 1230, or run the normal route until 1600. What is best?",choices:["Take the short early route with a hard return time","Run the normal route and watch clouds","Leave later after storms are closer","Sail downwind away from the marina"],answer:0,why:"A small early plan with a hard return can be reasonable. Stretching into the storm window is the mistake."}
+];
+let store=loadStore();
+let planSession=null;
+function loadStore(){try{const parsed=JSON.parse(localStorage.getItem(KEY)||"{}");return parsed&&typeof parsed==="object"?parsed:{}}catch(err){return{}}}
+function saveStore(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(err){}}
+function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
 function value(id){return document.getElementById(id).value.trim()||"[not filled]";}
 function planText(){return `FLOAT PLAN - SAILING PRACTICE
 
@@ -161,10 +217,22 @@ Instructions for shore contact
 3. If still overdue or you suspect distress, call local emergency services or the Coast Guard with this plan.
 4. Tell the skipper to update you if plans change and to check in when back.`;
 }
-function renderPlan(){const data={};IDS.forEach(id=>data[id]=document.getElementById(id).value);try{localStorage.setItem(KEY,JSON.stringify(data));}catch(err){}document.getElementById("planOutput").textContent=planText();}
-function loadPlan(){try{const data=JSON.parse(localStorage.getItem(KEY)||"{}");IDS.forEach(id=>{if(data[id])document.getElementById(id).value=data[id];});}catch(err){}renderPlan();}
+function renderPlan(){IDS.forEach(id=>store[id]=document.getElementById(id).value);saveStore();document.getElementById("planOutput").textContent=planText();renderTripStats();}
+function loadPlan(){IDS.forEach(id=>{if(store[id])document.getElementById(id).value=store[id];});renderTripChecklist();renderPlan();document.getElementById("planLabStage").innerHTML="<div class='callout'><strong>Start a planning drill.</strong> It tests route, weather, current, safety gear, crew limits, communications, and shore-contact decisions before a beginner practice sail.</div>"}
 async function copyPlan(){try{await navigator.clipboard.writeText(planText());document.getElementById("copyStatus").textContent="Copied."; }catch(err){document.getElementById("copyStatus").textContent="Copy failed. Select the generated plan and copy manually.";}}
-function clearPlan(){if(!confirm("Clear saved float plan fields from this browser?"))return;try{localStorage.removeItem(KEY);}catch(err){}IDS.forEach(id=>document.getElementById(id).value="");renderPlan();}
+function renderTripChecklist(){const checked=store.checked&&typeof store.checked==="object"?store.checked:{};document.getElementById("tripChecklist").innerHTML=TRIP_CHECKS.map(function(item){return"<label class='choice' style='cursor:pointer'><input type='checkbox' "+(checked[item[0]]?"checked":"")+" onchange='toggleTripCheck(\""+item[0]+"\",this.checked)'> <strong>"+esc(item[1])+"</strong><br><span class='mini'>"+esc(item[2])+"</span></label>"}).join("")}
+function toggleTripCheck(id,value){store.checked=store.checked&&typeof store.checked==="object"?store.checked:{};if(value)store.checked[id]=true;else delete store.checked[id];saveStore();renderTripStats()}
+function shuffle(list){return list.map(function(item){return{item,sort:Math.random()}}).sort(function(a,b){return a.sort-b.sort}).map(function(row){return row.item})}
+function startPlanDrill(mode){let pool=PLAN_Q.slice();if(mode==="weak"){const weakIds=store.misses&&typeof store.misses==="object"?Object.keys(store.misses):[];pool=PLAN_Q.filter(function(q){return weakIds.includes(q.id)});if(!pool.length)pool=PLAN_Q.slice()}planSession={mode:mode,order:shuffle(pool),index:0,correct:0,total:0,answers:[]};if(window.va)window.va("event","float_plan_drill_started",{mode:mode,questions:planSession.order.length});renderPlanQuestion()}
+function renderPlanQuestion(){if(!planSession)return;if(planSession.index>=planSession.order.length){finishPlanDrill();return}const q=planSession.order[planSession.index];document.getElementById("planLabStage").innerHTML="<p class='mini'>"+esc(q.topic)+" - "+(planSession.index+1)+"/"+planSession.order.length+"</p><h2 style='margin-top:0'>"+esc(q.prompt)+"</h2>"+q.choices.map(function(choice,i){return"<button class='choice' onclick='answerPlan("+i+")'>"+esc(choice)+"</button>"}).join("")}
+function answerPlan(i){if(!planSession)return;const q=planSession.order[planSession.index],ok=i===q.answer;planSession.total++;if(ok)planSession.correct++;planSession.answers.push({id:q.id,topic:q.topic,prompt:q.prompt,ok:ok});Array.from(document.querySelectorAll("#planLabStage .choice")).forEach(function(button,j){if(j===q.answer)button.classList.add("ok");else if(j===i)button.classList.add("no");button.disabled=true});const fb=document.createElement("div");fb.className="callout";fb.textContent=(ok?"Correct. ":"Review this. ")+q.why;document.getElementById("planLabStage").appendChild(fb);const next=document.createElement("button");next.className="btn";next.textContent=planSession.index+1>=planSession.order.length?"Save report":"Next planning question";next.onclick=function(){planSession.index++;renderPlanQuestion()};document.getElementById("planLabStage").appendChild(next)}
+function finishPlanDrill(){const pct=Math.round(planSession.correct/planSession.total*100);planSession.answers.forEach(function(answer){if(answer.ok){if(store.misses&&store.misses[answer.id])delete store.misses[answer.id]}else{store.misses=store.misses&&typeof store.misses==="object"?store.misses:{};const existing=store.misses[answer.id]||{};store.misses[answer.id]={topic:answer.topic,prompt:answer.prompt,count:(Number(existing.count)||0)+1,lastMiss:new Date().toISOString()}}});const run={date:new Date().toISOString(),mode:planSession.mode,correct:planSession.correct,total:planSession.total,pct:pct,topics:[...new Set(planSession.answers.map(function(answer){return answer.topic}))],misses:planSession.answers.filter(function(answer){return !answer.ok}).map(function(answer){return answer.id})};store.runs=Array.isArray(store.runs)?store.runs:[];store.runs.unshift(run);store.runs=store.runs.slice(0,12);store.latest=run;saveStore();document.getElementById("planLabStage").innerHTML="<div class='callout'><strong>Planning drill saved: "+pct+"%.</strong> You answered "+run.correct+" of "+run.total+" correctly. "+(run.misses.length?run.misses.length+" weak planning calls were saved.":"No misses were saved.")+"</div><p><button class='btn' onclick='startPlanDrill(\"mixed\")'>Run another drill</button><button class='btn secondary' onclick='startPlanDrill(\"weak\")'>Review weak calls</button><button class='btn secondary' onclick='savePlanDrillToLogbook()'>Save latest to logbook</button></p>";if(window.va)window.va("event","float_plan_drill_saved",{mode:run.mode,pct:pct,misses:run.misses.length});planSession=null;renderTripStats()}
+function renderTripStats(){const filled=IDS.filter(id=>document.getElementById(id).value.trim()).length;const checked=store.checked&&typeof store.checked==="object"?Object.keys(store.checked).length:0;const runs=Array.isArray(store.runs)?store.runs:[];const best=runs.reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0);const weak=store.misses&&typeof store.misses==="object"?Object.values(store.misses):[];document.getElementById("planFieldsBox").textContent=filled+"/"+IDS.length;document.getElementById("planChecksBox").textContent=checked+"/"+TRIP_CHECKS.length;document.getElementById("planBestBox").textContent=best+"%";document.getElementById("planWeakBox").textContent=weak.length;document.getElementById("planLabHistory").innerHTML="<div class='card'><h3 style='margin-top:0'>Recent drills</h3>"+(runs.length?runs.slice(0,4).map(function(run){return"<p><strong>"+run.pct+"%</strong> "+esc(run.mode)+" - "+run.correct+"/"+run.total+" on "+esc((run.date||'').slice(0,10))+"</p>"}).join(""):"<p>No saved planning drills yet.</p>")+"</div><div class='card'><h3 style='margin-top:0'>Weak planning calls</h3>"+(weak.length?weak.sort(function(a,b){return b.count-a.count}).slice(0,5).map(function(item){return"<p><strong>"+esc(item.topic)+"</strong>: "+esc(item.prompt)+"</p>"}).join(""):"<p>No weak planning calls saved.</p>")+"</div>"}
+function readLogs(){try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");return Array.isArray(raw)?raw:[]}catch(err){return[]}}
+function writeLog(entry){const logs=readLogs();logs.unshift(entry);localStorage.setItem(LOG_KEY,JSON.stringify(logs))}
+function savePlanDrillToLogbook(){const run=Array.isArray(store.runs)?store.runs[0]:null;if(!run){document.getElementById("planLabStage").insertAdjacentHTML("beforeend","<p class='callout'>Finish a planning drill first.</p>");return}try{writeLog({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Float-plan trainer",location:"Browser day-sail planning drill",hours:0,weather:value("weather")==="[not filled]"?"":value("weather"),confidence:run.pct>=85?4:run.pct>=70?3:2,skills:["float plan","trip planning","weather","safety gear","crew briefing"],notes:"Day-sail planning "+run.mode+" drill: "+run.pct+"% ("+run.correct+"/"+run.total+"). Topics: "+run.topics.join(", ")+".",next:run.misses.length?"Review weak planning calls, then update the generated float plan.":"Use the checklist and update the shore contact before the next practice sail."});document.getElementById("planLabStage").insertAdjacentHTML("beforeend","<p class='callout'><strong>Saved latest planning drill to local logbook.</strong></p>");if(window.va)window.va("event","float_plan_drill_saved_to_logbook",{pct:run.pct});}catch(err){document.getElementById("planLabStage").insertAdjacentHTML("beforeend","<p class='callout'>Could not save to logbook in this browser.</p>")}}
+function savePlanBriefToLogbook(){try{const filled=IDS.filter(id=>document.getElementById(id).value.trim()).length;writeLog({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:value("boat")==="[not filled]"?"Float plan":value("boat"),location:value("route")==="[not filled]"?"Browser float plan":value("route").slice(0,90),hours:0,weather:value("weather")==="[not filled]"?"":value("weather"),confidence:filled>=12?4:filled>=8?3:2,skills:["float plan","trip planning","safety briefing"],notes:"Generated float plan with "+filled+"/"+IDS.length+" fields filled. Shore contact: "+value("shore")+". Return/check-in: "+value("return")+".",next:"Send the plan to a shore contact, update it if route or return time changes, and check in when safely back."});document.getElementById("copyStatus").textContent="Saved plan brief to local logbook.";if(window.va)window.va("event","float_plan_brief_saved_to_logbook",{fields:filled});}catch(err){document.getElementById("copyStatus").textContent="Could not save to logbook in this browser."}}
+function clearPlan(){if(!confirm("Clear saved float plan, checklist, and planning drill history from this browser?"))return;try{localStorage.removeItem(KEY);}catch(err){}store={};IDS.forEach(id=>document.getElementById(id).value="");renderTripChecklist();renderPlan();document.getElementById("planLabStage").innerHTML="<div class='callout'><strong>Start a planning drill.</strong> It tests route, weather, current, safety gear, crew limits, communications, and shore-contact decisions before a beginner practice sail.</div>"}
 loadPlan();
 </script>
 <!-- Offline support -->

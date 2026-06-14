@@ -12,6 +12,7 @@ const pageChecks = [
   ["/knots", ["Visual tying lab", "asa101.knotLab.v1", "Start 60-second drill"]],
   ["/docking-anchoring", ["Saved docking and anchoring mastery", "asa101.dockingAnchoring.v1", "Save latest to logbook"]],
   ["/safety", ["Saved pre-departure safety check", "asa101.safety.v1", "Save latest to logbook"]],
+  ["/float-plan", ["Saved day-sail planning checklist", "asa101.floatplan.v1", "Trip planning lab", "Save latest to logbook"]],
   ["/readiness", ["Practical drills", "Class kit", "Recommended next actions"]],
   ["/progress", ["Progress backup", "asa101.checkride.v1", "asa101.maneuvers.v1", "asa101.safety.v1", "asa101.sailTrim.v1", "asa101.dockingAnchoring.v1", "asa101.chartwork.v1", "asa101.rulesGame.v1", "asa101.cob.v1", "asa101.testSessions.v1", "Download JSON backup"]],
   ["/exam-cram", ["Personalized final review", "cramStatusBox", "Save review to logbook"]],
@@ -42,6 +43,7 @@ const sitemapRoutes = [
   "/knots",
   "/docking-anchoring",
   "/safety",
+  "/float-plan",
   "/readiness",
   "/progress",
   "/logbook",
@@ -79,7 +81,7 @@ for (const route of sitemapRoutes) {
 }
 
 const serviceWorker = await textGet("/service-worker.js");
-for (const marker of ["pwa30", "/simulator", "/checkride", "/practical-skills", "/practice-tests", "/flashcards", "/sail-trim", "/maneuvers", "/knots", "/docking-anchoring", "/safety", "/progress", "/logbook", "/gear", "/community", "/chartwork", "/weather-trainer", "/vhf-radio", "/navigation-lights", "/sound-signals", "/rules-road-game", "/crew-overboard", "/resources", "/sailing-terms"]) {
+for (const marker of ["pwa32", "/simulator", "/checkride", "/practical-skills", "/practice-tests", "/flashcards", "/sail-trim", "/maneuvers", "/knots", "/docking-anchoring", "/safety", "/float-plan", "/progress", "/logbook", "/gear", "/community", "/chartwork", "/weather-trainer", "/vhf-radio", "/navigation-lights", "/sound-signals", "/rules-road-game", "/crew-overboard", "/resources", "/sailing-terms"]) {
   if (!serviceWorker.includes(marker)) failures.push(`service-worker missing ${marker}`);
 }
 

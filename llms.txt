@@ -38,7 +38,7 @@ Sitemap: https://sailingtrainer.com/sitemap.xml
 - https://sailingtrainer.com/crew-overboard - saved crew overboard decision and first-minute sequence trainer.
 - https://sailingtrainer.com/docking-anchoring - saved docking and anchoring trainer with wind/current approach lab, scope calculator, weak-call review, and logbook export.
 - https://sailingtrainer.com/knots - visual tying lab, timed practice, and knot-use trainer for ASA 101 knots.
-- https://sailingtrainer.com/float-plan - printable float plan builder.
+- https://sailingtrainer.com/float-plan - saved float plan and day-sail planner with route, weather, tide/current, checklist, planning drill, weak review, and logbook export.
 - https://sailingtrainer.com/vhf-radio - saved marine VHF trainer, call-order rehearsal, and call script builder.
 
 ## Reference, Gear, and Next Steps
