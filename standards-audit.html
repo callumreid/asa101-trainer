@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ASA 101 Standards Evidence Audit - Practical Sailing Checkride Rubric</title>
-<meta name="description" content="Audit ASA 101 knowledge and on-water skills against a saved evidence rubric. Rate terminology, sail controls, rules, safety, skipper maneuvers, crew overboard, docking, and knots; then export gaps to drills or logbook.">
+<meta name="description" content="Audit ASA 101 knowledge and on-water skills against a saved evidence rubric. Rate terminology, sail controls, rules, safety, skipper maneuvers, practical passport snapshots, crew overboard, docking, and knots; then export gaps to drills or logbook.">
 <link rel="canonical" href="https://sailingtrainer.com/standards-audit">
 <meta property="og:title" content="ASA 101 Standards Evidence Audit">
-<meta property="og:description" content="A saved ASA 101 evidence board for knowledge, skipper skills, crew actions, return and secure, and knots.">
+<meta property="og:description" content="A saved ASA 101 evidence board for knowledge, skipper skills, practical passport snapshots, crew actions, return and secure, and knots.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ASA 101 Standards Evidence Audit">
-<meta name="twitter:description" content="Track ASA 101 readiness with a saved standards evidence board and export gaps into drills.">
+<meta name="twitter:description" content="Track ASA 101 readiness with a saved standards evidence board, practical passport evidence, and drill exports.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -43,7 +43,7 @@
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/standards-audit#learning-resource","url":"https://sailingtrainer.com/standards-audit","name":"ASA 101 Standards Evidence Audit - Practical Sailing Checkride Rubric","headline":"ASA 101 Standards Evidence Audit - Practical Sailing Checkride Rubric","description":"Audit ASA 101 knowledge and on-water skills against a saved evidence rubric. Rate terminology, sail controls, rules, safety, skipper maneuvers, crew overboard, docking, and knots; then export gaps to drills or logbook.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Assessment","Checklist","Practical activity"],"about":[{"@type":"Thing","name":"ASA 101 standards"},{"@type":"Thing","name":"basic keelboat sailing"},{"@type":"Thing","name":"sailing checkride"},{"@type":"Thing","name":"on-water sailing skills"}],"teaches":["sailboat terminology","sail trim","helm commands","navigation rules","safety equipment","crew overboard recovery","docking","sailing knots"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/standards-audit#learning-resource","url":"https://sailingtrainer.com/standards-audit","name":"ASA 101 Standards Evidence Audit - Practical Sailing Checkride Rubric","headline":"ASA 101 Standards Evidence Audit - Practical Sailing Checkride Rubric","description":"Audit ASA 101 knowledge and on-water skills against a saved evidence rubric. Rate terminology, sail controls, rules, safety, skipper maneuvers, practical passport snapshots, crew overboard, docking, and knots; then export gaps to drills or logbook.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Assessment","Checklist","Practical activity"],"about":[{"@type":"Thing","name":"ASA 101 standards"},{"@type":"Thing","name":"basic keelboat sailing"},{"@type":"Thing","name":"sailing checkride"},{"@type":"Thing","name":"on-water sailing skills"},{"@type":"Thing","name":"practical skill passport"}],"teaches":["sailboat terminology","sail trim","helm commands","navigation rules","safety equipment","crew overboard recovery","docking","sailing knots","practical skill evidence"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -62,13 +62,14 @@
 </header>
 <main>
 <h1>ASA 101 standards evidence audit</h1>
-<p class="lead">Turn the public ASA 101 knowledge and skills standard into a working evidence board. Rate each item from not tried to instructor verified, see the next gaps, and push weak standards into your drill queue.</p>
+<p class="lead">Turn the public ASA 101 knowledge and skills standard into a working evidence board. Rate each item from not tried to instructor verified, connect saved practical passport evidence, see the next gaps, and push weak standards into your drill queue.</p>
 
 <div class="statbar">
   <div class="stat"><span class="mini">Standards tracked</span><b id="totalBox">0</b></div>
   <div class="stat"><span class="mini">Ready or signed</span><b id="readyBox">0%</b></div>
   <div class="stat"><span class="mini">Instructor verified</span><b id="signedBox">0</b></div>
   <div class="stat"><span class="mini">Need coach</span><b id="coachBox">0</b></div>
+  <div class="stat"><span class="mini">Practical passport</span><b id="practicalBox">none</b></div>
   <div class="stat"><span class="mini">Next gap</span><b id="nextGapBox">checking</b></div>
 </div>
 
@@ -184,7 +185,44 @@ function loadState(){try{const raw=JSON.parse(localStorage.getItem(STORE_KEY)||"
 function writeState(){state.updatedAt=new Date().toISOString();localStorage.setItem(STORE_KEY,JSON.stringify(state))}
 function readJson(key,fallback){try{const raw=JSON.parse(localStorage.getItem(key)||"null");return raw==null?fallback:raw}catch(err){return fallback}}
 function bestPct(list){return(Array.isArray(list)?list:[]).reduce(function(max,item){return Math.max(max,Number(item.pct)||Number(item.score)||0)},0)}
+function practicalPassportStats(){
+  const saved=readJson("asa101.practicalSkills.v1",{});
+  const ratings=saved&&typeof saved==="object"&&saved.ratings&&typeof saved.ratings==="object"?saved.ratings:{};
+  const vals=Object.values(ratings);
+  const passports=saved&&Array.isArray(saved.passports)?saved.passports:[];
+  const latest=passports[0]||null;
+  return {
+    done:vals.filter(function(v){return v==="done"}).length,
+    reps:vals.filter(function(v){return v==="rep"}).length,
+    total:Number(saved&&saved.total)||33,
+    passports:passports.length,
+    latest:latest,
+    ready:latest?Number(latest.ready)||0:0,
+    phaseTotal:latest?Number(latest.total)||6:6,
+    confidence:latest?Number(latest.confidence)||0:0,
+    weakest:latest&&latest.weakest?latest.weakest:"not recorded"
+  };
+}
+function practicalPassportSummary(){
+  const p=practicalPassportStats();
+  if(!p.done&&!p.reps&&!p.passports)return "none saved";
+  const parts=[];
+  if(p.passports)parts.push(p.passports+" passport"+(p.passports===1?"":"s"));
+  parts.push(p.done+"/"+p.total+" done");
+  if(p.reps)parts.push(p.reps+" needs reps");
+  if(p.latest)parts.push(p.ready+"/"+p.phaseTotal+" phases ready, "+p.confidence+"% confidence");
+  return parts.join(", ");
+}
+function itemEvidenceKeys(item){
+  const keys=(item.keys||[]).slice();
+  if((item.domain==="underway"||item.domain==="recovery")&&!keys.includes("asa101.practicalSkills.v1"))keys.push("asa101.practicalSkills.v1");
+  return keys;
+}
 function evidenceKey(key){
+  if(key==="asa101.practicalSkills.v1"){
+    const summary=practicalPassportSummary();
+    return summary==="none saved"?"":summary;
+  }
   const value=readJson(key,null);
   if(value==null)return "";
   if(Array.isArray(value))return value.length+" saved";
@@ -226,22 +264,26 @@ function renderStats(){
   const signed=STANDARDS.filter(function(item){return itemRating(item)===3}).length;
   const coach=STANDARDS.filter(function(item){return itemRating(item)===1}).length;
   const next=topGaps(1)[0];
+  const practical=practicalPassportStats();
   $("totalBox").textContent=STANDARDS.length;
   $("readyBox").textContent=Math.round(ready/STANDARDS.length*100)+"%";
   $("signedBox").textContent=signed;
   $("coachBox").textContent=coach;
+  $("practicalBox").textContent=practical.passports?practical.passports+" saved":(practical.done?practical.done+"/"+practical.total:"none");
   $("nextGapBox").textContent=next?next.label:"clear";
 }
 function renderPlan(){
   const gaps=topGaps(6);
   const domains=domainSummary().map(function(row){return row.label+": "+row.ready+"/"+row.total}).join(" | ");
-  $("planBox").innerHTML=gaps.length?"<strong>Next evidence plan:</strong> "+gaps.map(function(item){return"<a href='"+item.link+"'>"+item.n+". "+esc(item.label)+"</a>"}).join(" -> ")+"<p class='mini'>Domain coverage: "+esc(domains)+"</p>":"<strong>All tracked standards are rated ready or instructor verified.</strong><p class='mini'>Keep the board honest by moving items back to Needs coach when a real drill exposes a gap.</p>";
+  const practical=practicalPassportSummary();
+  const practicalLine="<p class='mini'><strong>Practical passport evidence:</strong> "+esc(practical==="none saved"?"none saved yet; run the practical skills coach before instructor signoff":practical)+" <a href='/practical-skills'>Update practical passport</a></p>";
+  $("planBox").innerHTML=gaps.length?"<strong>Next evidence plan:</strong> "+gaps.map(function(item){return"<a href='"+item.link+"'>"+item.n+". "+esc(item.label)+"</a>"}).join(" -> ")+"<p class='mini'>Domain coverage: "+esc(domains)+"</p>"+practicalLine:"<strong>All tracked standards are rated ready or instructor verified.</strong><p class='mini'>Keep the board honest by moving items back to Needs coach when a real drill exposes a gap.</p>"+practicalLine;
 }
 function renderAudit(){
   const items=filteredItems();
   $("auditStage").innerHTML=items.map(function(item){
     const rating=itemRating(item);
-    const evidence=(item.keys||[]).map(evidenceKey).filter(Boolean);
+    const evidence=itemEvidenceKeys(item).map(evidenceKey).filter(Boolean);
     const buttons=LEVELS.map(function(level){
       const klass=rating===level.value?(level.value>=2?"ready":"coach"):"";
       return"<button class='"+klass+"' onclick='rateItem(\""+item.id+"\","+level.value+")'>"+esc(level.label)+"</button>";
@@ -270,7 +312,7 @@ function auditSummaryText(){
   const ready=STANDARDS.filter(function(item){return itemRating(item)>=2}).length;
   const signed=STANDARDS.filter(function(item){return itemRating(item)===3}).length;
   const gaps=topGaps(10);
-  return "ASA 101 standards evidence audit\nReady or signed: "+ready+"/"+STANDARDS.length+"\nInstructor verified: "+signed+"\n\nDomain coverage:\n"+domainSummary().map(function(row){return "- "+row.label+": "+row.ready+"/"+row.total+" ("+row.pct+"%)"}).join("\n")+"\n\nNext gaps:\n"+(gaps.length?gaps.map(function(item){return "- "+item.n+". "+item.label+" -> "+item.drill}).join("\n"):"- none");
+  return "ASA 101 standards evidence audit\nReady or signed: "+ready+"/"+STANDARDS.length+"\nInstructor verified: "+signed+"\nPractical passport evidence: "+practicalPassportSummary()+"\n\nDomain coverage:\n"+domainSummary().map(function(row){return "- "+row.label+": "+row.ready+"/"+row.total+" ("+row.pct+"%)"}).join("\n")+"\n\nNext gaps:\n"+(gaps.length?gaps.map(function(item){return "- "+item.n+". "+item.label+" -> "+item.drill}).join("\n"):"- none");
 }
 async function copyAuditSummary(){
   try{await navigator.clipboard.writeText(auditSummaryText());alert("Copied standards audit summary.")}catch(err){alert(auditSummaryText())}
@@ -279,9 +321,12 @@ function saveAuditToLogbook(){
   const gaps=topGaps(8);
   const ready=STANDARDS.filter(function(item){return itemRating(item)>=2}).length;
   const signed=STANDARDS.filter(function(item){return itemRating(item)===3}).length;
+  const practical=practicalPassportStats();
   const logs=readJson(LOG_KEY,[]);
   const safeLogs=Array.isArray(logs)?logs:[];
-  safeLogs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"ASA 101 standards audit",location:"Browser evidence board",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round((ready/STANDARDS.length)*5))),skills:["standards audit","checkride prep"].concat(domainSummary().filter(function(row){return row.ready<row.total}).map(function(row){return row.label})),notes:"Standards audit: "+ready+"/"+STANDARDS.length+" ready or signed, "+signed+" instructor verified. Top gaps: "+(gaps.map(function(item){return item.n+". "+item.label}).join("; ")||"none")+".",next:gaps[0]?gaps[0].drill:"Keep proof current with a final mixed checkride."});
+  const skills=["standards audit","checkride prep"].concat(domainSummary().filter(function(row){return row.ready<row.total}).map(function(row){return row.label}));
+  if(practical.passports||practical.done)skills.push("practical passport");
+  safeLogs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"ASA 101 standards audit",location:"Browser evidence board",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round((ready/STANDARDS.length)*5))),skills:skills,notes:"Standards audit: "+ready+"/"+STANDARDS.length+" ready or signed, "+signed+" instructor verified. Practical passport evidence: "+practicalPassportSummary()+". Top gaps: "+(gaps.map(function(item){return item.n+". "+item.label}).join("; ")||"none")+".",next:gaps[0]?gaps[0].drill:"Keep proof current with a final mixed checkride."});
   localStorage.setItem(LOG_KEY,JSON.stringify(safeLogs));
   if(window.va)window.va("event","standards_audit_saved_to_logbook",{ready:ready,signed:signed});
   alert("Saved standards audit to logbook.");
