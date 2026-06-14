@@ -8,6 +8,7 @@ const pageChecks = [
   ["/knots", ["Visual tying lab", "asa101.knotLab.v1", "Start 60-second drill"]],
   ["/docking-anchoring", ["Docking approach lab", "approachMode", "wind/current"]],
   ["/readiness", ["Practical drills", "Class kit", "Recommended next actions"]],
+  ["/logbook", ["Practice intelligence", "Next drill queue", "Skill depth map"]],
   ["/gear", ["Class kit finder", "asa101.gearProfile.v1", "gloves"]],
   ["/community", ["Next-step planner", "asa101.communityPlan.v1", "Crew Finder"]],
   ["/search?q=practical", ["ASA 101 practical skills coach", "/practical-skills"]],
@@ -21,6 +22,7 @@ const sitemapRoutes = [
   "/knots",
   "/docking-anchoring",
   "/readiness",
+  "/logbook",
   "/gear",
   "/community",
   "/search",
@@ -49,7 +51,7 @@ for (const route of sitemapRoutes) {
 }
 
 const serviceWorker = await textGet("/service-worker.js");
-for (const marker of ["pwa9", "/simulator", "/practical-skills", "/practice-tests", "/knots", "/docking-anchoring", "/gear", "/community"]) {
+for (const marker of ["pwa10", "/simulator", "/practical-skills", "/practice-tests", "/knots", "/docking-anchoring", "/logbook", "/gear", "/community"]) {
   if (!serviceWorker.includes(marker)) failures.push(`service-worker missing ${marker}`);
 }
 

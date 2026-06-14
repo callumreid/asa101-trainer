@@ -19,7 +19,7 @@ Core interactive practice:
 - **Practical skills coach** — on-water checkride-style drills for dockside prep, departure, sail handling, rules, crew overboard, docking, anchoring, and securing the boat
 - **Learning plan** — saved weekend, one-week, and four-week study roadmaps
 - **Crew briefing builder** — pre-departure skipper script for safety gear, movement, docking roles, weather limits, VHF, and crew overboard
-- **Practice logbook** — saved browser log for sailing hours, conditions, skills practiced, confidence, weak spots, and CSV export
+- **Practice logbook** — saved browser log for sailing hours, conditions, skills practiced, confidence, weak spots, skill analytics, stale gaps, next-drill queue, and CSV export
 - **Chartwork trainer** — knots, nautical miles, ETA math, reciprocal bearings, buoyage, chart symbols, and anchor scope
 - **Rules of the road game** — mixed right-of-way, navigation lights, sound signals, fog, and traffic scenarios
 - **Docking and anchoring trainer** — wind/current approach lab, spring-line decisions, mooring pickup, anchor scope, swing room, and drag checks
