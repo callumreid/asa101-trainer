@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Interactive Sailing Simulator - ASA 101 Knowledge Missions</title>
-<meta name="description" content="A free browser sailing simulator for ASA 101 practice: steer, trim, tack, reef, avoid hazards, answer skipper decision cards, and complete sailing missions.">
+<meta name="description" content="A free browser sailing simulator for ASA 101 practice: steer, trim, tack, reef, avoid hazards, answer skipper decision cards, run a five-mission skipper assessment, and save debriefs.">
 <link rel="canonical" href="https://sailingtrainer.com/simulator">
 <meta property="og:title" content="Interactive Sailing Simulator for ASA 101">
-<meta property="og:description" content="Steer, trim, tack, reef, answer decision cards, and test your sailing knowledge in browser missions.">
+<meta property="og:description" content="Steer, trim, tack, reef, answer decision cards, save mission bests, and test your sailing knowledge in a five-mission skipper assessment.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Interactive Sailing Simulator for ASA 101">
-<meta name="twitter:description" content="Steer, trim, tack, reef, answer decision cards, and test your sailing knowledge in browser missions.">
+<meta name="twitter:description" content="Steer, trim, tack, reef, answer decision cards, save mission bests, and test your sailing knowledge in a five-mission skipper assessment.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -40,7 +40,7 @@
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/simulator#learning-resource","url":"https://sailingtrainer.com/simulator","name":"Interactive Sailing Simulator - ASA 101 Knowledge Missions","headline":"Interactive Sailing Simulator - ASA 101 Knowledge Missions","description":"A free browser sailing simulator for ASA 101 practice: steer, trim, tack, reef, avoid hazards, answer skipper decision cards, and complete sailing missions.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Simulation","about":[{"@type":"Thing","name":"sailing simulator"},{"@type":"Thing","name":"ASA 101 simulator"},{"@type":"Thing","name":"sailing decision practice"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/simulator#learning-resource","url":"https://sailingtrainer.com/simulator","name":"Interactive Sailing Simulator - ASA 101 Knowledge Missions","headline":"Interactive Sailing Simulator - ASA 101 Knowledge Missions","description":"A free browser sailing simulator for ASA 101 practice: steer, trim, tack, reef, avoid hazards, answer skipper decision cards, run a five-mission skipper assessment, and save debriefs.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Simulation","about":[{"@type":"Thing","name":"sailing simulator"},{"@type":"Thing","name":"ASA 101 simulator"},{"@type":"Thing","name":"sailing decision practice"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -79,6 +79,7 @@
     <button onclick="toggleReef()">Reef / shake out</button>
     <button onclick="heaveTo()">Heave-to</button>
     <button onclick="step()">Sail 1 minute</button>
+    <button onclick="startAssessment()">Assessment</button>
     <button onclick="restartMission()">Restart mission</button>
   </div>
   <div id="decision" class="card" hidden></div>
@@ -103,8 +104,14 @@
       <div class="stat"><span class="mini">Time</span><b id="timeV"></b></div>
       <div class="stat"><span class="mini">Wind</span><b id="windV"></b></div>
     </div>
+    <div id="simReport" class="mini"></div>
   </div>
   <div class="card log" id="log"></div>
+  <div class="card">
+    <h2 style="margin-top:0">Debrief</h2>
+    <p class="mini" id="debriefText">Complete or time out a mission to generate a debrief.</p>
+    <p><button class="btn secondary" onclick="saveSimToLogbook()">Save to logbook</button></p>
+  </div>
 </aside>
 </div>
 
@@ -114,6 +121,7 @@
 <li><strong>Trim:</strong> match boom angle to point of sail. Over-trim stalls; under-trim luffs.</li>
 <li><strong>Reefing:</strong> when gusts build, reef before the penalty hits.</li>
 <li><strong>Rules:</strong> decision cards are part of the mission. Wrong answers cost score and explain the rule.</li>
+<li><strong>Assessment:</strong> run all five missions in sequence, then use the debrief to decide what to drill next.</li>
 </ul>
 
 <p><a class="btn" href="/practice-tests">Take a full practice test</a><a class="btn secondary" href="/maneuvers">Review maneuvers</a></p>
@@ -123,7 +131,8 @@
   <p><a href="/">Trainer</a> · <a href="/simulator">Simulator</a> · <a href="/practice-tests">Practice tests</a> · <a href="/flashcards">Flashcards</a> · <a href="/gear">Gear</a> · <a href="/community">Community</a> · <a href="/checklist">Checklist</a> · <a href="/resources">Resources</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/callumreid/asa101-trainer">GitHub</a></p>
 </footer>
 <script>
-const sea=document.getElementById("simSea"), logBox=document.getElementById("log"), decision=document.getElementById("decision");
+const sea=document.getElementById("simSea"), logBox=document.getElementById("log"), decision=document.getElementById("decision"), simReport=document.getElementById("simReport"), debriefText=document.getElementById("debriefText");
+const SIM_KEY="asa101.simulator.v1", LOG_KEY="asa101.logbook.v1";
 const missions=[
  {name:"Beat to the weather mark", text:"Wind is from the north. Sail from the leeward start to the orange windward mark. You cannot sail straight into the wind, so build a tack ladder.", wind:0, gust:12, start:[340,390], mark:[340,80], heading:45, trim:18, limit:28, cards:[0,1,2]},
  {name:"Harbor traffic and lateral marks", text:"Return through a marked channel, pass red to starboard and green to port, then cross astern of the ship.", wind:320, gust:10, start:[110,350], mark:[590,120], heading:70, trim:45, limit:24, cards:[3,4,5]},
@@ -148,28 +157,46 @@ const cards=[
  {q:"A sailboat with sails up and engine in gear is treated as:", o:["A power-driven vessel","A vessel under sail only","A vessel at anchor","A vessel not under command"], a:0, why:"Motorsailing with the engine in gear makes the vessel power-driven under the rules."},
  {q:"You see an unfamiliar light combination and cannot judge bearing clearly. Best skipper habit?", o:["Slow down, keep clear, and verify the situation","Keep speed and guess","Turn toward the lights","Turn off your own lights"], a:0, why:"Uncertainty is a reason to slow, open distance, post a lookout, and gather more information."}
 ];
+const missionSkills=[
+ ["points of sail","tacking","sail trim"],
+ ["navigation aids","right of way","sound signals"],
+ ["reefing","weather","crew overboard"],
+ ["docking","mooring","anchoring"],
+ ["navigation lights","motorsailing","lookout"]
+];
+function loadSimStore(){try{const saved=JSON.parse(localStorage.getItem(SIM_KEY)||"{}");return saved&&typeof saved==="object"?Object.assign({missions:{},assessments:[],last:null},saved):{missions:{},assessments:[],last:null}}catch(err){return{missions:{},assessments:[],last:null}}}
+let simStore=loadSimStore(), assessment=null;
+function saveSimStore(){try{localStorage.setItem(SIM_KEY,JSON.stringify(simStore))}catch(err){}}
 let S, mi=0;
 function norm(a){a%=360;return a<0?a+360:a}
 function angDiff(a,b){let d=Math.abs(norm(a)-norm(b));return d>180?360-d:d}
 function point(angle){const a=angle;if(a<35)return"In irons";if(a<55)return"Close-hauled";if(a<82)return"Close reach";if(a<105)return"Beam reach";if(a<165)return"Broad reach";return"Run"}
 function ideal(angle){return Math.round(10+(Math.min(180,Math.max(40,angle))-40)*75/140)}
 function msg(t){S.log.unshift(t);S.log=S.log.slice(0,9);logBox.innerHTML=S.log.map(x=>"<p>"+x+"</p>").join("")}
-function loadMission(i){mi=i;const m=missions[i];S={x:m.start[0],y:m.start[1],heading:m.heading,trim:m.trim,reef:false,score:100,time:0,done:false,card:0,log:[]};document.getElementById("missionText").textContent=m.text;decision.hidden=true;msg("Mission started: "+m.name+".");paint()}
-function restartMission(){loadMission(mi)}
+function missionDebrief(finalScore,status){const m=missions[mi];const misses=S.cardsAnswered-S.correct;const weak=[];if(S.penalties>2)weak.push("boat control penalties");if(misses>0)weak.push("decision cards");if(S.time>m.limit*.85)weak.push("route efficiency");if(!S.reef&&m.gust>18)weak.push("reefing timing");return status+" "+m.name+": "+finalScore+" points, "+S.correct+"/"+S.cardsAnswered+" decisions correct, "+S.penalties+" penalties, "+S.time+" min. "+(weak.length?"Drill next: "+weak.join(", ")+".":"Clean run. Repeat in assessment mode or try a harder mission.");}
+function recordMission(status){if(S.recorded)return;S.recorded=true;const finalScore=Math.max(0,Math.round(S.score));const key=String(mi);const prior=simStore.missions[key]||{attempts:0,best:0,completed:0};prior.attempts++;prior.best=Math.max(prior.best,finalScore);if(status==="Mission complete.")prior.completed++;prior.last={score:finalScore,time:S.time,correct:S.correct,cards:S.cardsAnswered,penalties:S.penalties,date:new Date().toISOString()};simStore.missions[key]=prior;simStore.last={mission:mi,name:missions[mi].name,status,score:finalScore,time:S.time,correct:S.correct,cards:S.cardsAnswered,penalties:S.penalties,date:new Date().toISOString(),summary:missionDebrief(finalScore,status)};if(assessment&&assessment.active){assessment.scores.push(finalScore);}saveSimStore();debriefText.textContent=simStore.last.summary;if(window.va)window.va("event","simulator_mission_recorded",{mission:missions[mi].name,status,score:finalScore});}
+function completeMission(status){S.done=true;recordMission(status);msg(status+" Final score "+Math.max(0,Math.round(S.score))+".");if(assessment&&assessment.active){const remaining=assessment.order.length-assessment.index-1;decision.hidden=false;decision.innerHTML=remaining?'<div class="callout"><strong>Assessment checkpoint.</strong> '+remaining+' mission'+(remaining===1?"":"s")+' left.</div><button class="btn" onclick="nextAssessmentMission()">Next assessment mission</button>':'<div class="callout"><strong>Assessment missions complete.</strong> Generate the final report.</div><button class="btn" onclick="finishAssessment()">Finish assessment</button>';}paint();}
+function finishAssessment(){if(!assessment)return;const total=assessment.scores.reduce((a,b)=>a+b,0);const avg=Math.round(total/Math.max(1,assessment.scores.length));const report={date:new Date().toISOString(),scores:assessment.scores,total,avg};simStore.assessments=(simStore.assessments||[]);simStore.assessments.unshift(report);simStore.assessments=simStore.assessments.slice(0,10);simStore.lastAssessment=report;saveSimStore();assessment=null;decision.hidden=false;decision.innerHTML='<div class="callout"><strong>Assessment complete.</strong> Average mission score '+avg+'. Best next step: rerun the lowest mission, then save the debrief to your logbook.</div>';renderSimReport();if(window.va)window.va("event","simulator_assessment_completed",{avg});}
+function renderSimReport(){const rows=missions.map((m,i)=>{const st=simStore.missions[String(i)];return"<li>"+m.name+": "+(st?"best "+st.best+" / "+st.attempts+" run"+(st.attempts===1?"":"s"):"not run")+"</li>";}).join("");const active=assessment&&assessment.active?"<p><strong>Assessment:</strong> mission "+(assessment.index+1)+"/"+assessment.order.length+", scores "+(assessment.scores.join(", ")||"none yet")+".</p>":"";const latest=simStore.lastAssessment?"<p><strong>Last assessment:</strong> average "+simStore.lastAssessment.avg+" across "+simStore.lastAssessment.scores.length+" missions.</p>":"";simReport.innerHTML=active+latest+"<p><strong>Saved mission bests</strong></p><ul>"+rows+"</ul>";}
+function saveSimToLogbook(){if(!simStore.last){debriefText.textContent="Finish a mission first, then save its debrief.";return;}let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}const last=simStore.last;logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Sailing simulator",location:"Browser simulator",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round(last.score/28))),skills:missionSkills[last.mission]||["simulator"],notes:last.summary,next:last.penalties>2?"Rerun "+last.name+" and reduce penalties.":"Run a different simulator mission or a full assessment."});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));debriefText.textContent="Saved simulator debrief to local logbook.";if(window.va)window.va("event","simulator_saved_to_logbook",{mission:last.name,score:last.score});}catch(err){debriefText.textContent="Could not save to logbook in this browser.";}}
+function loadMission(i,keepAssessment){if(assessment&&assessment.active&&!keepAssessment)assessment=null;mi=i;document.getElementById("missionSel").value=String(i);const m=missions[i];S={x:m.start[0],y:m.start[1],heading:m.heading,trim:m.trim,reef:false,score:100,time:0,done:false,card:0,cardsAnswered:0,correct:0,penalties:0,recorded:false,log:[]};document.getElementById("missionText").textContent=m.text;decision.hidden=true;debriefText.textContent="Complete or time out this mission to generate a debrief.";msg("Mission started: "+m.name+".");paint()}
+function restartMission(){loadMission(mi,!!(assessment&&assessment.active))}
+function startAssessment(){assessment={active:true,order:[0,1,2,3,4],index:0,scores:[],startedAt:new Date().toISOString()};loadMission(0,true);msg("Assessment mode: complete all five missions without changing scenarios.");}
+function nextAssessmentMission(){if(!assessment||!assessment.active)return;assessment.index++;if(assessment.index>=assessment.order.length){finishAssessment();return;}loadMission(assessment.order[assessment.index],true)}
 function turn(d){S.heading=norm(S.heading+d);step("Steered "+(d<0?"port":"starboard")+" 10 degrees.")}
 function trim(d){S.trim=Math.max(5,Math.min(88,S.trim+d));step(d<0?"Sheeted in.":"Eased out.")}
 function toggleReef(){S.reef=!S.reef;msg(S.reef?"Reef tucked in. Less power, more control.":"Reef shaken out. More power.");step()}
-function heaveTo(){S.score-=2;S.time+=2;msg("You hove-to: boat nearly parked while you organize crew and plan.");paint()}
+function heaveTo(){S.score-=2;S.time+=2;S.penalties++;msg("You hove-to: boat nearly parked while you organize crew and plan.");paint()}
 function speed(){const m=missions[mi], rel=angDiff(S.heading,m.wind);if(rel<35)return 0;let base=rel<55?2.3:rel<82?3.1:rel<105?3.6:rel<165?2.8:1.9;const miss=Math.abs(S.trim-ideal(rel));base*=Math.max(.2,1-miss/70);if(S.reef)base*=m.gust>16?0.92:0.72;if(m.gust>18&&!S.reef)base*=0.7;return base}
-function step(note){if(S.done)return;if(note)msg(note);const m=missions[mi], rel=angDiff(S.heading,m.wind), sp=speed();S.time++;if(rel<35){S.score-=5;msg("In irons - no steerage. Fall off onto a tack.");}
- if(m.gust>18&&!S.reef&&S.time===4){S.score-=12;msg("Squall penalty: you waited too long to reef.");}
+function step(note){if(S.done)return;if(note)msg(note);const m=missions[mi], rel=angDiff(S.heading,m.wind), sp=speed();S.time++;if(rel<35){S.score-=5;S.penalties++;msg("In irons - no steerage. Fall off onto a tack.");}
+ if(m.gust>18&&!S.reef&&S.time===4){S.score-=12;S.penalties++;msg("Squall penalty: you waited too long to reef.");}
  const rad=(S.heading-90)*Math.PI/180;S.x+=Math.cos(rad)*sp*9;S.y+=Math.sin(rad)*sp*9;S.x=Math.max(28,Math.min(652,S.x));S.y=Math.max(28,Math.min(432,S.y));
  if(S.time===3||S.time===8||S.time===14)showCard();
- const dist=Math.hypot(S.x-m.mark[0],S.y-m.mark[1]);if(dist<36){S.done=true;S.score+=Math.max(0,m.limit-S.time)*3;msg("Mission complete. Final score "+Math.max(0,Math.round(S.score))+".");}
- if(S.time>m.limit&&!S.done){S.done=true;S.score-=15;msg("Time expired. Reset and try a cleaner plan.");}
+ const dist=Math.hypot(S.x-m.mark[0],S.y-m.mark[1]);if(dist<36){S.score+=Math.max(0,m.limit-S.time)*3;completeMission("Mission complete.");return;}
+ if(S.time>m.limit&&!S.done){S.score-=15;S.penalties++;completeMission("Time expired.");return;}
  paint()}
 function showCard(){const m=missions[mi], card=cards[m.cards[S.card%m.cards.length]];S.card++;decision.hidden=false;decision.innerHTML="<h3 style='margin-top:0'>Skipper decision</h3><p>"+card.q+"</p>"+card.o.map((o,i)=>"<button class='choice' onclick='answerCard("+i+","+(S.card-1)+")'>"+o+"</button>").join("")}
-function answerCard(i,idx){const card=cards[missions[mi].cards[idx%missions[mi].cards.length]], ok=i===card.a;S.score+=ok?8:-10;decision.innerHTML="<div class='callout'><strong>"+(ok?"Correct.":"Not quite.")+"</strong> "+card.why+"</div>";msg((ok?"Correct decision: ":"Decision corrected: ")+card.why);paint()}
+function answerCard(i,idx){const card=cards[missions[mi].cards[idx%missions[mi].cards.length]], ok=i===card.a;S.cardsAnswered++;if(ok)S.correct++;else S.penalties++;S.score+=ok?8:-10;decision.innerHTML="<div class='callout'><strong>"+(ok?"Correct.":"Not quite.")+"</strong> "+card.why+"</div>";msg((ok?"Correct decision: ":"Decision corrected: ")+card.why);paint()}
 function paint(){const m=missions[mi], rel=angDiff(S.heading,m.wind), sp=speed(), rad=S.heading*Math.PI/180;
  document.getElementById("hdgV").textContent=Math.round(S.heading)+"°";document.getElementById("pointV").textContent=point(rel);document.getElementById("trimV").textContent=Math.round(S.trim)+"°"+(S.reef?" reefed":"");document.getElementById("scoreV").textContent=Math.max(0,Math.round(S.score));document.getElementById("timeV").textContent=S.time+"/"+m.limit;document.getElementById("windV").textContent=m.gust+" kt";
  const boat='<g transform="translate('+S.x+','+S.y+') rotate('+S.heading+')"><path d="M0,-22 L13,18 L0,10 L-13,18 Z" fill="#fff" stroke="#20313b" stroke-width="2"/><line x1="0" y1="0" x2="'+(Math.sin(S.trim*Math.PI/180)*26)+'" y2="'+(-Math.cos(S.trim*Math.PI/180)*26)+'" stroke="#20313b" stroke-width="3"/></g>';
@@ -179,7 +206,7 @@ function paint(){const m=missions[mi], rel=angDiff(S.heading,m.wind), sp=speed()
  const dock=mi===3?'<rect x="570" y="250" width="80" height="150" fill="#786a55" stroke="#3d3327" stroke-width="2"/><line x1="570" y1="270" x2="650" y2="270" stroke="#3d3327" stroke-width="2"/><line x1="570" y1="310" x2="650" y2="310" stroke="#3d3327" stroke-width="2"/><circle cx="455" cy="322" r="13" fill="#f4f0dc" stroke="#333" stroke-width="2"/><text x="455" y="350" fill="#fff" font-size="12" text-anchor="middle">mooring</text><path d="M540,372 l18,24 l18,-24 z" fill="#444" stroke="#111"/><text x="558" y="420" fill="#fff" font-size="12" text-anchor="middle">anchor</text>':"";
  const night=mi===4?'<circle cx="300" cy="160" r="8" fill="#de3434"/><circle cx="324" cy="160" r="8" fill="#2db66d"/><circle cx="312" cy="135" r="8" fill="#f4f0dc"/><text x="312" y="190" fill="#fff" font-size="12" text-anchor="middle">traffic</text><circle cx="470" cy="280" r="9" fill="#f4f0dc"/><text x="470" y="306" fill="#fff" font-size="12" text-anchor="middle">anchor light?</text>':"";
  const mob=mi===2&&S.time>9?'<circle cx="390" cy="250" r="14" fill="#ffdf58" stroke="#805d00" stroke-width="2"/><text x="390" y="278" fill="#fff" font-size="12" text-anchor="middle">crew</text>':"";
- sea.innerHTML='<rect width="680" height="460" fill="'+(mi===4?"#102033":"#2B6E91")+'"/><path d="M0,380 C150,350 260,420 410,382 S610,350 680,390 V460 H0 Z" fill="rgba(255,255,255,.08)"/>'+channel+dock+night+wind+mark+mob+boat+'<text x="18" y="438" fill="#fff" font-size="13">speed '+sp.toFixed(1)+' kt equivalent · '+point(rel)+' · trim target '+ideal(rel)+'°</text>'}
+ sea.innerHTML='<rect width="680" height="460" fill="'+(mi===4?"#102033":"#2B6E91")+'"/><path d="M0,380 C150,350 260,420 410,382 S610,350 680,390 V460 H0 Z" fill="rgba(255,255,255,.08)"/>'+channel+dock+night+wind+mark+mob+boat+'<text x="18" y="438" fill="#fff" font-size="13">speed '+sp.toFixed(1)+' kt equivalent · '+point(rel)+' · trim target '+ideal(rel)+'°</text>';renderSimReport()}
 loadMission(0);
 </script>
 <!-- Offline support -->
