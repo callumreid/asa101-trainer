@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASA 101 Standards Evidence Audit - Practical Sailing Checkride Rubric</title>
+<meta name="description" content="Audit ASA 101 knowledge and on-water skills against a saved evidence rubric. Rate terminology, sail controls, rules, safety, skipper maneuvers, crew overboard, docking, and knots; then export gaps to drills or logbook.">
+<link rel="canonical" href="https://sailingtrainer.com/standards-audit">
+<meta property="og:title" content="ASA 101 Standards Evidence Audit">
+<meta property="og:description" content="A saved ASA 101 evidence board for knowledge, skipper skills, crew actions, return and secure, and knots.">
+<meta property="og:type" content="article">
+<!-- SEO enhancements -->
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#146a8c">
+<meta property="og:site_name" content="ASA 101 Skipper Trainer">
+<meta property="og:url" content="https://sailingtrainer.com/standards-audit">
+<meta property="og:image" content="https://sailingtrainer.com/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ASA 101 Standards Evidence Audit">
+<meta name="twitter:description" content="Track ASA 101 readiness with a saved standards evidence board and export gaps into drills.">
+<meta name="twitter:image" content="https://sailingtrainer.com/og.png">
+<!-- /SEO enhancements -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Sailing Trainer">
+<link rel="stylesheet" href="/site.css">
+<style>
+.audit-card{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.audit-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.rating-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.rating-row button{min-height:42px;line-height:1.2}
+.rating-row button.ready{border-color:var(--accent2);background:rgba(47,125,87,.12)}
+.rating-row button.coach{border-color:var(--warn);background:rgba(173,91,43,.12)}
+.evidence-list{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.evidence-list span{border:1px solid var(--border);border-radius:999px;padding:2px 8px;font-size:12px;color:var(--muted)}
+@media(max-width:560px){.audit-head{display:block}.rating-row{grid-template-columns:1fr 1fr}.rating-row button{font-size:13px;padding:8px 7px}}
+</style>
+<meta name="google-adsense-account" content="ca-pub-1188658046265173">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
+<!-- Structured data -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/standards-audit#learning-resource","url":"https://sailingtrainer.com/standards-audit","name":"ASA 101 Standards Evidence Audit - Practical Sailing Checkride Rubric","headline":"ASA 101 Standards Evidence Audit - Practical Sailing Checkride Rubric","description":"Audit ASA 101 knowledge and on-water skills against a saved evidence rubric. Rate terminology, sail controls, rules, safety, skipper maneuvers, crew overboard, docking, and knots; then export gaps to drills or logbook.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Assessment","Checklist","Practical activity"],"about":[{"@type":"Thing","name":"ASA 101 standards"},{"@type":"Thing","name":"basic keelboat sailing"},{"@type":"Thing","name":"sailing checkride"},{"@type":"Thing","name":"on-water sailing skills"}],"teaches":["sailboat terminology","sail trim","helm commands","navigation rules","safety equipment","crew overboard recovery","docking","sailing knots"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<!-- /Structured data -->
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/">⛵ ASA 101 Skipper Trainer</a>
+  <a href="/standards-audit" class="on">Standards audit</a>
+  <a href="/checkride">Checkride</a>
+  <a href="/readiness">Readiness</a>
+  <a href="/learning-map">Map</a>
+  <a href="/drill-library">Drills</a>
+  <a href="/practice-session">Practice sail</a>
+  <a href="/practical-skills">Practical</a>
+  <a href="/practice-tests">Tests</a>
+  <a href="/logbook">Logbook</a>
+  <a href="/resources">Resources</a>
+</header>
+<main>
+<h1>ASA 101 standards evidence audit</h1>
+<p class="lead">Turn the public ASA 101 knowledge and skills standard into a working evidence board. Rate each item from not tried to instructor verified, see the next gaps, and push weak standards into your drill queue.</p>
+
+<div class="statbar">
+  <div class="stat"><span class="mini">Standards tracked</span><b id="totalBox">0</b></div>
+  <div class="stat"><span class="mini">Ready or signed</span><b id="readyBox">0%</b></div>
+  <div class="stat"><span class="mini">Instructor verified</span><b id="signedBox">0</b></div>
+  <div class="stat"><span class="mini">Need coach</span><b id="coachBox">0</b></div>
+  <div class="stat"><span class="mini">Next gap</span><b id="nextGapBox">checking</b></div>
+</div>
+
+<section class="card">
+  <h2 style="margin-top:0">Audit controls</h2>
+  <p class="mini">Saved only when you rate an item or use an export action. Storage key: <code>asa101.standardsAudit.v1</code>.</p>
+  <div class="toolbar" id="filters"></div>
+  <div class="toolbar">
+    <button class="btn" onclick="sendGapsToDrills()">Send top gaps to drill library</button>
+    <button class="btn secondary" onclick="saveAuditToLogbook()">Save audit to logbook</button>
+    <button class="btn secondary" onclick="copyAuditSummary()">Copy audit summary</button>
+    <button class="btn secondary" onclick="resetAudit()">Clear audit ratings</button>
+  </div>
+  <div id="planBox" class="callout"></div>
+</section>
+
+<div id="auditStage"></div>
+
+<section class="card">
+  <h2 style="margin-top:0">Source map</h2>
+  <p>This audit is a study aid, not an official signoff. Use it to organize practice before an instructor evaluates you on the boat.</p>
+  <ul class="source-list">
+    <li><a href="https://americansailing.com/wp-content/uploads/2025/01/Certification-ASA-101-Standards.pdf">American Sailing ASA 101 certification standards PDF</a></li>
+    <li><a href="https://americansailing.com/learn-to-sail/certifications/asa-101-keelboat-sailing-1/">American Sailing ASA 101 course page</a></li>
+    <li><a href="https://www.ussailing.org/education/adult/certification-courses-endorsements/basic-keelboat/">US Sailing Basic Keelboat certification page</a></li>
+    <li><a href="https://www.navcen.uscg.gov/navigation-rules-amalgamated">USCG Navigation Rules</a></li>
+  </ul>
+</section>
+</main>
+<footer>
+  <p>A free practice aid for the ASA 101 basic keelboat written exam. Not affiliated with or endorsed by the American Sailing Association. Some links on this site may be affiliate links; as an Amazon Associate this site earns from qualifying purchases.</p>
+  <p><a href="/">Trainer</a> · <a href="/standards-audit">Standards audit</a> · <a href="/checkride">Checkride</a> · <a href="/readiness">Readiness</a> · <a href="/drill-library">Drill library</a> · <a href="/practice-session">Practice session</a> · <a href="/progress">Progress</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/callumreid/asa101-trainer">GitHub</a></p>
+</footer>
+<script>
+const STORE_KEY="asa101.standardsAudit.v1";
+const DRILL_KEY="asa101.drillLibrary.v1";
+const LOG_KEY="asa101.logbook.v1";
+const LEVELS=[
+  {value:0,label:"Not tried"},
+  {value:1,label:"Needs coach"},
+  {value:2,label:"Ready"},
+  {value:3,label:"Instructor verified"}
+];
+const DOMAIN_LABELS={
+  terms:"Boat language",
+  wind:"Wind, trim, commands",
+  rules:"Rules and navigation",
+  safety:"Safety and planning",
+  controls:"Sail controls",
+  underway:"Underway skills",
+  recovery:"COB and return",
+  knots:"Knots"
+};
+const STANDARDS=[
+  {n:1,id:"hull-deck-rig",domain:"terms",label:"Boat parts and functions",detail:"Identify hull, deck, transom, keel, mast, boom, gooseneck, bow, stern, helm, rudder, cockpit, cabin, standing rigging, lifelines, cleats, fairleads, fenders, and dock lines.",link:"/boat-parts",keys:["asa101.boatParts.v1"],drill:"Walk the boat from bow to stern and say the function and hazard of each part."},
+  {n:2,id:"sails-controls",domain:"terms",label:"Sails, sail parts, and controls",detail:"Identify main, jib or genoa, sail corners and edges, halyards, sheets, vang, traveler, outhaul, telltales, blocks, shackles, and furling gear.",link:"/rigging-sail-handling",keys:["asa101.rigging.v1","asa101.sailTrim.v1"],drill:"Trace every control from hand to sail and explain what changes when it moves."},
+  {n:3,id:"direction-crew-terms",domain:"terms",label:"Directional and crew terms",detail:"Use port, starboard, forward, aft, beam, ahead, astern, abeam, windward, leeward, draft, freeboard, heel, weather helm, skipper, helmsman, crew, reefing, lift, and drag correctly.",link:"/sailing-terms",keys:["asa101.terms.v1"],drill:"Give a 90-second boat-language briefing without looking at notes."},
+  {n:4,id:"points-maneuvers",domain:"wind",label:"Points of sail and maneuver names",detail:"Explain no-sail zone, close-hauled, reaches, run, by the lee, wing-on-wing, in irons, luffing, port/starboard tack, tacking, jibing, stand-on, and give-way.",link:"/points-of-sail",keys:["asa101.pointsOfSail.v1","asa101.maneuvers.v1"],drill:"Draw a wind clock and place each point of sail plus tack and jibe arrows."},
+  {n:5,id:"helm-commands",domain:"wind",label:"Helm commands and crew responses",detail:"Use heading up, bearing away, ready to tack, ready, hard alee, ready to jibe, and jibe-ho with clear timing and crew confirmation.",link:"/helm-commands",keys:["asa101.helmCommands.v1","asa101.crewRoles.v1"],drill:"Run ten dry command sequences with a crew member answering ready or not ready."},
+  {n:6,id:"lookout",domain:"rules",label:"Lookout responsibility",detail:"Maintain sight and hearing lookout, name traffic risks early, and do not let trimming, talking, or instruments replace scanning.",link:"/right-of-way",keys:["asa101.rightOfWay.v1","asa101.simulator.v1"],drill:"During a simulator mission, call every contact and expected closest point before it matters."},
+  {n:7,id:"opposite-tacks",domain:"rules",label:"Sailboats on opposite tacks",detail:"Identify port and starboard tack and choose an early clear keep-clear action when required.",link:"/right-of-way",keys:["asa101.rightOfWay.v1","asa101.rulesGame.v1"],drill:"Run port/starboard cases until the keep-clear call is automatic."},
+  {n:8,id:"same-tack",domain:"rules",label:"Sailboats on same tack",detail:"Identify windward and leeward boats and explain the windward boat's keep-clear duty.",link:"/right-of-way",keys:["asa101.rightOfWay.v1"],drill:"Draw three same-tack cases with the wind arrow and label who keeps clear."},
+  {n:9,id:"overtaking",domain:"rules",label:"Overtaking",detail:"Recognize that the overtaking vessel keeps clear, even when the overtaking boat is under sail.",link:"/rules-road-game",keys:["asa101.rulesGame.v1"],drill:"Run mixed rules prompts and say whether overtaking overrides the first impression."},
+  {n:10,id:"power-head-on",domain:"rules",label:"Power-driven vessels head-on",detail:"Describe the basic head-on expectation for power-driven vessels and what a small sailboat should expect near them.",link:"/rules-road-game",keys:["asa101.rulesGame.v1"],drill:"Practice identifying head-on power traffic and leave extra room."},
+  {n:11,id:"power-crossing",domain:"rules",label:"Power-driven vessels crossing",detail:"Use crossing geometry to anticipate give-way and stand-on behavior for power vessels.",link:"/rules-road-game",keys:["asa101.rulesGame.v1"],drill:"Draw crossing cases and name the vessel on the other's starboard side."},
+  {n:12,id:"sail-power-crossing",domain:"rules",label:"Sailboat crossing powerboat",detail:"Apply sail versus power rules without forgetting look-out, overtaking, channels, and collision-avoidance duties.",link:"/right-of-way",keys:["asa101.rightOfWay.v1","asa101.simulator.v1"],drill:"Run traffic simulator reps and act early when a powerboat's intent is unclear."},
+  {n:13,id:"commercial-traffic",domain:"rules",label:"Commercial traffic and danger signal",detail:"Keep clear of vessels constrained by channel or draft, avoid crossing close ahead, and know that five or more short blasts signal danger or doubt.",link:"/sound-signals",keys:["asa101.soundSignals.v1","asa101.simulator.v1"],drill:"Plan a harbor route that stays outside the ship channel until crossing is safe."},
+  {n:14,id:"lateral-aids",domain:"rules",label:"Lateral aids to navigation",detail:"Identify red and green lateral marks by color, shape, numbering, and preferred-channel meaning.",link:"/navigation-aids",keys:["asa101.navigationAids.v1"],drill:"Trace a local harbor entrance and call every can, nun, and preferred channel mark."},
+  {n:15,id:"non-lateral-aids",domain:"rules",label:"Safe-water, special, and regulatory markers",detail:"Recognize safe-water, special-purpose, information, and regulatory marks and how they change your plan.",link:"/navigation-aids",keys:["asa101.navigationAids.v1"],drill:"Build a three-minute mark briefing for the next local practice route."},
+  {n:16,id:"federal-equipment",domain:"safety",label:"Required safety equipment",detail:"List the federally required equipment for a typical 25-foot recreational sailboat and distinguish required gear from smart extra gear.",link:"/vessel-check",keys:["asa101.vesselCheck.v1","asa101.safety.v1"],drill:"Run the vessel safety check and physically locate each required item."},
+  {n:17,id:"nav-lights",domain:"safety",label:"Navigation lights",detail:"Identify the location and color of lights required for a 25-foot recreational vessel and recognize when motorsailing changes status.",link:"/navigation-lights",keys:["asa101.navLights.v1"],drill:"Use the lights trainer, then point to each real fixture on the boat."},
+  {n:18,id:"float-plan",domain:"safety",label:"Float plan",detail:"Explain what a float plan contains and who should receive it before a day sail.",link:"/float-plan",keys:["asa101.floatplan.v1"],drill:"Build a float plan with route, crew, return time, boat description, and overdue trigger."},
+  {n:19,id:"accident-reporting",domain:"safety",label:"Accident reporting basics",detail:"Know that serious boating accidents can trigger legal reporting duties and that local/federal requirements matter.",link:"/safety",keys:["asa101.safety.v1"],drill:"Find your local reporting authority and write the trigger list in plain language."},
+  {n:20,id:"bac-limit",domain:"safety",label:"Alcohol and operating limits",detail:"State the federal BAC limit concept and make a conservative no-impairment skipper decision.",link:"/safety",keys:["asa101.safety.v1"],drill:"Add alcohol, fatigue, cold water, and medication limits to your personal operating rules."},
+  {n:21,id:"pfd-use",domain:"safety",label:"PFD use",detail:"Demonstrate proper PFD selection, fit, access, and crew briefing for when to wear it.",link:"/vessel-check",keys:["asa101.vesselCheck.v1","asa101.crewBrief.v1"],drill:"Fit every crew member before leaving the dock and explain the wear rule."},
+  {n:22,id:"halyards-furlers",domain:"controls",label:"Halyards and furling gear",detail:"Rig, hoist, furl, lower, and secure sails safely while managing halyard tension and line hazards.",link:"/rigging-sail-handling",keys:["asa101.rigging.v1"],drill:"Run a slow hoist and lower sequence with one person calling each step."},
+  {n:23,id:"downhaul-cunningham",domain:"controls",label:"Downhaul or Cunningham",detail:"Explain how luff tension affects draft position and when a beginner should adjust it.",link:"/sail-trim",keys:["asa101.sailTrim.v1","asa101.rigging.v1"],drill:"Point to the control on the boat and describe the sail-shape change it makes."},
+  {n:24,id:"outhaul",domain:"controls",label:"Outhaul",detail:"Explain foot tension, draft depth, and why flatter or fuller mainsail shape matters.",link:"/sail-trim",keys:["asa101.sailTrim.v1"],drill:"Compare loose and tight foot tension in words before touching the control."},
+  {n:25,id:"boom-vang",domain:"controls",label:"Boom vang",detail:"Describe how vang tension affects boom height and leech control, especially off the wind.",link:"/sail-trim",keys:["asa101.sailTrim.v1","asa101.rigging.v1"],drill:"On a broad reach, explain what the vang is preventing before adjusting it."},
+  {n:26,id:"mainsheet",domain:"controls",label:"Mainsheet",detail:"Trim and ease the main safely, manage boom movement, and connect sheet position to point of sail.",link:"/sail-trim",keys:["asa101.sailTrim.v1"],drill:"Practice ease-until-luff, trim-until-quiet, then call the boom hazard."},
+  {n:27,id:"jibsheets",domain:"controls",label:"Jibsheets",detail:"Trim, ease, and transfer jib sheets through tacks and jibes without riding turns or loaded-line hazards.",link:"/rigging-sail-handling",keys:["asa101.rigging.v1","asa101.crewRoles.v1"],drill:"Assign a jib trimmer and rehearse release, trim, winch safety, and tailing commands."},
+  {n:28,id:"winches",domain:"controls",label:"Winches",detail:"Use winches safely: wraps, tailing, loaded-line awareness, no fingers in turns, and controlled easing.",link:"/rigging-sail-handling",keys:["asa101.rigging.v1"],drill:"Dry-practice wraps and easing with the load path spoken out loud."},
+  {n:29,id:"traveler",domain:"controls",label:"Traveler",detail:"Explain basic traveler use for mainsail angle and depowering where fitted.",link:"/sail-trim",keys:["asa101.sailTrim.v1"],drill:"Point to the traveler and state how it differs from the mainsheet."},
+  {n:30,id:"depart-dock",domain:"underway",label:"Depart dock or mooring",detail:"Depart under sail or power using weather/current awareness, crew roles, fenders, lines, and an escape plan.",link:"/docking-anchoring",keys:["asa101.dockingAnchoring.v1","asa101.practiceSession.v1"],drill:"Brief the departure, then call a no-drama abort point before lines come off."},
+  {n:31,id:"maintain-course",domain:"underway",label:"Select and maintain tack and course",detail:"Steer a given course and tack while keeping trim, lookout, and traffic decisions active.",link:"/simulator",keys:["asa101.simulator.v1","asa101.practicalSkills.v1"],drill:"Sail a short triangle and announce the next course and tack before each leg."},
+  {n:32,id:"irons",domain:"underway",label:"Get out of irons",detail:"Recognize the stalled no-go-zone state and recover calmly using backed sail or steering appropriate to the boat.",link:"/maneuvers",keys:["asa101.maneuvers.v1"],drill:"Practice one intentional irons recovery in open water with an instructor."},
+  {n:33,id:"head-up",domain:"underway",label:"Head up",detail:"Turn toward the wind under control, trim as needed, and tell crew what is happening.",link:"/maneuvers",keys:["asa101.maneuvers.v1","asa101.helmCommands.v1"],drill:"Call heading up, steer slowly, and name the new point of sail."},
+  {n:34,id:"bear-away",domain:"underway",label:"Bear away",detail:"Turn away from the wind under control, ease sails as needed, and avoid accidental jibe risk downwind.",link:"/maneuvers",keys:["asa101.maneuvers.v1","asa101.helmCommands.v1"],drill:"Call bearing away and ease trim progressively through each point of sail."},
+  {n:35,id:"close-hauled",domain:"underway",label:"Sail close-hauled",detail:"Hold a close-hauled course without pinching, keep telltales useful, and avoid sailing into irons.",link:"/points-of-sail",keys:["asa101.pointsOfSail.v1","asa101.sailTrim.v1"],drill:"Sail close-hauled for two minutes and correct every luff or stall."},
+  {n:36,id:"close-reach",domain:"underway",label:"Sail close reach",detail:"Set a close-reach angle, trim for flow, and maintain speed with active lookout.",link:"/points-of-sail",keys:["asa101.pointsOfSail.v1"],drill:"Call sheet changes while moving from close-hauled to close reach."},
+  {n:37,id:"beam-reach",domain:"underway",label:"Sail beam reach",detail:"Set sails and helm for a beam reach while avoiding overtrim.",link:"/sail-trim",keys:["asa101.sailTrim.v1","asa101.pointsOfSail.v1"],drill:"Ease until luff, trim until quiet, and hold a beam-reach target."},
+  {n:38,id:"broad-reach",domain:"underway",label:"Sail broad reach",detail:"Sail off the wind with boom awareness, vang awareness, and controlled course changes.",link:"/points-of-sail",keys:["asa101.pointsOfSail.v1","asa101.reefingHeavy.v1"],drill:"Brief crew on boom zone before broad-reaching."},
+  {n:39,id:"run",domain:"underway",label:"Sail on a run",detail:"Manage downwind sailing, accidental jibe risk, by-the-lee awareness, and broad-reach alternatives.",link:"/maneuvers",keys:["asa101.maneuvers.v1","asa101.pointsOfSail.v1"],drill:"Practice saying when a broad reach is safer than a dead run."},
+  {n:40,id:"tack",domain:"underway",label:"Tack",detail:"Look around, use clear commands, steer through the wind, transfer jib sheets, regain speed, and settle on the new course.",link:"/maneuvers",keys:["asa101.maneuvers.v1","asa101.helmCommands.v1","asa101.crewRoles.v1"],drill:"Run five tacks where every crew response is spoken and timed."},
+  {n:41,id:"jibe",domain:"underway",label:"Jibe",detail:"Prepare crew, control the boom and mainsheet, turn smoothly, manage jib and main, and stabilize on the new course.",link:"/maneuvers",keys:["asa101.maneuvers.v1","asa101.helmCommands.v1"],drill:"Run controlled dry-jibe commands before practicing under sail."},
+  {n:42,id:"crew-actions",domain:"underway",label:"Crew responses and actions",detail:"As crew, give appropriate verbal responses and perform correct actions during maneuvers.",link:"/crew-roles",keys:["asa101.crewRoles.v1","asa101.helmCommands.v1"],drill:"Rotate helm, main, jib, lookout, and safety jobs across one drill block."},
+  {n:43,id:"man-overboard",domain:"recovery",label:"Crew overboard under sail",detail:"Describe and demonstrate the correct actions from person overboard through safe recovery.",link:"/crew-overboard",keys:["asa101.cob.v1","asa101.safety.v1"],drill:"Rehearse shout, throw, point, mark, return, approach, and recovery as one sequence."},
+  {n:44,id:"stow-sails-lines",domain:"recovery",label:"Lower, furl, stow sails and lines",detail:"Lower or furl sails, coil or flake lines, and leave running rigging ready for the next sail.",link:"/rigging-sail-handling",keys:["asa101.rigging.v1"],drill:"Close the boat slowly and have another crew member inspect every line."},
+  {n:45,id:"return-dock",domain:"recovery",label:"Return to dock or mooring",detail:"Return under sail or power with approach planning, speed control, wind/current awareness, crew assignments, and go-around discipline.",link:"/docking-anchoring",keys:["asa101.dockingAnchoring.v1","asa101.auxPower.v1"],drill:"Brief approach, abort point, line handlers, and fender plan before entering the fairway."},
+  {n:46,id:"secure-vessel",domain:"recovery",label:"Secure vessel",detail:"Use appropriate dock or mooring lines, springs, fenders, hatches, covers, and final checks.",link:"/practical-skills",keys:["asa101.practicalSkills.v1","asa101.logbook.v1"],drill:"Finish with a closeout checklist and one debrief note."},
+  {n:47,id:"figure-eight",domain:"knots",label:"Figure-8 knot",detail:"Tie and explain a figure-8 stopper knot without assistance.",link:"/knots",keys:["asa101.knotLab.v1"],drill:"Tie five clean figure-8 knots from different rope orientations."},
+  {n:48,id:"square-reef",domain:"knots",label:"Square or reef knot",detail:"Tie and explain a square or reef knot and know its limits.",link:"/knots",keys:["asa101.knotLab.v1"],drill:"Tie the knot and explain why it is not for critical unequal loads."},
+  {n:49,id:"clove",domain:"knots",label:"Clove hitch",detail:"Tie and explain a clove hitch for quick temporary attachment, with backup when needed.",link:"/knots",keys:["asa101.knotLab.v1"],drill:"Tie around a rail and say when you would back it up."},
+  {n:50,id:"round-turn",domain:"knots",label:"Round turn and two half hitches",detail:"Tie and explain a round turn and two half hitches for securing to a ring or piling.",link:"/knots",keys:["asa101.knotLab.v1"],drill:"Tie it under light load, then inspect the two half hitches."},
+  {n:51,id:"cleat-hitch",domain:"knots",label:"Cleat hitch",detail:"Tie a proper cleat hitch with a controlling turn, figure-eights, and a final locking turn.",link:"/knots",keys:["asa101.knotLab.v1"],drill:"Tie on a cleat without piling random turns or trapping fingers."},
+  {n:52,id:"bowline",domain:"knots",label:"Bowline",detail:"Tie and explain a bowline as a fixed loop that does not slip closed under normal loading.",link:"/knots",keys:["asa101.knotLab.v1"],drill:"Tie five bowlines and dress each one before calling it done."}
+];
+let activeFilter="all";
+let state=loadState();
+function $(id){return document.getElementById(id)}
+function esc(value){return String(value??"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function loadState(){try{const raw=JSON.parse(localStorage.getItem(STORE_KEY)||"{}");return raw&&typeof raw==="object"?{ratings:raw.ratings&&typeof raw.ratings==="object"?raw.ratings:{},updatedAt:raw.updatedAt||null}: {ratings:{},updatedAt:null}}catch(err){return{ratings:{},updatedAt:null}}}
+function writeState(){state.updatedAt=new Date().toISOString();localStorage.setItem(STORE_KEY,JSON.stringify(state))}
+function readJson(key,fallback){try{const raw=JSON.parse(localStorage.getItem(key)||"null");return raw==null?fallback:raw}catch(err){return fallback}}
+function bestPct(list){return(Array.isArray(list)?list:[]).reduce(function(max,item){return Math.max(max,Number(item.pct)||Number(item.score)||0)},0)}
+function evidenceKey(key){
+  const value=readJson(key,null);
+  if(value==null)return "";
+  if(Array.isArray(value))return value.length+" saved";
+  if(!value||typeof value!=="object")return "saved";
+  const runs=[value.runs,value.sessions,value.lineRuns,value.decisionRuns,value.controlRuns,value.emergencyRuns,value.shiftRuns].filter(Array.isArray).flat();
+  const best=bestPct(runs);
+  const checked=value.checked&&typeof value.checked==="object"?Object.keys(value.checked).length:0;
+  const ratings=value.ratings&&typeof value.ratings==="object"?Object.values(value.ratings).filter(function(v){return v==="done"||v==="clean"}).length:0;
+  const fields=Object.keys(value).length;
+  if(best)return best+"% best";
+  if(runs.length)return runs.length+" run"+(runs.length===1?"":"s");
+  if(checked)return checked+" checked";
+  if(ratings)return ratings+" ready";
+  if(fields)return "saved";
+  return "";
+}
+function itemRating(item){return Number(state.ratings[item.id])||0}
+function rateItem(id,value){state.ratings[id]=Number(value);writeState();if(window.va)window.va("event","standards_audit_rated",{id:id,value:Number(value)});render()}
+function domainSummary(){
+  return Object.keys(DOMAIN_LABELS).map(function(domain){
+    const items=STANDARDS.filter(function(item){return item.domain===domain});
+    const ready=items.filter(function(item){return itemRating(item)>=2}).length;
+    return {domain:domain,label:DOMAIN_LABELS[domain],ready:ready,total:items.length,pct:items.length?Math.round(ready/items.length*100):0};
+  });
+}
+function filteredItems(){
+  if(activeFilter==="all")return STANDARDS;
+  if(activeFilter==="gaps")return STANDARDS.filter(function(item){return itemRating(item)<2});
+  if(activeFilter==="signed")return STANDARDS.filter(function(item){return itemRating(item)===3});
+  return STANDARDS.filter(function(item){return item.domain===activeFilter});
+}
+function topGaps(limit){return STANDARDS.filter(function(item){return itemRating(item)<2}).slice(0,limit||8)}
+function renderFilters(){
+  const filters=[["all","All"],["gaps","Gaps"],["signed","Verified"]].concat(Object.keys(DOMAIN_LABELS).map(function(key){return[key,DOMAIN_LABELS[key]]}));
+  $("filters").innerHTML=filters.map(function(pair){return"<button class='"+(activeFilter===pair[0]?"on":"")+"' onclick='activeFilter=\""+pair[0]+"\";render()'>"+esc(pair[1])+"</button>"}).join("");
+}
+function renderStats(){
+  const ready=STANDARDS.filter(function(item){return itemRating(item)>=2}).length;
+  const signed=STANDARDS.filter(function(item){return itemRating(item)===3}).length;
+  const coach=STANDARDS.filter(function(item){return itemRating(item)===1}).length;
+  const next=topGaps(1)[0];
+  $("totalBox").textContent=STANDARDS.length;
+  $("readyBox").textContent=Math.round(ready/STANDARDS.length*100)+"%";
+  $("signedBox").textContent=signed;
+  $("coachBox").textContent=coach;
+  $("nextGapBox").textContent=next?next.label:"clear";
+}
+function renderPlan(){
+  const gaps=topGaps(6);
+  const domains=domainSummary().map(function(row){return row.label+": "+row.ready+"/"+row.total}).join(" | ");
+  $("planBox").innerHTML=gaps.length?"<strong>Next evidence plan:</strong> "+gaps.map(function(item){return"<a href='"+item.link+"'>"+item.n+". "+esc(item.label)+"</a>"}).join(" -> ")+"<p class='mini'>Domain coverage: "+esc(domains)+"</p>":"<strong>All tracked standards are rated ready or instructor verified.</strong><p class='mini'>Keep the board honest by moving items back to Needs coach when a real drill exposes a gap.</p>";
+}
+function renderAudit(){
+  const items=filteredItems();
+  $("auditStage").innerHTML=items.map(function(item){
+    const rating=itemRating(item);
+    const evidence=(item.keys||[]).map(evidenceKey).filter(Boolean);
+    const buttons=LEVELS.map(function(level){
+      const klass=rating===level.value?(level.value>=2?"ready":"coach"):"";
+      return"<button class='"+klass+"' onclick='rateItem(\""+item.id+"\","+level.value+")'>"+esc(level.label)+"</button>";
+    }).join("");
+    return"<article class='card audit-card'><div class='audit-head'><div><span class='pill'>"+item.n+"</span><span class='pill'>"+esc(DOMAIN_LABELS[item.domain])+"</span><h2 style='margin-top:6px'>"+esc(item.label)+"</h2></div><a class='btn secondary' href='"+item.link+"'>Open trainer</a></div><p>"+esc(item.detail)+"</p><p class='mini'><strong>Next proof:</strong> "+esc(item.drill)+"</p><div class='rating-row'>"+buttons+"</div>"+(evidence.length?"<div class='evidence-list'><span>Saved evidence</span>"+evidence.map(function(e){return"<span>"+esc(e)+"</span>"}).join("")+"</div>":"<p class='mini'>No saved evidence found from linked trainers yet.</p>")+"</article>";
+  }).join("")||"<div class='callout'>No items in this filter.</div>";
+}
+function sendGapsToDrills(){
+  const gaps=topGaps(6);
+  if(!gaps.length)return;
+  const store=readJson(DRILL_KEY,{});
+  const queue=Array.isArray(store.queue)?store.queue:[];
+  gaps.forEach(function(item){
+    const id="standards-audit-"+item.id;
+    if(queue.some(function(existing){return existing&&existing.id===id}))return;
+    queue.push({id:id,title:"Standards gap: "+item.label,area:"assessment",areaLabel:"Standards audit",level:"checkride",water:"dock and underway",minutes:15,brief:item.detail,setup:"Open "+item.link+" and rehearse the evidence item before the next practice sail.",reps:item.drill,proof:"Return to /standards-audit and rate item "+item.n+" Ready or Instructor verified.",link:item.link});
+  });
+  store.queue=queue.slice(0,10);
+  store.updatedAt=new Date().toISOString();
+  localStorage.setItem(DRILL_KEY,JSON.stringify(store));
+  if(window.va)window.va("event","standards_audit_sent_to_drills",{count:gaps.length});
+  render();
+  alert("Sent "+gaps.length+" standards gaps to the drill library queue.");
+}
+function auditSummaryText(){
+  const ready=STANDARDS.filter(function(item){return itemRating(item)>=2}).length;
+  const signed=STANDARDS.filter(function(item){return itemRating(item)===3}).length;
+  const gaps=topGaps(10);
+  return "ASA 101 standards evidence audit\nReady or signed: "+ready+"/"+STANDARDS.length+"\nInstructor verified: "+signed+"\n\nDomain coverage:\n"+domainSummary().map(function(row){return "- "+row.label+": "+row.ready+"/"+row.total+" ("+row.pct+"%)"}).join("\n")+"\n\nNext gaps:\n"+(gaps.length?gaps.map(function(item){return "- "+item.n+". "+item.label+" -> "+item.drill}).join("\n"):"- none");
+}
+async function copyAuditSummary(){
+  try{await navigator.clipboard.writeText(auditSummaryText());alert("Copied standards audit summary.")}catch(err){alert(auditSummaryText())}
+}
+function saveAuditToLogbook(){
+  const gaps=topGaps(8);
+  const ready=STANDARDS.filter(function(item){return itemRating(item)>=2}).length;
+  const signed=STANDARDS.filter(function(item){return itemRating(item)===3}).length;
+  const logs=readJson(LOG_KEY,[]);
+  const safeLogs=Array.isArray(logs)?logs:[];
+  safeLogs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"ASA 101 standards audit",location:"Browser evidence board",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round((ready/STANDARDS.length)*5))),skills:["standards audit","checkride prep"].concat(domainSummary().filter(function(row){return row.ready<row.total}).map(function(row){return row.label})),notes:"Standards audit: "+ready+"/"+STANDARDS.length+" ready or signed, "+signed+" instructor verified. Top gaps: "+(gaps.map(function(item){return item.n+". "+item.label}).join("; ")||"none")+".",next:gaps[0]?gaps[0].drill:"Keep proof current with a final mixed checkride."});
+  localStorage.setItem(LOG_KEY,JSON.stringify(safeLogs));
+  if(window.va)window.va("event","standards_audit_saved_to_logbook",{ready:ready,signed:signed});
+  alert("Saved standards audit to logbook.");
+}
+function resetAudit(){
+  if(!confirm("Clear all standards-audit ratings in this browser?"))return;
+  state={ratings:{},updatedAt:null};
+  localStorage.removeItem(STORE_KEY);
+  render();
+}
+function render(){renderFilters();renderStats();renderPlan();renderAudit()}
+render();
+</script>
+<!-- Offline support -->
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("/service-worker.js").catch(function () {});
+  });
+}
+</script>
+<!-- /Offline support -->
+<!-- Vercel Web Analytics -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+<!-- /Vercel Web Analytics -->
+</body>
+</html>
