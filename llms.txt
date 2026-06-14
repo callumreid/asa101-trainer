@@ -22,7 +22,7 @@ Sitemap: https://sailingtrainer.com/sitemap.xml
 
 - https://sailingtrainer.com/ - main trainer with points of sail, helm and trim, right-of-way, parts, aids, safety, knots, and written quiz stations.
 - https://sailingtrainer.com/simulator - mission-based sailing simulator.
-- https://sailingtrainer.com/practice-tests - randomized practice tests and weak-area review.
+- https://sailingtrainer.com/practice-tests - 141-question randomized practice tests, category drills, practical-skills review, and weak-area review.
 - https://sailingtrainer.com/practical-skills - practical drills for dockside prep, departure, tacking, jibing, reefing, heaving-to, rules, crew overboard, docking, anchoring, and securing the boat.
 - https://sailingtrainer.com/flashcards - spaced flashcards.
 - https://sailingtrainer.com/sail-trim - telltale and sail trim trainer.

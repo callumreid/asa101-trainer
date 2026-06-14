@@ -14,7 +14,7 @@ Core interactive practice:
 - **Safety & knots** — required gear, float plans, crew overboard, weather choices, knot purpose, and a visual knot tying lab
 - **Written quiz** — comprehensive test-style questions scored against the 80% pass mark
 - **Sailing simulator** — mission-based steering, trim, reefing, traffic, and decision cards
-- **Practice tests** — randomized 25-question, 50-question, full-bank, weak-area, and category review modes
+- **Practice tests** — 141-question bank with randomized 25-question, 50-question, full-bank, weak-area, category, and practical-skills review modes
 - **Readiness dashboard** — saved progress score and next actions from checklist, plan, logbook, quiz stats, weak areas, and self-check gates
 - **Practical skills coach** — on-water checkride-style drills for dockside prep, departure, sail handling, rules, crew overboard, docking, anchoring, and securing the boat
 - **Learning plan** — saved weekend, one-week, and four-week study roadmaps
