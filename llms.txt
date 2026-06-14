@@ -27,7 +27,7 @@ Sitemap: https://sailingtrainer.com/sitemap.xml
 - https://sailingtrainer.com/simulator - mission-based sailing simulator with ordered course gates, telltale trim feedback, VMG/leeway readouts, wind shifts, current set, instructor coach feedback, saved bests, decision debriefs, five-mission skipper assessment, and logbook export.
 - https://sailingtrainer.com/checkride - oral and practical ASA 101 checkride simulator with rubrics, self-grading, missed-prompt review, and logbook export.
 - https://sailingtrainer.com/final-sail - integrated final-sail scenario game connecting planning, weather, crew briefing, helm commands, rules, tide/current, crew-overboard, docking, closeout, weak review, and logbook export.
-- https://sailingtrainer.com/practice-tests - 190+ question saved randomized practice tests, category mastery, weather review, practical-skills review, weak-area review, and logbook export.
+- https://sailingtrainer.com/practice-tests - 190+ question saved randomized practice tests, timed 50-minute exam mode, category mastery, weather review, practical-skills review, weak-area review, exam pace, and logbook export.
 - https://sailingtrainer.com/practical-skills - practical drills for dockside prep, departure, tacking, jibing, reefing, heaving-to, rules, crew overboard, docking, anchoring, and securing the boat.
 - https://sailingtrainer.com/boat-parts - saved clickable sloop diagram and function trainer for hull, rigging, sails, control lines, deck hardware, weak review, and logbook export.
 - https://sailingtrainer.com/rigging-sail-handling - saved rigging and sail-handling trainer with line-function quiz, hoist/lower sequence builder, winch safety, weak review, and logbook export.
