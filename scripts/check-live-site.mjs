@@ -14,7 +14,7 @@ const pageChecks = [
   ["/sail-trim", ["Saved sail-trim mastery", "asa101.sailTrim.v1", "Save latest to logbook"]],
   ["/maneuvers", ["Saved maneuver decision drill", "asa101.maneuvers.v1", "Save latest to logbook"]],
   ["/knots", ["Saved knot mastery", "asa101.knotLab.v1", "Save latest to logbook"]],
-  ["/docking-anchoring", ["Saved docking and anchoring mastery", "asa101.dockingAnchoring.v1", "Save latest to logbook"]],
+  ["/docking-anchoring", ["Saved docking and anchoring mastery", "Close-quarters docking simulator", "asa101.dockingAnchoring.v1", "simRunBox", "Save latest to logbook"]],
   ["/safety", ["Saved pre-departure safety check", "asa101.safety.v1", "Save latest to logbook"]],
   ["/float-plan", ["Saved day-sail planning checklist", "asa101.floatplan.v1", "Trip planning lab", "Save latest to logbook"]],
   ["/crew-briefing", ["Saved briefing rehearsal", "asa101.crewBrief.v1", "Save briefing to logbook"]],
@@ -99,7 +99,7 @@ for (const route of sitemapRoutes) {
 }
 
 const serviceWorker = await textGet("/service-worker.js");
-for (const marker of ["pwa43", "/simulator", "/checkride", "/final-sail", "/practical-skills", "/practice-tests", "/flashcards", "/points-of-sail", "/right-of-way", "/boat-parts", "/sail-trim", "/maneuvers", "/knots", "/docking-anchoring", "/safety", "/float-plan", "/crew-briefing", "/helm-commands", "/progress", "/logbook", "/gear", "/community", "/chartwork", "/weather", "/weather-trainer", "/tides-currents", "/vhf-radio", "/navigation-aids", "/navigation-lights", "/sound-signals", "/rules-road-game", "/crew-overboard", "/resources", "/sailing-terms"]) {
+for (const marker of ["pwa44", "/simulator", "/checkride", "/final-sail", "/practical-skills", "/practice-tests", "/flashcards", "/points-of-sail", "/right-of-way", "/boat-parts", "/sail-trim", "/maneuvers", "/knots", "/docking-anchoring", "/safety", "/float-plan", "/crew-briefing", "/helm-commands", "/progress", "/logbook", "/gear", "/community", "/chartwork", "/weather", "/weather-trainer", "/tides-currents", "/vhf-radio", "/navigation-aids", "/navigation-lights", "/sound-signals", "/rules-road-game", "/crew-overboard", "/resources", "/sailing-terms"]) {
   if (!serviceWorker.includes(marker)) failures.push(`service-worker missing ${marker}`);
 }
 

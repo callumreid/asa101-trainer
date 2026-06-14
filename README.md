@@ -30,7 +30,7 @@ Core interactive practice:
 - **Chartwork trainer** — saved navigation-math drills for knots, nautical miles, ETA, reciprocal bearings, current set/drift, buoyage, chart symbols, anchor scope, weak-topic review, and logbook export
 - **Tides and currents trainer** — saved depth-under-keel planner, flood/ebb/slack drill, set/drift calculator, weak-topic review, NOAA source links, and logbook export
 - **Rules of the road game** — saved mixed right-of-way, navigation lights, sound signals, fog, traffic, weak-topic review, and logbook export
-- **Docking and anchoring trainer** — saved wind/current approach lab, spring-line decisions, mooring pickup, anchor scope, swing room, weak-call review, drag checks, and logbook export
+- **Docking and anchoring trainer** — saved visual docking simulator, wind/current approach lab, spring-line decisions, mooring pickup, anchor scope, swing room, weak-call review, drag checks, and logbook export
 - **Safety trainer** — saved pre-departure checklist and scenario drill for PFDs, throwable devices, sound signals, visual distress signals, fire extinguishers, lights, float plans, COB first actions, weak-call review, and logbook export
 - **Gear and community planners** — saved class-kit finder, packing checklist, school/crew finder queue, podcasts, forums, and boat marketplace links
 - **Flashcards** — expanded spaced-review deck with hard/good/easy grading, category mastery, and due forecast
