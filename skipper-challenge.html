@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASA 101 Skipper Challenge - Mixed Sailing Decision Game</title>
+<meta name="description" content="Play a mixed ASA 101 skipper challenge with visual sailing scenarios for weather, traffic, sail trim, docking, safety, VHF, navigation aids, and crew-overboard decisions. Saves weak calls, scores, drill handoffs, and logbook notes.">
+<link rel="canonical" href="https://sailingtrainer.com/skipper-challenge">
+<meta property="og:title" content="ASA 101 Skipper Challenge">
+<meta property="og:description" content="A saved mixed sailing decision game for ASA 101 students: traffic, trim, weather, docking, safety, VHF, and crew-overboard calls.">
+<meta property="og:type" content="article">
+<!-- SEO enhancements -->
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#146a8c">
+<meta property="og:site_name" content="ASA 101 Skipper Trainer">
+<meta property="og:url" content="https://sailingtrainer.com/skipper-challenge">
+<meta property="og:image" content="https://sailingtrainer.com/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ASA 101 Skipper Challenge">
+<meta name="twitter:description" content="Play mixed visual skipper scenarios and save weak ASA 101 decisions.">
+<meta name="twitter:image" content="https://sailingtrainer.com/og.png">
+<!-- /SEO enhancements -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Sailing Trainer">
+<link rel="stylesheet" href="/site.css">
+<style>
+.challenge-layout{display:grid;grid-template-columns:minmax(260px,.9fr) minmax(0,1.1fr);gap:14px;align-items:start}
+.scene{border:1px solid var(--border);border-radius:8px;background:linear-gradient(180deg,#d8edf3,#f7f5ef);overflow:hidden}
+@media(prefers-color-scheme:dark){.scene{background:linear-gradient(180deg,#183141,#101820)}}
+.scene svg{display:block;width:100%;height:auto;aspect-ratio:16/10}
+.answer-list{display:grid;gap:8px;margin-top:10px}
+.answer{display:block;width:100%;text-align:left;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);padding:10px 12px;font:inherit;cursor:pointer}
+.answer:hover{border-color:var(--accent)}
+.answer.ok{border-color:var(--accent2);background:rgba(47,125,87,.12)}
+.answer.no{border-color:#a94343;background:rgba(169,67,67,.12)}
+.answer:disabled{cursor:default}
+.challenge-feedback{border-left:4px solid var(--accent2);background:var(--midbg);border-radius:8px;padding:10px 12px;margin-top:10px}
+.challenge-feedback.warn{border-left-color:var(--warn)}
+.scenario-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.source-list{margin-top:8px}
+@media(max-width:760px){.challenge-layout{grid-template-columns:1fr}.scenario-top{display:block}}
+</style>
+<meta name="google-adsense-account" content="ca-pub-1188658046265173">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
+<!-- Structured data -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/skipper-challenge#learning-resource","url":"https://sailingtrainer.com/skipper-challenge","name":"ASA 101 Skipper Challenge - Mixed Sailing Decision Game","headline":"ASA 101 Skipper Challenge - Mixed Sailing Decision Game","description":"Play a mixed ASA 101 skipper challenge with visual sailing scenarios for weather, traffic, sail trim, docking, safety, VHF, navigation aids, and crew-overboard decisions. Saves weak calls, scores, drill handoffs, and logbook notes.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Game","Assessment","Practice activity"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"skipper decision making"},{"@type":"Thing","name":"basic keelboat sailing"},{"@type":"Thing","name":"scenario-based learning"}],"teaches":["ASA 101 skipper judgment","sailing traffic decisions","sail trim decisions","weather and safety decisions","crew overboard first actions"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<!-- /Structured data -->
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/">⛵ ASA 101 Skipper Trainer</a>
+  <a href="/skipper-challenge" class="on">Challenge</a>
+  <a href="/simulator">Simulator</a>
+  <a href="/daily-drill">Daily drill</a>
+  <a href="/practice-tests">Tests</a>
+  <a href="/weak-areas">Weak coach</a>
+  <a href="/readiness">Readiness</a>
+  <a href="/course-plan">Plan</a>
+  <a href="/final-sail">Final sail</a>
+  <a href="/logbook">Logbook</a>
+  <a href="/resources">Resources</a>
+</header>
+<main>
+<h1>ASA 101 skipper challenge</h1>
+<p class="lead">A mixed decision game for the moment between knowing the rule and making the skipper call. Work visual scenarios, get immediate feedback, then save weak calls into drills or the logbook.</p>
+
+<div class="statbar">
+  <div class="stat"><span class="mini">Runs</span><b id="runBox">0</b></div>
+  <div class="stat"><span class="mini">Best</span><b id="bestBox">0%</b></div>
+  <div class="stat"><span class="mini">Latest</span><b id="latestBox">none</b></div>
+  <div class="stat"><span class="mini">Weak calls</span><b id="weakBox">0</b></div>
+  <div class="stat"><span class="mini">Mode</span><b id="modeBox">capstone</b></div>
+</div>
+
+<section class="card">
+  <div class="tool-grid">
+    <div>
+      <label for="modeSelect">Challenge mode</label>
+      <select id="modeSelect">
+        <option value="capstone">Capstone mix</option>
+        <option value="weak">Weak-focus mix</option>
+        <option value="traffic">Traffic and rules</option>
+        <option value="handling">Boat handling</option>
+        <option value="safety">Safety and weather</option>
+      </select>
+    </div>
+    <div>
+      <label for="countSelect">Scenario count</label>
+      <select id="countSelect">
+        <option value="8">8 scenarios</option>
+        <option value="10" selected>10 scenarios</option>
+        <option value="12">12 scenarios</option>
+      </select>
+    </div>
+  </div>
+  <p class="mini">Passive visits only read saved progress. This page writes only when you finish a run, queue missed drills, or save a logbook note. Storage key: <code>asa101.skipperChallenge.v1</code>.</p>
+  <p><button class="btn" onclick="startChallenge()">Start skipper challenge</button><button class="btn secondary" onclick="sendMissesToDrills()">Queue missed drills</button><button class="btn secondary" onclick="saveLatestToLogbook()">Save latest to logbook</button></p>
+</section>
+
+<section class="card" id="challengeCard" aria-live="polite">
+  <div id="challengeStage"></div>
+</section>
+
+<section class="card">
+  <h2 style="margin-top:0">Why this challenge exists</h2>
+  <p>Beginner keelboat courses require more than recall. The skipper has to connect language, weather, traffic, trim, safety, and crew actions under changing conditions, then prove the habit on the boat.</p>
+  <ul class="source-list">
+    <li><a href="https://americansailing.com/certifications/asa-101-keelboat-sailing-1/">American Sailing ASA 101 course page</a> - ASA 101 describes safe confident sailing, sail trim, helm commands, seamanship, navigation rules, and light-to-moderate conditions.</li>
+    <li><a href="https://americansailing.com/wp-content/uploads/2025/01/Certification-ASA-101-Standards.pdf">American Sailing ASA 101 certification standards PDF</a> - public standards include keeping the vessel in control, departing/returning, points of sail, tacking, jibing, and crew-overboard skills.</li>
+    <li><a href="https://www.ussailing.org/education/adult/certification-courses-endorsements/basic-keelboat/">US Sailing Basic Keelboat</a> - the graduate outcome is responsible skippering and crewing in familiar waters.</li>
+    <li><a href="https://www.retrievalpractice.org/why-it-works">RetrievalPractice.org</a> - bringing knowledge to mind helps reveal what is solid versus weak.</li>
+  </ul>
+</section>
+</main>
+<footer>
+  <p>A free practice aid for the ASA 101 basic keelboat written exam. Not affiliated with or endorsed by the American Sailing Association. Some links on this site may be affiliate links; as an Amazon Associate this site earns from qualifying purchases.</p>
+  <p><a href="/">Trainer</a> · <a href="/skipper-challenge">Skipper challenge</a> · <a href="/simulator">Simulator</a> · <a href="/daily-drill">Daily drill</a> · <a href="/weak-areas">Weak-area coach</a> · <a href="/readiness">Readiness</a> · <a href="/progress">Progress</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/callumreid/asa101-trainer">GitHub</a></p>
+</footer>
+<script>
+const STORE_KEY="asa101.skipperChallenge.v1";
+const DRILL_KEY="asa101.drillLibrary.v1";
+const LOG_KEY="asa101.logbook.v1";
+let activeRun=null;
+const SCENARIOS=[
+  {id:"port-starboard-crossing",area:"traffic",title:"Port tack crossing",visual:"traffic",prompt:"You are on port tack and a starboard-tack sailboat is crossing from your starboard bow. What is the skipper call?",choices:["Hold course because sail has right of way over power","Keep clear early and obviously","Turn toward the other boat to show intent","Wait until five boat lengths, then decide"],answer:1,why:"Opposite tacks: port keeps clear of starboard. Act early and make the change obvious.",drill:"/right-of-way"},
+  {id:"same-tack-windward",area:"traffic",title:"Same tack overlap",visual:"traffic",prompt:"Two sailboats are on the same tack. You are windward and slightly astern. What should you do?",choices:["Keep clear of the leeward boat","Ask the leeward boat to tack","Stand on because you are faster","Turn on the engine and become stand-on"],answer:0,why:"On the same tack, windward keeps clear of leeward. Speed does not erase collision responsibility.",drill:"/rules-road-game"},
+  {id:"gust-close-reach",area:"handling",title:"Gust on a close reach",visual:"trim",prompt:"A gust hits, heel jumps, weather helm builds, and the main telltales are still streaming. What is the first controlled response?",choices:["Overtrim the main to flatten the boat","Ease the main or traveler and keep steering margin","Bear away onto a run without a crew call","Ignore it if the boat is still moving"],answer:1,why:"Ease power first and keep the rudder loaded but controlled. If repeated, reef earlier.",drill:"/sail-trim"},
+  {id:"no-go-irons",area:"handling",title:"Stuck in irons",visual:"wind",prompt:"The bow is head-to-wind, sails luffing, and steerage is fading. What gets the boat sailing again?",choices:["Trim both sails hard and wait","Push the tiller randomly until speed returns","Back the jib or bear away as taught to put wind on one side","Start the engine immediately every time"],answer:2,why:"Get the bow off the wind and rebuild flow before trimming for the new point of sail.",drill:"/points-of-sail"},
+  {id:"late-dock-approach",area:"handling",title:"Dock approach too fast",visual:"dock",prompt:"The approach is high, fast, and the bow crew is reaching for the dock. What is the safest call?",choices:["Jump with the bow line","Use a foot to fend off","Go around early and reset the approach","Shift into reverse at high throttle next to the dock"],answer:2,why:"A clean go-around is a skill. No hands, feet, or jumps should be used to save a bad approach.",drill:"/docking-anchoring"},
+  {id:"fuel-smell-before-start",area:"safety",title:"Fuel smell before start",visual:"systems",prompt:"Before starting the auxiliary, the crew smells gasoline in the cockpit locker area. What should happen?",choices:["Start quickly before fumes collect","No start: ventilate, investigate, and ask an instructor or mechanic","Run the blower for five seconds and depart","Open the throttle to clear the smell"],answer:1,why:"Fuel vapor is a no-start condition. Stop, ventilate, investigate, and do not depart until resolved.",drill:"/auxiliary-power"},
+  {id:"no-cooling-water",area:"safety",title:"No cooling water",visual:"systems",prompt:"The engine starts, but there is no expected cooling water or exhaust water. What is the skipper call?",choices:["Run harder to prime it","Shut down and diagnose intake, strainer, impeller, or blockage","Ignore it for a short harbor exit","Shift into reverse to force water through"],answer:1,why:"No cooling water can overheat the engine. Shut down early and diagnose before relying on power.",drill:"/auxiliary-power"},
+  {id:"small-craft-advisory",area:"planning",title:"Advisory before class",visual:"weather",prompt:"The marine forecast posts a Small Craft Advisory with gusts above your beginner comfort plan. What is the conservative beginner decision?",choices:["Go anyway because ASA 101 requires wind","Stay docked or sail only under instructor-approved conservative limits","Sail farther offshore for cleaner wind","Skip the crew briefing to leave before it builds"],answer:1,why:"Advisories mean hazardous conditions for small craft. Beginner plans need wide margins and instructor judgment.",drill:"/weather"},
+  {id:"red-right-returning",area:"navigation",title:"Returning through a marked channel",visual:"marks",prompt:"You are returning from sea in a U.S. lateral channel. Which side should red even-numbered marks be on?",choices:["Starboard side","Port side","Either side if sailing","Only used at night"],answer:0,why:"Red right returning: when returning from sea or going upstream, keep red marks to starboard.",drill:"/navigation-aids"},
+  {id:"crew-overboard-first-minute",area:"safety",title:"Crew overboard first minute",visual:"cob",prompt:"A crew member falls overboard under sail. What is the first sequence?",choices:["Start the engine first, then look around","Shout, throw flotation, point, mark position, return, recover","Send everyone below for safety","Sail away to make room, then discuss"],answer:1,why:"The first minute is about alerting, flotation, continuous pointing, marking, controlled return, and recovery.",drill:"/crew-overboard"},
+  {id:"vhf-mayday-order",area:"safety",title:"VHF distress order",visual:"vhf",prompt:"The boat is in grave and imminent danger. What comes first on VHF channel 16?",choices:["The marina name","Mayday repeated three times, then vessel identity and position","A long explanation of the trip plan","Ask for a radio check"],answer:1,why:"Distress calls start with Mayday, identity, position, nature of distress, assistance needed, people aboard, and description.",drill:"/vhf-radio"},
+  {id:"anchor-dragging",area:"planning",title:"Anchor dragging",visual:"anchor",prompt:"Your transits are moving and GPS shows the boat sliding toward a lee shore. What is the skipper call?",choices:["Let out a little rode and hope it stops","Start recovery/reset before room disappears","Wait until the anchor hits the next boat","Have crew pull the rode by hand under load"],answer:1,why:"Dragging is an early-reset problem. Protect crew, start engine if appropriate, recover or reset with room.",drill:"/docking-anchoring"},
+  {id:"fog-sound-signal",area:"navigation",title:"Sailing in restricted visibility",visual:"fog",prompt:"A sailboat under sail in fog needs to make the correct sound signal. Which pattern fits?",choices:["One prolonged plus two short at intervals","Five short every minute","Three short only","No signal if under sail"],answer:0,why:"A sailing vessel underway in restricted visibility sounds one prolonged followed by two short blasts at required intervals.",drill:"/sound-signals"},
+  {id:"line-in-prop-zone",area:"safety",title:"Line near the prop",visual:"dock",prompt:"A dockline drops near the stern while the engine is in neutral and crew wants to shift ahead. What should the skipper do?",choices:["Shift ahead gently before the line sinks","Stay neutral or shut down until the line is clear of the prop area","Ask crew to pull it with bare hands while shifting","Use reverse to suck it away"],answer:1,why:"Lines and props do not mix. Keep neutral or shut down until the hazard is physically clear.",drill:"/auxiliary-power"}
+];
+function $(id){return document.getElementById(id)}
+function esc(value){return String(value??"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function readJson(key,fallback){try{const raw=JSON.parse(localStorage.getItem(key)||"null");return raw==null?fallback:raw}catch(err){return fallback}}
+function writeStore(store){store.updatedAt=new Date().toISOString();localStorage.setItem(STORE_KEY,JSON.stringify(store))}
+function slug(value){return String(value||"challenge").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,70)||"challenge"}
+function shuffle(items){return items.map(item=>({item,sort:Math.random()})).sort((a,b)=>a.sort-b.sort).map(row=>row.item)}
+function savedStore(){const saved=readJson(STORE_KEY,{});saved.runs=Array.isArray(saved.runs)?saved.runs:[];saved.misses=saved.misses&&typeof saved.misses==="object"?saved.misses:{};saved.latestRun=saved.latestRun&&typeof saved.latestRun==="object"?saved.latestRun:null;return saved}
+function weakAreaHints(){
+  const hints=new Set();
+  const weakCoach=readJson("asa101.weakCoach.v1",{});
+  const sprint=weakCoach.latestSprint||((Array.isArray(weakCoach.sprints)&&weakCoach.sprints[0])||null);
+  (sprint&&Array.isArray(sprint.repairs)?sprint.repairs:[]).forEach(function(item){if(item&&(item.stillWeak||!item.proveDone))hints.add(item.area)});
+  if(readJson("asa101.simulator.v1",{}).decisionWeak)hints.add("traffic");
+  if(readJson("asa101.vesselCheck.v1",{}).weak)hints.add("safety");
+  if(readJson("asa101.weather.v1",{}).misses)hints.add("planning");
+  return hints;
+}
+function scenarioScore(item,saved,hints){const miss=saved.misses[item.id], areaHint=hints.has(item.area)||hints.has("rules")&&item.area==="traffic"||hints.has("handling")&&item.area==="handling"||hints.has("safety")&&item.area==="safety";return (miss?Number(miss.count)||1:0)*10+(areaHint?4:0)}
+function deckFor(mode,count){
+  const saved=savedStore(), hints=weakAreaHints();
+  let deck=SCENARIOS.slice();
+  if(mode==="traffic")deck=deck.filter(item=>item.area==="traffic"||item.area==="navigation");
+  if(mode==="handling")deck=deck.filter(item=>item.area==="handling");
+  if(mode==="safety")deck=deck.filter(item=>item.area==="safety"||item.area==="planning");
+  if(mode==="weak")deck=deck.sort((a,b)=>scenarioScore(b,saved,hints)-scenarioScore(a,saved,hints)||a.title.localeCompare(b.title));
+  else deck=shuffle(deck);
+  if(deck.length<count)deck=deck.concat(shuffle(SCENARIOS.filter(item=>!deck.some(row=>row.id===item.id))));
+  return deck.slice(0,count);
+}
+function renderScene(kind){
+  const common="<defs><marker id='arrow' markerWidth='7' markerHeight='7' refX='5' refY='3.5' orient='auto'><path d='M0 0 L7 3.5 L0 7 Z' fill='#123847'/></marker></defs>";
+  if(kind==="traffic")return"<svg viewBox='0 0 360 225' role='img' aria-label='Two sailboats crossing'>"+common+"<rect width='360' height='225' fill='#9ed0df'/><path d='M0 155 C70 130 120 178 188 145 S300 126 360 150 L360 225 L0 225 Z' fill='#4f99b7' opacity='.55'/><path d='M96 150 l45 -24 l-12 38 z' fill='#f8f3e2' stroke='#123847' stroke-width='3'/><path d='M243 68 l42 25 l-38 15 z' fill='#f8f3e2' stroke='#123847' stroke-width='3'/><line x1='93' y1='154' x2='172' y2='111' stroke='#123847' stroke-width='3' marker-end='url(#arrow)'/><line x1='246' y1='67' x2='310' y2='104' stroke='#123847' stroke-width='3' marker-end='url(#arrow)'/><text x='74' y='190' fill='#123847' font-size='14'>your boat</text><text x='236' y='48' fill='#123847' font-size='14'>other traffic</text></svg>";
+  if(kind==="trim")return"<svg viewBox='0 0 360 225' role='img' aria-label='Boat heeling in gust'>"+common+"<rect width='360' height='225' fill='#9ed0df'/><path d='M186 48 C217 76 224 141 202 184 L148 184 C137 130 147 76 186 48 Z' fill='#f8f3e2' stroke='#123847' stroke-width='3' transform='rotate(10 180 130)'/><line x1='175' y1='64' x2='248' y2='112' stroke='#123847' stroke-width='4'/><path d='M30 57 H133' stroke='#ad5b2b' stroke-width='4' marker-end='url(#arrow)'/><path d='M28 90 H122' stroke='#ad5b2b' stroke-width='3' marker-end='url(#arrow)'/><text x='32' y='42' fill='#123847' font-size='14'>gust</text><text x='214' y='190' fill='#123847' font-size='14'>heel + weather helm</text></svg>";
+  if(kind==="wind")return"<svg viewBox='0 0 360 225' role='img' aria-label='Boat head to wind'>"+common+"<rect width='360' height='225' fill='#9ed0df'/><line x1='180' y1='28' x2='180' y2='185' stroke='#123847' stroke-width='3' marker-end='url(#arrow)'/><text x='193' y='48' fill='#123847' font-size='14'>wind</text><path d='M178 118 C194 137 196 166 185 194 L155 194 C147 164 151 137 178 118 Z' fill='#f8f3e2' stroke='#123847' stroke-width='3'/><path d='M120 92 C152 84 205 84 240 92' fill='none' stroke='#ad5b2b' stroke-width='4' stroke-dasharray='7 6'/><text x='113' y='79' fill='#123847' font-size='14'>no-go zone</text></svg>";
+  if(kind==="dock")return"<svg viewBox='0 0 360 225' role='img' aria-label='Docking approach'>"+common+"<rect width='360' height='225' fill='#9ed0df'/><rect x='0' y='166' width='360' height='59' fill='#b9935d'/><rect x='18' y='153' width='230' height='16' fill='#6b573f'/><path d='M250 88 l50 20 l-42 24 z' fill='#f8f3e2' stroke='#123847' stroke-width='3'/><line x1='310' y1='104' x2='240' y2='144' stroke='#123847' stroke-width='3' marker-end='url(#arrow)'/><text x='25' y='196' fill='#123847' font-size='14'>dock</text><text x='238' y='71' fill='#123847' font-size='14'>fast approach</text></svg>";
+  if(kind==="systems")return"<svg viewBox='0 0 360 225' role='img' aria-label='Engine safety panel'>"+common+"<rect width='360' height='225' fill='#d8edf3'/><rect x='68' y='55' width='224' height='120' rx='8' fill='#fff' stroke='#123847' stroke-width='3'/><circle cx='119' cy='116' r='26' fill='#edf1ef' stroke='#123847' stroke-width='3'/><path d='M119 116 L134 101' stroke='#ad5b2b' stroke-width='4'/><rect x='170' y='82' width='76' height='18' rx='4' fill='#ad5b2b'/><rect x='170' y='119' width='92' height='18' rx='4' fill='#2f7d57'/><text x='174' y='96' fill='#fff' font-size='12'>hazard</text><text x='174' y='133' fill='#fff' font-size='12'>diagnose</text></svg>";
+  if(kind==="weather")return"<svg viewBox='0 0 360 225' role='img' aria-label='Weather decision'>"+common+"<rect width='360' height='225' fill='#9ed0df'/><path d='M0 82 C70 56 130 108 208 70 S304 54 360 80 L360 0 L0 0 Z' fill='#60707b' opacity='.55'/><path d='M34 150 H160' stroke='#123847' stroke-width='4' marker-end='url(#arrow)'/><path d='M34 180 H126' stroke='#123847' stroke-width='3' marker-end='url(#arrow)'/><path d='M250 122 l44 22 l-38 18 z' fill='#f8f3e2' stroke='#123847' stroke-width='3'/><text x='34' y='128' fill='#123847' font-size='14'>gusts + advisory</text></svg>";
+  if(kind==="marks")return"<svg viewBox='0 0 360 225' role='img' aria-label='Lateral navigation marks'>"+common+"<rect width='360' height='225' fill='#9ed0df'/><path d='M142 225 C160 164 162 98 139 28' fill='none' stroke='#ffffff' stroke-width='36' opacity='.5'/><path d='M218 225 C201 164 199 98 221 28' fill='none' stroke='#ffffff' stroke-width='36' opacity='.5'/><polygon points='248,72 266,104 230,104' fill='#b43d3d'/><rect x='88' y='142' width='32' height='32' rx='4' fill='#2f7d57'/><path d='M180 184 l48 -18 l-18 40 z' fill='#f8f3e2' stroke='#123847' stroke-width='3'/><text x='236' y='58' fill='#123847' font-size='14'>red even</text><text x='70' y='134' fill='#123847' font-size='14'>green odd</text></svg>";
+  if(kind==="cob")return"<svg viewBox='0 0 360 225' role='img' aria-label='Crew overboard recovery'>"+common+"<rect width='360' height='225' fill='#9ed0df'/><circle cx='245' cy='82' r='11' fill='#ad5b2b'/><path d='M114 145 l50 -22 l-18 42 z' fill='#f8f3e2' stroke='#123847' stroke-width='3'/><path d='M159 142 C202 154 236 136 247 95' fill='none' stroke='#123847' stroke-width='3' stroke-dasharray='7 6' marker-end='url(#arrow)'/><text x='210' y='62' fill='#123847' font-size='14'>person overboard</text><text x='80' y='184' fill='#123847' font-size='14'>return under control</text></svg>";
+  if(kind==="vhf")return"<svg viewBox='0 0 360 225' role='img' aria-label='VHF distress call'>"+common+"<rect width='360' height='225' fill='#d8edf3'/><rect x='116' y='42' width='128' height='148' rx='14' fill='#20313b'/><rect x='136' y='64' width='88' height='42' rx='4' fill='#9ed0df'/><circle cx='180' cy='144' r='28' fill='#60707b'/><text x='144' y='90' fill='#123847' font-size='16'>CH 16</text><path d='M255 73 C284 94 284 130 255 151' fill='none' stroke='#ad5b2b' stroke-width='4'/><path d='M276 54 C322 88 322 136 276 170' fill='none' stroke='#ad5b2b' stroke-width='4'/></svg>";
+  if(kind==="anchor")return"<svg viewBox='0 0 360 225' role='img' aria-label='Anchor dragging toward lee shore'>"+common+"<rect width='360' height='225' fill='#9ed0df'/><rect x='294' y='0' width='66' height='225' fill='#b9935d'/><path d='M122 110 l48 -18 l-20 40 z' fill='#f8f3e2' stroke='#123847' stroke-width='3'/><line x1='132' y1='127' x2='65' y2='170' stroke='#123847' stroke-width='3'/><path d='M64 170 q15 16 30 0 m-15 0 v-27' fill='none' stroke='#123847' stroke-width='3'/><line x1='172' y1='112' x2='260' y2='112' stroke='#ad5b2b' stroke-width='4' marker-end='url(#arrow)'/><text x='235' y='95' fill='#123847' font-size='14'>lee shore</text></svg>";
+  return"<svg viewBox='0 0 360 225' role='img' aria-label='Fog sound-signal scene'>"+common+"<rect width='360' height='225' fill='#cdd9dc'/><path d='M64 86 C116 68 161 104 220 84 S314 70 360 93' fill='none' stroke='#fff' stroke-width='28' opacity='.75'/><path d='M162 128 l52 -20 l-20 42 z' fill='#f8f3e2' stroke='#123847' stroke-width='3'/><path d='M82 152 C110 132 130 132 158 152' fill='none' stroke='#ad5b2b' stroke-width='4'/><text x='70' y='178' fill='#123847' font-size='14'>restricted visibility</text></svg>";
+}
+function runStats(){
+  const saved=savedStore(), runs=saved.runs, best=runs.reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0), latest=saved.latestRun||runs[0]||null;
+  return{runs:runs.length,best,latestPct:latest?Number(latest.pct)||0:0,weak:Object.keys(saved.misses).length,latest};
+}
+function renderStats(){
+  const stats=runStats();
+  $("runBox").textContent=stats.runs;
+  $("bestBox").textContent=stats.best+"%";
+  $("latestBox").textContent=stats.latest?stats.latestPct+"%":"none";
+  $("weakBox").textContent=stats.weak;
+  $("modeBox").textContent=activeRun?activeRun.mode:($("modeSelect")?$("modeSelect").value:"capstone");
+}
+function startChallenge(){
+  const mode=$("modeSelect").value, count=Number($("countSelect").value)||10;
+  activeRun={mode:mode,index:0,deck:deckFor(mode,count),answers:[],startedAt:new Date().toISOString()};
+  if(window.va)window.va("event","skipper_challenge_started",{mode:mode,count:count});
+  renderStats();
+  renderQuestion();
+}
+function currentScenario(){return activeRun&&activeRun.deck?activeRun.deck[activeRun.index]:null}
+function chooseAnswer(choiceIndex){
+  const scenario=currentScenario();
+  if(!scenario||activeRun.answers[activeRun.index])return;
+  activeRun.answers[activeRun.index]={id:scenario.id,title:scenario.title,area:scenario.area,choice:choiceIndex,correct:choiceIndex===scenario.answer,answer:scenario.answer,why:scenario.why,drill:scenario.drill};
+  renderQuestion();
+}
+function nextScenario(){
+  if(!activeRun)return;
+  if(activeRun.index>=activeRun.deck.length-1){finishRun();return}
+  activeRun.index+=1;
+  renderStats();
+  renderQuestion();
+}
+function finishRun(){
+  if(!activeRun)return;
+  const answers=activeRun.answers, correct=answers.filter(row=>row&&row.correct).length, total=activeRun.deck.length, pct=Math.round(correct/total*100), misses=answers.filter(row=>row&&!row.correct);
+  const run={id:Date.now(),date:new Date().toISOString(),mode:activeRun.mode,pct,correct,total,misses:misses.map(function(row){return{id:row.id,title:row.title,area:row.area,drill:row.drill,why:row.why}})};
+  const saved=savedStore();
+  saved.runs.unshift(run);
+  saved.runs=saved.runs.slice(0,20);
+  saved.latestRun=run;
+  misses.forEach(function(row){saved.misses[row.id]={title:row.title,area:row.area,drill:row.drill,why:row.why,count:((saved.misses[row.id]&&Number(saved.misses[row.id].count))||0)+1,lastMissedAt:run.date}});
+  activeRun=null;
+  writeStore(saved);
+  if(window.va)window.va("event","skipper_challenge_finished",{pct:pct,total:total,misses:misses.length});
+  renderStats();
+  renderQuestion();
+}
+function renderQuestion(){
+  const stage=$("challengeStage");
+  if(!activeRun){
+    const stats=runStats(), latest=stats.latest;
+    stage.innerHTML="<div class='scenario-top'><div><h2 style='margin-top:0'>"+(latest?"Latest run: "+latest.pct+"%":"Ready for a mixed skipper run")+"</h2><p>"+(latest?"Correct "+latest.correct+"/"+latest.total+" in "+latest.mode+" mode. Missed calls saved: "+latest.misses.length+".":"Start a challenge to work through visual scenarios and save weak decisions.")+"</p></div><a class='btn secondary' href='/readiness'>Open readiness</a></div>"+
+      (latest&&latest.misses.length?"<div class='callout'><strong>Latest missed calls:</strong> "+latest.misses.map(function(item){return esc(item.title)}).join("; ")+"</div>":"<div class='callout'>A clean run above 80% is a good final polish signal before a full test or instructor session.</div>");
+    return;
+  }
+  const scenario=currentScenario(), answered=activeRun.answers[activeRun.index]||null;
+  stage.innerHTML="<div class='challenge-layout'><div class='scene'>"+renderScene(scenario.visual)+"</div><div><div class='scenario-top'><div><span class='pill'>"+esc(scenario.area)+"</span><span class='pill'>"+(activeRun.index+1)+"/"+activeRun.deck.length+"</span><h2 style='margin-top:6px'>"+esc(scenario.title)+"</h2></div><a class='btn secondary' href='"+scenario.drill+"'>Open drill</a></div><p>"+esc(scenario.prompt)+"</p><div class='answer-list'>"+scenario.choices.map(function(choice,i){let cls="answer";if(answered){if(i===scenario.answer)cls+=" ok";else if(i===answered.choice)cls+=" no"}return"<button class='"+cls+"' "+(answered?"disabled":"")+" onclick='chooseAnswer("+i+")'>"+esc(choice)+"</button>"}).join("")+"</div>"+(answered?"<div class='challenge-feedback "+(answered.correct?"":"warn")+"'><strong>"+(answered.correct?"Clean call.":"Repair this call.")+"</strong> "+esc(scenario.why)+"</div><p><button class='btn' onclick='nextScenario()'>"+(activeRun.index>=activeRun.deck.length-1?"Finish run":"Next scenario")+"</button></p>":"<p class='mini'>Choose the call you would make as skipper, then read the debrief before moving on.</p>")+"</div></div>";
+}
+function latestMisses(){
+  const saved=savedStore(), latest=saved.latestRun;
+  return latest&&Array.isArray(latest.misses)?latest.misses:[];
+}
+function sendMissesToDrills(){
+  const misses=latestMisses();
+  if(!misses.length){alert("No missed skipper calls to queue yet.");return}
+  const store=readJson(DRILL_KEY,{});
+  const queue=Array.isArray(store.queue)?store.queue:[];
+  misses.forEach(function(item){
+    const id="skipper-challenge-"+slug(item.id);
+    if(queue.some(function(existing){return existing&&existing.id===id}))return;
+    queue.push({id:id,title:"Skipper challenge repair: "+item.title,area:item.area==="traffic"||item.area==="navigation"?"rules":item.area,areaLabel:"Skipper challenge",level:"mixed",water:item.area==="handling"?"dock and underway":"dock",minutes:15,brief:item.why,setup:"State the rule, risk, and skipper action before looking at notes.",reps:"Run the linked drill until the call is automatic.",proof:"Retake the skipper challenge above 80% or save instructor feedback.",link:item.drill});
+  });
+  store.queue=queue.slice(0,12);
+  store.updatedAt=new Date().toISOString();
+  localStorage.setItem(DRILL_KEY,JSON.stringify(store));
+  if(window.va)window.va("event","skipper_challenge_misses_to_drills",{count:misses.length});
+  alert("Queued missed skipper calls in the drill library.");
+}
+function saveLatestToLogbook(){
+  const saved=savedStore(), latest=saved.latestRun;
+  if(!latest){alert("No skipper challenge run to save yet.");return}
+  const logs=readJson(LOG_KEY,[]);
+  const safeLogs=Array.isArray(logs)?logs:[];
+  safeLogs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Skipper challenge",location:"Mixed ASA 101 decision game",hours:0,weather:"",confidence:latest.pct>=80?4:3,skills:["skipper judgment","mixed scenarios","ASA 101 decisions"].concat(Array.from(new Set(latest.misses.map(function(item){return item.area})))),notes:"Skipper challenge "+latest.mode+" run: "+latest.pct+"% ("+latest.correct+"/"+latest.total+"). Misses: "+(latest.misses.map(function(item){return item.title}).join("; ")||"none")+".",next:latest.misses[0]?latest.misses[0].why:"Run one simulator mission or full practice test."});
+  localStorage.setItem(LOG_KEY,JSON.stringify(safeLogs));
+  if(window.va)window.va("event","skipper_challenge_logbook_saved",{pct:latest.pct});
+  alert("Saved skipper challenge run to logbook.");
+}
+renderStats();
+renderQuestion();
+</script>
+<!-- Offline support -->
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("/service-worker.js").catch(function () {});
+  });
+}
+</script>
+<!-- /Offline support -->
+<!-- Vercel Web Analytics -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+<!-- /Vercel Web Analytics -->
+</body>
+</html>

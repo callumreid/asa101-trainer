@@ -184,6 +184,9 @@ function savedRouteSnapshot(){
   const testRuns=Array.isArray(tests.sessions)?tests.sessions:[];
   const daily=dailyTestSnapshot(tests);
   const weakWritten=weakestWrittenCategory(tests);
+  const skipperChallenge=readJson("asa101.skipperChallenge.v1",{});
+  const skipperRuns=Array.isArray(skipperChallenge.runs)?skipperChallenge.runs:[];
+  const latestSkipper=skipperChallenge.latestRun||skipperRuns[0]||null;
   const flashcards=readJson("asa101.flashcards.v1",{});
   const flashRecords=flashcards&&typeof flashcards==="object"?Object.values(flashcards):[];
   const points=readJson("asa101.pointsOfSail.v1",{});
@@ -250,6 +253,11 @@ function savedRouteSnapshot(){
     dailyPct:daily.todayPct,
     dailyStreak:daily.streak,
     dailyRuns:daily.runs,
+    skipperRuns:skipperRuns.length,
+    skipperBest:bestPct(skipperRuns),
+    skipperLatest:latestSkipper?Number(latestSkipper.pct)||0:0,
+    skipperWeak:countObject(skipperChallenge.misses),
+    skipperLatestMisses:latestSkipper&&Array.isArray(latestSkipper.misses)?latestSkipper.misses.length:0,
     weakWrittenCat:weakWritten?weakWritten.cat:"",
     weakWrittenPct:weakWritten?weakWritten.pct:0,
     weakWrittenMisses:weakWritten?weakWritten.missed:0,
@@ -299,7 +307,9 @@ function adaptiveRoute(){
   if(p.practiceSessionRuns<1||p.practiceSessionGates<4)route.push({title:"Plan one on-water practice sail",why:"Saved practice sessions "+p.practiceSessionRuns+", guided runs "+p.practiceSessionGuided+", safety gates "+p.practiceSessionGates+"/6. Convert dryland study into a dock-to-dock drill plan.",links:[["Practice session","/practice-session"],["Practical skills","/practical-skills"],["Float plan","/float-plan"]]});
   if(p.checklistDone<16||p.riggingRuns<2||p.riggingBest<80)route.push({title:"Build the boat and rig base",why:"Checklist "+p.checklistDone+"/40; rigging best "+(p.riggingRuns?p.riggingBest+"%":"not started")+".",links:[["Checklist","/checklist"],["Boat parts","/boat-parts"],["Rigging","/rigging-sail-handling"]]});
   if(p.windRuns<3||p.windBest<80)route.push({title:"Make wind and trim automatic",why:"Wind/trim best "+(p.windRuns?p.windBest+"%":"not started")+".",links:[["Points of sail","/points-of-sail"],["Sail trim","/sail-trim"],["Simulator","/simulator"]]});
-	  if(p.simWeak>0)route.push({title:"Review simulator decision misses",why:p.simWeak+" skipper decision topic"+(p.simWeak===1?" is":"s are")+" saved from simulator missions.",links:[["Weak decision review","/simulator"],["Rules game","/rules-road-game"],["Final sail","/final-sail"]]});
+  if(p.simWeak>0)route.push({title:"Review simulator decision misses",why:p.simWeak+" skipper decision topic"+(p.simWeak===1?" is":"s are")+" saved from simulator missions.",links:[["Weak decision review","/simulator"],["Rules game","/rules-road-game"],["Final sail","/final-sail"]]});
+  if(p.skipperRuns>0&&(p.skipperLatest<80||p.skipperLatestMisses>0))route.push({title:"Repair skipper challenge calls",why:"Latest mixed skipper challenge is "+p.skipperLatest+"% with "+p.skipperLatestMisses+" missed call"+(p.skipperLatestMisses===1?"":"s")+". Queue those misses, then rerun weak-focus mode.",links:[["Skipper challenge","/skipper-challenge"],["Drill library","/drill-library"],["Readiness","/readiness"]]});
+  else if(p.skipperRuns<1&&(p.testRuns>0||p.simRuns>0||p.dailyRuns>0))route.push({title:"Run the mixed skipper challenge",why:"You have some individual practice saved. Use the visual capstone game to interleave traffic, trim, weather, docking, safety, VHF, and crew-overboard decisions.",links:[["Skipper challenge","/skipper-challenge"],["Daily drill","/daily-drill"],["Simulator","/simulator"]]});
 	  if(p.mistakeWeak>0)route.push({title:"Diagnose repeated mistake symptoms",why:p.mistakeWeak+" weak symptom"+(p.mistakeWeak===1?" is":"s are")+" saved from mistake-clinic runs.",links:[["Mistake clinic","/mistake-clinic"],["Practical skills","/practical-skills"],["Simulator","/simulator"]]});
 	  if(p.vesselWeak>0)route.push({title:"Review dockside vessel-check misses",why:p.vesselWeak+" weak inspection item"+(p.vesselWeak===1?" is":"s are")+" saved from the vessel safety check.",links:[["Vessel check","/vessel-check"],["Safety","/safety"],["Aux power","/auxiliary-power"]]});
   if(p.rulesRuns<4||p.rulesBest<80)route.push({title:"Drill rules, aids, lights, and signals",why:"Rules/aids/lights/signals best "+(p.rulesRuns?p.rulesBest+"%":"not started")+".",links:[["Right of way","/right-of-way"],["Rules game","/rules-road-game"],["Navigation aids","/navigation-aids"],["Lights","/navigation-lights"],["Signals","/sound-signals"]]});
@@ -336,6 +346,8 @@ function dailyReviewItems(){
   if(p.weatherBriefRuns<1||p.weatherBriefBest<80)items.push({id:"weather-brief",title:"Build one live forecast brief",why:"Weather briefs "+p.weatherBriefRuns+" saved, best "+(p.weatherBriefRuns?p.weatherBriefBest+"%":"not started")+". Use official forecasts and observations before simulator weather cases.",href:"/weather"});
   if(p.simWeak>0)items.push({id:"simulator-decision-review",title:"Review weak simulator skipper calls",why:p.simWeak+" simulator decision topic"+(p.simWeak===1?" is":"s are")+" waiting in the weak-decision review deck.",href:"/simulator"});
   else if(p.simRuns<2||p.simBest<80)items.push({id:"simulator-mission",title:"Run one simulator mission",why:"Course-gate missions connect wind, trim, current, reefing, traffic, and rules under light pressure.",href:"/simulator"});
+  if(p.skipperRuns>0&&(p.skipperLatest<80||p.skipperLatestMisses>0))items.push({id:"skipper-challenge-repair",title:"Repair skipper challenge misses",why:"Latest mixed challenge is "+p.skipperLatest+"% with "+p.skipperLatestMisses+" missed call"+(p.skipperLatestMisses===1?"":"s")+".",href:"/skipper-challenge"});
+  else if(p.skipperRuns<1&&(p.testRuns>0||p.simRuns>0||p.dailyRuns>0))items.push({id:"skipper-challenge-run",title:"Run one mixed skipper challenge",why:"Use a short visual capstone to interleave weather, traffic, trim, docking, safety, VHF, and crew-overboard decisions.",href:"/skipper-challenge"});
   if(p.flashDue>0)items.push({id:"flashcards-due",title:"Clear due flashcards",why:p.flashDue+" flashcard records are due or overdue for spaced recall.",href:"/flashcards"});
   else if(p.flashStarted<20)items.push({id:"flashcards-base",title:"Build flashcard recall",why:"Start the flashcard deck so terms, rules, safety, and knots come back without rereading.",href:"/flashcards"});
   if(p.safetyBest<80||p.emergencyRuns<2)items.push({id:"safety-emergency",title:"Run one safety emergency rep",why:"Emergency sequence practice should be automatic before the boat is busy.",href:"/safety"});
