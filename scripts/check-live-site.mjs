@@ -32,7 +32,7 @@ const pageChecks = [
   ["/reefing-heavy-weather", ["Saved reefing mastery", "Heavy-weather tactics simulator", "tacticRunBox", "asa101.reefingHeavy.v1", "Reef plan lab", "Sequence builder", "Save latest to logbook"]],
   ["/maneuvers", ["Saved maneuver decision drill", "Close-quarters control lab", "Maneuver sequence trainer", "sequenceViz", "Save sequence run", "asa101.maneuvers.v1", "controlStage", "Save latest to logbook"]],
   ["/knots", ["Saved knot mastery", "asa101.knotLab.v1", "Save latest to logbook"]],
-  ["/docking-anchoring", ["Saved docking and anchoring mastery", "Close-quarters docking simulator", "Harbor departure and return simulator", "Mooring pickup simulator", "Anchor swing and drag simulator", "asa101.dockingAnchoring.v1", "simRunBox", "harborRunBox", "mooringRunBox", "anchorRunBox", "Save mooring run", "Save anchor run", "Save latest to logbook"]],
+  ["/docking-anchoring", ["Saved docking and anchoring mastery", "Close-quarters docking simulator", "Dockline and fender setup lab", "secureRuns", "secureRunBox", "Save secure run to logbook", "Harbor departure and return simulator", "Mooring pickup simulator", "Anchor swing and drag simulator", "asa101.dockingAnchoring.v1", "simRunBox", "harborRunBox", "mooringRunBox", "anchorRunBox", "Save mooring run", "Save anchor run", "Save latest to logbook"]],
   ["/auxiliary-power", ["Auxiliary power trainer", "Engine and departure checklist", "Engine diagnostic simulator", "diagnosticRuns", "Throttle and shift sequence lab", "asa101.auxPower.v1", "Save latest to logbook"]],
   ["/boat-systems", ["Sailboat systems trainer", "Cruising-boat systems walk-through", "Troubleshooting decision drill", "Visual systems fault board", "faultRuns", "Systems briefing builder", "asa101.boatSystems.v1", "Save latest to logbook"]],
   ["/safety", ["Saved pre-departure safety check", "Skipper legal readiness lab", "Start legal readiness drill", "LEGAL_Q", "legalRuns", "Emergency response sequence lab", "Run the vessel safety check", "EMERGENCY_SCENARIOS", "asa101.safety.v1", "Save latest to logbook", "U.S. Coast Guard - Recreational Boating Accident Reporting", "eCFR - 33 CFR Part 95"]],
@@ -67,6 +67,7 @@ const pageChecks = [
   ["/search?q=skipper%20challenge%20capstone", ["ASA 101 skipper challenge", "/skipper-challenge"]],
   ["/search?q=maneuver%20sequence", ["Maneuvers", "/maneuvers"]],
   ["/search?q=harbor%20departure%20return", ["Docking and anchoring trainer", "/docking-anchoring"]],
+  ["/search?q=dockline%20fender%20setup", ["Docking and anchoring trainer", "/docking-anchoring"]],
   ["/search?q=mooring%20pickup%20pendant", ["Docking and anchoring trainer", "/docking-anchoring"]],
   ["/search?q=anchor%20swing%20drag", ["Docking and anchoring trainer", "/docking-anchoring"]],
   ["/search?q=night%20watch%20fog%20lights", ["Navigation lights trainer", "/navigation-lights"]],
@@ -165,7 +166,7 @@ for (const route of sitemapRoutes) {
 }
 
 const serviceWorker = await textGet("/service-worker.js");
-for (const marker of ["pwa148", "/sail-day", "/today", "/start-here", "/go-no-go", "/simulator", "/checkride", "/standards-audit", "/instructor-packet", "/weak-areas", "/final-sail", "/daily-drill", "/skipper-challenge", "/practical-skills", "/drill-library", "/practice-session", "/crew-roles", "/study-guide", "/cockpit-cards", "/certification-path", "/learning-map", "/mistake-clinic", "/vessel-check", "/practice-tests", "/flashcards", "/points-of-sail", "/right-of-way", "/boat-parts", "/rigging-sail-handling", "/sail-trim", "/reefing-heavy-weather", "/maneuvers", "/knots", "/docking-anchoring", "/auxiliary-power", "/boat-systems", "/safety", "/float-plan", "/crew-briefing", "/helm-commands", "/progress", "/logbook", "/gear", "/community", "/boat-buying", "/chartwork", "/weather", "/weather-trainer", "/tides-currents", "/vhf-radio", "/navigation-aids", "/navigation-lights", "/sound-signals", "/rules-road-game", "/crew-overboard", "/resources", "/sailing-terms"]) {
+for (const marker of ["pwa149", "/sail-day", "/today", "/start-here", "/go-no-go", "/simulator", "/checkride", "/standards-audit", "/instructor-packet", "/weak-areas", "/final-sail", "/daily-drill", "/skipper-challenge", "/practical-skills", "/drill-library", "/practice-session", "/crew-roles", "/study-guide", "/cockpit-cards", "/certification-path", "/learning-map", "/mistake-clinic", "/vessel-check", "/practice-tests", "/flashcards", "/points-of-sail", "/right-of-way", "/boat-parts", "/rigging-sail-handling", "/sail-trim", "/reefing-heavy-weather", "/maneuvers", "/knots", "/docking-anchoring", "/auxiliary-power", "/boat-systems", "/safety", "/float-plan", "/crew-briefing", "/helm-commands", "/progress", "/logbook", "/gear", "/community", "/boat-buying", "/chartwork", "/weather", "/weather-trainer", "/tides-currents", "/vhf-radio", "/navigation-aids", "/navigation-lights", "/sound-signals", "/rules-road-game", "/crew-overboard", "/resources", "/sailing-terms"]) {
   if (!serviceWorker.includes(marker)) failures.push(`service-worker missing ${marker}`);
 }
 

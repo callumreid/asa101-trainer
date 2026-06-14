@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Docking and Anchoring Trainer - Saved ASA 101 Seamanship Practice</title>
-<meta name="description" content="Saved ASA 101 docking and anchoring trainer with visual docking simulator, harbor departure and return simulation, mooring pickup simulator, anchor swing/drag simulator, wind/current approaches, spring lines, go-arounds, anchor scope, drag decisions, weak review, and logbook export.">
+<meta name="description" content="Saved ASA 101 docking and anchoring trainer with visual docking simulator, dockline and fender setup lab, harbor departure and return simulation, mooring pickup simulator, anchor swing/drag simulator, wind/current approaches, spring lines, go-arounds, anchor scope, drag decisions, weak review, and logbook export.">
 <link rel="canonical" href="https://sailingtrainer.com/docking-anchoring">
 <meta property="og:title" content="Docking and Anchoring Trainer">
-<meta property="og:description" content="Saved docking and anchoring practice for ASA 101 sailors: visual docking simulator, harbor departure and return loop, mooring pickup simulator, anchor swing/drag simulator, wind/current setup, fenders, spring lines, scope, drag checks, and logbook export.">
+<meta property="og:description" content="Saved docking and anchoring practice for ASA 101 sailors: visual docking simulator, dockline/fender setup lab, harbor departure and return loop, mooring pickup simulator, anchor swing/drag simulator, wind/current setup, spring lines, scope, drag checks, and logbook export.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Docking and Anchoring Trainer">
-<meta name="twitter:description" content="Saved docking and anchoring practice with visual docking, harbor return, mooring pickup, and anchor swing/drag simulators, spring lines, scope, weak review, and logbook export.">
+<meta name="twitter:description" content="Saved docking and anchoring practice with visual docking, dockline/fender setup, harbor return, mooring pickup, and anchor swing/drag simulators, spring lines, scope, weak review, and logbook export.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -32,7 +32,7 @@
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/docking-anchoring#learning-resource","url":"https://sailingtrainer.com/docking-anchoring","name":"Docking and Anchoring Trainer - Saved ASA 101 Seamanship Practice","headline":"Docking and Anchoring Trainer - Saved ASA 101 Seamanship Practice","description":"Saved ASA 101 docking and anchoring trainer with a visual docking simulator, harbor departure and return loop, mooring pickup simulator, anchor swing and drag simulator, wind/current approaches, spring lines, go-arounds, mooring buoy and pendant safety, anchor scope, swing room, dragging-anchor decisions, weak review, and logbook export.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Simulation","Practice activity"],"about":[{"@type":"Thing","name":"sailboat docking"},{"@type":"Thing","name":"harbor departure and return"},{"@type":"Thing","name":"mooring pickup"},{"@type":"Thing","name":"anchoring a sailboat"},{"@type":"Thing","name":"spring lines"},{"@type":"Thing","name":"anchor scope"},{"@type":"Thing","name":"anchor swing room"},{"@type":"Thing","name":"ASA 101 seamanship"}],"teaches":["docking preparation","harbor departure","return to dock","wind and current approach planning","spring line use","go-around decisions","mooring pickup","mooring pendant safety","anchor scope","swing room","dragging-anchor checks","anchor reset decisions"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/docking-anchoring#learning-resource","url":"https://sailingtrainer.com/docking-anchoring","name":"Docking and Anchoring Trainer - Saved ASA 101 Seamanship Practice","headline":"Docking and Anchoring Trainer - Saved ASA 101 Seamanship Practice","description":"Saved ASA 101 docking and anchoring trainer with a visual docking simulator, dockline and fender setup lab, harbor departure and return loop, mooring pickup simulator, anchor swing and drag simulator, wind/current approaches, spring lines, go-arounds, mooring buoy and pendant safety, anchor scope, swing room, dragging-anchor decisions, weak review, and logbook export.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Simulation","Practice activity"],"about":[{"@type":"Thing","name":"sailboat docking"},{"@type":"Thing","name":"dock lines and fenders"},{"@type":"Thing","name":"harbor departure and return"},{"@type":"Thing","name":"mooring pickup"},{"@type":"Thing","name":"anchoring a sailboat"},{"@type":"Thing","name":"spring lines"},{"@type":"Thing","name":"anchor scope"},{"@type":"Thing","name":"anchor swing room"},{"@type":"Thing","name":"ASA 101 seamanship"}],"teaches":["docking preparation","dockline and fender setup","harbor departure","return to dock","wind and current approach planning","spring line use","go-around decisions","mooring pickup","mooring pendant safety","anchor scope","swing room","dragging-anchor checks","anchor reset decisions"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -68,6 +68,8 @@
   <div class="stat"><span class="mini">Weak calls</span><b id="dockWeakBox">0</b></div>
   <div class="stat"><span class="mini">Approach saves</span><b id="approachSaveBox">0</b></div>
   <div class="stat"><span class="mini">Sim runs</span><b id="simRunBox">0</b></div>
+  <div class="stat"><span class="mini">Secure runs</span><b id="secureRunBox">0</b></div>
+  <div class="stat"><span class="mini">Best secure</span><b id="secureBestBox">0%</b></div>
   <div class="stat"><span class="mini">Harbor runs</span><b id="harborRunBox">0</b></div>
   <div class="stat"><span class="mini">Best harbor</span><b id="harborBestBox">0%</b></div>
   <div class="stat"><span class="mini">Mooring runs</span><b id="mooringRunBox">0</b></div>
@@ -82,6 +84,20 @@
   <select id="approachMode" onchange="renderApproachLab()" style="width:100%;max-width:420px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit;margin:6px 0 12px"></select>
   <p><button class="btn secondary" onclick="saveApproachRehearsal()">Save approach rehearsal</button></p>
   <div id="approachLab"></div>
+</section>
+
+<h2>Dockline and fender setup lab</h2>
+<section class="card" id="secureLab">
+  <div class="split">
+    <div>
+      <label class="mini" for="secureSelect">Secure setup</label>
+      <select id="secureSelect" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit" onchange="startSecureLab(this.value)"></select>
+      <p class="mini">Choose every line, fender, and closeout item that belongs in the setup. This is the ASA 101 return-and-secure skill that turns an arrival into a safely secured boat.</p>
+      <p><button class="btn" onclick="gradeSecureLab()">Grade setup</button><button class="btn secondary" onclick="startSecureLab()">Reset setup</button><button class="btn secondary" onclick="saveSecureToLogbook()">Save secure run to logbook</button></p>
+    </div>
+    <div id="secureBoard"></div>
+  </div>
+  <div id="secureStage" aria-live="polite"></div>
 </section>
 
 <h2>Close-quarters docking simulator</h2>
@@ -212,9 +228,10 @@
 <script>
 const DOCK_KEY="asa101.dockingAnchoring.v1";
 const LOG_KEY="asa101.logbook.v1";
-let dockState=loadJson(DOCK_KEY,{runs:[],misses:{},approach:{attempts:0},scope:{attempts:0},mooringRuns:[]});
+let dockState=loadJson(DOCK_KEY,{runs:[],misses:{},approach:{attempts:0},scope:{attempts:0},secureRuns:[],mooringRuns:[]});
 let sessionAnswers=[];
 let currentMode="mixed";
+let secureLab=null;
 function loadJson(key,fallback){try{const raw=JSON.parse(localStorage.getItem(key)||"null");return raw==null?fallback:raw}catch(err){return fallback}}
 function saveDockState(){try{localStorage.setItem(DOCK_KEY,JSON.stringify(dockState))}catch(err){}}
 function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
@@ -224,6 +241,45 @@ const APPROACHES=[
  {id:"current-astern",title:"Current from astern",windText:"Light wind",currentText:"Current carries you forward",plan:"Approach slower than usual, shift to neutral early, and keep room to bail out because current keeps the boat moving after throttle comes off.",hazard:"Arriving with hidden speed and no stopping distance.",abort:"Turn out before the fairway gets narrow if the boat will not slow.",boat:[96,264,4],path:"M82 280 C205 250 318 225 430 186 C515 156 570 130 620 112",windArrow:[140,92,230,92],currentArrow:[132,132,330,132]},
  {id:"mooring",title:"Mooring pickup",windText:"Wind from ahead",currentText:"Current weaker than wind",plan:"Approach into the stronger force, assign one pickup person, keep the pendant away from prop and keel, and stop with the ball at the bow.",hazard:"Overshooting and dragging the pendant under the boat.",abort:"Missed pickup means circle out and reset, not reverse blindly near the pendant.",boat:[104,258,0],path:"M88 272 C190 230 290 180 390 132 C468 94 534 86 612 104",windArrow:[170,78,170,144],currentArrow:[215,126,300,126]},
  {id:"anchoring",title:"Anchoring approach",windText:"Wind over bow",currentText:"Check which force is stronger",plan:"Pick swing room first, motor slowly into wind/current, stop, lower anchor from bow, drift back, pay out rode, then set and check transits.",hazard:"Dropping in a crowded swing circle or using water depth only for scope.",abort:"If the first set drags, retrieve and reset before you are close to other boats or shore.",boat:[104,252,0],path:"M82 270 C178 215 274 174 390 142 C470 120 548 122 622 150",windArrow:[165,76,165,144],currentArrow:[225,126,330,126]}
+];
+const SECURE_SETUPS=[
+ {id:"side-tie",title:"Side-tie after a normal return",cue:"You are stopped alongside the dock in mild conditions. Crew can step safely, but the boat is not secure yet.",view:"side",correct:["bow-line","stern-line","forward-spring","aft-spring","fenders-dock"],options:[
+  {id:"bow-line",label:"Bow line led forward to dock cleat",topic:"bow line",why:"The bow line controls the bow and keeps the boat from drifting aft or out."},
+  {id:"stern-line",label:"Stern line led aft to dock cleat",topic:"stern line",why:"The stern line controls the stern and works with the bow line to hold the boat alongside."},
+  {id:"forward-spring",label:"Forward spring line to stop aft movement",topic:"spring line setup",why:"A forward spring controls movement in one direction along the dock."},
+  {id:"aft-spring",label:"Aft spring line to stop forward movement",topic:"spring line setup",why:"An aft spring completes fore-and-aft control."},
+  {id:"fenders-dock",label:"Fenders at rub rail on the dock side",topic:"fender placement",why:"Fenders belong before pressure points, at the height that protects the hull."},
+  {id:"crew-hold",label:"Crew holds the boat off with feet until it settles",topic:"crew safety",wrong:true,why:"Crew limbs never serve as fenders."},
+  {id:"single-line",label:"One loose bow line is enough for a short stop",topic:"single-line shortcut",wrong:true,why:"A single loose line leaves the boat free to sheer, surge, or swing."}
+ ]},
+ {id:"current-astern",title:"Current pushing from astern",cue:"Current keeps sliding the boat forward along the pier after the first contact.",view:"current",correct:["fenders-dock","control-spring-first","stern-line","bow-line","neutral-then-secure"],options:[
+  {id:"fenders-dock",label:"Fenders on the loaded dock side before final",topic:"fender placement",why:"Current and dock pressure need fenders ready before the boat is alongside."},
+  {id:"control-spring-first",label:"Make a controlling spring first",topic:"first-line choice",why:"A spring is the first line that stops the current-driven surge."},
+  {id:"stern-line",label:"Finish stern line after control is established",topic:"stern line",why:"The stern line finishes position control after the spring buys time."},
+  {id:"bow-line",label:"Finish bow line without leaning or jumping",topic:"bow line",why:"The bow line finishes the basic dockline set."},
+  {id:"neutral-then-secure",label:"Neutral/idle only as needed, then finish lines",topic:"power against lines",why:"Power can help briefly, but the goal is a secured boat, not loading lines with throttle."},
+  {id:"shutdown-first",label:"Shut the engine off before lines are made",topic:"closeout order",wrong:true,why:"Keep control until the boat is actually secure."},
+  {id:"jump-line",label:"Send crew jumping with the line",topic:"crew safety",wrong:true,why:"A docking plan should not require a jump."}
+ ]},
+ {id:"bow-in-slip",title:"Bow-in slip with finger pier",cue:"You enter slowly between finger piers. The bow is in, but wind can push the stern sideways.",view:"slip",correct:["fenders-both","bow-lines-pair","stern-lines-pair","springs-in-slip","chafe-check"],options:[
+  {id:"fenders-both",label:"Fenders where the hull may touch either side",topic:"fender placement",why:"Slip entries can load either side as wind/current changes."},
+  {id:"bow-lines-pair",label:"Bow lines led to port and starboard cleats",topic:"bow line pair",why:"Paired bow lines hold the bow centered in the slip."},
+  {id:"stern-lines-pair",label:"Stern lines or stern springs to control the aft end",topic:"stern control",why:"The stern still needs line control; bow-only securing is incomplete."},
+  {id:"springs-in-slip",label:"Spring lines prevent surging in or out",topic:"spring line setup",why:"Springs stop fore-and-aft motion that bow/stern breast lines do not handle well."},
+  {id:"chafe-check",label:"Check chafe and lead angles before leaving",topic:"chafe and lead check",why:"Line leads and chafe matter once nobody is aboard to adjust."},
+  {id:"bow-only",label:"Tie only the bow because the slip is protected",topic:"bow-only shortcut",wrong:true,why:"Wind and wake can move the stern even in a protected slip."},
+  {id:"prop-in-gear",label:"Leave engine in gear until every knot is tied",topic:"prop safety",wrong:true,why:"Crew working lines around a boat should not be next to an engaged prop."}
+ ]},
+ {id:"overnight-closeout",title:"Overnight dock closeout",cue:"The class boat will stay tied up after you leave. Wind may shift and wakes will roll through the marina.",view:"night",correct:["bow-line","stern-line","two-springs","fenders-dock","coil-stow","sails-lines-secure"],options:[
+  {id:"bow-line",label:"Bow line adjusted for expected tide/wake",topic:"bow line",why:"Overnight lines need enough hold without being bar-tight."},
+  {id:"stern-line",label:"Stern line adjusted for expected tide/wake",topic:"stern line",why:"The stern needs the same margin and lead check as the bow."},
+  {id:"two-springs",label:"Two spring lines to stop fore-and-aft surge",topic:"spring line setup",why:"Springs are the main defense against wake and wind shifts along the dock."},
+  {id:"fenders-dock",label:"Fenders left at the load points",topic:"fender placement",why:"Fenders should protect likely contact points after the boat settles."},
+  {id:"coil-stow",label:"Coil, flake, and stow loose docklines",topic:"line stowage",why:"Loose lines create trip, prop, and fouling hazards."},
+  {id:"sails-lines-secure",label:"Sails furled/stowed and halyards/sheets quiet",topic:"return and secure closeout",why:"Return-and-secure includes stowing sails and loose running rigging."},
+  {id:"halyard-slap",label:"Leave halyards and sheets loose so crew can find them",topic:"loose rigging",wrong:true,why:"Loose running rigging slaps, wears, and can foul."},
+  {id:"low-fenders",label:"Hang fenders low in the water just in case",topic:"fender placement",wrong:true,why:"Fenders need to sit at the hull/dock contact height, not float below it."}
+ ]}
 ];
 const SIM_ACTIONS={
  prep:"Brief crew and rig fenders/lines",
@@ -392,6 +448,60 @@ function paintHarborLoop(){if(!harborLoop)return;const step=harborLoop.loop.step
 function answerHarborLoop(action){if(!harborLoop||harborLoop.answered||harborLoop.done)return;harborLoop.answered=true;const step=harborLoop.loop.steps[harborLoop.step], score=Number(step.scores[action])||0, bestScore=Number(step.scores[step.best])||3;harborLoop.points+=score;harborLoop.answers.push({id:step.id,topic:step.topic,prompt:step.prompt,action,score,best:step.best,ok:score===bestScore});[...document.querySelectorAll("#harborStage .choice")].forEach(function(button){const id=button.getAttribute("data-action");if(id===step.best)button.classList.add("ok");else if(id===action)button.classList.add("no");button.disabled=true});document.getElementById("harborStage").insertAdjacentHTML("beforeend","<div class='callout'><strong>"+(score===bestScore?"Best harbor call.":score>=2?"Workable, but tighten it.":"Review this before trying it afloat.")+"</strong> "+esc(step.why[action]||step.why[step.best])+"</div><p><button class='btn' onclick='nextHarborLoopStep()'>"+(harborLoop.step+1>=harborLoop.loop.steps.length?"Save harbor run":"Next checkpoint")+"</button></p>")}
 function nextHarborLoopStep(){if(!harborLoop)return;if(harborLoop.step+1>=harborLoop.loop.steps.length){finishHarborLoop();return}harborLoop.step++;harborLoop.answered=false;paintHarborLoop()}
 function finishHarborLoop(){if(!harborLoop||harborLoop.done)return;harborLoop.done=true;const pct=Math.round(harborLoop.points/harborLoop.max*100);const misses=[];harborLoop.answers.forEach(function(answer){const key="harbor-"+answer.id;if(answer.ok){if(dockState.misses&&dockState.misses[key])delete dockState.misses[key]}else{misses.push(key);dockState.misses=dockState.misses&&typeof dockState.misses==="object"?dockState.misses:{};const existing=dockState.misses[key]||{};dockState.misses[key]={topic:"Harbor departure and return",title:answer.topic,prompt:answer.prompt,count:(Number(existing.count)||0)+1,lastMiss:new Date().toISOString()}}});const run={date:new Date().toISOString(),id:harborLoop.loop.id,title:harborLoop.loop.title,pct,points:harborLoop.points,max:harborLoop.max,answers:harborLoop.answers,misses};dockState.harborRuns=Array.isArray(dockState.harborRuns)?dockState.harborRuns:[];dockState.harborRuns.unshift(run);dockState.harborRuns=dockState.harborRuns.slice(0,12);dockState.latestHarbor=run;saveDockState();drawHarborLoop(harborLoop.loop.steps[harborLoop.loop.steps.length-1].pos);document.getElementById("harborStage").innerHTML="<div class='callout'><strong>Harbor loop saved: "+pct+"%.</strong> "+(pct>=85?"Good dock-to-dock sequence.":pct>=65?"Repeat the weak checkpoint before treating this as your script.":"Run it again slowly and say each crew and line call out loud.")+" "+(misses.length?misses.length+" weak harbor call"+(misses.length===1?" was":"s were")+" saved.":"No weak harbor calls were saved.")+"</div><p><button class='btn' onclick='startHarborLoop(\""+harborLoop.loop.id+"\")'>Run again</button><button class='btn secondary' onclick='saveHarborToLogbook()'>Save harbor loop</button></p>";renderDockStats();if(window.va)window.va("event","harbor_loop_saved",{id:run.id,pct,misses:misses.length})}
+function secureById(id){return SECURE_SETUPS.find(function(setup){return setup.id===id})||SECURE_SETUPS[0]}
+function renderSecureSelect(){document.getElementById("secureSelect").innerHTML=SECURE_SETUPS.map(function(setup){return"<option value='"+setup.id+"'>"+esc(setup.title)+"</option>"}).join("")}
+function startSecureLab(id){const select=document.getElementById("secureSelect"), setup=secureById(id||select.value);select.value=setup.id;secureLab={setup,selected:{},graded:false,run:null};drawSecureBoard();renderSecureOptions();if(window.va)window.va("event","secure_lab_started",{id:setup.id})}
+function toggleSecure(id){if(!secureLab||secureLab.graded)return;secureLab.selected[id]=!secureLab.selected[id];drawSecureBoard();renderSecureOptions()}
+function secureLineSvg(id){
+  const lines={
+    "bow-line":"<path d='M420 136 C502 102 558 88 622 82' stroke='#f0c36a' stroke-width='5' fill='none' stroke-linecap='round'/>",
+    "stern-line":"<path d='M420 224 C506 254 558 268 628 282' stroke='#f0c36a' stroke-width='5' fill='none' stroke-linecap='round'/>",
+    "forward-spring":"<path d='M394 148 C504 154 552 184 630 214' stroke='#ffffff' stroke-width='4' fill='none' stroke-linecap='round'/>",
+    "aft-spring":"<path d='M394 214 C504 196 552 158 630 126' stroke='#ffffff' stroke-width='4' fill='none' stroke-linecap='round'/>",
+    "control-spring-first":"<path d='M392 216 C504 198 556 164 632 124' stroke='#ffffff' stroke-width='6' fill='none' stroke-linecap='round'/>",
+    "bow-lines-pair":"<path d='M386 124 C492 86 555 78 634 86' stroke='#f0c36a' stroke-width='4' fill='none'/><path d='M386 124 C494 142 552 150 634 148' stroke='#f0c36a' stroke-width='4' fill='none'/>",
+    "stern-lines-pair":"<path d='M386 236 C492 220 552 216 634 212' stroke='#f0c36a' stroke-width='4' fill='none'/><path d='M386 236 C492 282 552 290 634 292' stroke='#f0c36a' stroke-width='4' fill='none'/>",
+    "springs-in-slip":"<path d='M396 154 C496 170 552 214 634 244' stroke='#ffffff' stroke-width='4' fill='none'/><path d='M396 214 C494 190 552 146 634 112' stroke='#ffffff' stroke-width='4' fill='none'/>",
+    "two-springs":"<path d='M394 148 C504 154 552 184 630 214' stroke='#ffffff' stroke-width='4' fill='none'/><path d='M394 214 C504 196 552 158 630 126' stroke='#ffffff' stroke-width='4' fill='none'/>"
+  };
+  return lines[id]||"";
+}
+function secureFendersSvg(selected){
+  const dockSide=selected["fenders-dock"], both=selected["fenders-both"], low=selected["low-fenders"];
+  let out="";
+  if(dockSide||both){out+="<circle cx='462' cy='145' r='13' fill='#f2eee2' stroke='#20313b' stroke-width='2'/><circle cx='462' cy='214' r='13' fill='#f2eee2' stroke='#20313b' stroke-width='2'/>";}
+  if(both){out+="<circle cx='330' cy='145' r='12' fill='#f2eee2' stroke='#20313b' stroke-width='2'/><circle cx='330' cy='214' r='12' fill='#f2eee2' stroke='#20313b' stroke-width='2'/>";}
+  if(low){out+="<circle cx='470' cy='276' r='12' fill='#d85f4a' stroke='#20313b' stroke-width='2'/><text x='490' y='282' fill='#fff' font-size='13'>too low</text>";}
+  return out;
+}
+function drawSecureBoard(){const setup=secureLab?secureLab.setup:SECURE_SETUPS[0], selected=secureLab?secureLab.selected:{}, slip=setup.view==="slip";const chosen=Object.keys(selected).filter(function(id){return selected[id]});document.getElementById("secureBoard").innerHTML="<svg width='100%' viewBox='0 0 700 360' role='img' aria-label='Dockline and fender setup lab'><rect x='0' y='0' width='700' height='360' rx='8' fill='#2b6e91'/>"+(slip?"<rect x='610' y='44' width='48' height='274' fill='#9a8567'/><rect x='500' y='72' width='116' height='30' fill='#9a8567'/><rect x='500' y='252' width='116' height='30' fill='#9a8567'/>":"<rect x='598' y='48' width='56' height='264' fill='#9a8567'/><rect x='534' y='96' width='68' height='30' fill='#9a8567'/><rect x='534' y='224' width='68' height='30' fill='#9a8567'/>")+"<rect x='64' y='48' width='160' height='88' rx='8' fill='rgba(255,255,255,.15)' stroke='rgba(255,255,255,.42)'/><text x='80' y='76' fill='#fff' font-size='13'>secure setup</text><text x='80' y='102' fill='#fff' font-size='15' font-weight='700'>"+esc(setup.title)+"</text><text x='80' y='122' fill='#fff' font-size='13'>"+chosen.length+" selected</text>"+chosen.map(secureLineSvg).join("")+secureFendersSvg(selected)+boatIcon(372,180,0)+(selected["crew-hold"]||selected["jump-line"]?"<circle cx='504' cy='182' r='15' fill='#d85f4a'/><text x='522' y='188' fill='#fff' font-size='13'>unsafe crew</text>":"")+(selected["single-line"]||selected["bow-only"]?"<text x='72' y='304' fill='#fff' font-size='14' font-weight='700'>shortcut leaves boat moving</text>":"")+"<text x='512' y='336' fill='#fff' font-size='14'>dock / cleats</text></svg>"}
+function renderSecureOptions(){if(!secureLab)return;const setup=secureLab.setup;document.getElementById("secureStage").innerHTML="<div class='callout'><strong>"+esc(setup.title)+"</strong><br>"+esc(setup.cue)+"</div><div class='grid'>"+setup.options.map(function(opt){const picked=!!secureLab.selected[opt.id];let cls="choice";if(secureLab.graded){const should=setup.correct.includes(opt.id);if(should&&picked)cls+=" ok";else if((!should&&picked)||(should&&!picked))cls+=" no";}return"<button class='"+cls+"' onclick='toggleSecure(\""+opt.id+"\")' "+(secureLab.graded?"disabled":"")+" aria-pressed='"+(picked?"true":"false")+"'>"+(picked?"[x] ":"")+esc(opt.label)+"</button>"}).join("")+"</div>"+(secureLab.graded&&secureLab.run?"<div class='callout'><strong>Secure setup saved: "+secureLab.run.pct+"%.</strong> "+(secureLab.run.misses.length?secureLab.run.misses.length+" line/fender topic"+(secureLab.run.misses.length===1?"":"s")+" saved for repair.":"Clean secure setup.")+"</div><p><button class='btn' onclick='startSecureLab(\""+setup.id+"\")'>Run setup again</button><button class='btn secondary' onclick='saveSecureToLogbook()'>Save secure run to logbook</button></p>":"")}
+function gradeSecureLab(){
+  if(!secureLab||secureLab.graded)return;
+  const setup=secureLab.setup, selected=secureLab.selected, correctSet=new Set(setup.correct), options=setup.options;
+  const correctPicked=options.filter(function(opt){return correctSet.has(opt.id)&&selected[opt.id]}).length;
+  const correctRejected=options.filter(function(opt){return !correctSet.has(opt.id)&&!selected[opt.id]}).length;
+  const misses=options.filter(function(opt){return (correctSet.has(opt.id)&&!selected[opt.id])||(!correctSet.has(opt.id)&&selected[opt.id])});
+  const pct=Math.round((correctPicked+correctRejected)/options.length*100);
+  misses.forEach(function(opt){
+    const key="secure-"+setup.id+"-"+opt.id;
+    dockState.misses=dockState.misses&&typeof dockState.misses==="object"?dockState.misses:{};
+    const existing=dockState.misses[key]||{};
+    dockState.misses[key]={topic:"Dockline and fender setup",title:opt.topic,prompt:setup.title+" - "+opt.label,count:(Number(existing.count)||0)+1,lastMiss:new Date().toISOString()};
+  });
+  setup.options.forEach(function(opt){const key="secure-"+setup.id+"-"+opt.id;if(!misses.includes(opt)&&dockState.misses&&dockState.misses[key])delete dockState.misses[key]});
+  const run={date:new Date().toISOString(),id:setup.id,title:setup.title,pct,correct:correctPicked,totalCorrect:setup.correct.length,selected:Object.keys(selected).filter(function(id){return selected[id]}),misses:misses.map(function(opt){return opt.topic}),notes:pct+"% secure setup; missed topics: "+(misses.map(function(opt){return opt.topic}).join(", ")||"none")};
+  dockState.secureRuns=Array.isArray(dockState.secureRuns)?dockState.secureRuns:[];
+  dockState.secureRuns.unshift(run);
+  dockState.secureRuns=dockState.secureRuns.slice(0,12);
+  dockState.latestSecure=run;
+  secureLab.graded=true;
+  secureLab.run=run;
+  saveDockState();
+  renderDockStats();
+  renderSecureOptions();
+  if(window.va)window.va("event","secure_lab_saved",{id:setup.id,pct,misses:misses.length});
+}
 function anchorById(id){return ANCHOR_SIMS.find(function(sim){return sim.id===id})||ANCHOR_SIMS[0]}
 function setAnchorButtons(id){Array.from(document.querySelectorAll(".anchor-choice")).forEach(function(button){const active=button.getAttribute("data-anchor")===id;button.classList.toggle("secondary",!active);button.setAttribute("aria-pressed",active?"true":"false")})}
 function drawAnchorSim(boatPos,radius){const sim=anchorSim?anchorSim.sim:ANCHOR_SIMS[0], boat=boatPos||sim.steps[0].boat, r=radius||sim.steps[0].radius||sim.radius, anchor=sim.anchor, other=sim.other||[];document.getElementById("anchorBoard").innerHTML="<svg width='100%' viewBox='0 0 700 360' role='img' aria-label='Anchor swing and drag simulator'><rect x='0' y='0' width='700' height='360' rx='8' fill='#2b6e91'/><path d='M0 304 C78 260 138 278 210 232 C274 190 328 214 394 176 C480 126 552 140 700 84 L700 360 L0 360 Z' fill='#d8c996'/><circle cx='"+anchor[0]+"' cy='"+anchor[1]+"' r='"+r+"' fill='rgba(255,255,255,.12)' stroke='#ffffff' stroke-width='3' stroke-dasharray='8 7'/><line x1='"+anchor[0]+"' y1='"+anchor[1]+"' x2='"+boat[0]+"' y2='"+boat[1]+"' stroke='#f0c36a' stroke-width='4' stroke-linecap='round'/><text x='"+(anchor[0]-28)+"' y='"+(anchor[1]-12)+"' fill='#fff' font-size='13' font-weight='700'>anchor</text><circle cx='"+anchor[0]+"' cy='"+anchor[1]+"' r='8' fill='#f0c36a'/>"+other.map(function(item){return"<ellipse cx='"+item[0]+"' cy='"+item[1]+"' rx='48' ry='22' fill='rgba(216,95,74,.78)'/><text x='"+(item[0]-34)+"' y='"+(item[1]+5)+"' fill='#fff' font-size='12' font-weight='700'>"+esc(item[2])+"</text>"}).join("")+boatIcon(boat[0],boat[1],boat[2])+arrow(sim.wind[0],sim.wind[1],sim.wind[2],sim.wind[3],'wind','#ffffff')+arrow(sim.current[0],sim.current[1],sim.current[2],sim.current[3],'current','#f0c36a')+"<text x='442' y='326' fill='#fff' font-size='14'>swing circle = rode + boat</text><text x='442' y='346' fill='#fff' font-size='14'>watch transits and hazards</text></svg>"}
@@ -424,10 +534,12 @@ function finishDockDrill(){if(finished)return;finished=true;const total=sessionA
 function renderDockStats(){
   const runs=Array.isArray(dockState.runs)?dockState.runs:[];
   const simRuns=Array.isArray(dockState.simRuns)?dockState.simRuns:[];
+  const secureRuns=Array.isArray(dockState.secureRuns)?dockState.secureRuns:[];
   const harborRuns=Array.isArray(dockState.harborRuns)?dockState.harborRuns:[];
   const mooringRuns=Array.isArray(dockState.mooringRuns)?dockState.mooringRuns:[];
   const anchorRuns=Array.isArray(dockState.anchorRuns)?dockState.anchorRuns:[];
-  const best=Math.max(runs.reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0),simRuns.reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0),harborRuns.reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0),mooringRuns.reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0),anchorRuns.reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0));
+  const best=Math.max(runs.reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0),simRuns.reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0),secureRuns.reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0),harborRuns.reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0),mooringRuns.reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0),anchorRuns.reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0));
+  const secureBest=secureRuns.reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0);
   const harborBest=harborRuns.reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0);
   const mooringBest=mooringRuns.reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0);
   const anchorBest=anchorRuns.reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0);
@@ -435,6 +547,7 @@ function renderDockStats(){
   const approach=(dockState.approach&&Number(dockState.approach.attempts))||0;
   const scope=(dockState.scope&&Number(dockState.scope.attempts))||0;
   const latestSim=simRuns[0]?("<p><strong>"+simRuns[0].pct+"%</strong> sim - "+esc(simRuns[0].title)+" on "+esc((simRuns[0].date||'').slice(0,10))+"</p>"):"";
+  const latestSecure=secureRuns[0]?("<p><strong>"+secureRuns[0].pct+"%</strong> secure - "+esc(secureRuns[0].title)+" on "+esc((secureRuns[0].date||'').slice(0,10))+"</p>"):"";
   const latestHarbor=harborRuns[0]?("<p><strong>"+harborRuns[0].pct+"%</strong> harbor - "+esc(harborRuns[0].title)+" on "+esc((harborRuns[0].date||'').slice(0,10))+"</p>"):"";
   const latestMooring=mooringRuns[0]?("<p><strong>"+mooringRuns[0].pct+"%</strong> mooring - "+esc(mooringRuns[0].title)+" on "+esc((mooringRuns[0].date||'').slice(0,10))+"</p>"):"";
   const latestAnchor=anchorRuns[0]?("<p><strong>"+anchorRuns[0].pct+"%</strong> anchor - "+esc(anchorRuns[0].title)+" on "+esc((anchorRuns[0].date||'').slice(0,10))+"</p>"):"";
@@ -443,23 +556,28 @@ function renderDockStats(){
   document.getElementById("dockWeakBox").textContent=weak.length;
   document.getElementById("approachSaveBox").textContent=approach;
   document.getElementById("simRunBox").textContent=simRuns.length;
+  document.getElementById("secureRunBox").textContent=secureRuns.length;
+  document.getElementById("secureBestBox").textContent=secureBest+"%";
   document.getElementById("harborRunBox").textContent=harborRuns.length;
   document.getElementById("harborBestBox").textContent=harborBest+"%";
   document.getElementById("mooringRunBox").textContent=mooringRuns.length;
   document.getElementById("mooringBestBox").textContent=mooringBest+"%";
   document.getElementById("anchorRunBox").textContent=anchorRuns.length;
   document.getElementById("anchorBestBox").textContent=anchorBest+"%";
-  document.getElementById("dockHistory").innerHTML="<div class='card'><h3 style='margin-top:0'>Recent runs</h3>"+latestAnchor+latestMooring+latestHarbor+latestSim+(runs.length?runs.slice(0,3).map(function(run){return"<p><strong>"+run.pct+"%</strong> "+esc(run.mode)+" - "+run.correct+"/"+run.total+" on "+esc((run.date||'').slice(0,10))+"</p>"}).join(""):"<p>No saved docking decision runs yet.</p>")+"<p class='mini'>Anchor runs: "+anchorRuns.length+"; mooring runs: "+mooringRuns.length+"; harbor loops: "+harborRuns.length+"; simulator runs: "+simRuns.length+"; approach rehearsals: "+approach+"; scope calculations: "+scope+".</p></div><div class='card'><h3 style='margin-top:0'>Weak calls</h3>"+(weak.length?weak.sort(function(a,b){return b.count-a.count}).slice(0,5).map(function(item){return"<p><strong>"+esc(item.topic)+"</strong>: "+esc(item.prompt)+"</p>"}).join(""):"<p>No weak docking, mooring, or anchoring calls saved.</p>")+"</div>";
+  document.getElementById("dockHistory").innerHTML="<div class='card'><h3 style='margin-top:0'>Recent runs</h3>"+latestAnchor+latestMooring+latestHarbor+latestSecure+latestSim+(runs.length?runs.slice(0,3).map(function(run){return"<p><strong>"+run.pct+"%</strong> "+esc(run.mode)+" - "+run.correct+"/"+run.total+" on "+esc((run.date||'').slice(0,10))+"</p>"}).join(""):"<p>No saved docking decision runs yet.</p>")+"<p class='mini'>Anchor runs: "+anchorRuns.length+"; mooring runs: "+mooringRuns.length+"; harbor loops: "+harborRuns.length+"; secure runs: "+secureRuns.length+"; simulator runs: "+simRuns.length+"; approach rehearsals: "+approach+"; scope calculations: "+scope+".</p></div><div class='card'><h3 style='margin-top:0'>Weak calls</h3>"+(weak.length?weak.sort(function(a,b){return b.count-a.count}).slice(0,5).map(function(item){return"<p><strong>"+esc(item.topic)+"</strong>: "+esc(item.prompt)+"</p>"}).join(""):"<p>No weak docking, mooring, or anchoring calls saved.</p>")+"</div>";
 }
 function saveApproachRehearsal(){const a=APPROACHES.find(item=>item.id===document.getElementById("approachMode").value)||APPROACHES[0];dockState.approach=dockState.approach&&typeof dockState.approach==="object"?dockState.approach:{};dockState.approach.attempts=(Number(dockState.approach.attempts)||0)+1;dockState.approach.latest={at:new Date().toISOString(),id:a.id,title:a.title,plan:a.plan};saveDockState();renderDockStats();if(window.va)window.va("event","docking_approach_saved",{id:a.id})}
 function saveScopeCalculation(){const summary=calcScope();dockState.scope=dockState.scope&&typeof dockState.scope==="object"?dockState.scope:{};dockState.scope.attempts=(Number(dockState.scope.attempts)||0)+1;dockState.scope.latest={at:new Date().toISOString(),summary:summary};saveDockState();renderDockStats();if(window.va)window.va("event","docking_scope_saved",{attempts:dockState.scope.attempts})}
 function saveDockRunToLogbook(){const run=Array.isArray(dockState.runs)?dockState.runs[0]:null;if(!run){document.getElementById("stage").insertAdjacentHTML("beforeend","<p class='callout'>Finish a docking/anchoring drill first.</p>");return}let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Docking and anchoring trainer",location:"Browser seamanship drill",hours:0,weather:"",confidence:run.pct>=85?4:run.pct>=70?3:2,skills:["docking","anchoring","spring lines","scope","crew safety"],notes:"Docking/anchoring "+run.mode+" drill: "+run.pct+"% ("+run.correct+"/"+run.total+"). Topics: "+run.topics.join(", ")+".",next:run.misses.length?"Review weak docking/anchoring calls and repeat the drill.":"Practice one slow approach setup and one scope calculation before class."});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("stage").insertAdjacentHTML("beforeend","<p class='callout'><strong>Saved latest docking/anchoring run to local logbook.</strong></p>");if(window.va)window.va("event","docking_saved_to_logbook",{pct:run.pct});}catch(err){document.getElementById("stage").insertAdjacentHTML("beforeend","<p class='callout'>Could not save to logbook in this browser.</p>")}}
 function saveDockSimToLogbook(){const run=dockState.latestSim||(Array.isArray(dockState.simRuns)?dockState.simRuns[0]:null);if(!run){document.getElementById("dockSimStage").insertAdjacentHTML("beforeend","<p class='callout'>Finish a docking simulator run first.</p>");return}let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Docking simulator",location:"Browser close-quarters sim",hours:0,weather:"",confidence:run.pct>=85?4:run.pct>=70?3:2,skills:["docking simulator","wind/current approach","spring lines","crew safety"],notes:run.title+": "+run.pct+"% visual docking simulator.",next:run.pct>=85?"Practice the same sequence aloud with crew roles and line calls.":"Rerun the simulator and focus on setup, speed control, and go-around timing."});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("dockSimStage").insertAdjacentHTML("beforeend","<p class='callout'><strong>Saved docking simulator run to local logbook.</strong></p>");if(window.va)window.va("event","docking_sim_saved_to_logbook",{pct:run.pct});}catch(err){document.getElementById("dockSimStage").insertAdjacentHTML("beforeend","<p class='callout'>Could not save to logbook in this browser.</p>")}}
+function saveSecureToLogbook(){const run=dockState.latestSecure||(Array.isArray(dockState.secureRuns)?dockState.secureRuns[0]:null);if(!run){document.getElementById("secureStage").insertAdjacentHTML("beforeend","<p class='callout'>Grade a dockline and fender setup first.</p>");return}let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Dockline and fender setup lab",location:"Browser return-and-secure drill",hours:0,weather:"",confidence:run.pct>=85?4:run.pct>=70?3:2,skills:["dock lines","fenders","spring lines","return and secure","crew safety"],notes:run.title+": "+run.pct+"% secure-boat setup. Misses: "+run.misses.length+".",next:run.pct>=85?"Rehearse the same closeout aloud at the dock: bow, stern, springs, fenders, stowed sails, and quiet lines.":"Repeat the secure setup and focus on "+(run.misses[0]||"dockline and fender placement")+"."});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("secureStage").insertAdjacentHTML("beforeend","<p class='callout'><strong>Saved secure setup run to local logbook.</strong></p>");if(window.va)window.va("event","secure_lab_saved_to_logbook",{pct:run.pct});}catch(err){document.getElementById("secureStage").insertAdjacentHTML("beforeend","<p class='callout'>Could not save to logbook in this browser.</p>")}}
 function saveHarborToLogbook(){const run=dockState.latestHarbor||(Array.isArray(dockState.harborRuns)?dockState.harborRuns[0]:null);if(!run){document.getElementById("harborStage").insertAdjacentHTML("beforeend","<p class='callout'>Finish a harbor departure and return loop first.</p>");return}const misses=Array.isArray(run.misses)?run.misses:[];let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Harbor loop simulator",location:"Browser dock-to-dock sim",hours:0,weather:"",confidence:run.pct>=85?4:run.pct>=70?3:2,skills:["harbor departure and return","docking","fairway traffic","spring lines","crew briefing"],notes:run.title+": "+run.pct+"% harbor departure/return loop. Misses: "+misses.length+".",next:run.pct>=85?"Rehearse the same dock-to-dock script aloud with crew roles and line names.":"Repeat the harbor loop and focus on "+(misses.length?"the saved weak checkpoint.":"crew setup, speed, traffic, and first-line timing.")});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("harborStage").insertAdjacentHTML("beforeend","<p class='callout'><strong>Saved harbor loop to local logbook.</strong></p>");if(window.va)window.va("event","harbor_saved_to_logbook",{pct:run.pct});}catch(err){document.getElementById("harborStage").insertAdjacentHTML("beforeend","<p class='callout'>Could not save to logbook in this browser.</p>")}}
 function saveMooringToLogbook(){const run=dockState.latestMooring||(Array.isArray(dockState.mooringRuns)?dockState.mooringRuns[0]:null);if(!run){document.getElementById("mooringStage").insertAdjacentHTML("beforeend","<p class='callout'>Finish a mooring pickup run first.</p>");return}const misses=Array.isArray(run.misses)?run.misses:[];let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Mooring pickup simulator",location:"Browser mooring field sim",hours:0,weather:"",confidence:run.pct>=85?4:run.pct>=70?3:2,skills:["mooring pickup","boat hook","bow crew","pendant safety","go-around"],notes:run.title+": "+run.pct+"% mooring pickup simulator. Misses: "+misses.length+".",next:run.pct>=85?"Rehearse the mooring script aloud: field check, bow crew, slow approach, stop at bow, secure, and settle back.":"Repeat the mooring simulator and focus on the bow setup, neutral, pendant/prop clearance, and missed-pickup reset."});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("mooringStage").insertAdjacentHTML("beforeend","<p class='callout'><strong>Saved mooring run to local logbook.</strong></p>");if(window.va)window.va("event","mooring_saved_to_logbook",{pct:run.pct});}catch(err){document.getElementById("mooringStage").insertAdjacentHTML("beforeend","<p class='callout'>Could not save to logbook in this browser.</p>")}}
 function saveAnchorToLogbook(){const run=dockState.latestAnchor||(Array.isArray(dockState.anchorRuns)?dockState.anchorRuns[0]:null);if(!run){document.getElementById("anchorStage").insertAdjacentHTML("beforeend","<p class='callout'>Finish an anchor swing and drag run first.</p>");return}const misses=Array.isArray(run.misses)?run.misses:[];let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Anchor swing simulator",location:"Browser anchoring sim",hours:0,weather:"",confidence:run.pct>=85?4:run.pct>=70?3:2,skills:["anchoring","swing room","anchor scope","drag checks","crew safety"],notes:run.title+": "+run.pct+"% anchor swing/drag simulator. Misses: "+misses.length+".",next:run.pct>=85?"Rehearse the real anchor brief: spot, depth, scope, bow crew, transits, and reset trigger.":"Repeat the anchor simulator and focus on swing room, scope, loaded rode, and early reset calls."});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("anchorStage").insertAdjacentHTML("beforeend","<p class='callout'><strong>Saved anchor run to local logbook.</strong></p>");if(window.va)window.va("event","anchor_saved_to_logbook",{pct:run.pct});}catch(err){document.getElementById("anchorStage").insertAdjacentHTML("beforeend","<p class='callout'>Could not save to logbook in this browser.</p>")}}
 renderApproachSelect();
 renderApproachLab();
+renderSecureSelect();
+startSecureLab("side-tie");
 renderDockSimSelect();
 renderHarborIdle();
 renderMooringIdle();

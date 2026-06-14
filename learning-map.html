@@ -100,7 +100,7 @@ function genericStatus(key){
   if(saved==null)return status("untouched","empty",0,"No saved progress yet.");
   if(Array.isArray(saved)){return saved.length?status(saved.length>=3?"solid":"started",saved.length>=3?"solid":"started",Math.min(100,saved.length*34),saved.length+" saved items"):status("untouched","empty",0,"No saved items yet.")}
   if(typeof saved!=="object")return status("started","started",30,"Saved value exists.");
-  const runs=[saved.runs,saved.sessions,saved.lineRuns,saved.handlingRuns,saved.decisionRuns,saved.labRuns,saved.controlRuns,saved.sequenceRuns,saved.timelineRuns,saved.skillRuns,saved.simRuns,saved.instructorRuns,saved.maneuverRuns,saved.customRuns,saved.harborRuns,saved.mooringRuns,saved.anchorRuns,saved.routeRuns,saved.watchRuns,saved.skyRuns,saved.briefRuns,saved.methodRuns,saved.recoveryRuns,saved.faultRuns,saved.callRuns,saved.hotspotRuns,saved.composeRuns,saved.listenRuns,saved.tacticRuns,saved.emergencyRuns,saved.shiftRuns,saved.diagnosticRuns].filter(Array.isArray).flat();
+  const runs=[saved.runs,saved.sessions,saved.lineRuns,saved.handlingRuns,saved.decisionRuns,saved.labRuns,saved.controlRuns,saved.sequenceRuns,saved.timelineRuns,saved.skillRuns,saved.simRuns,saved.instructorRuns,saved.maneuverRuns,saved.customRuns,saved.secureRuns,saved.harborRuns,saved.mooringRuns,saved.anchorRuns,saved.routeRuns,saved.watchRuns,saved.skyRuns,saved.briefRuns,saved.methodRuns,saved.recoveryRuns,saved.faultRuns,saved.callRuns,saved.hotspotRuns,saved.composeRuns,saved.listenRuns,saved.tacticRuns,saved.emergencyRuns,saved.shiftRuns,saved.diagnosticRuns].filter(Array.isArray).flat();
   const best=bestPct(runs);
   const checked=countObject(saved.checked);
   const fields=Object.keys(saved).length;
@@ -193,7 +193,7 @@ const AREAS=[
   ]},
   {name:"Boat, close quarters, and systems",filter:"advanced",goal:"Know the hardware and keep control near hard objects.",modules:[
     {title:"Boat parts",href:"/boat-parts",key:"asa101.boatParts.v1",why:"Hull, rig, sails, control lines, and deck hardware."},
-    {title:"Docking and anchoring",href:"/docking-anchoring",key:"asa101.dockingAnchoring.v1",why:"Harbor departure/return, approaches, traffic timing, go-arounds, spring lines, mooring pickup, pendant safety, anchor swing room, scope, drag checks, and reset calls."},
+    {title:"Docking and anchoring",href:"/docking-anchoring",key:"asa101.dockingAnchoring.v1",why:"Harbor departure/return, dockline and fender setup, approaches, traffic timing, go-arounds, spring lines, mooring pickup, pendant safety, anchor swing room, scope, drag checks, and reset calls."},
     {title:"Auxiliary power",href:"/auxiliary-power",key:"asa101.auxPower.v1",why:"Fueling, neutral, engine diagnostics, cooling water, shift habits, and power approaches."},
     {title:"Boat systems",href:"/boat-systems",key:"asa101.boatSystems.v1",why:"Batteries, bilge, seacocks, fuel, heads, water, galley, shore power, and visual fault tracing."},
     {title:"Knots",href:"/knots",key:"asa101.knotLab.v1",why:"The six ASA 101 knots by job and tying sequence."}
