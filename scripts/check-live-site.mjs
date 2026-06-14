@@ -18,7 +18,7 @@ const pageChecks = [
   ["/float-plan", ["Saved day-sail planning checklist", "asa101.floatplan.v1", "Trip planning lab", "Save latest to logbook"]],
   ["/crew-briefing", ["Saved briefing rehearsal", "asa101.crewBrief.v1", "Save briefing to logbook"]],
   ["/readiness", ["Practical drills", "Class kit", "Recommended next actions"]],
-  ["/progress", ["Progress backup", "asa101.checkride.v1", "asa101.pointsOfSail.v1", "asa101.rightOfWay.v1", "asa101.navigationAids.v1", "asa101.maneuvers.v1", "asa101.safety.v1", "asa101.crewBrief.v1", "asa101.sailTrim.v1", "asa101.dockingAnchoring.v1", "asa101.chartwork.v1", "asa101.rulesGame.v1", "asa101.cob.v1", "asa101.testSessions.v1", "Download JSON backup"]],
+  ["/progress", ["Progress backup", "asa101.checkride.v1", "asa101.pointsOfSail.v1", "asa101.rightOfWay.v1", "asa101.navigationAids.v1", "asa101.maneuvers.v1", "asa101.safety.v1", "asa101.crewBrief.v1", "asa101.sailTrim.v1", "asa101.dockingAnchoring.v1", "asa101.chartwork.v1", "asa101.tidesCurrents.v1", "asa101.rulesGame.v1", "asa101.cob.v1", "asa101.testSessions.v1", "Download JSON backup"]],
   ["/exam-cram", ["Personalized final review", "cramStatusBox", "Save review to logbook"]],
   ["/logbook", ["Practice intelligence", "Next drill queue", "Skill depth map"]],
   ["/gear", ["Class kit finder", "asa101.gearProfile.v1", "gloves"]],
@@ -31,6 +31,7 @@ const pageChecks = [
   ["/sound-signals", ["Saved signal mastery", "asa101.soundSignals.v1", "Save latest to logbook"]],
   ["/weather", ["Forecast briefing worksheet", "asa101.weather.v1", "Build skipper brief"]],
   ["/weather-trainer", ["Forecast decoder lab", "asa101.weather.v1", "Save latest to logbook"]],
+  ["/tides-currents", ["Saved tide-window planner", "asa101.tidesCurrents.v1", "Calculate current", "Save latest to logbook"]],
   ["/vhf-radio", ["Call-order rehearsal", "asa101.vhf.v1", "Save latest to logbook"]],
   ["/resources", ["Resource finder", "Official ASA material", "ASA 101 standards PDF"]],
   ["/sailing-terms", ["Term trainer", "asa101.terms.v1", "Search glossary"]],
@@ -64,6 +65,7 @@ const sitemapRoutes = [
   "/crew-overboard",
   "/navigation-aids",
   "/weather",
+  "/tides-currents",
   "/vhf-radio",
   "/resources",
   "/sailing-terms",
@@ -93,7 +95,7 @@ for (const route of sitemapRoutes) {
 }
 
 const serviceWorker = await textGet("/service-worker.js");
-for (const marker of ["pwa40", "/simulator", "/checkride", "/practical-skills", "/practice-tests", "/flashcards", "/points-of-sail", "/right-of-way", "/boat-parts", "/sail-trim", "/maneuvers", "/knots", "/docking-anchoring", "/safety", "/float-plan", "/crew-briefing", "/progress", "/logbook", "/gear", "/community", "/chartwork", "/weather", "/weather-trainer", "/vhf-radio", "/navigation-aids", "/navigation-lights", "/sound-signals", "/rules-road-game", "/crew-overboard", "/resources", "/sailing-terms"]) {
+for (const marker of ["pwa41", "/simulator", "/checkride", "/practical-skills", "/practice-tests", "/flashcards", "/points-of-sail", "/right-of-way", "/boat-parts", "/sail-trim", "/maneuvers", "/knots", "/docking-anchoring", "/safety", "/float-plan", "/crew-briefing", "/progress", "/logbook", "/gear", "/community", "/chartwork", "/weather", "/weather-trainer", "/tides-currents", "/vhf-radio", "/navigation-aids", "/navigation-lights", "/sound-signals", "/rules-road-game", "/crew-overboard", "/resources", "/sailing-terms"]) {
   if (!serviceWorker.includes(marker)) failures.push(`service-worker missing ${marker}`);
 }
 

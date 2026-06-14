@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tides and Currents Trainer - ASA 101 Tide Tables, Set, Drift</title>
+<meta name="description" content="Saved ASA 101 tides and currents trainer with depth-under-keel planning, flood/ebb/slack decisions, set and drift calculator, weak-topic review, NOAA source links, and logbook export.">
+<link rel="canonical" href="https://sailingtrainer.com/tides-currents">
+<meta property="og:title" content="Tides and Currents Trainer">
+<meta property="og:description" content="Practice tide windows, depth under keel, flood, ebb, slack, current set and drift, anchoring margin, and day-sail decisions.">
+<meta property="og:type" content="article">
+<!-- SEO enhancements -->
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#146a8c">
+<meta property="og:site_name" content="ASA 101 Skipper Trainer">
+<meta property="og:url" content="https://sailingtrainer.com/tides-currents">
+<meta property="og:image" content="https://sailingtrainer.com/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tides and Currents Trainer">
+<meta name="twitter:description" content="Saved tide-window and current-set practice for beginner keelboat sailors.">
+<meta name="twitter:image" content="https://sailingtrainer.com/og.png">
+<!-- /SEO enhancements -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Sailing Trainer">
+<link rel="stylesheet" href="/site.css">
+<meta name="google-adsense-account" content="ca-pub-1188658046265173">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
+<!-- Structured data -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/tides-currents#learning-resource","url":"https://sailingtrainer.com/tides-currents","name":"Tides and Currents Trainer - ASA 101 Tide Tables, Set, Drift","headline":"Tides and Currents Trainer - ASA 101 Tide Tables, Set, Drift","description":"Saved ASA 101 tides and currents trainer with depth-under-keel planning, flood/ebb/slack decisions, set and drift calculator, weak-topic review, NOAA source links, and logbook export.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Interactive tool","Practice activity","Worksheet"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"tides and currents"},{"@type":"Thing","name":"basic keelboat sailing"},{"@type":"Thing","name":"set and drift"}],"teaches":["tide tables","depth under keel","flood current","ebb current","slack water","set and drift","wind against current","anchoring margin"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<!-- /Structured data -->
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/">⛵ ASA 101 Skipper Trainer</a>
+  <a href="/simulator">Simulator</a>
+  <a href="/practice-tests">Tests</a>
+  <a href="/flashcards">Cards</a>
+  <a href="/gear">Gear</a>
+  <a href="/community">Community</a>
+  <a href="/study-guide">Study</a>
+  <a href="/checklist">Checklist</a>
+  <a href="/points-of-sail">Points</a>
+  <a href="/chartwork">Charts</a>
+  <a href="/right-of-way">Rules</a>
+  <a href="/navigation-aids">Aids</a>
+  <a href="/weather">Weather</a>
+  <a href="/tides-currents" class="on">Tides</a>
+  <a href="/resources">Resources</a>
+  <a href="/faq">FAQ</a>
+</header>
+<main>
+<h1>Tides and currents trainer</h1>
+<p class="lead">ASA 101 is a protected-water, beginner keelboat course, but tide and current judgment decides whether a simple day sail stays simple. Practice the habits: check a local source, protect depth under the keel, time current gates, and keep margin when wind opposes current.</p>
+
+<section class="card" id="planner">
+  <h2 style="margin-top:0">Saved tide-window planner</h2>
+  <p class="mini">Saved locally in <code>asa101.tidesCurrents.v1</code>. It feeds <a href="/progress">Progress backup</a>, <a href="/readiness">Readiness</a>, and <a href="/exam-cram">Exam cram</a>.</p>
+  <div class="statbar">
+    <div class="stat"><span class="mini">Saved plans</span><b id="planCountBox">0</b></div>
+    <div class="stat"><span class="mini">Best drill</span><b id="tideBestBox">0%</b></div>
+    <div class="stat"><span class="mini">Weak topics</span><b id="tideWeakBox">0</b></div>
+    <div class="stat"><span class="mini">Latest action</span><b id="actionBox">plan</b></div>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h3 style="margin-top:0">1. Tide depth window</h3>
+      <label class="mini" for="stationName">Source or station</label>
+      <input id="stationName" value="NOAA local tide station" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit">
+      <label class="mini" for="chartedDepth">Shallowest charted depth on route (ft)</label>
+      <input id="chartedDepth" inputmode="decimal" value="8" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit">
+      <label class="mini" for="tideHeight">Predicted tide height at shallow spot (ft)</label>
+      <input id="tideHeight" inputmode="decimal" value="2.5" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit">
+      <label class="mini" for="fallBeforeReturn">Expected tide fall before return (ft)</label>
+      <input id="fallBeforeReturn" inputmode="decimal" value="1.5" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit">
+      <label class="mini" for="boatDraft">Boat draft (ft)</label>
+      <input id="boatDraft" inputmode="decimal" value="4.2" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit">
+      <label class="mini" for="depthMargin">Skipper safety margin (ft)</label>
+      <input id="depthMargin" inputmode="decimal" value="2" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit">
+      <p><button class="btn" onclick="calcTideWindow()">Calculate clearance</button></p>
+      <div id="tideOut" class="callout">Calculate the tide window before leaving the dock.</div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">2. Current set and drift</h3>
+      <label class="mini" for="headingDeg">Steered heading (degrees true)</label>
+      <input id="headingDeg" inputmode="numeric" value="090" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit">
+      <label class="mini" for="boatSpeed">Boat speed through water (kt)</label>
+      <input id="boatSpeed" inputmode="decimal" value="4.0" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit">
+      <label class="mini" for="currentSet">Current set, where water moves (degrees true)</label>
+      <input id="currentSet" inputmode="numeric" value="180" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit">
+      <label class="mini" for="currentSpeed">Current speed (kt)</label>
+      <input id="currentSpeed" inputmode="decimal" value="1.1" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit">
+      <label class="mini" for="legHours">Time exposed to current (hours)</label>
+      <input id="legHours" inputmode="decimal" value="0.75" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit">
+      <label class="mini" for="windAgainst">Wind against current?</label>
+      <select id="windAgainst" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit">
+        <option value="no">No</option>
+        <option value="yes">Yes</option>
+      </select>
+      <p><button class="btn" onclick="calcCurrentPlan()">Calculate current</button></p>
+      <div id="currentOut" class="callout">Calculate current before choosing the route.</div>
+    </div>
+  </div>
+  <div class="split">
+    <div class="card">
+      <h3 style="margin-top:0">Tide/current picture</h3>
+      <div id="waterSketch"></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Skipper brief</h3>
+      <p id="briefOut" class="mini">Run both calculators, then save the worksheet.</p>
+      <p><button class="btn" onclick="saveTidePlan()">Save plan</button><button class="btn secondary" onclick="saveTidePlanToLogbook()">Save latest to logbook</button></p>
+      <div id="saveOut"></div>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="drill">
+  <h2 style="margin-top:0">Saved tide and current drill</h2>
+  <p class="mini">Practice flood, ebb, slack, depth, current gates, anchoring, and wind-against-current calls. Misses become a weak-review deck.</p>
+  <div class="statbar">
+    <div class="stat"><span class="mini">Session score</span><b id="scoreBox">0/0</b></div>
+    <div class="stat"><span class="mini">Mode</span><b id="modeBox">mixed</b></div>
+    <div class="stat"><span class="mini">Question</span><b id="questionBox">-</b></div>
+  </div>
+  <p><button class="btn" onclick="startTideDrill('mixed')">Start mixed drill</button><button class="btn secondary" onclick="startTideDrill('depth')">Depth only</button><button class="btn secondary" onclick="startTideDrill('current')">Current only</button><button class="btn secondary" onclick="startTideDrill('weak')">Weak review</button></p>
+  <div id="drillStage"></div>
+  <div id="historyGrid" class="grid"></div>
+</section>
+
+<h2>Beginner tide-current checklist</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Check</th><th>Beginner habit</th><th>Why it matters</th></tr></thead>
+<tbody>
+<tr><td>Station/source</td><td>Use the nearest NOAA tide/current station, then apply local knowledge.</td><td>A station across a bay may not match a creek, marina entrance, or inlet.</td></tr>
+<tr><td>Depth</td><td>Charted depth + predicted tide - expected fall - draft - margin.</td><td>Groundings happen when the return path gets shallower than the departure path.</td></tr>
+<tr><td>Current</td><td>Know set, speed, flood/ebb direction, and slack timing.</td><td>Current changes course over ground, dock approaches, and stop distance.</td></tr>
+<tr><td>Wind against current</td><td>Expect steeper, rougher chop and choose a conservative route.</td><td>A light-air beginner sail can become uncomfortable when wind opposes water flow.</td></tr>
+<tr><td>Anchoring</td><td>Add tide rise to scope and allow swing room for wind/current shifts.</td><td>Too little rode or changing current can drag or swing the boat into trouble.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Key terms</h2>
+<div class="grid">
+  <div class="card"><h3>Flood</h3><p>Current associated with rising water, often moving into a bay, harbor, or river system. Local geography decides the exact direction.</p></div>
+  <div class="card"><h3>Ebb</h3><p>Current associated with falling water, often moving out toward sea. It can be strong in narrow entrances.</p></div>
+  <div class="card"><h3>Slack</h3><p>The short period around current reversal when current speed is minimal. Slack is often the easiest time for a beginner current gate.</p></div>
+  <div class="card"><h3>Set and drift</h3><p>Set is the direction the current moves. Drift is how far it carries you over time.</p></div>
+</div>
+
+<h2>Sources</h2>
+<ul class="source-list">
+  <li><a href="https://tidesandcurrents.noaa.gov/">NOAA Tides and Currents</a> - local water levels, tide predictions, current predictions, and oceanographic conditions.</li>
+  <li><a href="https://tidesandcurrents.noaa.gov/education.html">NOAA Tides and Currents Education</a> - tide and current education, lesson resources, and definitions.</li>
+  <li><a href="https://tidesandcurrents.noaa.gov/glossary.html">NOAA Tides and Currents Glossary</a> - official definitions for tide and current terms.</li>
+  <li><a href="https://www.americasboatingcourse.com/tides-and-currents">America's Boating Club - Tides and Currents</a> - boater-focused seminar topics for tide height, current flow, tables, low-tide navigation, NOAA charts, and anchoring.</li>
+  <li><a href="https://americansailing.com/articles/tips-from-the-text-tides-and-currents/">American Sailing - Tips From Tides and Currents</a> - sailor-focused notes on tide range, planning, wind against tide, and NOAA tide tools.</li>
+</ul>
+
+<div class="callout">This page is a training aid, not navigation advice. On the water, use current NOAA data, local charts, instructor guidance, and conservative skipper judgment.</div>
+
+<p><a class="btn" href="#planner">Plan a tide window</a><a class="btn secondary" href="/chartwork">Practice chartwork</a><a class="btn secondary" href="/weather">Build weather brief</a><a class="btn secondary" href="/float-plan">Build float plan</a></p>
+</main>
+<footer>
+  <p>A free practice aid for the ASA 101 basic keelboat written exam. Not affiliated with or endorsed by the American Sailing Association. Some links on this site may be affiliate links; as an Amazon Associate this site earns from qualifying purchases.</p>
+  <p><a href="/">Trainer</a> · <a href="/simulator">Simulator</a> · <a href="/practice-tests">Practice tests</a> · <a href="/chartwork">Chartwork</a> · <a href="/weather">Weather</a> · <a href="/tides-currents">Tides</a> · <a href="/float-plan">Float plan</a> · <a href="/resources">Resources</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/callumreid/asa101-trainer">GitHub</a></p>
+</footer>
+<script>
+const TIDE_KEY="asa101.tidesCurrents.v1", LOG_KEY="asa101.logbook.v1";
+let tideState=loadJson(TIDE_KEY,{plans:[],runs:[],misses:{}}), tideSession=null, latestTideCalc=null, latestCurrentCalc=null;
+function loadJson(key,fallback){try{const raw=JSON.parse(localStorage.getItem(key)||"null");return raw==null?fallback:raw}catch(err){return fallback}}
+function saveState(){try{localStorage.setItem(TIDE_KEY,JSON.stringify(tideState))}catch(err){}renderStats()}
+function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function n(id){const value=parseFloat(document.getElementById(id).value);return Number.isFinite(value)?value:0}
+function norm(deg){deg%=360;return deg<0?deg+360:deg}
+function pad3(deg){return String(Math.round(norm(deg))).padStart(3,"0")}
+function vec(speed,deg){const r=norm(deg)*Math.PI/180;return{x:speed*Math.sin(r),y:speed*Math.cos(r)}}
+function vecDeg(x,y){return norm(Math.atan2(x,y)*180/Math.PI)}
+function mins(hours){const total=Math.round(hours*60),h=Math.floor(total/60),m=total%60;return h?h+" hr "+m+" min":m+" min"}
+function actionFor(clearance){if(clearance>=2)return{label:"go with margin",detail:"Depth margin is acceptable for this beginner plan if the station and chart assumptions are correct."};if(clearance>=0)return{label:"delay or reroute",detail:"You are inside the selected safety margin. Wait for more water, choose deeper water, or shorten the route."};return{label:"do not go",detail:"Predicted clearance is below the boat draft plus margin. This plan risks grounding."}}
+function calcTideWindow(){const available=n("chartedDepth")+n("tideHeight")-n("fallBeforeReturn"), clearance=available-n("boatDraft"), net=clearance-n("depthMargin"), action=actionFor(net);latestTideCalc={station:document.getElementById("stationName").value||"local tide station",available,clearance,net,action:action.label,summary:"Route water after tide fall: "+available.toFixed(1)+" ft. Keel clearance: "+clearance.toFixed(1)+" ft. Safety-margin surplus: "+net.toFixed(1)+" ft. Action: "+action.label+"."};document.getElementById("tideOut").innerHTML="<strong>"+esc(action.label)+".</strong> "+esc(latestTideCalc.summary)+" "+esc(action.detail);renderBrief();renderWaterSketch();return latestTideCalc}
+function calcCurrentPlan(){const boat=vec(n("boatSpeed"),n("headingDeg")), current=vec(n("currentSpeed"),n("currentSet")), gx=boat.x+current.x, gy=boat.y+current.y, sog=Math.sqrt(gx*gx+gy*gy), cog=vecDeg(gx,gy), drift=n("currentSpeed")*n("legHours"), rough=document.getElementById("windAgainst").value==="yes";latestCurrentCalc={heading:pad3(n("headingDeg")),set:pad3(n("currentSet")),current:n("currentSpeed"),hours:n("legHours"),sog,cog,drift,rough,summary:"Steering "+pad3(n("headingDeg"))+" with "+n("currentSpeed").toFixed(1)+" kt setting "+pad3(n("currentSet"))+" gives estimated COG "+pad3(cog)+" at "+sog.toFixed(1)+" kt. Current alone drifts about "+drift.toFixed(2)+" nm over "+mins(n("legHours"))+"."};document.getElementById("currentOut").innerHTML="<strong>Estimated COG "+pad3(cog)+".</strong> "+esc(latestCurrentCalc.summary)+(rough?" Wind against current: add chop and comfort margin.":"");renderBrief();renderWaterSketch();return latestCurrentCalc}
+function renderBrief(){const tide=latestTideCalc||calcTideWindow(), cur=latestCurrentCalc||calcCurrentPlan();const risk=[];if(tide.net<2)risk.push("depth margin");if(cur.drift>=0.7)risk.push("current drift");if(cur.rough)risk.push("wind against current");const plan=risk.length?"Conservative plan: "+risk.join(", ")+" need more margin before a beginner sail.":"Plan looks reasonable for protected-water practice if the source, chart, weather, and crew match reality.";document.getElementById("briefOut").textContent=tide.summary+" "+cur.summary+" "+plan;document.getElementById("actionBox").textContent=risk.length?"margin":"go"}
+function renderWaterSketch(){const tide=latestTideCalc||{available:10,clearance:5,net:3,action:"plan"}, cur=latestCurrentCalc||{set:"180",drift:.75,rough:false};const water=Math.max(54,Math.min(172,60+tide.available*9));const keelY=230-Math.max(20,Math.min(120,tide.clearance*10));document.getElementById("waterSketch").innerHTML="<svg width='100%' viewBox='0 0 520 270' role='img' aria-label='Tide and current training sketch'><rect width='520' height='270' fill='var(--card)'/><rect x='0' y='"+(230-water)+"' width='520' height='"+water+"' fill='#2B6E91'/><path d='M0 "+(244-water)+" C80 "+(226-water)+" 150 "+(256-water)+" 230 "+(238-water)+" S390 "+(226-water)+" 520 "+(242-water)+"' fill='none' stroke='rgba(255,255,255,.55)' stroke-width='3'/><path d='M200 112 L258 112 L276 158 L182 158 Z' fill='#f2eee2' stroke='#20313b' stroke-width='3'/><path d='M226 158 L250 158 L238 "+keelY+" Z' fill='#20313b'/><line x1='64' y1='216' x2='450' y2='216' stroke='#927e56' stroke-width='10'/><line x1='388' y1='72' x2='"+(388+Math.sin(Number(cur.set)*Math.PI/180)*70)+"' y2='"+(72-Math.cos(Number(cur.set)*Math.PI/180)*70)+"' stroke='#9ee4ff' stroke-width='5'/><text x='28' y='30' fill='var(--text)' font-size='15'>depth margin "+(tide.net||0).toFixed(1)+" ft</text><text x='28' y='52' fill='var(--text)' font-size='15'>current drift "+(cur.drift||0).toFixed(2)+" nm</text><text x='28' y='74' fill='var(--text)' font-size='15'>"+esc(tide.action||"plan")+"</text></svg>"}
+function saveTidePlan(){const tide=calcTideWindow(), cur=calcCurrentPlan();const plan={date:new Date().toISOString(),station:tide.station,action:tide.action,depthMargin:tide.net,currentDrift:cur.drift,cog:pad3(cur.cog),rough:cur.rough,summary:document.getElementById("briefOut").textContent};tideState.plans=Array.isArray(tideState.plans)?tideState.plans:[];tideState.plans.unshift(plan);tideState.plans=tideState.plans.slice(0,12);tideState.latest=plan;saveState();document.getElementById("saveOut").innerHTML="<p class='callout'><strong>Saved tide/current plan.</strong> "+esc(plan.summary)+"</p>";if(window.va)window.va("event","tides_currents_plan_saved",{action:plan.action,drift:plan.currentDrift})}
+function saveTidePlanToLogbook(){const plan=tideState.latest||null;let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Tides and currents trainer",location:plan?plan.station:"Browser tide-current planner",hours:0,weather:"",confidence:plan&&plan.action==="go with margin"?4:3,skills:["tides and currents","day-sail planning","set and drift","depth under keel"],notes:plan?plan.summary:"Tide and current study session saved before a worksheet.",next:plan&&plan.action==="go with margin"?"Apply this checklist to a real local route with current NOAA data.":"Repeat the worksheet with more depth/current margin before planning a sail."});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("saveOut").insertAdjacentHTML("beforeend","<p class='callout'><strong>Saved tide/current plan to local logbook.</strong></p>");if(window.va)window.va("event","tides_currents_saved_to_logbook",{hasPlan:!!plan});}catch(err){document.getElementById("saveOut").insertAdjacentHTML("beforeend","<p class='callout'><strong>Could not save to logbook in this browser.</strong></p>")}}
+function saveTideRunToLogbook(){const run=tideState.latestRun||null;let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Tides and currents trainer",location:"Browser tide-current drill",hours:0,weather:"",confidence:run?Math.max(1,Math.min(5,Math.round(run.pct/20))):3,skills:["tides and currents","flood and ebb","slack water","set and drift"],notes:run?"Tide/current "+run.mode+" drill: "+run.pct+"% ("+run.correct+"/"+run.total+").":"Tide/current study session saved before a scored drill.",next:run&&run.misses.length?"Repeat weak tide/current topics, then build a real local tide-window plan.":"Build a real local tide-window plan and compare it with your weather brief."});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("drillStage").insertAdjacentHTML("beforeend","<p class='callout'><strong>Saved tide/current drill to local logbook.</strong></p>");if(window.va)window.va("event","tides_currents_drill_saved_to_logbook",{pct:run?run.pct:null});}catch(err){document.getElementById("drillStage").insertAdjacentHTML("beforeend","<p class='callout'><strong>Could not save to logbook in this browser.</strong></p>")}}
+const QUESTIONS=[
+ {id:"flood",topic:"current",prompt:"In most tide-table language, flood current means:",choices:["Water is moving in as the tide rises","The boat is sinking","The wind is increasing","The anchor is dragging"],answer:0,why:"Flood current is associated with rising water, often moving into a bay or harbor."},
+ {id:"ebb",topic:"current",prompt:"Ebb current usually means:",choices:["Water is moving out as the tide falls","There is no current","A high tide is guaranteed","A fog signal is required"],answer:0,why:"Ebb is associated with falling water and often moves out toward sea."},
+ {id:"slack",topic:"current",prompt:"Slack water is useful to a beginner skipper because:",choices:["Current speed is near minimum around reversal","Depth is always maximum","Wind stops blowing","Navigation rules stop applying"],answer:0,why:"Slack is often the easiest time to transit a current gate or dock in a strong-current marina."},
+ {id:"depth-formula",topic:"depth",prompt:"Best beginner depth-under-keel check before returning over a shallow spot:",choices:["Charted depth + tide height - expected fall - draft - margin","Boat length + wind speed","Compass course - leeway only","Anchor rode divided by crew"],answer:0,why:"Protect the return path, not only the departure path."},
+ {id:"negative-clearance",topic:"depth",prompt:"Your plan leaves -0.5 ft after draft and safety margin. What should you do?",choices:["Do not go there on that tide window","Go fast before anyone notices","Ignore it if the sun is out","Ask crew to sit on the bow"],answer:0,why:"A negative margin means the plan risks grounding."},
+ {id:"wind-against-current",topic:"current",prompt:"Wind blowing against current commonly creates:",choices:["Shorter, steeper, rougher chop","Flatter water than forecast","No effect on comfort","A required jibe"],answer:0,why:"Opposing wind and current can make protected-water sailing much rougher."},
+ {id:"set-drift",topic:"current",prompt:"Set and drift mean:",choices:["Direction current moves and distance it carries you","Main halyard and jib sheet","High tide and low tide names","Two anchor types"],answer:0,why:"Set is direction. Drift is the distance/current effect over time."},
+ {id:"station-choice",topic:"planning",prompt:"Why should you name the tide/current station in the plan?",choices:["So you can judge whether it matches the local route","It replaces the chart","It proves the weather is safe","It tells you sail size"],answer:0,why:"A nearby station may still differ from a marina, river mouth, or inlet."},
+ {id:"anchoring-tide",topic:"depth",prompt:"When anchoring before a rising tide, scope math should include:",choices:["Expected tide rise plus bow height and depth","Only the current depth at the stern","Only the anchor weight","No tide information"],answer:0,why:"Rode runs from the bow to the bottom, and higher water increases the bow-to-bottom distance."},
+ {id:"max-current",topic:"current",prompt:"A narrow inlet with strong current is usually easiest for a beginner near:",choices:["Slack water, with room to turn around","Maximum ebb against wind","Maximum flood in traffic","Any time if sails are trimmed"],answer:0,why:"Slack minimizes current speed; a beginner should add room and alternatives."},
+ {id:"prediction-warning",topic:"planning",prompt:"Tide predictions are:",choices:["Predictions that weather and local effects can change","Exact guarantees for every marina slip","Only for commercial vessels","A replacement for lookout"],answer:0,why:"Pressure, wind, runoff, and local geography can shift observed water levels."},
+ {id:"current-cross-track",topic:"current",prompt:"A 1 kt cross-current for 45 minutes can move you about:",choices:["0.75 nautical miles sideways","75 nautical miles sideways","0.05 feet sideways","No distance if speed through water is 4 kt"],answer:0,why:"1 nautical mile per hour for 0.75 hours equals 0.75 nm."}
+];
+function shuffle(list){return list.map(function(item){return{item,sort:Math.random()}}).sort(function(a,b){return a.sort-b.sort}).map(function(row){return row.item})}
+function bestPct(runs){return (Array.isArray(runs)?runs:[]).reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0)}
+function renderStats(){const plans=Array.isArray(tideState.plans)?tideState.plans:[], runs=Array.isArray(tideState.runs)?tideState.runs:[], weak=tideState.misses&&typeof tideState.misses==="object"?Object.values(tideState.misses):[];document.getElementById("planCountBox").textContent=plans.length;document.getElementById("tideBestBox").textContent=bestPct(runs)+"%";document.getElementById("tideWeakBox").textContent=weak.length;document.getElementById("historyGrid").innerHTML="<div class='card'><h3 style='margin-top:0'>Recent plans</h3>"+(plans.length?plans.slice(0,4).map(function(plan){return"<p><strong>"+esc(plan.action)+"</strong> "+esc((plan.date||"").slice(0,10))+" - "+esc(plan.station)+"</p>"}).join(""):"<p>No saved tide/current plans yet.</p>")+"</div><div class='card'><h3 style='margin-top:0'>Weak topics</h3>"+(weak.length?weak.sort(function(a,b){return b.count-a.count}).slice(0,5).map(function(item){return"<p><strong>"+esc(item.topic)+"</strong>: "+esc(item.prompt)+"</p>"}).join(""):"<p>No weak tide/current topics saved.</p>")+"</div>"}
+function startTideDrill(mode){let pool=QUESTIONS.filter(function(q){return mode==="mixed"||mode==="weak"||q.topic===mode});if(mode==="weak"){const weakIds=tideState.misses&&typeof tideState.misses==="object"?Object.keys(tideState.misses):[];pool=QUESTIONS.filter(function(q){return weakIds.includes(q.id)});if(!pool.length)pool=QUESTIONS.slice()}const order=shuffle(pool).slice(0,Math.min(10,pool.length));tideSession={mode,order,index:0,correct:0,total:0,answers:[]};if(window.va)window.va("event","tides_currents_drill_started",{mode:mode,questions:order.length});renderDrill()}
+function renderDrill(){if(!tideSession)return;document.getElementById("scoreBox").textContent=tideSession.correct+"/"+tideSession.total;document.getElementById("modeBox").textContent=tideSession.mode;document.getElementById("questionBox").textContent=Math.min(tideSession.index+1,tideSession.order.length)+"/"+tideSession.order.length;if(tideSession.index>=tideSession.order.length){finishDrill();return}const q=tideSession.order[tideSession.index];document.getElementById("drillStage").innerHTML="<p class='mini'>"+esc(q.topic)+"</p><h3 style='margin-top:0'>"+esc(q.prompt)+"</h3>"+q.choices.map(function(choice,i){return"<button class='choice' onclick='pickTide("+i+")'>"+esc(choice)+"</button>"}).join("")}
+function pickTide(i){if(!tideSession)return;const q=tideSession.order[tideSession.index], ok=i===q.answer;tideSession.total++;if(ok)tideSession.correct++;tideSession.answers.push({id:q.id,topic:q.topic,prompt:q.prompt,ok:ok});Array.from(document.querySelectorAll("#drillStage .choice")).forEach(function(button,j){if(j===q.answer)button.classList.add("ok");else if(j===i)button.classList.add("no");button.disabled=true});document.getElementById("drillStage").insertAdjacentHTML("beforeend","<div class='callout'><strong>"+(ok?"Correct.":"Review this.")+"</strong> "+esc(q.why)+"</div><p><button class='btn' onclick='nextTideQuestion()'>"+(tideSession.index+1>=tideSession.order.length?"Save report":"Next question")+"</button></p>");document.getElementById("scoreBox").textContent=tideSession.correct+"/"+tideSession.total}
+function nextTideQuestion(){if(!tideSession)return;tideSession.index++;renderDrill()}
+function finishDrill(){const pct=Math.round(tideSession.correct/tideSession.total*100);tideSession.answers.forEach(function(answer){if(answer.ok){if(tideState.misses&&tideState.misses[answer.id])delete tideState.misses[answer.id]}else{tideState.misses=tideState.misses&&typeof tideState.misses==="object"?tideState.misses:{};const existing=tideState.misses[answer.id]||{};tideState.misses[answer.id]={topic:answer.topic,prompt:answer.prompt,count:(Number(existing.count)||0)+1,lastMiss:new Date().toISOString()}}});const run={date:new Date().toISOString(),mode:tideSession.mode,correct:tideSession.correct,total:tideSession.total,pct:pct,misses:tideSession.answers.filter(function(answer){return !answer.ok}).map(function(answer){return answer.id})};tideState.runs=Array.isArray(tideState.runs)?tideState.runs:[];tideState.runs.unshift(run);tideState.runs=tideState.runs.slice(0,12);tideState.latestRun=run;tideSession=null;saveState();document.getElementById("questionBox").textContent="done";document.getElementById("drillStage").innerHTML="<h3 style='margin-top:0'>Tide/current drill saved: "+pct+"%</h3><p>"+run.correct+" of "+run.total+" correct. "+(run.misses.length?run.misses.length+" weak topics saved.":"No weak topics saved.")+"</p><p><button class='btn' onclick='startTideDrill(\"mixed\")'>Run another</button><button class='btn secondary' onclick='startTideDrill(\"weak\")'>Weak review</button><button class='btn secondary' onclick='saveTideRunToLogbook()'>Save drill to logbook</button></p>";if(window.va)window.va("event","tides_currents_drill_saved",{pct:pct,misses:run.misses.length})}
+calcTideWindow();calcCurrentPlan();renderStats();
+</script>
+<!-- Offline support -->
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("/service-worker.js").catch(function () {});
+  });
+}
+</script>
+<!-- /Offline support -->
+<!-- Vercel Web Analytics -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+<!-- /Vercel Web Analytics -->
+</body>
+</html>
