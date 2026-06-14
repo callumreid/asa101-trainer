@@ -15,7 +15,7 @@ Core interactive practice:
 - **Sailing simulator** — mission-based steering through course gates, telltale trim, VMG/leeway feedback, reefing, wind shifts, current set, traffic, decision cards, saved bests, five-mission assessment mode, and logbook debriefs
 - **Checkride simulator** — instructor-style oral and practical prompts with rubrics, self-grading, missed-prompt review, and logbook export
 - **Final sail trainer** — saved integrated skipper scenarios for pre-departure, weather, crew briefing, helm commands, tacks, jibes, rules, tides, current, crew overboard, docking, closeout, weak-decision review, and logbook export
-- **Practice tests** — 165+ question bank with saved 25-question, 50-question, full-bank, weak-area, weather, category, practical-skills review, category mastery, and logbook export
+- **Practice tests** — 190+ question bank with saved 25-question, 50-question, full-bank, weak-area, weather, category, practical-skills review, category mastery, and logbook export
 - **Readiness dashboard** — saved progress score and next actions from checklist, plan, logbook, quiz stats, weak areas, and self-check gates
 - **Boat-parts trainer** — saved clickable sloop diagram and function quiz for hull, rigging, sails, deck hardware, control lines, weak review, and logbook export
 - **Rigging and sail handling trainer** — saved line-function quiz, hoist/lower sequence builder, winch and loaded-line safety decisions, weak review, and logbook export

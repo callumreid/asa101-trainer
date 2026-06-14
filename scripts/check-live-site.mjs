@@ -6,7 +6,7 @@ const pageChecks = [
   ["/checkride", ["Checkride", "asa101.checkride.v1", "Save to logbook"]],
   ["/final-sail", ["Integrated skipper scenario", "asa101.finalSail.v1", "Save latest to logbook"]],
   ["/practical-skills", ["ASA 101 practical skills coach", "asa101.practicalSkills.v1", "Got it"]],
-  ["/practice-tests", ["Bank size", "165+ question", "Weather", "Practical", "asa101.weak.v1", "asa101.testSessions.v1", "Save latest to logbook"]],
+  ["/practice-tests", ["Bank size", "190+ question", "Weather", "Practical", "asa101.weak.v1", "asa101.testSessions.v1", "Save latest to logbook"]],
   ["/flashcards", ["Category mastery", "Hard", "Easy"]],
   ["/points-of-sail", ["Saved wind-angle lab", "asa101.pointsOfSail.v1", "Save latest to logbook"]],
   ["/right-of-way", ["Saved stand-on/give-way trainer", "asa101.rightOfWay.v1", "Save latest to logbook"]],
@@ -103,7 +103,7 @@ for (const route of sitemapRoutes) {
 }
 
 const serviceWorker = await textGet("/service-worker.js");
-for (const marker of ["pwa48", "/simulator", "/checkride", "/final-sail", "/practical-skills", "/practice-tests", "/flashcards", "/points-of-sail", "/right-of-way", "/boat-parts", "/rigging-sail-handling", "/sail-trim", "/reefing-heavy-weather", "/maneuvers", "/knots", "/docking-anchoring", "/safety", "/float-plan", "/crew-briefing", "/helm-commands", "/progress", "/logbook", "/gear", "/community", "/chartwork", "/weather", "/weather-trainer", "/tides-currents", "/vhf-radio", "/navigation-aids", "/navigation-lights", "/sound-signals", "/rules-road-game", "/crew-overboard", "/resources", "/sailing-terms"]) {
+for (const marker of ["pwa49", "/simulator", "/checkride", "/final-sail", "/practical-skills", "/practice-tests", "/flashcards", "/points-of-sail", "/right-of-way", "/boat-parts", "/rigging-sail-handling", "/sail-trim", "/reefing-heavy-weather", "/maneuvers", "/knots", "/docking-anchoring", "/safety", "/float-plan", "/crew-briefing", "/helm-commands", "/progress", "/logbook", "/gear", "/community", "/chartwork", "/weather", "/weather-trainer", "/tides-currents", "/vhf-radio", "/navigation-aids", "/navigation-lights", "/sound-signals", "/rules-road-game", "/crew-overboard", "/resources", "/sailing-terms"]) {
   if (!serviceWorker.includes(marker)) failures.push(`service-worker missing ${marker}`);
 }
 
