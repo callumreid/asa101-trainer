@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ASA 101 Resources and Sources - Official Standards, Certification Paths, Weather</title>
-<meta name="description" content="Interactive ASA 101 resource finder and authoritative sources: ASA standards, ASA 103, ASA 104, ASA 105, ASA 114, US Sailing paths, USCG navigation rules, vessel safety checks, NWS marine weather, boat systems, auxiliary power, fueling safety, gear, schools, crew finders, and aids to navigation.">
+<meta name="description" content="Interactive ASA 101 resource quest, resource finder, and authoritative sources: ASA standards, US Sailing paths, USCG navigation rules, vessel safety checks, NWS marine weather, gear, schools, crew finders, podcasts, forums, and boat marketplaces.">
 <link rel="canonical" href="https://sailingtrainer.com/resources">
 <meta property="og:title" content="ASA 101 Resources and Sources">
-<meta property="og:description" content="Search official standards, vessel safety checks, required gear references, gear links, schools, crew finders, and sailing sources behind the free ASA 101 trainer.">
+<meta property="og:description" content="Build a saved sailing resource quest from official standards, safety checks, weather, gear, schools, crew finders, podcasts, forums, and boat marketplaces.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ASA 101 Resources and Sources">
-<meta name="twitter:description" content="Search official standards, vessel safety checks, gear links, schools, crew finders, and sailing sources.">
+<meta name="twitter:description" content="Build a saved sailing resource quest from official standards, safety checks, weather, gear, schools, crew finders, and buying links.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -32,7 +32,7 @@
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/resources#learning-resource","url":"https://sailingtrainer.com/resources","name":"ASA 101 Resources and Sources - Official Standards, Certification Paths, Weather","headline":"ASA 101 Resources and Sources - Official Standards, Certification Paths, Weather","description":"Interactive ASA 101 resource finder and authoritative sources behind Sailing Trainer: ASA standards, ASA 103, ASA 104, ASA 105, ASA 114, US Sailing paths, USCG navigation rules, federal recreational boat requirements, vessel safety checks, NWS marine weather, boat systems, auxiliary power, fueling safety, gear, schools, crew finders, and aids to navigation.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Study guide","about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"ASA 103"},{"@type":"Thing","name":"ASA 104"},{"@type":"Thing","name":"vessel safety check"},{"@type":"Thing","name":"sailboat systems"},{"@type":"Thing","name":"basic keelboat sailing"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/resources#learning-resource","url":"https://sailingtrainer.com/resources","name":"ASA 101 Resources and Sources - Official Standards, Certification Paths, Weather","headline":"ASA 101 Resources and Sources - Official Standards, Certification Paths, Weather","description":"Interactive ASA 101 resource quest, resource finder, and authoritative sources behind Sailing Trainer: ASA standards, ASA 103, ASA 104, ASA 105, ASA 114, US Sailing paths, USCG navigation rules, federal recreational boat requirements, vessel safety checks, NWS marine weather, boat systems, auxiliary power, fueling safety, gear, schools, crew finders, podcasts, forums, boat marketplaces, and aids to navigation.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Study guide","Learning activity"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"ASA 103"},{"@type":"Thing","name":"ASA 104"},{"@type":"Thing","name":"vessel safety check"},{"@type":"Thing","name":"sailing gear"},{"@type":"Thing","name":"crew finder"},{"@type":"Thing","name":"sailboats for sale"},{"@type":"Thing","name":"basic keelboat sailing"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -73,6 +73,54 @@
   <div class="toolbar" id="resourceFilters"></div>
   <p class="mini" id="resourceCount">Showing resources</p>
   <div id="resourceResults" class="grid"></div>
+</section>
+
+<section class="card" id="resourceQuest">
+  <h2 style="margin-top:0">Resource quest</h2>
+  <p class="mini">Convert trusted sources into a short sailing task list for the next week or month.</p>
+  <div class="statbar">
+    <div class="stat"><span class="mini">Tasks done</span><b id="questDoneBox">0/0</b></div>
+    <div class="stat"><span class="mini">Focus</span><b id="questFocusBox">start</b></div>
+    <div class="stat"><span class="mini">Saved plans</span><b id="questPlanBox">0</b></div>
+    <div class="stat"><span class="mini">Updated</span><b id="questUpdatedBox">-</b></div>
+  </div>
+  <div class="tool-grid">
+    <label for="questGoal">Goal
+      <select id="questGoal" onchange="renderResourceQuest()">
+        <option value="pass">Pass ASA 101</option>
+        <option value="water">Get more time on boats</option>
+        <option value="gear">Be class-kit ready</option>
+        <option value="buy">Research a first boat</option>
+        <option value="cruise">Move toward cruising</option>
+      </select>
+    </label>
+    <label for="questRegion">Region
+      <select id="questRegion" onchange="renderResourceQuest()">
+        <option value="anywhere">Anywhere / online</option>
+        <option value="west">West Coast</option>
+        <option value="chesapeake">Chesapeake</option>
+        <option value="greatlakes">Great Lakes / inland</option>
+        <option value="coastal">Coastal U.S.</option>
+      </select>
+    </label>
+    <label for="questBudget">Budget posture
+      <select id="questBudget" onchange="renderResourceQuest()">
+        <option value="free">Free first</option>
+        <option value="minimal">Buy only essentials</option>
+        <option value="build">Build a durable kit</option>
+      </select>
+    </label>
+    <label for="questTimeline">Timeline
+      <select id="questTimeline" onchange="renderResourceQuest()">
+        <option value="week">This week</option>
+        <option value="month">30 days</option>
+        <option value="after">After class</option>
+      </select>
+    </label>
+  </div>
+  <div id="questBoard" class="grid"></div>
+  <p><button class="btn" onclick="saveResourceQuest()">Save quest</button><button class="btn secondary" onclick="copyResourceQuest()">Copy quest</button><button class="btn secondary" onclick="saveQuestToLogbook()">Save to logbook</button><button class="btn secondary" onclick="resetResourceQuest()">Reset checks</button></p>
+  <p class="mini" id="questStatus">No saved resource quest yet.</p>
 </section>
 
 <h2>Official ASA material</h2>
@@ -140,6 +188,7 @@
 <li><a href="https://www.boatus.com/expert-advice/expert-advice-archive/2026/january/the-boat-survey/">BoatUS - The Boat Survey</a> - survey-day expectations and buyer-side survey context.</li>
 <li><a href="https://www.discoverboating.com/buying/buying-a-used-boat-checklist">Discover Boating - Buying a Used Boat Checklist</a> - used-boat process from seller questions to inspection, sea trial, surveyor, title, and payment.</li>
 <li><a href="https://www.practical-sailor.com/sails-rigging-deckgear/a-guide-to-buying-your-first-sailboat/">Practical Sailor - A Guide to Buying Your First Sailboat</a> - ownership costs beyond the purchase price.</li>
+<li><a href="https://www.yachtworld.com/boats-for-sale/type-sail/">YachtWorld sailboats</a>, <a href="https://www.boattrader.com/boats/type-sail/">Boat Trader sailboats</a>, <a href="https://www.sailboatlistings.com/">Sailboat Listings</a>, and <a href="https://sbo.sailboatowners.com/classified2/adsmanager.php">Sailboat Owners classifieds</a> - marketplaces for vocabulary, pricing context, and listing-triage practice before contacting sellers.</li>
 </ul>
 
 <h2>Safety, gear, and weather</h2>
@@ -247,7 +296,11 @@ const RESOURCE_CARDS=[
   {title:"BoatUS boat evaluation checklist",type:"buying",url:"https://www.boatus.com/app/views/201805/checklist.asp",text:"Preliminary used-boat inspection checklist for first-boat research."},
   {title:"BoatUS boat survey guide",type:"buying",url:"https://www.boatus.com/expert-advice/expert-advice-archive/2026/january/the-boat-survey/",text:"Survey-day expectations and buyer-side survey context."},
   {title:"Discover Boating used boat checklist",type:"buying",url:"https://www.discoverboating.com/buying/buying-a-used-boat-checklist",text:"Used-boat buying sequence covering seller questions, in-person inspection, sea trial, marine surveyor, title, and payment."},
-  {title:"Practical Sailor first sailboat guide",type:"buying",url:"https://www.practical-sailor.com/sails-rigging-deckgear/a-guide-to-buying-your-first-sailboat/",text:"Ownership costs and first sailboat buying context beyond the purchase price."}
+  {title:"Practical Sailor first sailboat guide",type:"buying",url:"https://www.practical-sailor.com/sails-rigging-deckgear/a-guide-to-buying-your-first-sailboat/",text:"Ownership costs and first sailboat buying context beyond the purchase price."},
+  {title:"YachtWorld sailboats",type:"buying",url:"https://www.yachtworld.com/boats-for-sale/type-sail/",text:"Brokered sailboat listings for regional price context and inventory research."},
+  {title:"Boat Trader sailboats",type:"buying",url:"https://www.boattrader.com/boats/type-sail/",text:"Broad U.S. sailboat marketplace for filtering by length, price, location, and seller type."},
+  {title:"Sailboat Listings",type:"buying",url:"https://www.sailboatlistings.com/",text:"Long-running owner-listed sailboat classifieds with varied listing detail and pricing."},
+  {title:"Sailboat Owners classifieds",type:"buying",url:"https://sbo.sailboatowners.com/classified2/adsmanager.php",text:"Owner-community classifieds for older production sailboats and parts context."}
 ];
 function escResource(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
 function setResourceFilter(filter){activeResourceFilter=filter;renderResourceFinder()}
@@ -260,6 +313,112 @@ function renderResourceFinder(){
   document.getElementById("resourceResults").innerHTML=matches.map(function(card){return"<a class='card' href='"+escResource(card.url)+"' style='text-decoration:none;color:var(--text)'><span class='pill'>"+escResource(card.type)+"</span><h3>"+escResource(card.title)+"</h3><p>"+escResource(card.text)+"</p></a>"}).join("")||"<div class='callout'>No match. Try broader terms like rules, weather, gear, school, crew, survey, or docking.</div>";
 }
 renderResourceFinder();
+const resourceQuestKey="asa101.resourceQuest.v1";
+const questControls=["questGoal","questRegion","questBudget","questTimeline"];
+let resourceQuestState=loadResourceQuest();
+let currentQuestTasks=[];
+questControls.forEach(function(id){const saved=resourceQuestState.controls&&resourceQuestState.controls[id];if(saved&&document.getElementById(id))document.getElementById(id).value=saved;});
+function loadResourceQuest(){try{const saved=JSON.parse(localStorage.getItem(resourceQuestKey)||"{}");return saved&&typeof saved==="object"?saved:{}}catch(err){return {}}}
+function writeResourceQuest(next){resourceQuestState=Object.assign({},resourceQuestState,next);try{localStorage.setItem(resourceQuestKey,JSON.stringify(resourceQuestState));}catch(err){}}
+function questState(){return Object.fromEntries(questControls.map(function(id){return[id,document.getElementById(id).value]}))}
+function checkedQuestIds(){return resourceQuestState.checked&&typeof resourceQuestState.checked==="object"?resourceQuestState.checked:{}}
+function task(id,type,title,action,why,links){return{id:id,type:type,title:title,action:action,why:why,links:links}}
+const QUEST_TASKS={
+  standard:task("standard","official","Verify the ASA 101 standard","Read the ASA 101 course page or public standards PDF, then write three knowledge topics and three on-water skills you want an instructor to observe.","Official standards keep the trainer tied to real beginner keelboat outcomes instead of random internet advice.",[{label:"ASA 101 course",url:"https://americansailing.com/learn-to-sail/certifications/asa-101-keelboat-sailing-1/"},{label:"Standards audit",url:"/standards-audit"}]),
+  school:task("school","instruction","Find a real instruction path","Search ASA and US Sailing school finders. Ask about boat type, class size, instructor time, practice sails, PFD policy, and weather cancellation policy.","Seat time with a qualified instructor is the fastest way to turn vocabulary into judgment.",[{label:"ASA school finder",url:"https://americansailing.com/find-a-school/"},{label:"US Sailing school finder",url:"https://www.ussailing.org/education/adult/certification-courses-endorsements/find-a-school/"}]),
+  test:task("test","practice","Prove written readiness","Run adaptive mastery or a 50-question test, review every miss, and save the exam debrief plan.","A score without debrief is fragile. The debrief turns missed questions into repairs.",[{label:"Practice tests",url:"/practice-tests"},{label:"Exam cram",url:"/exam-cram"}]),
+  finalSail:task("finalSail","practice","Rehearse the complete skipper loop","Run the final-sail scenario or practical checkoff, then log the weakest station.","The practical checkoff connects weather, crew communication, boat handling, rules, COB, return, secure, and knots.",[{label:"Final sail",url:"/final-sail"},{label:"Practical skills",url:"/practical-skills"}]),
+  vessel:task("vessel","safety","Run a dockside safety source check","Compare the vessel-check trainer against USCG Auxiliary VSC expectations: PFDs, throwable, registration, lights, extinguisher, distress signals, sound, battery, ventilation, and weather.","Required gear is useful only when it is aboard, serviceable, accessible, and known to the crew.",[{label:"Vessel-check trainer",url:"/vessel-check"},{label:"USCG Auxiliary VSC",url:"https://cgaux.org/vsc/"}]),
+  pfd:task("pfd","safety","Confirm PFD fit and access","Check whether the school provides PFDs. If buying, confirm USCG approval, proper size, serviceable condition, and whether it can be worn comfortably while trimming and steering.","The best PFD is one you can actually wear and use before an emergency.",[{label:"USCG life jacket wear",url:"https://uscgboating.org/recreational-boaters/life-jacket-wear-wearing-your-life-jacket.php"},{label:"BoatUS life jackets",url:"https://boatus.org/boating-safety/life-jackets/types/"}]),
+  weather:task("weather","weather","Build a local marine-weather habit","Find your local NWS marine page, note wind, gusts, visibility, waves or chop, advisories, thunderstorms, and the return-time window before you plan a sail.","Beginner sailors need conservative no-go and return-early triggers more than heroic weather tolerance.",[{label:"NWS marine weather",url:"https://www.weather.gov/marine/"},{label:"Weather trainer",url:"/weather-trainer"}]),
+  gear:task("gear","gear","Pack the class kit","Use the gear guide to decide what to bring, buy, borrow, or delay: gloves, non-marking shoes, sun protection, water, layers, dry bag, notebook, and foul-weather shell.","Comfort, grip, hydration, visibility, and dry storage preserve learning time.",[{label:"Gear guide",url:"/gear"},{label:"American Sailing gear",url:"https://americansailing.com/articles/gear-guide-for-beginner-sailors/"}]),
+  buyEssentials:task("buyEssentials","gear","Buy only high-value essentials","If budget is tight, start with gloves, non-marking shoes if needed, sun protection, water bottle, and a small dry bag. Borrow or delay specialized gear until local sailing proves the need.","Early gear mistakes come from buying for a fantasy route instead of next week's boat and weather.",[{label:"Sailing gloves",url:"https://www.amazon.com/s?k=sailing+gloves&tag=sailingtraine-20"},{label:"Foul-weather gear",url:"https://www.amazon.com/s?k=sailing+foul+weather+gear&tag=sailingtraine-20"}]),
+  durableKit:task("durableKit","gear","Fit-check a durable kit","Try gloves, PFD, shoes, and foul-weather layers in sailing positions before upgrading. Check range of motion, sheet grip, visibility, and whether layers work wet.","Better gear should make it easier to sail calmly, not just look more nautical.",[{label:"West Marine gloves",url:"https://www.westmarine.com/search?q=sailing%20gloves"},{label:"West Marine foulies",url:"https://www.westmarine.com/foul-weather-gear/"}]),
+  water:task("water","community","Get one more boat day","Ask your school, community sailing center, yacht club, or crew list for a beginner-friendly practice sail. Be specific about schedule and current skill level.","Regular low-pressure boat time builds trim, docking, communication, and weather judgment faster than browsing alone.",[{label:"Community planner",url:"/community"},{label:"US Sailing school finder",url:"https://www.ussailing.org/education/adult/certification-courses-endorsements/find-a-school/"}]),
+  crew:task("crew","community","Post a better crew note","Build a short crew outreach note with local water, availability, experience, gear, and what you can offer. Copy it to one crew list or club contact.","Skippers can say yes faster when your note is honest, local, and easy to evaluate.",[{label:"Crew outreach builder",url:"/community"},{label:"Latitude 38 Crew List",url:"https://www.latitude38.com/crew-list-home/"}]),
+  west:task("west","community","Use the West Coast queue","Check Latitude 38 Crew List and queue one Good Jibes episode tied to your local water or sailing goal.","Regional sources surface local clubs, crew needs, weather habits, and boat types.",[{label:"Latitude 38 Crew List",url:"https://www.latitude38.com/crew-list-home/"},{label:"Good Jibes",url:"https://www.latitude38.com/good-jibes-latitude-38s-podcast/"}]),
+  chesapeake:task("chesapeake","community","Use the Chesapeake queue","Check SpinSheet Crew Finder and search for a beginner-friendly crew party, school, or club night.","A regional crew finder beats generic advice when the goal is actual time aboard.",[{label:"SpinSheet Crew Finder",url:"https://www.spinsheet.com/crew-finder"},{label:"Community planner",url:"/community"}]),
+  forum:task("forum","community","Search before posting","Search r/sailing, SailNet, and Cruisers Forum for your exact question. Save the three most useful answers and one follow-up question for an instructor.","Forums are most valuable when they sharpen questions for real local mentors.",[{label:"r/sailing",url:"https://www.reddit.com/r/sailing/"},{label:"SailNet",url:"https://www.sailnet.com/"}]),
+  podcast:task("podcast","community","Queue one seamanship episode","Listen to one On the Wind, Quarterdeck, Boat Galley, or Good Jibes episode, then write one seamanship habit to practice on the next sail.","Podcasts are best as a source of judgment patterns, not background noise.",[{label:"On the Wind",url:"https://archive.59-north.com/podcast"},{label:"The Boat Galley",url:"https://theboatgalley.com/podcast/"}]),
+  buying:task("buying","buying","Browse listings without falling in love","Triage three sailboat listings and write missing questions before contacting anyone: title, records, rigging age, sails, engine, storage, survey, sea trial, and insurance.","Listing practice teaches vocabulary while protecting beginners from expensive urgency.",[{label:"Boat-buying worksheet",url:"/boat-buying"},{label:"YachtWorld sailboats",url:"https://www.yachtworld.com/boats-for-sale/type-sail/"}]),
+  survey:task("survey","buying","Define survey and sea-trial gates","Before an offer, decide when you require a survey, haulout, sea trial, title check, lien check, storage quote, and insurance quote.","A cheap boat is not cheap if inspection, storage, rigging, sails, engine, or title problems are unknown.",[{label:"Discover Boating used boat checklist",url:"https://www.discoverboating.com/buying/buying-a-used-boat-checklist"},{label:"BoatUS survey guide",url:"https://www.boatus.com/expert-advice/expert-advice-archive/2026/january/the-boat-survey/"}]),
+  systems:task("systems","cruising","Preview cruising systems","Run one boat-systems troubleshooting scenario and write three questions about batteries, bilge, seacocks, fuel, cooling water, head, freshwater, and shore power.","Moving toward cruising means learning systems before they fail underway.",[{label:"Boat systems trainer",url:"/boat-systems"},{label:"ASA 104 systems",url:"https://americansailing.com/articles/asa-104-bareboat-cruising-what-youll-learn/"}]),
+  path:task("path","path","Pick the next certification path","Compare ASA 103/104/105/114 with US Sailing Basic Cruising and Bareboat Cruising, then save school questions for the next course.","After ASA 101, the next best move depends on whether you want daysailing, cruising, navigation, chartering, or catamarans.",[{label:"Certification path planner",url:"/certification-path"},{label:"American Sailing certifications",url:"https://americansailing.com/learn-to-sail/certifications/"}]),
+  proof:task("proof","record","Save the plan and one logbook note","Save this quest, export progress if needed, and add one logbook note naming the next real-world action.","The site becomes more useful when resource work feeds readiness, progress backup, and next drills.",[{label:"Readiness dashboard",url:"/readiness"},{label:"Progress backup",url:"/progress"}])
+};
+function uniqueTasks(ids){const seen={};return ids.map(function(id){return QUEST_TASKS[id]}).filter(function(item){if(!item||seen[item.id])return false;seen[item.id]=true;return true;})}
+function buildQuestTasks(state){
+  let ids=["standard","school","vessel","weather","gear","test","finalSail","proof"];
+  if(state.questGoal==="water")ids=["water","crew","school","gear","weather","vessel","forum","podcast","proof"];
+  if(state.questGoal==="gear")ids=["gear","pfd","buyEssentials","weather","vessel","water","proof"];
+  if(state.questGoal==="buy")ids=["buying","survey","forum","vessel","systems","weather","water","proof"];
+  if(state.questGoal==="cruise")ids=["path","systems","weather","vessel","podcast","forum","crew","proof"];
+  if(state.questRegion==="west")ids.splice(2,0,"west");
+  if(state.questRegion==="chesapeake")ids.splice(2,0,"chesapeake");
+  if(state.questRegion==="greatlakes")ids.splice(2,0,"school");
+  if(state.questRegion==="coastal")ids.splice(2,0,"weather");
+  if(state.questBudget==="free")ids.splice(3,0,"forum");
+  if(state.questBudget==="minimal")ids.splice(3,0,"buyEssentials");
+  if(state.questBudget==="build")ids.splice(3,0,"durableKit");
+  if(state.questTimeline==="after")ids.splice(ids.length-1,0,"path","buying");
+  const tasks=uniqueTasks(ids);
+  return state.questTimeline==="week"?tasks.slice(0,6):tasks.slice(0,9);
+}
+function questSummaryLines(tasks){
+  const checked=checkedQuestIds();
+  return tasks.map(function(item){return(checked[item.id]?"[x] ":"[ ] ")+item.title+" - "+item.action+" Links: "+item.links.map(function(link){return link.label+" ("+link.url+")"}).join("; ")})
+}
+function renderResourceQuest(){
+  const state=questState();
+  currentQuestTasks=buildQuestTasks(state);
+  const checked=checkedQuestIds();
+  const done=currentQuestTasks.filter(function(item){return checked[item.id]}).length;
+  document.getElementById("questDoneBox").textContent=done+"/"+currentQuestTasks.length;
+  document.getElementById("questFocusBox").textContent=state.questGoal;
+  document.getElementById("questPlanBox").textContent=Array.isArray(resourceQuestState.plans)?resourceQuestState.plans.length:0;
+  document.getElementById("questUpdatedBox").textContent=resourceQuestState.savedAt?String(resourceQuestState.savedAt).slice(0,10):"-";
+  document.getElementById("questBoard").innerHTML=currentQuestTasks.map(function(item){
+    const linkHtml=item.links.map(function(link){return"<a class='btn secondary' href='"+escResource(link.url)+"'>"+escResource(link.label)+"</a>"}).join("");
+    return"<article class='card'><label class='choice' style='margin-top:0'><input type='checkbox' "+(checked[item.id]?"checked":"")+" onchange='toggleQuestTask(\""+escResource(item.id)+"\",this.checked)'> <strong>"+escResource(item.title)+"</strong><br><span class='mini'>"+escResource(item.type)+"</span></label><p>"+escResource(item.action)+"</p><p class='mini'>"+escResource(item.why)+"</p><p>"+linkHtml+"</p></article>";
+  }).join("");
+  document.getElementById("questStatus").textContent=resourceQuestState.savedAt?"Saved resource quest from "+String(resourceQuestState.savedAt).slice(0,10)+".":"No saved resource quest yet.";
+}
+function toggleQuestTask(id,value){
+  const checked=Object.assign({},checkedQuestIds());
+  if(value)checked[id]=new Date().toISOString();else delete checked[id];
+  writeResourceQuest({checked:checked,controls:questState()});
+  renderResourceQuest();
+}
+function saveResourceQuest(){
+  const state=questState(), tasks=buildQuestTasks(state), checked=checkedQuestIds();
+  const done=tasks.filter(function(item){return checked[item.id]}).length;
+  const plan={date:new Date().toISOString().slice(0,10),goal:state.questGoal,region:state.questRegion,budget:state.questBudget,timeline:state.questTimeline,done:done,total:tasks.length};
+  const plans=[plan].concat(Array.isArray(resourceQuestState.plans)?resourceQuestState.plans:[]).slice(0,10);
+  writeResourceQuest({controls:state,tasks:tasks.map(function(item){return{id:item.id,title:item.title,type:item.type,action:item.action}}),plans:plans,savedAt:new Date().toISOString()});
+  document.getElementById("questStatus").textContent="Saved resource quest with "+done+"/"+tasks.length+" tasks checked.";
+  if(window.va)window.va("event","resource_quest_saved",{goal:state.questGoal,region:state.questRegion,done:done,total:tasks.length});
+  renderResourceQuest();
+}
+function copyResourceQuest(){
+  const text=["Sailing Trainer resource quest",new Date().toISOString().slice(0,10),"",questSummaryLines(currentQuestTasks).join("\n")].join("\n");
+  if(navigator.clipboard){navigator.clipboard.writeText(text);document.getElementById("questStatus").textContent="Quest copied.";}else{document.getElementById("questStatus").textContent=text;}
+  if(window.va)window.va("event","resource_quest_copied",{tasks:currentQuestTasks.length});
+}
+function saveQuestToLogbook(){
+  const tasks=currentQuestTasks.length?currentQuestTasks:buildQuestTasks(questState());
+  if(!tasks.length){document.getElementById("questStatus").textContent="Build a quest first.";return}
+  const checked=checkedQuestIds(), done=tasks.filter(function(item){return checked[item.id]}).length;
+  let logs=[];try{const raw=JSON.parse(localStorage.getItem("asa101.logbook.v1")||"[]");if(Array.isArray(raw))logs=raw}catch(err){}
+  const next=tasks.find(function(item){return !checked[item.id]})||tasks[0];
+  logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Resource quest",location:"Browser resource planning",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round((done/Math.max(1,tasks.length))*5))),skills:["weather call","float plan","crew briefing"],notes:"Resource quest: "+done+"/"+tasks.length+" tasks checked. "+questSummaryLines(tasks).slice(0,4).join(" "),next:next?"Next resource task: "+next.title+" - "+next.action:"Run another resource quest after the next sail."});
+  try{localStorage.setItem("asa101.logbook.v1",JSON.stringify(logs));document.getElementById("questStatus").textContent="Saved resource quest to local logbook.";if(window.va)window.va("event","resource_quest_saved_to_logbook",{done:done,total:tasks.length});}catch(err){document.getElementById("questStatus").textContent="Could not save to logbook in this browser.";}
+}
+function resetResourceQuest(){
+  if(!confirm("Clear checked resource-quest tasks?"))return;
+  writeResourceQuest({checked:{}});
+  renderResourceQuest();
+}
+renderResourceQuest();
 </script>
 <!-- Offline support -->
 <script>
