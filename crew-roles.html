@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ASA 101 Crew Role Rotation Board - Helm, Trim, Lookout, Safety</title>
-<meta name="description" content="Build a saved ASA 101 crew role rotation board for helm, main trim, jib trim, lookout, navigator, safety observer, and dockline jobs across practice drills.">
+<title>ASA 101 Crew Role Rotation Board & Call Simulator</title>
+<meta name="description" content="Build a saved ASA 101 crew role rotation board and practice scored cockpit call-and-response scenarios for helm, trim, lookout, safety, weather, crew-overboard, and dockline jobs.">
 <link rel="canonical" href="https://sailingtrainer.com/crew-roles">
-<meta property="og:title" content="ASA 101 Crew Role Rotation Board">
-<meta property="og:description" content="Assign and rotate helm, trimmer, lookout, navigator, safety, and dockline jobs across ASA 101 on-water drills.">
+<meta property="og:title" content="ASA 101 Crew Role Rotation Board & Call Simulator">
+<meta property="og:description" content="Assign crew jobs and practice scored cockpit calls for tacks, traffic, gusts, docklines, weather triggers, and crew-overboard roles.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -20,8 +20,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ASA 101 Crew Role Rotation Board">
-<meta name="twitter:description" content="Saved crew coordination practice for helm, trim, lookout, safety, dockline, and skipper command roles.">
+<meta name="twitter:title" content="ASA 101 Crew Role Rotation Board & Call Simulator">
+<meta name="twitter:description" content="Saved crew coordination practice for role rotations, cockpit calls, weak-role review, and logbook export.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -39,12 +39,28 @@ textarea{min-height:98px;resize:vertical}
 .role-table th{background:var(--mid)}
 .script-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
 .brief-box{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+.call-layout{display:grid;grid-template-columns:minmax(260px,0.95fr) minmax(280px,1.05fr);gap:16px;align-items:start}
+.cockpit-scene{border:1px solid var(--border);border-radius:8px;background:linear-gradient(180deg,#dff6ff 0%,#f6fbff 48%,#d7f0f5 49%,#eff8f3 100%);min-height:320px;overflow:hidden}
+.call-panel{border:1px solid var(--border);border-radius:8px;padding:14px;background:var(--bg)}
+.call-feed{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.role-chip{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--border);border-radius:999px;padding:5px 9px;background:var(--card);font-size:13px}
+.role-chip strong{color:var(--accent)}
+.choice-grid{display:grid;gap:8px;margin-top:12px}
+.choice-grid button{text-align:left;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit;padding:10px 12px;cursor:pointer}
+.choice-grid button:hover,.choice-grid button:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.choice-grid button.correct{border-color:#168a4a;background:#eefaf2}
+.choice-grid button.missed{border-color:#b9462f;background:#fff4ef}
+.call-feedback{margin-top:12px;padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:var(--mid)}
+.call-feedback.good{border-color:#168a4a;background:#eefaf2}
+.call-feedback.bad{border-color:#b9462f;background:#fff4ef}
+.weak-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
 @media(max-width:720px){.role-table{display:block;overflow-x:auto;white-space:nowrap}.role-table td,.role-table th{min-width:160px}}
+@media(max-width:820px){.call-layout{grid-template-columns:1fr}.cockpit-scene{min-height:260px}}
 </style>
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/crew-roles#learning-resource","url":"https://sailingtrainer.com/crew-roles","name":"ASA 101 Crew Role Rotation Board - Helm, Trim, Lookout, Safety","headline":"ASA 101 Crew Role Rotation Board - Helm, Trim, Lookout, Safety","description":"Build a saved ASA 101 crew role rotation board for helm, main trim, jib trim, lookout, navigator, safety observer, and dockline jobs across practice drills.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Practice activity","Worksheet"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"basic keelboat sailing"},{"@type":"Thing","name":"crew coordination"},{"@type":"Thing","name":"helm commands"}],"teaches":["crew coordination","helm commands","line handling","lookout duties","crew-overboard roles","docking roles"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/crew-roles#learning-resource","url":"https://sailingtrainer.com/crew-roles","name":"ASA 101 Crew Role Rotation Board and Call Simulator","headline":"ASA 101 Crew Role Rotation Board and Call Simulator","description":"Build a saved ASA 101 crew role rotation board and practice scored cockpit call-and-response scenarios for helm, trim, lookout, safety, weather, crew-overboard, and dockline jobs.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Practice activity","Worksheet","Simulation","Quiz"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"basic keelboat sailing"},{"@type":"Thing","name":"crew coordination"},{"@type":"Thing","name":"helm commands"}],"teaches":["crew coordination","helm commands","crew responses","line handling","lookout duties","crew-overboard roles","docking roles","weather trigger calls"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -61,18 +77,40 @@ textarea{min-height:98px;resize:vertical}
   <a href="/logbook">Logbook</a>
 </header>
 <main>
-<h1>ASA 101 crew role rotation board</h1>
-<p class="lead">Practice like a crew, not a passenger list. Build a rotation for helm, trim, lookout, navigator, safety observer, and dockline jobs, then save it to the practice session and logbook.</p>
+<h1>ASA 101 crew role rotation board and call simulator</h1>
+<p class="lead">Practice like a crew, not a passenger list. Build a rotation for helm, trim, lookout, navigator, safety observer, and dockline jobs, then rehearse the exact cockpit calls that keep maneuvers controlled.</p>
 
-<div class="callout"><strong>Why this matters:</strong> beginner keelboat standards expect both skipper and crew ability. Good role rotation makes every student give commands, respond correctly, trim, watch traffic, handle lines, and brief safety.</div>
+<div class="callout"><strong>Why this matters:</strong> beginner keelboat standards expect both skipper and crew ability. Good role rotation makes every student give commands, respond correctly, trim, watch traffic, handle lines, and brief safety. The call simulator turns those standards into scored, repeatable cockpit decisions.</div>
 
 <div class="statbar">
   <div class="stat"><span class="mini">Saved plans</span><b id="planCountBox">0</b></div>
   <div class="stat"><span class="mini">Completed rotations</span><b id="completeBox">0</b></div>
+  <div class="stat"><span class="mini">Call reps</span><b id="callRepBox">0</b></div>
+  <div class="stat"><span class="mini">Best call</span><b id="callBestBox">0%</b></div>
+  <div class="stat"><span class="mini">Weak roles</span><b id="weakRoleBox">0</b></div>
   <div class="stat"><span class="mini">Crew size</span><b id="crewBox">0</b></div>
   <div class="stat"><span class="mini">Drills in plan</span><b id="drillBox">0</b></div>
   <div class="stat"><span class="mini">Last focus</span><b id="focusBox">none</b></div>
 </div>
+
+<section class="card">
+  <h2 style="margin-top:0">Cockpit call-and-response simulator</h2>
+  <p class="mini">Choose the call or action that gives the skipper usable information, preserves margin, and matches the role you were assigned.</p>
+  <div class="call-layout">
+    <div class="cockpit-scene" id="callScene" aria-label="Visual cockpit scenario"></div>
+    <div class="call-panel">
+      <p id="callMeta" class="mini"></p>
+      <h3 id="callTitle" style="margin-top:0"></h3>
+      <p id="callPrompt"></p>
+      <div id="callFeed" class="call-feed"></div>
+      <div id="callChoices" class="choice-grid"></div>
+      <div id="callFeedback" class="call-feedback" hidden></div>
+      <p class="toolbar"><button class="btn secondary" onclick="nextCall()">Next call</button><button class="btn secondary" onclick="saveCallToLogbook()">Save latest call to logbook</button></p>
+    </div>
+  </div>
+  <h3>Weak call review</h3>
+  <div id="weakCallStage" class="weak-list"></div>
+</section>
 
 <section class="card">
   <h2 style="margin-top:0">Build role rotations</h2>
@@ -134,15 +172,132 @@ const DEFAULT_DRILLS={
   safety:["Vessel safety check round","Crew briefing role pass","Crew-overboard first minute","Emergency what-if card","Float-plan handoff","Return-trigger vote"],
   checkride:["Oral prompts afloat","Mixed skipper loop","Weak-symptom repeat","Crew-overboard talk-through","Dockline role pass","Secure and closeout"]
 };
+const CALL_SCENARIOS=[
+  {id:"not-ready-tack",role:"Jib trimmer",standard:"Crew response",scene:"tack",weakTitle:"Not-ready crew response",title:"Ready about with a fouled sheet",prompt:"Helm calls, \"Ready about?\" You are on jib trim. The lazy sheet is wrapped on the winch and a crewmate is still moving across the cockpit. What should you say?",cues:["Helm wants a clear answer","Sheet is fouled","Crew is not settled"],fix:"Say not ready, name the blocker, and hold the maneuver until the skipper confirms.",choices:[
+    {text:"Not ready. Sheet is fouled. Hold the tack.",score:100,why:"Correct. A useful not-ready response names the issue and gives the skipper a reason to wait."},
+    {text:"Ready, then try to clear the wrap during the tack.",score:25,why:"This hides the hazard from the skipper and can turn a routine tack into a loaded-line problem."},
+    {text:"Say nothing because the skipper will see it.",score:15,why:"Silence is not a crew response. The skipper needs explicit information before turning."}
+  ]},
+  {id:"traffic-lookout",role:"Lookout",standard:"Traffic and collision risk",scene:"traffic",weakTitle:"Lookout traffic call",title:"Steady-bearing crossing traffic",prompt:"You are lookout. A sailboat is two o'clock off the bow, on starboard tack, and its bearing is not changing. What is the best cockpit call?",cues:["Two o'clock off bow","Starboard-tack boat","Bearing steady"],fix:"Call bearing, vessel type, risk, and whether your boat should take early action.",choices:[
+    {text:"Sailboat two o'clock, starboard tack, steady bearing. We should alter early.",score:100,why:"Correct. The skipper gets position, rule context, and collision-risk information."},
+    {text:"Boat over there. I think it is fine.",score:30,why:"Too vague. It does not tell the skipper where to look or why the contact matters."},
+    {text:"Starboard means we have rights, so hold course.",score:20,why:"This mixes up the rule picture and ignores the steady-bearing risk."}
+  ]},
+  {id:"cob-pointer",role:"Safety observer",standard:"Crew-overboard first actions",scene:"cob",weakTitle:"Crew-overboard pointer role",title:"Crew overboard on the port side",prompt:"A crew member falls overboard to port. You are assigned safety observer and pointer. What is your role now?",cues:["Person in water","Pointer assigned","Boat still moving"],fix:"Point continuously, call location, keep eyes on the person, and let other crew throw flotation or handle lines.",choices:[
+    {text:"Point continuously and call \"crew overboard port side\" while keeping eyes on the person.",score:100,why:"Correct. Losing sight is one of the fastest ways to turn a recovery into a search."},
+    {text:"Leave the pointing job and help trim for the return.",score:25,why:"The boat needs a pointer more than another trimmer at this moment."},
+    {text:"Go below for blankets before the skipper asks.",score:20,why:"Warmth matters later; first the crew must keep the person in sight and get flotation out."}
+  ]},
+  {id:"dockline-fender",role:"Dockline and fender crew",standard:"Close-quarters line safety",scene:"dock",weakTitle:"Dockline and fender safety",title:"Final approach to a leeward dock",prompt:"You are on dockline and fender duty during a slow return. The boat is almost alongside and the skipper asks for line status. What is the safest response?",cues:["Slow approach","Line ready","Hands clear"],fix:"Report line and fender status, step only when instructed, and never use hands or feet as fenders.",choices:[
+    {text:"Bow line ready, fenders set, hands clear. I will step only when asked.",score:100,why:"Correct. It gives readiness without creating a finger, foot, or jumping hazard."},
+    {text:"I will jump to the dock and stop us with the bow line.",score:15,why:"Jumping and snubbing hard are common ways to get hurt or lose control."},
+    {text:"I can hold the boat off with my hands if we come in too close.",score:10,why:"Hands and feet are not fenders."}
+  ]},
+  {id:"gust-main-trim",role:"Main trimmer",standard:"Gust and heel response",scene:"gust",weakTitle:"Gust trim communication",title:"Gust line hits on a close reach",prompt:"A dark gust line reaches the boat. Heel increases and the helm loads up. You are main trimmer. What do you call and do?",cues:["Heel rising","Weather helm building","Boom path hazard"],fix:"Ease early, announce the action, keep crew clear of the boom, and retrim after the boat is back under control.",choices:[
+    {text:"Easing main. Watch the boom. I will trim back as we settle.",score:100,why:"Correct. The call reduces heel and tells the cockpit what is changing."},
+    {text:"Trim harder so the sail stops luffing.",score:20,why:"More trim can add heel and load when the boat already needs depowering."},
+    {text:"Wait for the helm to round up before touching the sheet.",score:35,why:"The trimmer can help before the skipper loses steering margin."}
+  ]},
+  {id:"weather-return",role:"Navigator and weather watch",standard:"Return trigger",scene:"weather",weakTitle:"Weather trigger call",title:"Return time meets a darkening sky",prompt:"You are navigator and weather watch. The planned return time is approaching, wind has built, and a dark line is moving over the route home. What is the useful crew call?",cues:["Return time close","Wind building","Dark line upwind"],fix:"State the trigger and recommend a conservative action while the boat still has sea room.",choices:[
+    {text:"Return trigger is here: wind is building and the route home is dark. Recommend reefing or turning back now.",score:100,why:"Correct. It connects the observation to the pre-briefed limit and an early action."},
+    {text:"Let's wait until the first squall hits so we know how strong it is.",score:15,why:"Beginner keelboats should preserve margin before the problem is on top of them."},
+    {text:"The forecast did not mention a warning, so keep sailing.",score:30,why:"The actual sky and water still matter. Forecasts do not replace onboard judgment."}
+  ]}
+];
 let store=loadStore();
+let currentCallIndex=0;
+let lastCallRun=null;
 function loadStore(){try{const parsed=JSON.parse(localStorage.getItem(KEY)||"{}");return parsed&&typeof parsed==="object"?parsed:{}}catch(err){return{}}}
 function writeStore(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(err){}}
 function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function countMap(value){return value&&typeof value==="object"?Object.keys(value).length:0}
 function names(){const raw=document.getElementById("crewNames").value.split(/\n|,/).map(function(name){return name.trim()}).filter(Boolean);return raw.length?raw:["Skipper","Crew A","Crew B"]}
 function libraryDrills(){try{const saved=JSON.parse(localStorage.getItem(DRILL_KEY)||"{}");return Array.isArray(saved.queue)?saved.queue.map(function(item){return item&&item.title?item.title:String(item)}).filter(Boolean):[]}catch(err){return[]}}
 function selectedDrills(){const focus=document.getElementById("focus").value, source=document.getElementById("source").value, lib=libraryDrills();return source==="library"&&lib.length?lib.slice(0,8):DEFAULT_DRILLS[focus].slice()}
 function rotationPlan(){const crew=names(), drills=selectedDrills();return drills.map(function(drill,index){const assignments={};ROLE_DEFS.forEach(function(role,rIndex){const person=crew[(index+rIndex)%crew.length];assignments[role.id]=person});return{index:index+1,drill,assignments,complete:!!(store.completed&&store.completed[index])}})}
-function render(){const plan=rotationPlan(), crew=names();document.getElementById("crewBox").textContent=crew.length;document.getElementById("drillBox").textContent=plan.length;document.getElementById("planCountBox").textContent=Array.isArray(store.plans)?store.plans.length:0;document.getElementById("completeBox").textContent=store.completed&&typeof store.completed==="object"?Object.keys(store.completed).length:0;document.getElementById("focusBox").textContent=document.getElementById("focus").selectedOptions[0].textContent;document.getElementById("rotationStage").innerHTML=tableHtml(plan);document.getElementById("scriptStage").innerHTML=ROLE_DEFS.map(function(role){return"<article class='card'><h3 style='margin-top:0'>"+esc(role.name)+"</h3><p>"+esc(role.script)+"</p></article>"}).join("");document.getElementById("briefStage").textContent=briefText(plan)}
+function callStats(){const runs=Array.isArray(store.callRuns)?store.callRuns:[];return{runs:runs.length,best:runs.reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0),weak:countMap(store.misses)}}
+function callSceneSvg(scenario){
+  const label=esc(scenario.role), title=esc(scenario.title);
+  const extras={
+    tack:"<path d='M105 195 C190 140 275 145 345 205' fill='none' stroke='#146a8c' stroke-width='4' stroke-dasharray='8 8'/><text x='102' y='218' font-size='14' fill='#235'>tack path</text><circle cx='275' cy='208' r='12' fill='#b9462f'/><text x='294' y='213' font-size='14' fill='#733'>fouled sheet</text>",
+    traffic:"<path d='M340 74 L280 108 L340 142 Z' fill='#f6f8fb' stroke='#25374a' stroke-width='3'/><path d='M278 108 L240 108' stroke='#b9462f' stroke-width='4'/><text x='230' y='62' font-size='14' fill='#733'>steady bearing</text><line x1='230' y1='70' x2='315' y2='106' stroke='#733' stroke-dasharray='5 5'/>",
+    cob:"<circle cx='92' cy='130' r='16' fill='#ffcf66' stroke='#8a5b00' stroke-width='3'/><path d='M130 122 L94 130' stroke='#b9462f' stroke-width='5'/><text x='44' y='102' font-size='14' fill='#733'>person in water</text>",
+    dock:"<rect x='328' y='38' width='42' height='250' fill='#9f7b5a'/><line x1='328' y1='68' x2='370' y2='68' stroke='#745136'/><line x1='328' y1='138' x2='370' y2='138' stroke='#745136'/><line x1='328' y1='208' x2='370' y2='208' stroke='#745136'/><circle cx='292' cy='154' r='10' fill='#f2f5f7' stroke='#25374a'/><text x='242' y='284' font-size='14' fill='#235'>step, do not jump</text>",
+    gust:"<path d='M30 82 C80 42 128 122 174 76 S252 114 306 70' fill='none' stroke='#25374a' stroke-width='5'/><path d='M306 70 l-18 -8 l8 18' fill='none' stroke='#25374a' stroke-width='5'/><text x='38' y='52' font-size='14' fill='#233'>gust line</text><line x1='214' y1='205' x2='294' y2='172' stroke='#b9462f' stroke-width='5'/><text x='282' y='166' font-size='14' fill='#733'>ease main</text>",
+    weather:"<path d='M38 76 C82 34 128 80 162 48 C194 18 248 44 276 78 C236 74 194 94 160 90 C114 86 84 100 38 76 Z' fill='#475563' opacity='.92'/><path d='M62 174 C122 138 206 138 302 170' fill='none' stroke='#b9462f' stroke-width='4' stroke-dasharray='7 7'/><text x='62' y='52' font-size='14' fill='#fff'>dark line</text><text x='58' y='198' font-size='14' fill='#733'>turn back trigger</text>"
+  }[scenario.scene]||"";
+  return "<svg viewBox='0 0 400 320' role='img' aria-label='"+title+"' width='100%' height='100%'><rect x='0' y='0' width='400' height='160' fill='#dff6ff'/><rect x='0' y='160' width='400' height='160' fill='#b9dee8'/><path d='M175 58 L225 58 L258 235 Q200 280 142 235 Z' fill='#ffffff' stroke='#25374a' stroke-width='4'/><path d='M200 60 L200 232' stroke='#25374a' stroke-width='3'/><path d='M201 74 L282 205' stroke='#146a8c' stroke-width='4'/><path d='M201 74 L134 210' stroke='#68a357' stroke-width='4'/><ellipse cx='200' cy='230' rx='48' ry='24' fill='#e8f0f4' stroke='#25374a' stroke-width='3'/><circle cx='202' cy='228' r='12' fill='#146a8c'/><circle cx='164' cy='214' r='10' fill='#68a357'/><circle cx='235' cy='214' r='10' fill='#ffcf66'/><text x='42' y='294' font-size='15' fill='#25374a'>Role: "+label+"</text>"+extras+"</svg>";
+}
+function renderWeakCalls(){
+  const weak=store.misses&&typeof store.misses==="object"?Object.values(store.misses):[];
+  const stage=document.getElementById("weakCallStage");
+  if(!weak.length){stage.innerHTML="<p class='mini'>No weak call roles saved yet. Missed simulator answers will appear here.</p>";return}
+  stage.innerHTML=weak.slice(0,6).map(function(item){
+    const count=Number(item.count)||1;
+    return "<article class='card'><h4 style='margin:0 0 6px'>"+esc(item.title||item.topic||"Crew call")+"</h4><p class='mini'>"+count+" saved miss"+(count===1?"":"es")+(item.role?" · "+esc(item.role):"")+"</p><p>"+esc(item.prompt||"Repeat this cockpit call until the role response is automatic.")+"</p></article>";
+  }).join("");
+}
+function renderCall(){
+  const scenario=CALL_SCENARIOS[currentCallIndex%CALL_SCENARIOS.length];
+  const answered=lastCallRun&&lastCallRun.scenarioId===scenario.id;
+  document.getElementById("callScene").innerHTML=callSceneSvg(scenario);
+  document.getElementById("callMeta").textContent="Scenario "+(currentCallIndex%CALL_SCENARIOS.length+1)+" of "+CALL_SCENARIOS.length+" · "+scenario.standard+" · "+scenario.role;
+  document.getElementById("callTitle").textContent=scenario.title;
+  document.getElementById("callPrompt").textContent=scenario.prompt;
+  document.getElementById("callFeed").innerHTML=scenario.cues.map(function(cue){return"<span class='role-chip'><strong>cue</strong> "+esc(cue)+"</span>"}).join("");
+  document.getElementById("callChoices").innerHTML=scenario.choices.map(function(choice,index){
+    let cls="";
+    if(answered&&choice.score===100)cls="correct";
+    if(answered&&lastCallRun.choiceIndex===index&&choice.score<100)cls="missed";
+    return "<button class='"+cls+"' onclick='chooseCall("+index+")'><strong>"+esc(choice.text)+"</strong></button>";
+  }).join("");
+  const box=document.getElementById("callFeedback");
+  if(answered){
+    box.hidden=false;
+    box.className="call-feedback "+(lastCallRun.pct===100?"good":"bad");
+    box.innerHTML="<strong>"+lastCallRun.pct+"%.</strong> "+esc(lastCallRun.why)+"<br><span class='mini'>Fix: "+esc(scenario.fix)+"</span>";
+  }else{
+    box.hidden=true;
+    box.className="call-feedback";
+    box.textContent="";
+  }
+}
+function chooseCall(index){
+  const scenario=CALL_SCENARIOS[currentCallIndex%CALL_SCENARIOS.length], choice=scenario.choices[index];
+  if(!choice)return;
+  const run={id:Date.now(),date:new Date().toISOString(),scenarioId:scenario.id,title:scenario.title,role:scenario.role,standard:scenario.standard,choice:choice.text,choiceIndex:index,pct:Number(choice.score)||0,why:choice.why,fix:scenario.fix};
+  store.callRuns=Array.isArray(store.callRuns)?store.callRuns:[];
+  store.callRuns.unshift(run);
+  store.callRuns=store.callRuns.slice(0,40);
+  store.latestCall=run;
+  if(run.pct<100){
+    store.misses=store.misses&&typeof store.misses==="object"?store.misses:{};
+    const key="call-"+scenario.id, prior=store.misses[key]&&typeof store.misses[key]==="object"?store.misses[key]:{};
+    store.misses[key]={count:(Number(prior.count)||0)+1,title:scenario.weakTitle,topic:scenario.weakTitle,prompt:scenario.title,role:scenario.role};
+  }
+  store.updatedAt=run.date;
+  lastCallRun=run;
+  writeStore();
+  if(window.va)window.va("event","crew_roles_call_answered",{scenario:scenario.id,pct:run.pct});
+  render();
+}
+function nextCall(){currentCallIndex=(currentCallIndex+1)%CALL_SCENARIOS.length;lastCallRun=null;renderCall()}
+function render(){
+  const plan=rotationPlan(), crew=names(), stats=callStats();
+  document.getElementById("crewBox").textContent=crew.length;
+  document.getElementById("drillBox").textContent=plan.length;
+  document.getElementById("planCountBox").textContent=Array.isArray(store.plans)?store.plans.length:0;
+  document.getElementById("completeBox").textContent=store.completed&&typeof store.completed==="object"?Object.keys(store.completed).length:0;
+  document.getElementById("callRepBox").textContent=stats.runs;
+  document.getElementById("callBestBox").textContent=stats.best+"%";
+  document.getElementById("weakRoleBox").textContent=stats.weak;
+  document.getElementById("focusBox").textContent=document.getElementById("focus").selectedOptions[0].textContent;
+  document.getElementById("rotationStage").innerHTML=tableHtml(plan);
+  document.getElementById("scriptStage").innerHTML=ROLE_DEFS.map(function(role){return"<article class='card'><h3 style='margin-top:0'>"+esc(role.name)+"</h3><p>"+esc(role.script)+"</p></article>"}).join("");
+  document.getElementById("briefStage").textContent=briefText(plan);
+  renderCall();
+  renderWeakCalls();
+}
 function tableHtml(plan){return"<table class='role-table'><thead><tr><th>Done</th><th>Drill</th>"+ROLE_DEFS.map(function(role){return"<th>"+esc(role.name)+"</th>"}).join("")+"</tr></thead><tbody>"+plan.map(function(row,i){return"<tr><td><input type='checkbox' "+(row.complete?"checked":"")+" onchange='toggleComplete("+i+",this.checked)'></td><td><strong>"+row.index+". "+esc(row.drill)+"</strong></td>"+ROLE_DEFS.map(function(role){return"<td>"+esc(row.assignments[role.id])+"</td>"}).join("")+"</tr>"}).join("")+"</tbody></table>"}
 function briefText(plan){const crew=names();return "ASA 101 CREW ROLE ROTATION\n\nCrew: "+crew.join(", ")+"\nFocus: "+document.getElementById("focus").selectedOptions[0].textContent+"\nRotation: "+document.getElementById("interval").selectedOptions[0].textContent+"\n\nRoles\n"+ROLE_DEFS.map(function(role){return "- "+role.name+": "+role.script}).join("\n")+"\n\nPlan\n"+plan.map(function(row){return row.index+". "+row.drill+"\n   "+ROLE_DEFS.map(function(role){return role.name+": "+row.assignments[role.id]}).join(" | ")}).join("\n\n")+"\n\nBefore departure: confirm PFDs, boom/line hazards, lookout, VHF/cell, float plan, weather limits, and return trigger.\nAfter docking: each person names one role habit that improved and one role to repeat next time."}
 function currentPlan(){return{date:new Date().toISOString(),crew:names(),focus:document.getElementById("focus").value,focusLabel:document.getElementById("focus").selectedOptions[0].textContent,interval:document.getElementById("interval").value,drills:selectedDrills(),rotations:rotationPlan(),brief:briefText(rotationPlan())}}
@@ -151,8 +306,9 @@ function toggleComplete(index,value){store.completed=store.completed&&typeof sto
 function sendToSession(){const plan=currentPlan();let session={};try{session=JSON.parse(localStorage.getItem(SESSION_KEY)||"{}")||{}}catch(err){session={}}session.rolePlan={date:plan.date,crew:plan.crew,focus:plan.focusLabel,rotations:plan.rotations.map(function(row){return{drill:row.drill,assignments:row.assignments}})};try{localStorage.setItem(SESSION_KEY,JSON.stringify(session));setStatus("Sent crew-role plan to practice session.");if(window.va)window.va("event","crew_roles_sent_to_session",{drills:plan.drills.length});}catch(err){setStatus("Could not send role plan in this browser.")}}
 async function copyBrief(){try{await navigator.clipboard.writeText(briefText(rotationPlan()));setStatus("Copied crew-role brief.")}catch(err){setStatus("Copy failed. Select the brief and copy manually.")}}
 function readLogs(){try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");return Array.isArray(raw)?raw:[]}catch(err){return[]}}
+function saveCallToLogbook(){const run=store.latestCall||lastCallRun;if(!run){setStatus("Answer one cockpit-call scenario before saving it to the logbook.");return}try{const logs=readLogs();logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Crew-call simulator",location:"Browser role practice",hours:0.1,weather:"Not set",confidence:run.pct>=80?4:2,skills:["crew communication","crew roles",run.role,run.standard],notes:"Crew-call rep: "+run.title+". Chosen response: "+run.choice+". Score: "+run.pct+"%. "+run.why,next:run.pct>=100?"Repeat a different crew-role call and then practice it afloat.":run.fix});localStorage.setItem(LOG_KEY,JSON.stringify(logs));setStatus("Saved latest crew-call rep to local logbook.");if(window.va)window.va("event","crew_roles_call_logbook_saved",{pct:run.pct,role:run.role});}catch(err){setStatus("Could not save call rep to logbook in this browser.")}}
 function saveToLogbook(){const plan=currentPlan();try{const logs=readLogs();logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Crew-role rotation",location:"Practice plan",hours:Math.round(plan.drills.length*0.2*10)/10,weather:"Not set",confidence:2,skills:["crew roles","helm commands","crew coordination","lookout","line handling"],notes:"Crew-role plan for "+plan.focusLabel+": "+plan.drills.join("; ")+". Crew: "+plan.crew.join(", ")+".",next:"Run the role rotation on the next practice sail and mark completed rotations after docking."});localStorage.setItem(LOG_KEY,JSON.stringify(logs));setStatus("Saved crew-role plan to local logbook.");if(window.va)window.va("event","crew_roles_logbook_saved",{drills:plan.drills.length});}catch(err){setStatus("Could not save to logbook in this browser.")}}
-function clearCrewRoles(){if(!confirm("Clear saved crew-role plans and completed rotations from this browser?"))return;localStorage.removeItem(KEY);store={};setStatus("Cleared saved crew-role data.");render()}
+function clearCrewRoles(){if(!confirm("Clear saved crew-role plans, call runs, weak roles, and completed rotations from this browser?"))return;localStorage.removeItem(KEY);store={};lastCallRun=null;setStatus("Cleared saved crew-role data.");render()}
 function setStatus(text){document.getElementById("statusBox").textContent=text}
 function hydrate(){if(store.latestPlan&&Array.isArray(store.latestPlan.crew)){document.getElementById("crewNames").value=store.latestPlan.crew.join("\n");document.getElementById("focus").value=store.latestPlan.focus||"balanced";document.getElementById("interval").value=store.latestPlan.interval||"drill"}render()}
 hydrate();

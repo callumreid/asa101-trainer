@@ -196,7 +196,7 @@ function collectWeakMap(map,key,source,area,href){
 }
 function collectRuns(map,key,source,area,href){
   const saved=readJson(key,{});
-  const runs=[saved.runs,saved.sessions,saved.lineRuns,saved.decisionRuns,saved.labRuns,saved.controlRuns,saved.sequenceRuns,saved.skillRuns,saved.simRuns,saved.harborRuns,saved.anchorRuns,saved.routeRuns,saved.watchRuns,saved.skyRuns,saved.recoveryRuns,saved.faultRuns,saved.composeRuns,saved.listenRuns,saved.tacticRuns,saved.emergencyRuns,saved.shiftRuns].filter(Array.isArray).flat();
+  const runs=[saved.runs,saved.sessions,saved.lineRuns,saved.decisionRuns,saved.labRuns,saved.controlRuns,saved.sequenceRuns,saved.skillRuns,saved.simRuns,saved.harborRuns,saved.anchorRuns,saved.routeRuns,saved.watchRuns,saved.skyRuns,saved.recoveryRuns,saved.faultRuns,saved.callRuns,saved.composeRuns,saved.listenRuns,saved.tacticRuns,saved.emergencyRuns,saved.shiftRuns].filter(Array.isArray).flat();
   const best=bestPct(runs);
   if(runs.length&&best<80)addRepair(map,baseRepair(key+"-below-80",source+" below 80%",area,source,5,source+" best saved score is "+best+"%; repeat after targeted review.",href));
 }
@@ -231,6 +231,7 @@ function collectAllRepairs(){
   collectWeakMap(map,"asa101.knotLab.v1","Knot trainer","handling","/knots");
   collectWeakMap(map,"asa101.weather.v1","Weather trainer","planning","/weather-trainer");
   collectWeakMap(map,"asa101.floatplan.v1","Float-plan route planner","planning","/float-plan");
+  collectWeakMap(map,"asa101.crewRoles.v1","Crew-role call simulator","planning","/crew-roles");
   collectWeakMap(map,"asa101.tidesCurrents.v1","Tides and currents","planning","/tides-currents");
   collectWeakMap(map,"asa101.chartwork.v1","Chartwork trainer","planning","/chartwork");
   collectWeakMap(map,"asa101.boatSystems.v1","Boat systems trainer","safety","/boat-systems");
@@ -252,6 +253,7 @@ function collectAllRepairs(){
   collectRuns(map,"asa101.reefingHeavy.v1","Reefing and heavy weather","handling","/reefing-heavy-weather");
   collectRuns(map,"asa101.weather.v1","Weather trainer","planning","/weather-trainer");
   collectRuns(map,"asa101.floatplan.v1","Float-plan route planner","planning","/float-plan");
+  collectRuns(map,"asa101.crewRoles.v1","Crew-role call simulator","planning","/crew-roles");
   return Object.values(map).sort(function(a,b){return b.score-a.score||a.title.localeCompare(b.title)});
 }
 function filteredRepairs(){const repairs=collectAllRepairs();return activeFilter==="all"?repairs:repairs.filter(function(item){return item.area===activeFilter || (activeFilter==="written"&&item.area==="written")})}
