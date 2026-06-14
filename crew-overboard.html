@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Crew Overboard Recovery Trainer - ASA 101 Sailing Safety Practice</title>
-<meta name="description" content="Practice ASA 101 crew-overboard decisions: shout, throw flotation, assign a spotter, keep sight, return under control, and recover safely.">
+<meta name="description" content="Practice saved ASA 101 crew-overboard decisions and first-minute sequence drills: shout, throw flotation, assign a spotter, keep sight, return under control, and recover safely.">
 <link rel="canonical" href="https://sailingtrainer.com/crew-overboard">
 <meta property="og:title" content="Crew Overboard Recovery Trainer">
-<meta property="og:description" content="Interactive ASA 101 safety practice for crew-overboard first actions and recovery decisions.">
+<meta property="og:description" content="Interactive saved ASA 101 safety practice for crew-overboard first actions, sequence rehearsal, and recovery decisions.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Crew Overboard Recovery Trainer">
-<meta name="twitter:description" content="Interactive ASA 101 safety practice for crew-overboard first actions and recovery decisions.">
+<meta name="twitter:description" content="Interactive saved ASA 101 safety practice for crew-overboard first actions, sequence rehearsal, and recovery decisions.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -29,10 +29,16 @@
 <link rel="apple-touch-icon" href="/icon-192.png">
 <meta name="apple-mobile-web-app-title" content="Sailing Trainer">
 <link rel="stylesheet" href="/site.css">
+<style>
+.sequence-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.sequence-grid button{font:inherit;border:1px solid var(--border);border-radius:8px;padding:10px;background:var(--card);color:var(--text);cursor:pointer;text-align:left}
+.sequence-grid button:hover{border-color:var(--accent)}
+.sequence-grid button.done{border-color:var(--ok);background:rgba(47,124,91,.14)}
+</style>
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/crew-overboard#learning-resource","url":"https://sailingtrainer.com/crew-overboard","name":"Crew Overboard Recovery Trainer - ASA 101 Sailing Safety Practice","headline":"Crew Overboard Recovery Trainer - ASA 101 Sailing Safety Practice","description":"Practice ASA 101 crew-overboard decisions: shout, throw flotation, assign a spotter, keep sight, return under control, and recover safely.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Simulation","about":[{"@type":"Thing","name":"crew overboard"},{"@type":"Thing","name":"man overboard recovery"},{"@type":"Thing","name":"sailing safety"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/crew-overboard#learning-resource","url":"https://sailingtrainer.com/crew-overboard","name":"Crew Overboard Recovery Trainer - ASA 101 Sailing Safety Practice","headline":"Crew Overboard Recovery Trainer - ASA 101 Sailing Safety Practice","description":"Practice saved ASA 101 crew-overboard decisions and first-minute sequence drills: shout, throw flotation, assign a spotter, keep sight, return under control, and recover safely.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Simulation","about":[{"@type":"Thing","name":"crew overboard"},{"@type":"Thing","name":"man overboard recovery"},{"@type":"Thing","name":"sailing safety"},{"@type":"Thing","name":"ASA 101"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -63,13 +69,28 @@
 <div class="statbar">
   <div class="stat"><span class="mini">Question</span><b id="qBox">1/10</b></div>
   <div class="stat"><span class="mini">Score</span><b id="scoreBox">0</b></div>
+  <div class="stat"><span class="mini">Saved reps</span><b id="savedBox">0</b></div>
+  <div class="stat"><span class="mini">Best saved</span><b id="bestBox">-</b></div>
+  <div class="stat"><span class="mini">Sequence</span><b id="sequenceBox">-</b></div>
   <div class="stat"><span class="mini">Priority</span><b>stay in sight</b></div>
   <div class="stat"><span class="mini">Practice ashore</span><b>brief crew</b></div>
 </div>
 
 <section id="stage" class="card" aria-live="polite"></section>
 
-<p><button class="btn" onclick="next()">Next decision</button><button class="btn secondary" onclick="restart()">Restart</button><a class="btn secondary" href="/safety">Back to safety</a></p>
+<p><button class="btn" onclick="next()">Next decision</button><button class="btn secondary" onclick="restart()">Restart</button><button class="btn secondary" onclick="startSequence()">First-minute sequence</button><button class="btn secondary" onclick="saveCobToLogbook()">Save latest to logbook</button><button class="btn secondary" onclick="resetCobProgress()">Reset saved COB</button><a class="btn secondary" href="/safety">Back to safety</a></p>
+
+<section class="card">
+  <h2 style="margin-top:0">First-minute sequence</h2>
+  <p class="mini">Click the recovery actions in the order you want the crew to execute them. The goal is to make the first minute automatic.</p>
+  <div id="sequenceStage"></div>
+</section>
+
+<section class="card">
+  <h2 style="margin-top:0">Saved crew-overboard practice</h2>
+  <div id="cobReview" class="grid"></div>
+  <p class="mini">Saved locally in <code>asa101.cob.v1</code>. Export it from <a href="/progress">Progress backup</a> with the rest of your trainer data.</p>
+</section>
 
 <h2>Beginner recovery pattern</h2>
 <ol>
@@ -108,13 +129,40 @@ const ITEMS=[
  {q:"A guest asks whether they need a PFD because they swim well. Best skipper answer?", a:3, o:["No, swimming is enough","Only weak swimmers need one","Only at night","Wear it before there is a problem"], why:"Cold shock, injury, fatigue, and distance make swimming ability an unreliable backup."},
  {q:"What should you do after a practice recovery drill?", a:1, o:["Never discuss it again","Debrief what worked, what was confusing, and how to improve the crew brief","Assume the real event will be easy","Throw away the flotation"], why:"Practice without debrief repeats mistakes. Tighten the brief while it is fresh."}
 ];
-let order=[], i=0, score=0, answered=false;
+const COB_KEY="asa101.cob.v1", LOG_KEY="asa101.logbook.v1";
+const STEPS=[
+ {id:"shout",label:"Shout crew overboard"},
+ {id:"throw",label:"Throw flotation"},
+ {id:"point",label:"Assign spotter to point"},
+ {id:"mark",label:"Mark position / note time"},
+ {id:"return",label:"Return under control"},
+ {id:"recover",label:"Recover safely"}
+];
+let order=[], i=0, score=0, answered=false, drillRecorded=false, sequence=[];
 const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
-function restart(){order=shuf(ITEMS.map((_,i)=>i));i=0;score=0;answered=false;paint();}
-function next(){if(i<order.length-1){i++;answered=false;paint();}else{document.getElementById("stage").innerHTML="<div class='callout'><strong>Drill complete.</strong> Score: "+score+"/"+ITEMS.length+". Now practice the physical maneuver with an instructor.</div>";}}
+function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function loadCob(){try{const saved=JSON.parse(localStorage.getItem(COB_KEY)||"{}");return saved&&typeof saved==="object"?Object.assign({runs:[],sequence:{attempts:0,exact:0},latest:null},saved):{runs:[],sequence:{attempts:0,exact:0},latest:null}}catch(err){return{runs:[],sequence:{attempts:0,exact:0},latest:null}}}
+let cobStore=loadCob();
+function saveCob(){try{localStorage.setItem(COB_KEY,JSON.stringify(cobStore))}catch(err){}}
+function recordCob(mode,points,total,label,notes){const pct=Math.round(points/Math.max(1,total)*100), run={date:new Date().toISOString(),mode,points,total,pct,label,notes};cobStore.runs=[run].concat(Array.isArray(cobStore.runs)?cobStore.runs:[]).slice(0,20);cobStore.latest=run;saveCob();renderCob();if(window.va)window.va("event","cob_recorded",{mode,pct});return run}
+function renderCob(){const runs=Array.isArray(cobStore.runs)?cobStore.runs:[], best=runs.reduce((max,run)=>Math.max(max,Number(run.pct)||0),0), seq=cobStore.sequence||{attempts:0,exact:0};document.getElementById("savedBox").textContent=runs.length;document.getElementById("bestBox").textContent=runs.length?best+"%":"-";document.getElementById("sequenceBox").textContent=seq.attempts?seq.exact+"/"+seq.attempts:"-";document.getElementById("cobReview").innerHTML=[
+  ["Latest run",runs[0]?esc(runs[0].label)+" - "+runs[0].pct+"%":"No saved COB run yet"],
+  ["Sequence reps",seq.attempts?seq.exact+"/"+seq.attempts+" exact first-minute sequences":"No sequence reps yet"],
+  ["Best score",runs.length?best+"%":"-"]
+].map(item=>"<div class='card'><h3 style='margin-top:0'>"+item[0]+"</h3><p>"+item[1]+"</p></div>").join("")}
+function restart(){order=shuf(ITEMS.map((_,i)=>i));i=0;score=0;answered=false;drillRecorded=false;paint();}
+function finishDrill(){if(!drillRecorded){recordCob("cards",score,ITEMS.length,"COB decision cards",score+"/"+ITEMS.length+" crew-overboard decisions correct");drillRecorded=true;}document.getElementById("stage").innerHTML="<div class='callout'><strong>Drill complete.</strong> Score: "+score+"/"+ITEMS.length+". Now practice the physical maneuver with an instructor and run the first-minute sequence.</div>";}
+function next(){if(i<order.length-1){i++;answered=false;paint();}else{finishDrill();}}
 function answer(n){if(answered)return;answered=true;const it=ITEMS[order[i]];if(n===it.a)score++;paint(n);}
-function paint(picked){const it=ITEMS[order[i]];document.getElementById("qBox").textContent=(i+1)+"/"+order.length;document.getElementById("scoreBox").textContent=score;let html="<h2 style='margin-top:0'>"+it.q+"</h2>"+it.o.map((o,n)=>{let cls="choice";if(answered){if(n===it.a)cls+=" ok";else if(n===picked)cls+=" no";}return "<button class='"+cls+"' onclick='answer("+n+")'>"+o+"</button>";}).join("");if(answered){html+="<div class='callout'><strong>"+(picked===it.a?"Correct.":"Better answer: "+it.o[it.a]+".")+"</strong> "+it.why+"</div>";}document.getElementById("stage").innerHTML=html;}
+function paint(picked){const it=ITEMS[order[i]];document.getElementById("qBox").textContent=(i+1)+"/"+order.length;document.getElementById("scoreBox").textContent=score;let html="<h2 style='margin-top:0'>"+it.q+"</h2>"+it.o.map((o,n)=>{let cls="choice";if(answered){if(n===it.a)cls+=" ok";else if(n===picked)cls+=" no";}return "<button class='"+cls+"' onclick='answer("+n+")'>"+esc(o)+"</button>";}).join("");if(answered){html+="<div class='callout'><strong>"+(picked===it.a?"Correct.":"Better answer: "+esc(it.o[it.a])+".")+"</strong> "+esc(it.why)+"</div>";}document.getElementById("stage").innerHTML=html;renderCob();}
+function startSequence(){sequence=[];paintSequence();}
+function clickStep(id){if(sequence.includes(id))return;sequence.push(id);paintSequence();if(sequence.length===STEPS.length)finishSequence();}
+function finishSequence(){const correct=sequence.filter((id,idx)=>id===STEPS[idx].id).length, exact=correct===STEPS.length;cobStore.sequence=cobStore.sequence||{attempts:0,exact:0};cobStore.sequence.attempts++;if(exact)cobStore.sequence.exact++;recordCob("sequence",correct,STEPS.length,"First-minute sequence",(exact?"Exact sequence. ":"Sequence needs review. ")+"Target order: shout, throw, point, mark, return, recover.");paintSequence({correct,exact});}
+function paintSequence(result){const picked=new Set(sequence);let html="<div class='sequence-grid'>"+STEPS.map(step=>"<button class='"+(picked.has(step.id)?"done":"")+"' onclick='clickStep(\""+step.id+"\")' "+(picked.has(step.id)?"disabled":"")+"><strong>"+(sequence.indexOf(step.id)>=0?sequence.indexOf(step.id)+1+". ":"")+esc(step.label)+"</strong></button>").join("")+"</div>";if(result){html+="<div class='callout'><strong>"+(result.exact?"Exact first-minute sequence.":"Sequence score "+result.correct+"/"+STEPS.length+".")+"</strong> Shout, throw, point, mark, return, recover.</div>";}else{html+="<p class='mini'>Current order: "+(sequence.map(id=>STEPS.find(s=>s.id===id).label).join(" -> ")||"none yet")+"</p>";}document.getElementById("sequenceStage").innerHTML=html;renderCob();}
+function saveCobToLogbook(){const latest=cobStore.latest;if(!latest){document.getElementById("stage").insertAdjacentHTML("beforeend","<div class='callout'>Finish a COB card drill or first-minute sequence first.</div>");return;}let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Crew overboard trainer",location:"Browser COB practice",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round(latest.pct/20))),skills:["crew overboard","safety briefing","emergency recovery"],notes:latest.label+": "+latest.notes,next:latest.pct>=80?"Brief shout-throw-point before the next sail and practice the physical recovery with an instructor.":"Repeat the first-minute sequence until it is exact, then rehearse the boat-specific maneuver."});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("stage").insertAdjacentHTML("beforeend","<div class='callout'>Saved latest COB practice to local logbook.</div>");if(window.va)window.va("event","cob_saved_to_logbook",{pct:latest.pct});}catch(err){document.getElementById("stage").insertAdjacentHTML("beforeend","<div class='callout'>Could not save to logbook in this browser.</div>")}}
+function resetCobProgress(){if(!confirm("Clear saved crew-overboard progress in this browser?"))return;cobStore={runs:[],sequence:{attempts:0,exact:0},latest:null};saveCob();renderCob();startSequence();}
 restart();
+startSequence();
 </script>
 <!-- Offline support -->
 <script>

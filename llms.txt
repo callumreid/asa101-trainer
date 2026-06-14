@@ -33,7 +33,7 @@ Sitemap: https://sailingtrainer.com/sitemap.xml
 - https://sailingtrainer.com/navigation-lights - navigation lights trainer.
 - https://sailingtrainer.com/sound-signals - sound signals trainer.
 - https://sailingtrainer.com/weather-trainer - saved marine weather decision trainer and forecast decoder.
-- https://sailingtrainer.com/crew-overboard - crew overboard trainer.
+- https://sailingtrainer.com/crew-overboard - saved crew overboard decision and first-minute sequence trainer.
 - https://sailingtrainer.com/docking-anchoring - docking and anchoring trainer with wind/current approach lab, scope calculator, and close-quarters decision scenarios.
 - https://sailingtrainer.com/knots - visual tying lab, timed practice, and knot-use trainer for ASA 101 knots.
 - https://sailingtrainer.com/float-plan - printable float plan builder.

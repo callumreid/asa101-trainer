@@ -11,7 +11,7 @@ Core interactive practice:
 - **Right of way** — eight crossing scenarios under the navigation rules
 - **Boat parts** — click-the-part on a sloop diagram with rigging, deck hardware, and sail controls
 - **Aids to navigation** — red-right-returning, buoys, safe water marks, regulatory marks, and lights
-- **Safety & knots** — required gear, float plans, crew overboard, weather choices, knot purpose, and a visual knot tying lab
+- **Safety & knots** — required gear, float plans, saved crew-overboard sequence practice, weather choices, knot purpose, and a visual knot tying lab
 - **Written quiz** — comprehensive test-style questions scored against the 80% pass mark
 - **Sailing simulator** — mission-based steering, trim, reefing, wind shifts, current set, traffic, decision cards, saved bests, five-mission assessment mode, and logbook debriefs
 - **Checkride simulator** — instructor-style oral and practical prompts with rubrics, self-grading, missed-prompt review, and logbook export

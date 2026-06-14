@@ -10,11 +10,12 @@ const pageChecks = [
   ["/knots", ["Visual tying lab", "asa101.knotLab.v1", "Start 60-second drill"]],
   ["/docking-anchoring", ["Docking approach lab", "approachMode", "wind/current"]],
   ["/readiness", ["Practical drills", "Class kit", "Recommended next actions"]],
-  ["/progress", ["Progress backup", "asa101.checkride.v1", "asa101.rulesGame.v1", "Download JSON backup"]],
+  ["/progress", ["Progress backup", "asa101.checkride.v1", "asa101.rulesGame.v1", "asa101.cob.v1", "Download JSON backup"]],
   ["/logbook", ["Practice intelligence", "Next drill queue", "Skill depth map"]],
   ["/gear", ["Class kit finder", "asa101.gearProfile.v1", "gloves"]],
   ["/community", ["Next-step planner", "asa101.communityPlan.v1", "Crew Finder"]],
   ["/rules-road-game", ["Saved rules mastery", "asa101.rulesGame.v1", "Save run to logbook"]],
+  ["/crew-overboard", ["First-minute sequence", "asa101.cob.v1", "Save latest to logbook"]],
   ["/weather-trainer", ["Forecast decoder lab", "asa101.weather.v1", "Save latest to logbook"]],
   ["/vhf-radio", ["Call-order rehearsal", "asa101.vhf.v1", "Save latest to logbook"]],
   ["/resources", ["Resource finder", "Official ASA material", "ASA 101 standards PDF"]],
@@ -37,6 +38,7 @@ const sitemapRoutes = [
   "/gear",
   "/community",
   "/rules-road-game",
+  "/crew-overboard",
   "/vhf-radio",
   "/resources",
   "/sailing-terms",
@@ -66,7 +68,7 @@ for (const route of sitemapRoutes) {
 }
 
 const serviceWorker = await textGet("/service-worker.js");
-for (const marker of ["pwa19", "/simulator", "/checkride", "/practical-skills", "/practice-tests", "/flashcards", "/knots", "/docking-anchoring", "/progress", "/logbook", "/gear", "/community", "/weather-trainer", "/vhf-radio", "/rules-road-game", "/resources", "/sailing-terms"]) {
+for (const marker of ["pwa20", "/simulator", "/checkride", "/practical-skills", "/practice-tests", "/flashcards", "/knots", "/docking-anchoring", "/progress", "/logbook", "/gear", "/community", "/weather-trainer", "/vhf-radio", "/rules-road-game", "/crew-overboard", "/resources", "/sailing-terms"]) {
   if (!serviceWorker.includes(marker)) failures.push(`service-worker missing ${marker}`);
 }
 
