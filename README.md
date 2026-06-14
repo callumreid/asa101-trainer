@@ -10,7 +10,7 @@ Core interactive practice:
 - **Helm and trim** — steer to orders and trim the mainsail, with live tack/jibe calls
 - **Right of way** — saved stand-on/give-way trainer for port/starboard, windward/leeward, overtaking, motorsailing, channels, weak review, and logbook export
 - **Aids to navigation** — saved buoyage trainer for red-right-returning, green cans, red nuns, preferred channels, safe-water marks, regulatory marks, weak review, and logbook export
-- **Safety & knots** — saved pre-departure safety checklist, required gear, float plans, saved crew-overboard sequence practice, weather choices, saved six-knot mastery, weak-job review, and a visual knot tying lab
+- **Safety & knots** — saved pre-departure safety checklist, emergency response sequence lab, required gear, float plans, saved crew-overboard sequence practice, weather choices, saved six-knot mastery, weak-job review, and a visual knot tying lab
 - **Written quiz** — comprehensive test-style questions scored against the 80% pass mark
 - **Sailing simulator** — mission-based steering through course gates, telltale trim, VMG/leeway feedback, reefing, wind shifts, current set, traffic, decision cards, saved bests, five-mission assessment mode, and logbook debriefs
 - **Checkride simulator** — instructor-style oral and practical prompts with rubrics, self-grading, missed-prompt review, and logbook export
@@ -35,7 +35,7 @@ Core interactive practice:
 - **Rules of the road game** — saved mixed right-of-way, navigation lights, sound signals, fog, traffic, weak-topic review, and logbook export
 - **Reefing and heavy weather trainer** — saved reef timing, depowering, heaving-to, small craft advisory, gust/heel/weather-helm drills, reef plan lab, exact sequence practice, weak review, and logbook export
 - **Docking and anchoring trainer** — saved visual docking simulator, wind/current approach lab, spring-line decisions, mooring pickup, anchor scope, swing room, weak-call review, drag checks, and logbook export
-- **Safety trainer** — saved pre-departure checklist and scenario drill for PFDs, throwable devices, sound signals, visual distress signals, fire extinguishers, lights, float plans, COB first actions, weak-call review, and logbook export
+- **Safety trainer** — saved pre-departure checklist, emergency response sequence lab, and scenario drill for PFDs, throwable devices, sound signals, visual distress signals, fire extinguishers, lights, float plans, COB first actions, weak-call review, and logbook export
 - **Gear and community planners** — saved class-kit finder, packing checklist, school/crew finder queue, podcasts, forums, and boat marketplace links
 - **Flashcards** — expanded spaced-review deck with hard/good/easy grading, category mastery, and due forecast
 - **Sail trim, knots, lights, sound, VHF, and float plan tools** — saved telltale/reefing practice, saved six-knot mastery, saved navigation-light recognition, saved horn/whistle signal mastery, saved radio call rehearsals, saved safety practice, and saved day-sail planning
