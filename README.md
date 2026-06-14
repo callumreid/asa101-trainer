@@ -13,7 +13,7 @@ Core interactive practice:
 - **Aids to navigation** — red-right-returning, buoys, safe water marks, regulatory marks, and lights
 - **Safety & knots** — required gear, float plans, crew overboard, weather choices, knot purpose, and a visual knot tying lab
 - **Written quiz** — comprehensive test-style questions scored against the 80% pass mark
-- **Sailing simulator** — mission-based steering, trim, reefing, traffic, decision cards, saved bests, five-mission assessment mode, and logbook debriefs
+- **Sailing simulator** — mission-based steering, trim, reefing, wind shifts, current set, traffic, decision cards, saved bests, five-mission assessment mode, and logbook debriefs
 - **Checkride simulator** — instructor-style oral and practical prompts with rubrics, self-grading, missed-prompt review, and logbook export
 - **Practice tests** — 141-question bank with randomized 25-question, 50-question, full-bank, weak-area, category, and practical-skills review modes
 - **Readiness dashboard** — saved progress score and next actions from checklist, plan, logbook, quiz stats, weak areas, and self-check gates
