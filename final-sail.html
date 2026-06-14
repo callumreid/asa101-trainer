@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASA 101 Final Sail Trainer - Integrated Skipper Scenario Game</title>
+<meta name="description" content="Practice a complete ASA 101 skipper scenario from pre-departure to return: weather, crew briefing, helm commands, tacking, jibing, rules, tides, current, crew overboard, docking, closeout, and logbook export.">
+<link rel="canonical" href="https://sailingtrainer.com/final-sail">
+<meta property="og:title" content="ASA 101 Final Sail Trainer">
+<meta property="og:description" content="Run an integrated final-sail scenario that combines weather, crew, trim, rules, current, safety, docking, and closeout decisions.">
+<meta property="og:type" content="article">
+<!-- SEO enhancements -->
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#146a8c">
+<meta property="og:site_name" content="ASA 101 Skipper Trainer">
+<meta property="og:url" content="https://sailingtrainer.com/final-sail">
+<meta property="og:image" content="https://sailingtrainer.com/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ASA 101 Final Sail Trainer">
+<meta name="twitter:description" content="Integrated skipper scenario practice for ASA 101 students.">
+<meta name="twitter:image" content="https://sailingtrainer.com/og.png">
+<!-- /SEO enhancements -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Sailing Trainer">
+<link rel="stylesheet" href="/site.css">
+<meta name="google-adsense-account" content="ca-pub-1188658046265173">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
+<!-- Structured data -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/final-sail#learning-resource","url":"https://sailingtrainer.com/final-sail","name":"ASA 101 Final Sail Trainer - Integrated Skipper Scenario Game","headline":"ASA 101 Final Sail Trainer - Integrated Skipper Scenario Game","description":"Practice a complete ASA 101 skipper scenario from pre-departure to return: weather, crew briefing, helm commands, tacking, jibing, rules, tides, current, crew overboard, docking, closeout, and logbook export.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Interactive simulation","Practice activity","Assessment"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"basic keelboat sailing"},{"@type":"Thing","name":"skipper decision making"}],"teaches":["pre-departure planning","weather judgment","crew communication","helm commands","navigation rules","tides and currents","crew overboard recovery","docking"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<!-- /Structured data -->
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/">⛵ ASA 101 Skipper Trainer</a>
+  <a href="/final-sail" class="on">Final sail</a>
+  <a href="/simulator">Simulator</a>
+  <a href="/checkride">Checkride</a>
+  <a href="/readiness">Readiness</a>
+  <a href="/practice-tests">Tests</a>
+  <a href="/helm-commands">Commands</a>
+  <a href="/tides-currents">Tides</a>
+  <a href="/logbook">Logbook</a>
+  <a href="/resources">Resources</a>
+</header>
+<main>
+<h1>ASA 101 final sail trainer</h1>
+<p class="lead">Individual drills build recall. This page tests whether you can connect the pieces in skipper order: plan, brief, depart, sail, avoid traffic, adapt to current and weather, handle emergencies, return, and secure the boat.</p>
+
+<div class="statbar">
+  <div class="stat"><span class="mini">Scenario runs</span><b id="runBox">0</b></div>
+  <div class="stat"><span class="mini">Best score</span><b id="bestBox">0%</b></div>
+  <div class="stat"><span class="mini">Weak decisions</span><b id="weakBox">0</b></div>
+  <div class="stat"><span class="mini">Last status</span><b id="statusBox">ready</b></div>
+</div>
+
+<section class="card" id="scenarioLab">
+  <h2 style="margin-top:0">Integrated skipper scenario</h2>
+  <p class="mini">Saved locally in <code>asa101.finalSail.v1</code>. Results feed <a href="/progress">Progress backup</a>, <a href="/readiness">Readiness</a>, <a href="/exam-cram">Exam cram</a>, and the <a href="/logbook">Logbook</a>.</p>
+  <div class="split">
+    <div>
+      <label class="mini" for="missionSelect">Scenario</label>
+      <select id="missionSelect" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit" onchange="previewMission()"></select>
+      <div id="missionPreview" class="callout"></div>
+      <p><button class="btn" onclick="startScenario('normal')">Start scenario</button><button class="btn secondary" onclick="startScenario('weak')">Weak review</button><button class="btn secondary" onclick="saveFinalSailToLogbook()">Save latest to logbook</button></p>
+    </div>
+    <div id="routeBoard"></div>
+  </div>
+  <div id="scenarioStage"></div>
+  <div id="scenarioFeedback"></div>
+  <div id="scenarioHistory" class="grid"></div>
+</section>
+
+<h2>How this game grades you</h2>
+<div class="grid">
+  <div class="card"><h3>Safety first</h3><p>High-scoring answers preserve crew safety, weather margin, lookout, communication, and recovery options.</p></div>
+  <div class="card"><h3>Boat handling</h3><p>Good answers match the point of sail, sail trim, current, dock approach, and line-handling problem in front of you.</p></div>
+  <div class="card"><h3>Rules and planning</h3><p>Good answers use stand-on/give-way rules, aids, depth, tides, route timing, and return decisions instead of hope.</p></div>
+  <div class="card"><h3>Closed-loop crew work</h3><p>Good answers say the command, wait for acknowledgement, and adapt when a crew member is not ready.</p></div>
+</div>
+
+<h2>Sources behind the integrated scenario</h2>
+<ul class="source-list">
+  <li><a href="https://americansailing.com/wp-content/uploads/2025/01/Certification-ASA-101-Standards.pdf">American Sailing - ASA 101 Standards PDF</a> - public knowledge and skill outcomes for basic keelboat sailing.</li>
+  <li><a href="https://www.ussailing.org/education/adult/certification-courses-endorsements/basic-keelboat/">US Sailing Basic Keelboat</a> - practical sailing, safety, weather, rules, and boat-handling outcomes.</li>
+  <li><a href="https://boatus.org/study-guide/navigation-maneuvering/rules-of-the-road/">BoatUS Foundation - Rules of the Road</a> - beginner navigation-rule responsibilities.</li>
+  <li><a href="https://boatus.org/study-guide/navigation-maneuvering/docking/">BoatUS Foundation - Docking</a> - close-quarters control and docking guidance.</li>
+  <li><a href="https://tidesandcurrents.noaa.gov/">NOAA Tides and Currents</a> - local tide, current, water-level, and observation source.</li>
+</ul>
+
+<p><a class="btn" href="#scenarioLab">Run a final sail</a><a class="btn secondary" href="/readiness">Open readiness</a><a class="btn secondary" href="/checkride">Open checkride</a><a class="btn secondary" href="/simulator">Open simulator</a></p>
+</main>
+<footer>
+  <p>A free practice aid for the ASA 101 basic keelboat written exam. Not affiliated with or endorsed by the American Sailing Association. Some links on this site may be affiliate links; as an Amazon Associate this site earns from qualifying purchases.</p>
+  <p><a href="/">Trainer</a> · <a href="/final-sail">Final sail</a> · <a href="/simulator">Simulator</a> · <a href="/checkride">Checkride</a> · <a href="/readiness">Readiness</a> · <a href="/helm-commands">Commands</a> · <a href="/tides-currents">Tides</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/callumreid/asa101-trainer">GitHub</a></p>
+</footer>
+<script>
+const FINAL_KEY="asa101.finalSail.v1", LOG_KEY="asa101.logbook.v1";
+const MISSIONS=[
+ {id:"harbor-loop",title:"Class harbor loop",conditions:"Southwest 8-12 kt, flood current 0.6 kt, novice crew, two-hour daylight window.",objective:"Run a conservative ASA 101 practice loop: brief, depart, tack to a windward mark, return on a reach, and dock cleanly.",phases:[
+  {id:"brief",topic:"pre-departure",title:"Before casting off",prompt:"You have two new crew aboard and a short daylight window. What is the best first skipper action?",choices:[
+    {text:"Check forecast, PFDs, float plan, crew roles, boom/line hazards, and return time before untying.",score:3,why:"A complete brief and weather/gear check creates the safety margin before the boat is moving."},
+    {text:"Leave the dock first, then explain safety once everyone relaxes.",score:1,why:"Briefing after departure misses the moment when roles, PFDs, and hazards matter most."},
+    {text:"Skip the float plan because this is only a class harbor loop.",score:0,why:"Even short sails need a shore contact, route, return time, and conservative weather plan."}
+  ]},
+  {id:"depart",topic:"docking",title:"Wind is blowing off the dock",prompt:"The bow wants to drift away as you prepare to leave. What plan gives the most control?",choices:[
+    {text:"Assign bow and stern lines, brief no jumping, use a controlled line release, and leave slowly with a go-around option.",score:3,why:"Clear assignments and low speed give the helm options as wind pushes the boat away."},
+    {text:"Tell the bow crew to jump aboard after pushing hard.",score:0,why:"Jumping during docking is a crew-injury trap and should not be part of the plan."},
+    {text:"Cast every line off at once and sort the boat out in the fairway.",score:1,why:"All-lines-off creates preventable drift and confusion in tight water."}
+  ]},
+  {id:"upwind",topic:"points of sail",title:"Tacking upwind",prompt:"You need to reach the windward mark. The jib telltales are lifting on the inside and speed is fading. What do you do?",choices:[
+    {text:"Ease slightly or bear away a touch, regain flow, then trim and settle on close-hauled.",score:3,why:"Inside telltales lifting and fading speed usually means overtrim or pinching. Restore airflow first."},
+    {text:"Trim harder and point higher until the mark is dead ahead.",score:0,why:"Pinching higher stalls the boat and makes leeway worse."},
+    {text:"Sail downwind briefly to build speed before trying again.",score:1,why:"Falling way off wastes distance; make a small trim/course correction instead."}
+  ]},
+  {id:"rules",topic:"right of way",title:"Crossing traffic",prompt:"You are on port tack and a sailboat on starboard is crossing with steady bearing. What is your call?",choices:[
+    {text:"Keep clear early and obviously, communicate to crew, and pass astern if needed.",score:3,why:"Port keeps clear of starboard. Early obvious action is the safest beginner call."},
+    {text:"Hold course because sailboats have equal rights.",score:0,why:"Opposite tacks are not equal: port keeps clear of starboard."},
+    {text:"Wait until close range so the other skipper can see you better.",score:0,why:"Late action increases collision risk and violates good give-way behavior."}
+  ]},
+  {id:"jibe",topic:"helm commands",title:"Broad reach home",prompt:"The route home requires a controlled jibe with beginner crew. What command sequence is best?",choices:[
+    {text:"Ready to jibe, wait for ready, control mainsheet, heads down, Jibe-ho, then ease on the new side.",score:3,why:"The safe jibe sequence confirms readiness, controls the boom, warns crew, and trims after the turn."},
+    {text:"Turn the helm first and call Jibe-ho when the boom starts moving.",score:0,why:"The warning comes before the boom moves, not during the surprise."},
+    {text:"Ask crew to hold the boom by hand so it does not swing.",score:0,why:"Crew should not try to control a loaded boom by hand."}
+  ]},
+  {id:"return",topic:"closeout",title:"Back at the dock",prompt:"The boat is secured after the practice sail. What closes the loop?",choices:[
+    {text:"Lower/furl sails, coil and stow lines, debrief weak skills, log the session, and set one next drill.",score:3,why:"Closeout is part of seamanship and turns the sail into learning."},
+    {text:"Leave sheets and dock lines where they are because the next class may use the boat.",score:0,why:"Lines and sails should be secured so the boat is safe and ready."},
+    {text:"Only log the parts that went well.",score:1,why:"A useful logbook captures weak spots and a next drill."}
+  ]}]},
+ {id:"current-shoal",title:"Current and shoal day",conditions:"Northwest 10 kt, ebb current 1.1 kt across the channel, falling tide, charted shoal near the shortcut.",objective:"Choose a route, use current margin, handle traffic near marks, and avoid shallow-water shortcuts.",phases:[
+  {id:"tide-plan",topic:"tides and currents",title:"Route planning",prompt:"The shortcut saves 10 minutes but crosses a shoal near a falling tide. What is the best skipper decision?",choices:[
+    {text:"Use the marked channel, calculate depth margin, and plan extra time for current set.",score:3,why:"Depth margin and a marked route beat a shallow shortcut on a falling tide."},
+    {text:"Take the shortcut because the boat has a keel and should track straight.",score:0,why:"A keel increases grounding consequence; it does not make shallow water safe."},
+    {text:"Ask crew to watch for mud color and decide at the last second.",score:1,why:"Lookout helps, but depth and route decisions should be planned before the shoal."}
+  ]},
+  {id:"set",topic:"current set",title:"Current across the channel",prompt:"Ebb current is setting you toward the red side of the channel while you aim for a green mark. What should you do?",choices:[
+    {text:"Crab into the current, track position against marks, and give the shoal more room.",score:3,why:"Current changes track over ground. Steering a crab angle preserves channel margin."},
+    {text:"Point the bow directly at the green mark and ignore sideways drift.",score:0,why:"The bow heading is not the same as track over ground when current is setting you sideways."},
+    {text:"Sail closer to the shoal because the current will push you back later.",score:0,why:"Do not spend your safety margin on a prediction you do not need."}
+  ]},
+  {id:"mark",topic:"aids to navigation",title:"Preferred channel mark",prompt:"A red-over-green junction mark is ahead while returning from sea. You are following the preferred channel. How do you treat it?",choices:[
+    {text:"Treat the top red color as the preferred-channel side and keep it to starboard when returning.",score:3,why:"For preferred-channel marks, the top color indicates the preferred side."},
+    {text:"Treat it like safe water and pass either side close aboard.",score:0,why:"Red/green junction marks are not safe-water marks."},
+    {text:"Ignore it because electronic charts are enough.",score:0,why:"Aids to navigation are part of the live route picture."}
+  ]},
+  {id:"traffic",topic:"lookout",title:"Motor vessel in a narrow channel",prompt:"A small powerboat is overtaking, but a larger vessel is constrained to the channel ahead. What is your safest plan?",choices:[
+    {text:"Keep a lookout, stay predictable, avoid impeding the constrained traffic, and make early room.",score:3,why:"Small sailboats must not impede vessels that can safely navigate only in the channel."},
+    {text:"Force the larger vessel to alter because sail usually has rights over power.",score:0,why:"The simple sail-over-power memory has exceptions, including narrow channels and constrained vessels."},
+    {text:"Turn across the channel quickly before either vessel arrives.",score:1,why:"A quick crossing may be safe only with clear margin; the stronger answer is predictable early action."}
+  ]},
+  {id:"anchor",topic:"anchoring",title:"Lunch stop option",prompt:"You consider a quick anchor stop near the lee shore in wind-against-current chop. What is the prudent call?",choices:[
+    {text:"Skip the exposed stop, keep sea room, and choose a protected anchorage only if scope and swing room work.",score:3,why:"Anchor choices need holding, swing room, weather/current margin, and an exit."},
+    {text:"Anchor anyway with minimum scope because it is only lunch.",score:0,why:"Short stops still require enough scope and room."},
+    {text:"Anchor from the stern to keep the cockpit view comfortable.",score:0,why:"Beginner anchoring should be from the bow with a controlled set."}
+  ]},
+  {id:"dock-current",topic:"docking",title:"Return with current across the slip",prompt:"Current is pushing you sideways during the return. What is the best approach?",choices:[
+    {text:"Brief lines and fenders early, approach slowly with current allowance, and go around if the setup is wrong.",score:3,why:"A go-around is a good docking decision, not a failure."},
+    {text:"Add speed so current has less time to push you.",score:1,why:"Some steerageway is needed, but excess speed removes options."},
+    {text:"Have crew stop the boat by grabbing a piling.",score:0,why:"Hands and feet do not belong between boat and fixed objects."}
+  ]}]},
+ {id:"gust-front",title:"Gust front and recovery",conditions:"West 12 kt gusting 18, dark clouds over land, cooling air, novice helm, return route downwind.",objective:"Recognize deteriorating weather, shorten sail or return, handle a crew-overboard drill, and close the day conservatively.",phases:[
+  {id:"forecast",topic:"weather",title:"Forecast update",prompt:"The latest marine forecast adds gusts near your class limit and a chance of thunderstorms later. What is the best go/no-go call?",choices:[
+    {text:"Shorten the plan, set an early return trigger, discuss reef/turn-back criteria, and stay near protected water.",score:3,why:"Conservative weather planning turns a marginal forecast into clear triggers."},
+    {text:"Keep the original route because sustained wind is still moderate.",score:1,why:"Gusts and storms matter even when sustained wind looks manageable."},
+    {text:"Ignore later storms because ASA 101 is only a beginner class.",score:0,why:"Beginner status is why the margin should be larger, not smaller."}
+  ]},
+  {id:"reef",topic:"reefing",title:"Overpowered close reach",prompt:"The boat is heeling hard, helm feels loaded, and crew is bracing. What should you do?",choices:[
+    {text:"Ease, feather if needed, reduce sail or return, and keep crew low and clipped into roles.",score:3,why:"Heel/load feedback is a cue to depower and protect crew confidence."},
+    {text:"Trim harder so the boat can punch through the gusts.",score:0,why:"Trimming harder usually increases heel and load."},
+    {text:"Let go of the tiller briefly so the boat finds its own balance.",score:0,why:"The helm should stay controlled."}
+  ]},
+  {id:"crew-not-ready",topic:"helm commands",title:"Tack setup problem",prompt:"You call Ready about and the jib trimmer says not ready because the sheet is tangled. What is the best response?",choices:[
+    {text:"Hold course, acknowledge not ready, fix the sheet, ask again, then tack only after Ready.",score:3,why:"A not-ready call cancels the maneuver until the problem is fixed."},
+    {text:"Tack anyway so the trimmer learns under pressure.",score:0,why:"Training pressure should not override safe readiness."},
+    {text:"Let go of both sheets and turn slowly.",score:0,why:"Uncontrolled lines add risk and confusion."}
+  ]},
+  {id:"cob",topic:"crew overboard",title:"Person overboard drill",prompt:"A hat and cushion go overboard during the drill, and a crew member shouts as if it were real. What is the first-minute sequence?",choices:[
+    {text:"Shout crew overboard, throw flotation, point continuously, mark position, assign lookout, return under control.",score:3,why:"The first minute is alert, flotation, sight, mark, organize, and controlled return."},
+    {text:"Start the engine immediately and have everyone search the water.",score:1,why:"Engine may help on some boats, but first actions are alert, throw, point, mark, and organize."},
+    {text:"Finish the tack first because the person is still visible.",score:0,why:"Recovery becomes the priority immediately."}
+  ]},
+  {id:"storm",topic:"weather",title:"Dark line approaching",prompt:"A dark line and cool gusts approach from windward while you are downwind of the marina. What is your skipper decision?",choices:[
+    {text:"Return now with margin, avoid a lee-shore trap, and keep crew briefed on the plan.",score:3,why:"Early return protects daylight, weather, and lee-shore margin."},
+    {text:"Sail one more reach because the marina is visible.",score:0,why:"Visible does not mean safe if the weather is moving faster than your route."},
+    {text:"Anchor and wait out the gusts wherever you are.",score:1,why:"Anchoring can be valid in a protected spot, but not as a default in worsening weather."}
+  ]},
+  {id:"secure",topic:"return and secure",title:"After a tense return",prompt:"Everyone is back at the dock. What is the best debrief?",choices:[
+    {text:"Secure boat, check crew, log what triggered the return, and choose one calm-weather drill to repeat next time.",score:3,why:"Good skippers turn a tense sail into safer future reps."},
+    {text:"Avoid discussing the return because it might make crew nervous.",score:0,why:"A calm debrief builds trust and learning."},
+    {text:"Only mention that nothing broke.",score:1,why:"No damage is good, but the weather decision and crew response deserve review."}
+  ]}]}
+];
+let store=loadStore(), active=null, answered=false;
+function loadStore(){try{const raw=JSON.parse(localStorage.getItem(FINAL_KEY)||"{}");return raw&&typeof raw==="object"?Object.assign({runs:[],misses:{},latest:null},raw):{runs:[],misses:{},latest:null}}catch(err){return{runs:[],misses:{},latest:null}}}
+function saveStore(){try{localStorage.setItem(FINAL_KEY,JSON.stringify(store))}catch(err){}renderStats()}
+function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function missionById(id){return MISSIONS.find(m=>m.id===id)||MISSIONS[0]}
+function phaseKey(mission,phase){return mission.id+":"+phase.id}
+function renderMissionOptions(){document.getElementById("missionSelect").innerHTML=MISSIONS.map(m=>"<option value='"+m.id+"'>"+esc(m.title)+"</option>").join("")}
+function previewMission(){const m=missionById(document.getElementById("missionSelect").value);document.getElementById("missionPreview").innerHTML="<strong>"+esc(m.title)+"</strong><br>"+esc(m.conditions)+"<br><span class='mini'>Objective: "+esc(m.objective)+"</span>";drawRoute(m,0)}
+function drawRoute(mission,index){const points=[[82,204],[160,132],[254,88],[362,116],[450,178],[545,214],[610,164]], p=points[Math.min(index,points.length-1)], pct=Math.min(100,Math.round(index/Math.max(1,mission.phases.length)*100));document.getElementById("routeBoard").innerHTML="<svg width='100%' viewBox='0 0 680 280' role='img' aria-label='Final sail route board'><rect x='0' y='0' width='680' height='280' rx='16' fill='var(--sea)'/><path d='M40 235 C160 190 230 250 350 214 C470 180 560 214 650 188 L650 280 L40 280 Z' fill='rgba(255,255,255,.16)'/><path d='M70 220 L640 160' stroke='rgba(255,255,255,.35)' stroke-width='14' stroke-linecap='round'/><path d='M70 220 C150 120 250 70 360 112 C456 148 510 236 620 160' fill='none' stroke='#fff' stroke-width='3' stroke-dasharray='9 8'/><circle cx='82' cy='204' r='14' fill='#2f7d57'/><circle cx='610' cy='164' r='14' fill='#b9413b'/><path d='M550 54 L550 92' stroke='#fff' stroke-width='3'/><path d='M542 84 L550 96 L558 84' fill='none' stroke='#fff' stroke-width='3'/><text x='564' y='75' fill='#fff' font-size='13'>wind</text><path d='M462 238 L510 220' stroke='#fff' stroke-width='3'/><path d='M500 216 L514 218 L504 229' fill='none' stroke='#fff' stroke-width='3'/><text x='516' y='222' fill='#fff' font-size='13'>current</text><path d='M302 190 L338 154 L374 190 Z' fill='rgba(255,224,120,.7)'/><text x='338' y='207' fill='#fff' font-size='12' text-anchor='middle'>shoal</text><g transform='translate("+p[0]+","+p[1]+") rotate(38)'><path d='M0,-22 C8,-15 10,0 7,18 L-7,18 C-10,0 -8,-15 0,-22 Z' fill='#f8f4e8' stroke='#20313b' stroke-width='1.5'/><line x1='0' y1='-6' x2='22' y2='12' stroke='#20313b' stroke-width='2'/><path d='M0,-17 Q16,-4 22,12' fill='none' stroke='#fff' stroke-width='2'/></g><rect x='38' y='28' width='182' height='42' rx='8' fill='rgba(0,0,0,.22)'/><text x='52' y='54' fill='#fff' font-size='14'>"+esc(mission.title)+"</text><text x='52' y='76' fill='#fff' font-size='11' opacity='.85'>Progress "+pct+"%</text></svg>"}
+function startScenario(mode){const selected=missionById(document.getElementById("missionSelect").value);let phases=selected.phases, mission=selected;if(mode==="weak"){const missIds=store.misses&&typeof store.misses==="object"?Object.keys(store.misses):[];const weakPhases=MISSIONS.flatMap(m=>m.phases.map(p=>({mission:m,phase:p}))).filter(row=>missIds.includes(phaseKey(row.mission,row.phase)));if(weakPhases.length){mission={id:"weak-review",title:"Weak-decision review",conditions:"Focused review from saved misses.",objective:"Repeat the decisions that previously cost skipper margin.",phases:weakPhases.map(row=>Object.assign({},row.phase,{sourceMission:row.mission.title,sourceMissionId:row.mission.id}))};phases=mission.phases}else{phases=selected.phases}}active={mode,mission,phases,index:0,points:0,max:phases.length*3,answers:[]};answered=false;paintPhase();if(window.va)window.va("event","final_sail_started",{mode,mission:mission.id})}
+function paintPhase(){if(!active)return;if(active.index>=active.phases.length){finishScenario();return}const phase=active.phases[active.index];drawRoute(active.mission,active.index);document.getElementById("scenarioStage").innerHTML="<div class='card'><p class='mini'>"+esc(phase.topic)+" - decision "+(active.index+1)+"/"+active.phases.length+(phase.sourceMission?" - from "+esc(phase.sourceMission):"")+"</p><h3 style='margin-top:0'>"+esc(phase.title)+"</h3><p>"+esc(phase.prompt)+"</p>"+phase.choices.map(function(choice,i){return"<button class='choice' onclick='answerPhase("+i+")'>"+esc(choice.text)+"</button>"}).join("")+"</div>";document.getElementById("scenarioFeedback").innerHTML=""}
+function answerPhase(index){if(answered||!active)return;answered=true;const phase=active.phases[active.index], choice=phase.choices[index], best=Math.max.apply(null,phase.choices.map(c=>c.score));active.points+=choice.score;const ok=choice.score===best, weak=choice.score<2;active.answers.push({id:phase.id,topic:phase.topic,title:phase.title,score:choice.score,max:3,ok,weak,choice:choice.text,why:choice.why,sourceMissionId:phase.sourceMissionId||active.mission.id});[...document.querySelectorAll("#scenarioStage .choice")].forEach(function(button,i){const s=phase.choices[i].score;if(s===best)button.classList.add("ok");else if(i===index)button.classList.add("no");button.disabled=true});document.getElementById("scenarioFeedback").innerHTML="<div class='callout'><strong>"+(ok?"Best skipper call.":choice.score>=2?"Safe enough; refine it.":"Review this before class.")+"</strong> "+esc(choice.why)+"</div><p><button class='btn' onclick='nextPhase()'>"+(active.index+1>=active.phases.length?"Save debrief":"Next decision")+"</button></p>"}
+function nextPhase(){active.index++;answered=false;paintPhase()}
+function finishScenario(){const pct=Math.round(active.points/active.max*100);active.answers.forEach(function(a){const key=(a.sourceMissionId||active.mission.id)+":"+a.id;if(a.weak){store.misses=store.misses&&typeof store.misses==="object"?store.misses:{};const old=store.misses[key]||{};store.misses[key]={topic:a.topic,title:a.title,count:(Number(old.count)||0)+1,lastMiss:new Date().toISOString(),choice:a.choice}}else if(store.misses&&store.misses[key]){delete store.misses[key]}});const run={date:new Date().toISOString(),mode:active.mode,mission:active.mission.title,missionId:active.mission.id,pct,points:active.points,max:active.max,answers:active.answers,weak:active.answers.filter(a=>a.weak).length};store.runs=[run].concat(Array.isArray(store.runs)?store.runs:[]).slice(0,12);store.latest=run;saveStore();drawRoute(active.mission,active.phases.length);document.getElementById("scenarioStage").innerHTML="<div class='callout'><strong>Final-sail debrief saved: "+pct+"%.</strong> "+statusFor(pct)+" "+(run.weak?run.weak+" weak decisions saved for review.":"No weak decisions saved.")+"</div><p><button class='btn' onclick='startScenario(\"normal\")'>Run another</button><button class='btn secondary' onclick='startScenario(\"weak\")'>Weak review</button><button class='btn secondary' onclick='saveFinalSailToLogbook()'>Save latest to logbook</button></p>";document.getElementById("scenarioFeedback").innerHTML=debriefHtml(run);active=null;if(window.va)window.va("event","final_sail_saved",{pct,weak:run.weak})}
+function statusFor(pct){return pct>=85?"You made conservative skipper calls across the loop.":pct>=70?"You kept the boat mostly safe, but a few decisions need sharper margins.":"Repeat the weak decisions before treating this as a test-day rehearsal."}
+function debriefHtml(run){const weak=run.answers.filter(a=>a.weak);return"<div class='card'><h3 style='margin-top:0'>Debrief</h3><p><strong>Strongest next step:</strong> "+esc(weak[0]?("Repeat "+weak[0].topic+" - "+weak[0].title):"Run a different final-sail scenario, then do the same calls aloud on the boat.")+"</p><div class='table-wrap'><table><tr><th>Decision</th><th>Score</th><th>Review note</th></tr>"+run.answers.map(a=>"<tr><td>"+esc(a.title)+"<br><span class='mini'>"+esc(a.topic)+"</span></td><td>"+a.score+"/3</td><td>"+esc(a.why)+"</td></tr>").join("")+"</table></div></div>"}
+function renderStats(){const runs=Array.isArray(store.runs)?store.runs:[], best=runs.reduce((max,run)=>Math.max(max,Number(run.pct)||0),0), weak=store.misses&&typeof store.misses==="object"?Object.values(store.misses):[];document.getElementById("runBox").textContent=runs.length;document.getElementById("bestBox").textContent=best+"%";document.getElementById("weakBox").textContent=weak.length;document.getElementById("statusBox").textContent=best>=85?"test-ready":best>=70?"building":"ready";document.getElementById("scenarioHistory").innerHTML="<div class='card'><h3 style='margin-top:0'>Recent final sails</h3>"+(runs.length?runs.slice(0,4).map(r=>"<p><strong>"+r.pct+"%</strong> "+esc(r.mission)+" - "+esc(statusFor(r.pct))+"</p>").join(""):"<p>No saved final-sail scenarios yet.</p>")+"</div><div class='card'><h3 style='margin-top:0'>Weak decisions</h3>"+(weak.length?weak.sort((a,b)=>b.count-a.count).slice(0,6).map(w=>"<p><strong>"+esc(w.topic)+"</strong>: "+esc(w.title)+"</p>").join(""):"<p>No weak decisions saved.</p>")+"</div>"}
+function saveFinalSailToLogbook(){const run=store.latest;if(!run){document.getElementById("scenarioFeedback").insertAdjacentHTML("beforeend","<p class='callout'>Run a final-sail scenario first.</p>");return}let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}const weak=run.answers.filter(a=>a.weak).slice(0,3);logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Final sail trainer",location:"Browser integrated scenario",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round(run.pct/20))),skills:["integrated skipper practice","weather judgment","crew communication","rules","docking"],notes:run.mission+": "+run.pct+"% final-sail scenario. Weak decisions: "+(weak.map(w=>w.topic+" / "+w.title).join("; ")||"none")+".",next:weak[0]?"Repeat "+weak[0].topic+" in its focused trainer, then rerun final sail.":"Run another final-sail scenario and say each command aloud."});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("scenarioFeedback").insertAdjacentHTML("beforeend","<p class='callout'><strong>Saved final-sail debrief to local logbook.</strong></p>");if(window.va)window.va("event","final_sail_saved_to_logbook",{pct:run.pct});}catch(err){document.getElementById("scenarioFeedback").insertAdjacentHTML("beforeend","<p class='callout'><strong>Could not save to logbook in this browser.</strong></p>")}}
+renderMissionOptions();previewMission();renderStats();
+</script>
+<!-- Offline support -->
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("/service-worker.js").catch(function () {});
+  });
+}
+</script>
+<!-- /Offline support -->
+<!-- Vercel Web Analytics -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+<!-- /Vercel Web Analytics -->
+</body>
+</html>
