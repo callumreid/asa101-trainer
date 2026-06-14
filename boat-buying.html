@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>First Sailboat Buying Checklist - Used Boat Budget and Listing Triage</title>
-<meta name="description" content="Beginner first-sailboat checklist, listing triage game, and budget worksheet: survey, sea trial, haulout, slip fees, insurance, sails, rigging, safety gear, and project-boat risks.">
+<meta name="description" content="Beginner first-sailboat checklist, saved listing compare board, listing triage game, and budget worksheet: survey, sea trial, haulout, slip fees, insurance, sails, rigging, safety gear, and project-boat risks.">
 <link rel="canonical" href="https://sailingtrainer.com/boat-buying">
 <meta property="og:title" content="First Sailboat Buying Checklist">
-<meta property="og:description" content="Used sailboat listing triage, due diligence, and first-year ownership budget worksheet for beginner sailors.">
+<meta property="og:description" content="Used sailboat listing comparison, triage, due diligence, and first-year ownership budget worksheet for beginner sailors.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="First Sailboat Buying Checklist">
-<meta name="twitter:description" content="Used sailboat listing triage, checklist, and first-year cost worksheet for beginner sailors.">
+<meta name="twitter:description" content="Saved sailboat listing comparison, triage, checklist, and first-year cost worksheet for beginner sailors.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -31,14 +31,14 @@
 <link rel="stylesheet" href="/site.css">
 <style>
 label{display:block;font-weight:600;margin:10px 0 4px}
-input{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit}
 .money-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
 .total{font-size:28px;font-weight:700}
 </style>
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/boat-buying#learning-resource","url":"https://sailingtrainer.com/boat-buying","name":"First Sailboat Buying Checklist - Used Boat Budget and Listing Triage","headline":"First Sailboat Buying Checklist - Used Boat Budget and Listing Triage","description":"Beginner first-sailboat checklist, listing triage game, and budget worksheet: survey, sea trial, haulout, slip fees, insurance, sails, rigging, safety gear, and project-boat risks.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Worksheet","Game"],"about":[{"@type":"Thing","name":"used sailboat buying"},{"@type":"Thing","name":"boat survey"},{"@type":"Thing","name":"first sailboat"},{"@type":"Thing","name":"listing triage"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/boat-buying#learning-resource","url":"https://sailingtrainer.com/boat-buying","name":"First Sailboat Buying Checklist - Used Boat Budget and Listing Triage","headline":"First Sailboat Buying Checklist - Used Boat Budget and Listing Triage","description":"Beginner first-sailboat checklist, saved listing compare board, listing triage game, and budget worksheet: survey, sea trial, haulout, slip fees, insurance, sails, rigging, safety gear, and project-boat risks.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Worksheet","Game"],"about":[{"@type":"Thing","name":"used sailboat buying"},{"@type":"Thing","name":"boat survey"},{"@type":"Thing","name":"first sailboat"},{"@type":"Thing","name":"listing triage"},{"@type":"Thing","name":"sailboats for sale"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -73,6 +73,85 @@ input{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:
   </div>
   <p class="mini">Use real quotes where possible. This calculator is a planning worksheet, not financial advice.</p>
   <div class="callout"><span class="mini">Estimated first-year cash need</span><div id="total" class="total">$0</div><p id="ratio" class="mini"></p></div>
+</section>
+
+<h2>Listing compare board</h2>
+<section class="card" id="listingBoard" oninput="renderListingPreview()">
+  <div class="statbar">
+    <div class="stat"><span class="mini">Saved listings</span><b id="listingCountBox">0</b></div>
+    <div class="stat"><span class="mini">Best candidate</span><b id="listingBestBox">-</b></div>
+    <div class="stat"><span class="mini">Open questions</span><b id="listingQuestionBox">0</b></div>
+  </div>
+  <div class="tool-grid">
+    <label for="listingName">Listing name
+      <input id="listingName" type="text" placeholder="Catalina 22, local school trainer...">
+    </label>
+    <label for="listingUrl">Listing URL
+      <input id="listingUrl" type="url" placeholder="https://...">
+    </label>
+    <label for="listingPrice">Asking price
+      <input id="listingPrice" type="number" min="0" inputmode="decimal" placeholder="9500">
+    </label>
+    <label for="listingLength">Length
+      <input id="listingLength" type="number" min="0" inputmode="decimal" placeholder="22">
+    </label>
+    <label for="listingYear">Year
+      <input id="listingYear" type="number" min="1900" inputmode="numeric" placeholder="2008">
+    </label>
+    <label for="listingStorage">Annual storage/slip quote
+      <input id="listingStorage" type="number" min="0" inputmode="decimal" placeholder="3600">
+    </label>
+    <label for="listingRigging">Standing rigging
+      <select id="listingRigging" onchange="renderListingPreview()">
+        <option value="unknown">Age unknown</option>
+        <option value="recent">Recent / documented</option>
+        <option value="old">Older than 12 years</option>
+      </select>
+    </label>
+    <label for="listingEngine">Engine or outboard
+      <select id="listingEngine" onchange="renderListingPreview()">
+        <option value="unknown">Unknown</option>
+        <option value="working">Starts cold / serviced</option>
+        <option value="needs-work">Needs work</option>
+        <option value="none">No engine needed</option>
+      </select>
+    </label>
+    <label for="listingSails">Sails
+      <select id="listingSails" onchange="renderListingPreview()">
+        <option value="unknown">Unknown</option>
+        <option value="usable">Usable photos / inventory</option>
+        <option value="tired">Tired or missing</option>
+      </select>
+    </label>
+    <label for="listingTitle">Title / documentation
+      <select id="listingTitle" onchange="renderListingPreview()">
+        <option value="unknown">Not stated</option>
+        <option value="clear">Clear title in hand</option>
+        <option value="problem">Lien, missing, or mismatch</option>
+      </select>
+    </label>
+    <label for="listingSurvey">Survey / haulout
+      <select id="listingSurvey" onchange="renderListingPreview()">
+        <option value="unknown">Not discussed</option>
+        <option value="yes">Seller accepts survey/haulout</option>
+        <option value="no">Seller resists survey</option>
+      </select>
+    </label>
+    <label for="listingSeaTrial">Sea trial
+      <select id="listingSeaTrial" onchange="renderListingPreview()">
+        <option value="unknown">Not discussed</option>
+        <option value="yes">Seller offers sail or ramp test</option>
+        <option value="no">No sea trial</option>
+      </select>
+    </label>
+  </div>
+  <label for="listingNotes">Notes
+    <textarea id="listingNotes" rows="3" placeholder="Storage plan, visible red flags, questions from photos, seller claims..."></textarea>
+  </label>
+  <div id="listingPreview" class="callout"></div>
+  <p><button class="btn" onclick="saveListing()">Save listing</button><button class="btn secondary" onclick="copyListingQuestions()">Copy questions</button><button class="btn secondary" onclick="clearListingForm()">Clear form</button></p>
+  <p class="mini" id="listingStatus">No saved listings yet.</p>
+  <div id="listingCards" class="grid"></div>
 </section>
 
 <h2>Listing triage game</h2>
@@ -140,9 +219,166 @@ function saveBoatBuying(){
   const hasBudget=Object.values(budget).some(function(value){return String(value).trim()!==""});
   if(hasBudget)boatBuyingState.budget=budget;else delete boatBuyingState.budget;
   const hasRuns=triageRuns().length>0;
-  try{if(hasBudget||hasRuns)localStorage.setItem(boatBuyingKey,JSON.stringify(boatBuyingState));else localStorage.removeItem(boatBuyingKey);}catch(err){}
+  const hasListings=listingRows().length>0;
+  try{if(hasBudget||hasRuns||hasListings)localStorage.setItem(boatBuyingKey,JSON.stringify(boatBuyingState));else localStorage.removeItem(boatBuyingKey);}catch(err){}
 }
 function calcBudget(){const total=IDS.reduce((sum,id)=>sum+num(id),0);const purchase=num("purchase");document.getElementById("total").textContent=money(total);document.getElementById("ratio").textContent=purchase?`First-year estimate is ${Math.round(total/purchase*100)}% of purchase price.`:"Add a purchase price to compare total first-year cost.";saveBoatBuying();}
+const LISTING_IDS=["listingName","listingUrl","listingPrice","listingLength","listingYear","listingStorage","listingRigging","listingEngine","listingSails","listingTitle","listingSurvey","listingSeaTrial","listingNotes"];
+function esc(value){return String(value===undefined||value===null?"":value).replace(/[&<>"']/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];});}
+function listingRows(){return Array.isArray(boatBuyingState.listings)?boatBuyingState.listings:[];}
+function listingNumber(id){return Number(document.getElementById(id).value)||0;}
+function listingDraft(){
+  return {
+    id:Date.now(),
+    savedAt:new Date().toISOString(),
+    name:document.getElementById("listingName").value.trim(),
+    url:document.getElementById("listingUrl").value.trim(),
+    price:listingNumber("listingPrice"),
+    length:listingNumber("listingLength"),
+    year:listingNumber("listingYear"),
+    storage:listingNumber("listingStorage"),
+    rigging:document.getElementById("listingRigging").value,
+    engine:document.getElementById("listingEngine").value,
+    sails:document.getElementById("listingSails").value,
+    title:document.getElementById("listingTitle").value,
+    survey:document.getElementById("listingSurvey").value,
+    seaTrial:document.getElementById("listingSeaTrial").value,
+    notes:document.getElementById("listingNotes").value.trim()
+  };
+}
+function listingHasContent(item){
+  return Boolean(item.name||item.url||item.price||item.length||item.year||item.storage||item.notes);
+}
+function listingRisk(item){
+  let score=0;
+  const flags=[];
+  function flag(points,text){score+=points;flags.push(text);}
+  if(!item.name)flag(1,"name the listing so you can compare it later");
+  if(item.title==="problem")flag(4,"title, lien, or documentation problem");
+  else if(item.title!=="clear")flag(2,"title and lien status not verified");
+  if(item.survey==="no")flag(3,"seller resists survey or haulout");
+  else if(item.survey!=="yes")flag(1,"survey and haulout not confirmed");
+  if(item.seaTrial==="no")flag(2,"no sail, ramp, or sea trial offered");
+  else if(item.seaTrial!=="yes")flag(1,"sea trial not confirmed");
+  if(item.rigging==="old")flag(2,"standing rigging older than 12 years");
+  else if(item.rigging==="unknown")flag(1,"standing rigging age unknown");
+  if(item.engine==="needs-work")flag(2,"engine or outboard needs work");
+  else if(item.engine==="unknown")flag(1,"engine or outboard condition unknown");
+  if(item.sails==="tired")flag(2,"sails tired or missing");
+  else if(item.sails==="unknown")flag(1,"sail inventory and condition unknown");
+  if(!item.storage)flag(1,"storage or slip quote missing");
+  if(item.length>=28)flag(1,"larger first boat raises survey, storage, and systems cost");
+  if(item.year&&new Date().getFullYear()-item.year>35)flag(1,"older boat needs closer structural review");
+  if(item.price&&item.price<6000&&item.length>=26)flag(1,"low asking price may hide deferred work");
+  return {score:score,label:score<=2?"Shortlist":score<=6?"Ask more first":"Pass for now",flags:flags};
+}
+function listingQuestions(item){
+  const questions=[];
+  if(item.title!=="clear")questions.push("Can you send title or documentation details, HIN, registration status, and confirm there are no liens?");
+  if(item.survey!=="yes")questions.push("Will you accept an offer subject to buyer survey, haulout, and satisfactory inspection?");
+  if(item.seaTrial!=="yes")questions.push("Can we do a sail, sea trial, or ramp test before closing?");
+  if(item.rigging!=="recent")questions.push("What is the age of the standing rigging, and are there invoices or inspection records?");
+  if(item.engine!=="working"&&item.engine!=="none")questions.push("Can you share a cold-start video, cooling-water flow, service records, and any known engine or outboard issues?");
+  if(item.sails!=="usable")questions.push("What sails are included, how old are they, and can you send photos of each sail spread out?");
+  if(!item.storage)questions.push("Where is the boat stored now, what does it cost annually, and can that storage or trailer arrangement transfer?");
+  questions.push("What safety gear, dock lines, anchor gear, spare parts, and manuals transfer with the boat?");
+  questions.push("Why are you selling, and what repairs would you do first if you kept the boat?");
+  return questions;
+}
+function renderListingPreview(){
+  const preview=document.getElementById("listingPreview");
+  const item=listingDraft();
+  if(!listingHasContent(item)){
+    preview.innerHTML="<strong>Paste in a real listing.</strong><p>Add the asking price, storage plan, title status, survey answer, sea-trial answer, sails, rig, and engine condition. The board will turn it into a beginner risk read and seller question list.</p>";
+    return;
+  }
+  const risk=listingRisk(item);
+  const questions=listingQuestions(item);
+  preview.innerHTML="<strong>"+esc(risk.label)+"</strong> - risk score "+risk.score+"<p>"+(risk.flags.length?esc(risk.flags.slice(0,5).join("; ")):"No major gaps entered yet.")+"</p><p><strong>First question:</strong> "+esc(questions[0]||"Ask for a walkthrough before making an offer.")+"</p>";
+}
+function findListing(id){
+  const target=Number(id);
+  return listingRows().find(function(item,index){return Number(item.id||index)===target;});
+}
+function saveListing(){
+  const item=listingDraft();
+  if(!listingHasContent(item)){
+    document.getElementById("listingStatus").textContent="Add a listing name, URL, price, length, year, storage quote, or note before saving.";
+    return;
+  }
+  if(!item.name)item.name=item.length?item.length+" foot sailboat listing":"Unnamed sailboat listing";
+  boatBuyingState.listings=[item].concat(listingRows()).slice(0,8);
+  saveBoatBuying();
+  renderListings();
+  renderListingPreview();
+  document.getElementById("listingStatus").textContent="Saved "+item.name+".";
+  if(window.va)window.va("event","boat_listing_saved",{risk:listingRisk(item).label,score:listingRisk(item).score});
+}
+function clearListingForm(){
+  LISTING_IDS.forEach(function(id){
+    const el=document.getElementById(id);
+    if(el.tagName==="SELECT")el.selectedIndex=0;else el.value="";
+  });
+  renderListingPreview();
+}
+function useListingInBudget(id){
+  const item=findListing(id);
+  if(!item)return;
+  if(item.price)document.getElementById("purchase").value=item.price;
+  if(item.storage)document.getElementById("slip").value=item.storage;
+  if(item.survey!=="no"&&!document.getElementById("survey").value)document.getElementById("survey").value=item.length>=28?"1200":"700";
+  if((item.engine==="needs-work"||item.year&&new Date().getFullYear()-item.year>35)&&!document.getElementById("maintenance").value)document.getElementById("maintenance").value=item.length>=28?"4000":"2000";
+  if((item.rigging==="old"||item.sails==="tired")&&!document.getElementById("sails").value)document.getElementById("sails").value=item.length>=28?"5000":"2500";
+  calcBudget();
+  document.getElementById("listingStatus").textContent="Loaded "+(item.name||"listing")+" into the first-year budget worksheet.";
+}
+function listingQuestionsText(item){
+  const risk=listingRisk(item);
+  const questions=listingQuestions(item);
+  return ["Questions for "+(item.name||"this sailboat listing")+":",questions.map(function(q,i){return (i+1)+". "+q;}).join("\n"),"Risk read: "+risk.label+" ("+risk.score+"). "+(risk.flags.length?"Flags: "+risk.flags.join("; "):"No major flags entered yet.")].join("\n\n");
+}
+function copyListingQuestions(id){
+  const item=id!==undefined?findListing(id):listingDraft();
+  if(!item||!listingHasContent(item)){
+    document.getElementById("listingStatus").textContent="Add listing details before copying seller questions.";
+    return;
+  }
+  const text=listingQuestionsText(item);
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){document.getElementById("listingStatus").textContent="Copied seller questions for "+(item.name||"this listing")+".";}).catch(function(){document.getElementById("listingStatus").textContent=text;});
+  }else{
+    document.getElementById("listingStatus").textContent=text;
+  }
+}
+function deleteListing(id){
+  if(!confirm("Delete saved listing?"))return;
+  const target=Number(id);
+  boatBuyingState.listings=listingRows().filter(function(item,index){return Number(item.id||index)!==target;});
+  saveBoatBuying();
+  renderListings();
+  renderListingPreview();
+}
+function renderListings(){
+  const rows=listingRows();
+  const enriched=rows.map(function(item,index){return {item:item,index:index,risk:listingRisk(item),questions:listingQuestions(item)};});
+  const best=enriched.slice().sort(function(a,b){return a.risk.score-b.risk.score||Number(a.item.price||999999999)-Number(b.item.price||999999999);})[0];
+  document.getElementById("listingCountBox").textContent=rows.length;
+  document.getElementById("listingBestBox").textContent=best?(best.item.name||"Unnamed"):"-";
+  document.getElementById("listingQuestionBox").textContent=enriched.reduce(function(sum,row){return sum+row.questions.length;},0);
+  document.getElementById("listingStatus").textContent=rows.length?"Showing "+rows.length+" saved listing"+(rows.length===1?".":"s. Save the strongest candidates, then copy questions before contacting sellers."):"No saved listings yet.";
+  document.getElementById("listingCards").innerHTML=enriched.map(function(row){
+    const item=row.item;
+    const key=Number(item.id||row.index);
+    const url=/^https?:\/\//i.test(item.url||"")?item.url:"";
+    const facts=[
+      item.price?money(item.price):"Price missing",
+      item.length?item.length+" ft":"Length missing",
+      item.year?String(item.year):"Year missing",
+      item.storage?money(item.storage)+"/yr storage":"Storage quote missing"
+    ].join(" | ");
+    return "<article class='plan-card'><h3>"+esc(item.name||"Unnamed listing")+"</h3><p class='mini'>"+esc(facts)+"</p><p><strong>"+esc(row.risk.label)+"</strong> - risk "+row.risk.score+"</p><ul>"+(row.risk.flags.length?row.risk.flags.slice(0,4).map(function(flag){return "<li>"+esc(flag)+"</li>";}).join(""):"<li>No major gaps entered yet.</li>")+"</ul><p class='mini'>"+row.questions.length+" seller questions ready.</p><p>"+(url?"<a class='btn secondary' href='"+esc(url)+"' target='_blank' rel='noopener'>Open listing</a>":"")+"<button class='btn secondary' onclick='useListingInBudget("+key+")'>Use in budget</button><button class='btn secondary' onclick='copyListingQuestions("+key+")'>Copy questions</button><button class='btn secondary' onclick='deleteListing("+key+")'>Delete</button></p></article>";
+  }).join("");
+}
 const TRIAGE=[
   {title:"Cheap project cruiser",listing:"1978 30-foot cruiser, $4,900. Has not left the slip in three years. Diesel 'ran when parked,' soft area near chainplates, standing rigging age unknown, seller wants quick sale before next storage bill.",answer:2,why:"This is maintenance debt disguised as a bargain. Engine, deck core, rigging, storage, and insurance risk all stack before you even sail.",ask:"If you still love it, price a survey, haulout, rig inspection, storage, and engine work before making any offer."},
   {title:"Simple daysailer with records",listing:"2008 22-foot daysailer, $9,500. Current registration, clear title, recent outboard service, dry-stored locally, trailer included, seller offers launch and sail test, sails described with photos.",answer:0,why:"This is the kind of simple local boat a new sailor can evaluate and use often, assuming inspection and trial match the listing.",ask:"Shortlist it, then verify title, trailer condition, sails, outboard start, PFD/safety gear, and storage plan."},
@@ -202,6 +438,8 @@ function renderTriageHistory(){
   document.getElementById("triageHistory").innerHTML=runs.length?"<h3>Saved triage runs</h3><ul>"+runs.map(function(run){return"<li>"+run.date+": "+run.score+"/"+run.total+" ("+run.pct+"%)"+(run.misses&&run.misses.length?" - review "+run.misses.join(", "):"")+"</li>"}).join("")+"</ul>":"";
 }
 calcBudget();
+renderListingPreview();
+renderListings();
 renderTriage();
 </script>
 <!-- Offline support -->
