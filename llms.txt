@@ -27,6 +27,7 @@ Sitemap: https://sailingtrainer.com/sitemap.xml
 - https://sailingtrainer.com/practice-tests - 141-question saved randomized practice tests, category mastery, practical-skills review, weak-area review, and logbook export.
 - https://sailingtrainer.com/practical-skills - practical drills for dockside prep, departure, tacking, jibing, reefing, heaving-to, rules, crew overboard, docking, anchoring, and securing the boat.
 - https://sailingtrainer.com/boat-parts - saved clickable sloop diagram and function trainer for hull, rigging, sails, control lines, deck hardware, weak review, and logbook export.
+- https://sailingtrainer.com/points-of-sail - saved wind-angle lab and points-of-sail guide with no-go, close-hauled, reaching, running, trim feedback, weak review, and logbook export.
 - https://sailingtrainer.com/maneuvers - saved maneuver decision trainer and guide for tacking, jibing, irons recovery, reefing, heaving-to, crew overboard, weak review, and logbook export.
 - https://sailingtrainer.com/flashcards - expanded spaced flashcards with hard/good/easy grading, category mastery, due forecast, and practical sailing recall cards.
 - https://sailingtrainer.com/sail-trim - saved telltale and sail trim trainer with weak-scenario review and logbook export.
