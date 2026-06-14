@@ -16,7 +16,7 @@ Sitemap: https://sailingtrainer.com/sitemap.xml
 - https://sailingtrainer.com/checklist - complete ASA 101 study and on-water skills checklist.
 - https://sailingtrainer.com/study-guide - beginner study guide across the full course map.
 - https://sailingtrainer.com/exam-cram - printable final review sheet.
-- https://sailingtrainer.com/sailing-terms - searchable glossary.
+- https://sailingtrainer.com/sailing-terms - searchable glossary and saved term trainer.
 
 ## Interactive Practice
 

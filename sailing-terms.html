@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sailing Terms Glossary for the ASA 101 Test</title>
-<meta name="description" content="Every sailing term you need for the ASA 101 basic keelboat exam — directions, boat parts, rigging, sails, maneuvers, wind, and knots — defined in plain English.">
+<meta name="description" content="Search and quiz yourself on ASA 101 sailing terms: directions, boat parts, rigging, sails, maneuvers, wind, rules, docking, anchoring, and knots in plain English.">
 <link rel="canonical" href="https://sailingtrainer.com/sailing-terms">
 <meta property="og:title" content="Sailing Terms Glossary for the ASA 101 Test">
-<meta property="og:description" content="Every sailing term on the ASA 101 basic keelboat exam, defined in plain English.">
+<meta property="og:description" content="Search and quiz yourself on ASA 101 sailing terms, with plain-English definitions.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sailing Terms Glossary for the ASA 101 Test">
-<meta name="twitter:description" content="Every sailing term on the ASA 101 basic keelboat exam, defined in plain English.">
+<meta name="twitter:description" content="Search and quiz yourself on ASA 101 sailing terms, with plain-English definitions.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -32,7 +32,7 @@
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/sailing-terms#learning-resource","url":"https://sailingtrainer.com/sailing-terms","name":"Sailing Terms Glossary for the ASA 101 Test","headline":"Sailing Terms Glossary for the ASA 101 Test","description":"Every sailing term you need for the ASA 101 basic keelboat exam — directions, boat parts, rigging, sails, maneuvers, wind, and knots — defined in plain English.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Study guide","about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"basic keelboat sailing"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/sailing-terms#learning-resource","url":"https://sailingtrainer.com/sailing-terms","name":"Sailing Terms Glossary for the ASA 101 Test","headline":"Sailing Terms Glossary for the ASA 101 Test","description":"Search and quiz yourself on ASA 101 sailing terms: directions, boat parts, rigging, sails, maneuvers, wind, rules, docking, anchoring, and knots in plain English.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Study guide","Flashcards"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"basic keelboat sailing"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -64,6 +64,17 @@
   <label for="termSearch" class="mini">Search glossary</label>
   <input id="termSearch" type="search" placeholder="Search terms, knots, rigging, rules..." autocomplete="off" style="width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit;margin-top:6px" oninput="filterTerms()">
   <p class="mini" id="termCount" aria-live="polite">Showing all terms</p>
+</section>
+
+<div class="statbar">
+  <div class="stat"><span class="mini">Terms</span><b id="termDeckCount">0</b></div>
+  <div class="stat"><span class="mini">Known</span><b id="termKnownCount">0</b></div>
+  <div class="stat"><span class="mini">Needs practice</span><b id="termPracticeCount">0</b></div>
+</div>
+
+<section class="card">
+  <h2 style="margin-top:0">Term trainer</h2>
+  <div id="termTrainer"></div>
 </section>
 
 <h2>Directions and orientation</h2>
@@ -199,6 +210,11 @@
 <script>
 const termSearch = document.getElementById("termSearch");
 const termCount = document.getElementById("termCount");
+const termKey = "asa101.terms.v1";
+let termMemory = {};
+let currentTerm = null;
+let currentTermShown = false;
+try { termMemory = JSON.parse(localStorage.getItem(termKey) || "{}") || {}; } catch (err) { termMemory = {}; }
 const termSections = [...document.querySelectorAll("main h2")].map((heading) => {
   const pairs = [];
   let node = heading.nextElementSibling;
@@ -206,13 +222,25 @@ const termSections = [...document.querySelectorAll("main h2")].map((heading) => 
     if (node.tagName === "DL") {
       [...node.querySelectorAll("dt")].forEach((term) => {
         const definition = term.nextElementSibling;
-        if (definition && definition.tagName === "DD") pairs.push({ term, definition });
+        if (definition && definition.tagName === "DD") pairs.push({ heading, term, definition });
       });
     }
     node = node.nextElementSibling;
   }
   return { heading, pairs };
 }).filter((section) => section.pairs.length);
+const allTerms = termSections.flatMap((section) => section.pairs).map((item) => ({
+  id: item.heading.textContent + "::" + item.term.textContent,
+  category: item.heading.textContent,
+  term: item.term.textContent,
+  definition: item.definition.textContent,
+  node: item.term,
+  definitionNode: item.definition
+}));
+
+function escTerm(value) { return String(value).replace(/[&<>"']/g, function(c) { return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); }
+function saveTermMemory() { try { localStorage.setItem(termKey, JSON.stringify(termMemory)); } catch (err) {} }
+function randomTerm(list) { return list[Math.floor(Math.random() * list.length)]; }
 
 function filterTerms() {
   const query = termSearch.value.trim().toLowerCase();
@@ -236,7 +264,52 @@ function filterTerms() {
   termCount.textContent = query ? `Showing ${visibleCount} of ${totalCount} terms` : `Showing all ${totalCount} terms`;
 }
 
+function updateTermStats() {
+  const known = Object.values(termMemory).filter((value) => value === "known").length;
+  const practice = Object.values(termMemory).filter((value) => value === "practice").length;
+  document.getElementById("termDeckCount").textContent = allTerms.length;
+  document.getElementById("termKnownCount").textContent = known;
+  document.getElementById("termPracticeCount").textContent = practice;
+}
+
+function pickTerm(mode) {
+  let pool = allTerms;
+  if (mode === "practice") {
+    pool = allTerms.filter((item) => termMemory[item.id] === "practice");
+    if (!pool.length) pool = allTerms;
+  }
+  currentTerm = randomTerm(pool);
+  currentTermShown = false;
+  renderTermTrainer();
+}
+
+function markTerm(value) {
+  if (!currentTerm) return;
+  termMemory[currentTerm.id] = value;
+  saveTermMemory();
+  updateTermStats();
+  pickTerm(value === "practice" ? "practice" : "all");
+}
+
+function resetTermMemory() {
+  if (!confirm("Clear saved term trainer progress in this browser?")) return;
+  termMemory = {};
+  saveTermMemory();
+  updateTermStats();
+  renderTermTrainer();
+}
+
+function renderTermTrainer() {
+  const host = document.getElementById("termTrainer");
+  if (!currentTerm) currentTerm = randomTerm(allTerms);
+  const state = termMemory[currentTerm.id] || "new";
+  host.innerHTML = "<p class='mini'>" + escTerm(currentTerm.category) + " · " + escTerm(state) + "</p><h3 style='margin-top:0'>" + escTerm(currentTerm.term) + "</h3>" +
+    (currentTermShown ? "<div class='callout'><strong>Definition:</strong> " + escTerm(currentTerm.definition) + "</div><p><button class='btn secondary' onclick='markTerm(\"practice\")'>Needs practice</button><button class='btn' onclick='markTerm(\"known\")'>Know it</button><button class='btn secondary' onclick='pickTerm(\"all\")'>Next term</button></p>" : "<p class='mini'>Say the definition before revealing it.</p><p><button class='btn' onclick='currentTermShown=true;renderTermTrainer()'>Reveal definition</button><button class='btn secondary' onclick='pickTerm(\"practice\")'>Review needs-practice</button><button class='btn secondary' onclick='resetTermMemory()'>Reset progress</button></p>");
+}
+
 filterTerms();
+updateTermStats();
+renderTermTrainer();
 </script>
 <!-- Offline support -->
 <script>
