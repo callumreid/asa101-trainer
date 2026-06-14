@@ -22,6 +22,7 @@ Core interactive practice:
 - **Practice logbook** — saved browser log for sailing hours, conditions, skills practiced, confidence, weak spots, and CSV export
 - **Chartwork trainer** — knots, nautical miles, ETA math, reciprocal bearings, buoyage, chart symbols, and anchor scope
 - **Rules of the road game** — mixed right-of-way, navigation lights, sound signals, fog, and traffic scenarios
+- **Docking and anchoring trainer** — wind/current approach lab, spring-line decisions, mooring pickup, anchor scope, swing room, and drag checks
 - **Sail trim, sound, VHF, and float plan tools** — telltale practice, horn/whistle signals, radio calls, and a printable safety plan
 - **Installable/offline support** — PWA manifest, app icons, and a service worker cache for dockside or onboard study with weak signal
 

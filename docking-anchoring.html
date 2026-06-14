@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Docking and Anchoring Trainer - ASA 101 Seamanship Practice</title>
-<meta name="description" content="Practice ASA 101 docking, mooring, spring line, fender, anchor scope, swing room, and dragging-anchor decisions with interactive beginner scenarios.">
+<meta name="description" content="Practice ASA 101 docking, mooring, spring line, fender, anchor scope, swing room, wind/current approach planning, and dragging-anchor decisions with interactive beginner scenarios.">
 <link rel="canonical" href="https://sailingtrainer.com/docking-anchoring">
 <meta property="og:title" content="Docking and Anchoring Trainer">
-<meta property="og:description" content="Interactive docking and anchoring decisions for ASA 101 sailors: fenders, spring lines, scope, swing room, and drag checks.">
+<meta property="og:description" content="Interactive docking and anchoring decisions for ASA 101 sailors: wind/current setup, fenders, spring lines, scope, swing room, and drag checks.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Docking and Anchoring Trainer">
-<meta name="twitter:description" content="Interactive docking and anchoring decisions for ASA 101 sailors: fenders, spring lines, scope, swing room, and drag checks.">
+<meta name="twitter:description" content="Interactive docking and anchoring decisions for ASA 101 sailors: wind/current setup, fenders, spring lines, scope, swing room, and drag checks.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -32,7 +32,7 @@
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/docking-anchoring#learning-resource","url":"https://sailingtrainer.com/docking-anchoring","name":"Docking and Anchoring Trainer - ASA 101 Seamanship Practice","headline":"Docking and Anchoring Trainer - ASA 101 Seamanship Practice","description":"Practice ASA 101 docking, mooring, spring line, fender, anchor scope, swing room, and dragging-anchor decisions with interactive beginner scenarios.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Simulation","about":[{"@type":"Thing","name":"sailboat docking"},{"@type":"Thing","name":"anchoring a sailboat"},{"@type":"Thing","name":"ASA 101 seamanship"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/docking-anchoring#learning-resource","url":"https://sailingtrainer.com/docking-anchoring","name":"Docking and Anchoring Trainer - ASA 101 Seamanship Practice","headline":"Docking and Anchoring Trainer - ASA 101 Seamanship Practice","description":"Practice ASA 101 docking, mooring, spring line, fender, anchor scope, swing room, wind/current approach planning, and dragging-anchor decisions with interactive beginner scenarios.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Simulation","about":[{"@type":"Thing","name":"sailboat docking"},{"@type":"Thing","name":"anchoring a sailboat"},{"@type":"Thing","name":"ASA 101 seamanship"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -66,6 +66,13 @@
   <div class="stat"><span class="mini">Streak</span><b id="streakBox">0</b></div>
   <div class="stat"><span class="mini">Rule</span><b>slow is pro</b></div>
 </div>
+
+<h2>Docking approach lab</h2>
+<section class="card">
+  <label for="approachMode" class="mini">Choose a setup</label>
+  <select id="approachMode" onchange="renderApproachLab()" style="width:100%;max-width:420px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit;margin:6px 0 12px"></select>
+  <div id="approachLab"></div>
+</section>
 
 <section id="stage" class="card" aria-live="polite"></section>
 
@@ -112,6 +119,13 @@
   <p><a href="/">Trainer</a> · <a href="/simulator">Simulator</a> · <a href="/practice-tests">Practice tests</a> · <a href="/flashcards">Flashcards</a> · <a href="/gear">Gear</a> · <a href="/community">Community</a> · <a href="/checklist">Checklist</a> · <a href="/docking-anchoring">Docking and anchoring</a> · <a href="/resources">Resources</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/callumreid/asa101-trainer">GitHub</a></p>
 </footer>
 <script>
+const APPROACHES=[
+ {id:"pinned",title:"Crosswind pins you onto the dock",windText:"Wind pushes toward dock",currentText:"Slack current",plan:"Rig fenders on the dock side, prepare a spring line, keep speed minimal, and use the spring or gentle engine thrust to control the pivot.",hazard:"Crew trying to stop the boat with hands or legs.",abort:"If angle or speed is wrong, neutral, back clear while there is room, and try again.",boat:[105,252,12],path:"M86 272 C190 235 292 212 410 188 C486 172 542 150 610 118",windArrow:[150,92,335,92],currentArrow:[150,132,265,132]},
+ {id:"blown-off",title:"Crosswind blows you off the dock",windText:"Wind pushes away from dock",currentText:"Slack current",plan:"Set a slightly steeper approach, have lines ready before the turn, and plan which line gets ashore first without jumping.",hazard:"Coming in too shallow and drifting out of reach.",abort:"If the bow falls off and the line cannot be passed safely, go around early.",boat:[102,258,-8],path:"M84 274 C202 260 330 220 440 182 C515 156 570 132 620 112",windArrow:[345,92,165,92],currentArrow:[150,132,265,132]},
+ {id:"current-astern",title:"Current from astern",windText:"Light wind",currentText:"Current carries you forward",plan:"Approach slower than usual, shift to neutral early, and keep room to bail out because current keeps the boat moving after throttle comes off.",hazard:"Arriving with hidden speed and no stopping distance.",abort:"Turn out before the fairway gets narrow if the boat will not slow.",boat:[96,264,4],path:"M82 280 C205 250 318 225 430 186 C515 156 570 130 620 112",windArrow:[140,92,230,92],currentArrow:[132,132,330,132]},
+ {id:"mooring",title:"Mooring pickup",windText:"Wind from ahead",currentText:"Current weaker than wind",plan:"Approach into the stronger force, assign one pickup person, keep the pendant away from prop and keel, and stop with the ball at the bow.",hazard:"Overshooting and dragging the pendant under the boat.",abort:"Missed pickup means circle out and reset, not reverse blindly near the pendant.",boat:[104,258,0],path:"M88 272 C190 230 290 180 390 132 C468 94 534 86 612 104",windArrow:[170,78,170,144],currentArrow:[215,126,300,126]},
+ {id:"anchoring",title:"Anchoring approach",windText:"Wind over bow",currentText:"Check which force is stronger",plan:"Pick swing room first, motor slowly into wind/current, stop, lower anchor from bow, drift back, pay out rode, then set and check transits.",hazard:"Dropping in a crowded swing circle or using water depth only for scope.",abort:"If the first set drags, retrieve and reset before you are close to other boats or shore.",boat:[104,252,0],path:"M82 270 C178 215 274 174 390 142 C470 120 548 122 622 150",windArrow:[165,76,165,144],currentArrow:[225,126,330,126]}
+];
 const SCENARIOS=[
  {topic:"Docking setup", prompt:"You are 200 yards outside the marina fairway. Wind is 9 kt across the slips and the crew is still chatting.", best:0, choices:["Brief the docking plan and rig fenders/lines before entering","Enter first, then rig fenders when close","Ask everyone to jump to the dock if needed","Leave lines coiled in the locker"], why:"Close-quarters work starts before the tight space. Rig fenders and assign line jobs while you still have room."},
  {topic:"Speed control", prompt:"You are approaching a fuel dock with light headwind and good visibility. The boat feels slow.", best:1, choices:["Add throttle so you can finish quickly","Keep only enough speed for steerage and be ready to neutral/reverse","Coast in from far away with no steerage","Approach faster than walking pace"], why:"Docking speed should be no faster than you are willing to make contact. Maintain steerage, not momentum."},
@@ -128,12 +142,18 @@ const SCENARIOS=[
 ];
 let order=[], idx=0, score=0, streak=0, answered=false;
 const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+function renderApproachSelect(){const sel=document.getElementById("approachMode");sel.innerHTML=APPROACHES.map(a=>"<option value='"+a.id+"'>"+a.title+"</option>").join("");}
+function arrow(x1,y1,x2,y2,label,color){const ang=Math.atan2(y2-y1,x2-x1),head=12;const ax=x2-Math.cos(ang)*head,ay=y2-Math.sin(ang)*head;const lx=ax+Math.cos(ang+Math.PI/2)*head*.55,ly=ay+Math.sin(ang+Math.PI/2)*head*.55;const rx=ax+Math.cos(ang-Math.PI/2)*head*.55,ry=ay+Math.sin(ang-Math.PI/2)*head*.55;return "<line x1='"+x1+"' y1='"+y1+"' x2='"+x2+"' y2='"+y2+"' stroke='"+color+"' stroke-width='4' stroke-linecap='round'/><path d='M"+x2+" "+y2+" L"+lx+" "+ly+" L"+rx+" "+ry+" Z' fill='"+color+"'/><text x='"+(x2+8)+"' y='"+(y2-8)+"' fill='"+color+"' font-size='14'>"+label+"</text>";}
+function boatIcon(x,y,rot){return "<g transform='translate("+x+" "+y+") rotate("+rot+")'><path d='M0 -28 C15 -15 18 12 10 34 L-10 34 C-18 12 -15 -15 0 -28 Z' fill='#f2eee2' stroke='#20313b' stroke-width='2'/><circle cx='0' cy='12' r='4' fill='#146a8c'/></g>";}
+function renderApproachLab(){const selected=document.getElementById("approachMode").value;const a=APPROACHES.find(item=>item.id===selected)||APPROACHES[0];const svg="<svg width='100%' viewBox='0 0 700 360' role='img' aria-label='Docking approach diagram'><rect x='0' y='0' width='700' height='360' rx='8' fill='#2b6e91'/><rect x='598' y='58' width='54' height='250' fill='#9a8567'/><rect x='520' y='84' width='84' height='34' fill='#9a8567'/><rect x='520' y='166' width='84' height='34' fill='#9a8567'/><rect x='520' y='248' width='84' height='34' fill='#9a8567'/><path d='"+a.path+"' fill='none' stroke='#ffffff' stroke-width='3' stroke-dasharray='9 8'/><circle cx='612' cy='118' r='7' fill='#ffffff'/><circle cx='612' cy='170' r='7' fill='#ffffff'/><circle cx='612' cy='222' r='7' fill='#ffffff'/>"+boatIcon(a.boat[0],a.boat[1],a.boat[2])+arrow(a.windArrow[0],a.windArrow[1],a.windArrow[2],a.windArrow[3],'wind','#ffffff')+arrow(a.currentArrow[0],a.currentArrow[1],a.currentArrow[2],a.currentArrow[3],'current','#f0c36a')+"<text x='526' y='332' fill='#fff' font-size='14'>dock / slip field</text></svg>";document.getElementById("approachLab").innerHTML="<div class='grid'><div>"+svg+"</div><div><h3 style='margin-top:0'>"+a.title+"</h3><p><strong>Wind:</strong> "+a.windText+"</p><p><strong>Current:</strong> "+a.currentText+"</p><p><strong>Plan:</strong> "+a.plan+"</p><p><strong>Hazard:</strong> "+a.hazard+"</p><p><strong>Abort:</strong> "+a.abort+"</p></div></div>";}
 function restart(){order=shuf(SCENARIOS.map((_,i)=>i));idx=0;score=0;streak=0;answered=false;paint();}
 function nextScenario(){if(idx<order.length-1){idx++;answered=false;paint();}else{document.getElementById("stage").innerHTML="<div class='callout'><strong>Drill complete.</strong> Final score: "+score+"/"+SCENARIOS.length+". Retake it until preparation, go-arounds, and scope math are automatic.</div>";}}
 function answer(i){if(answered)return;answered=true;const s=SCENARIOS[order[idx]], ok=i===s.best;if(ok){score++;streak++;}else{streak=0;}paint(i);}
 function paint(picked){const s=SCENARIOS[order[idx]];document.getElementById("scenarioBox").textContent=(idx+1)+"/"+order.length;document.getElementById("scoreBox").textContent=score;document.getElementById("streakBox").textContent=streak;let html="<p class='mini'>"+s.topic+"</p><h2 style='margin-top:0'>"+s.prompt+"</h2><p class='mini'>Choose the safest beginner skipper call.</p>";html+=s.choices.map((choice,i)=>{let cls="choice";if(answered){if(i===s.best)cls+=" ok";else if(i===picked)cls+=" no";}return "<button class='"+cls+"' onclick='answer("+i+")'>"+choice+"</button>";}).join("");if(answered){const ok=picked===s.best;html+="<div class='callout'><strong>"+(ok?"Correct.":"Better call: "+s.choices[s.best]+".")+"</strong> "+s.why+"</div>";}document.getElementById("stage").innerHTML=html;}
 function num(id){return Number(document.getElementById(id).value)||0;}
 function calcScope(){const total=num("depth")+num("bowHeight")+num("tide");const ratio=num("ratio");const rode=Math.ceil(total*ratio);document.getElementById("scopeResult").innerHTML="<strong>Recommended rode:</strong> about "+rode+" ft for "+ratio+":1 scope. Calculation: ("+num("depth")+" ft depth + "+num("bowHeight")+" ft bow height + "+num("tide")+" ft tide allowance) x "+ratio+".";}
+renderApproachSelect();
+renderApproachLab();
 restart();
 calcScope();
 </script>
