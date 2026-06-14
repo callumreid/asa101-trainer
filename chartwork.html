@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ASA 101 Chartwork Trainer - ETA, Bearings, Scope, Current, Buoys</title>
-<meta name="description" content="Saved ASA 101 chartwork trainer for nautical miles, knots, ETA math, reciprocal bearings, current set and drift, anchor scope, buoyage, chart symbols, weak review, and logbook export.">
+<meta name="description" content="Saved ASA 101 chartwork trainer for nautical miles, knots, ETA math, reciprocal bearings, visual route-planning challenge, current set and drift, anchor scope, buoyage, chart symbols, weak review, and logbook export.">
 <link rel="canonical" href="https://sailingtrainer.com/chartwork">
 <meta property="og:title" content="ASA 101 Chartwork Trainer">
-<meta property="og:description" content="Saved chartwork drills for ETA math, bearings, buoyage, current set and drift, anchor scope, weak review, and logbook export.">
+<meta property="og:description" content="Saved chartwork drills for ETA math, route planning, bearings, buoyage, current set and drift, anchor scope, weak review, and logbook export.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ASA 101 Chartwork Trainer">
-<meta name="twitter:description" content="Practice saved chartwork drills: ETA, bearings, scope, current, buoyage, weak review, and logbook export.">
+<meta name="twitter:description" content="Practice saved chartwork drills: ETA, route planning, bearings, scope, current, buoyage, weak review, and logbook export.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -32,7 +32,7 @@
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/chartwork#learning-resource","url":"https://sailingtrainer.com/chartwork","name":"ASA 101 Chartwork Trainer - ETA, Bearings, Scope, Current, Buoys","headline":"ASA 101 Chartwork Trainer - ETA, Bearings, Scope, Current, Buoys","description":"Saved ASA 101 chartwork trainer for nautical miles, knots, ETA math, reciprocal bearings, current set and drift, anchor scope, buoyage, chart symbols, weak review, and logbook export.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Interactive tool","Practice activity"],"about":[{"@type":"Thing","name":"nautical chart basics"},{"@type":"Thing","name":"ASA 101 navigation"},{"@type":"Thing","name":"aids to navigation"},{"@type":"Thing","name":"anchor scope"},{"@type":"Thing","name":"current set and drift"}],"teaches":["nautical miles and knots","ETA math","reciprocal bearings","anchor scope","aids to navigation","current set and drift","safe-water decisions"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/chartwork#learning-resource","url":"https://sailingtrainer.com/chartwork","name":"ASA 101 Chartwork Trainer - ETA, Bearings, Scope, Current, Buoys","headline":"ASA 101 Chartwork Trainer - ETA, Bearings, Scope, Current, Buoys","description":"Saved ASA 101 chartwork trainer for nautical miles, knots, ETA math, reciprocal bearings, visual route-planning challenge, current set and drift, anchor scope, buoyage, chart symbols, weak review, and logbook export.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Interactive tool","Practice activity"],"about":[{"@type":"Thing","name":"nautical chart basics"},{"@type":"Thing","name":"ASA 101 navigation"},{"@type":"Thing","name":"aids to navigation"},{"@type":"Thing","name":"anchor scope"},{"@type":"Thing","name":"current set and drift"},{"@type":"Thing","name":"route planning"}],"teaches":["nautical miles and knots","ETA math","reciprocal bearings","anchor scope","aids to navigation","current set and drift","safe-water decisions","route planning"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -65,6 +65,7 @@
   <div class="stat"><span class="mini">Best score</span><b id="chartBestBox">0%</b></div>
   <div class="stat"><span class="mini">Weak topics</span><b id="chartWeakBox">0</b></div>
   <div class="stat"><span class="mini">Current drills</span><b id="currentDrillBox">0</b></div>
+  <div class="stat"><span class="mini">Route runs</span><b id="routeRunBox">0</b></div>
 </div>
 
 <div class="grid">
@@ -141,6 +142,20 @@
   <p class="mini">This is a simplified training sketch, not a chart for navigation. Use real, current charts and local knowledge on the water.</p>
 </section>
 
+<section class="card" id="routeChallenge">
+  <h2 style="margin-top:0">Visual route-planning challenge</h2>
+  <p class="mini">Pick the safest beginner track from the chart sketch. The goal is not a perfect navigator's plot; it is building the habit of checking depths, aids, current, commercial traffic, and escape room before drawing a straight GPS line.</p>
+  <div class="statbar">
+    <div class="stat"><span class="mini">Scenario</span><b id="routeScenarioBox">1/3</b></div>
+    <div class="stat"><span class="mini">Best route score</span><b id="routeBestBox">0%</b></div>
+    <div class="stat"><span class="mini">Latest choice</span><b id="routeLatestBox">-</b></div>
+  </div>
+  <div id="routeChart"></div>
+  <div id="routeChoices" class="grid"></div>
+  <div id="routeFeedback" class="callout">Choose a route option to save a route-planning run.</div>
+  <p><button class="btn secondary" onclick="nextRouteScenario()">Next route scenario</button><button class="btn secondary" onclick="saveLatestRouteToLogbook()">Save latest route to logbook</button></p>
+</section>
+
 <section class="card" id="quizCard">
   <div class="statbar">
     <div class="stat"><span class="mini">Session score</span><b id="scoreBox">0/0</b></div>
@@ -194,6 +209,7 @@ const CHART_KEY="asa101.chartwork.v1";
 const LOG_KEY="asa101.logbook.v1";
 let chartState=loadJson(CHART_KEY,{runs:[],misses:{},current:{attempts:0}});
 let session=null;
+let routeIndex=0, selectedRoute=null;
 function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
 function loadJson(key,fallback){try{const raw=JSON.parse(localStorage.getItem(key)||"null");return raw==null?fallback:raw}catch(err){return fallback}}
 function saveChartState(){try{localStorage.setItem(CHART_KEY,JSON.stringify(chartState))}catch(err){}}
@@ -230,6 +246,73 @@ const QB=[
 {id:"current-cross-set",topic:"current",prompt:"If current sets you sideways across a channel, the practical response is usually to:",choices:["Aim up-current and keep checking progress over ground","Ignore it because speed through water is unchanged","Turn off the compass","Stop looking outside"],answer:0,why:"Current changes course over ground. Compensate early and keep checking your track."},
 {id:"wind-against-current",topic:"current",prompt:"Wind against current often creates:",choices:["Shorter, steeper chop","No change in sea state","Less need for PFDs","A guaranteed faster trip"],answer:0,why:"Opposing wind and current can make a small beginner boat less comfortable and reduce margin."}
 ];
+const ROUTES=[
+  {id:"returning-channel",title:"Returning through a marked harbor entrance",brief:"You are returning from sea with a 4.5 ft keel, patchy afternoon traffic, and a fair tide. Choose the first route to brief to crew.",answer:0,coach:"The conservative beginner track follows the marked water and verifies direction of buoyage. It stays off the shoal and avoids improvising outside the channel.",choices:[
+    {label:"Follow the marked channel",score:100,path:"M75,90 C175,128 265,150 380,151 C505,152 610,120 715,80",detail:"Keeps green G3 to port and red R6 to starboard when returning, uses the safe-water mark as a check, and leaves shoal room."},
+    {label:"Cut the corner over the shoal",score:25,path:"M75,90 L520,248 L715,80",detail:"This saves distance on paper but routes across the 4 ft shoal. A beginner skipper needs proven depth plus tide margin before even considering it."},
+    {label:"Stay outside every mark",score:55,path:"M75,90 C235,32 520,35 715,80",detail:"This avoids the shoal but ignores the marked channel and may put you into traffic or unverified water. It needs a charted reason, not convenience."}
+  ]},
+  {id:"cross-current-track",title:"Cross-current channel transit",brief:"A 1 kt current sets from north to south across the entrance. Your destination is the red mark side of the channel.",answer:1,coach:"The safe plan aims up-current, checks progress over ground, and keeps enough water to abandon the crossing if the track slides toward the shoal.",choices:[
+    {label:"Steer straight at the destination",score:60,path:"M75,90 C245,115 465,140 715,80",detail:"Straight steering can turn into a down-current track. It may be acceptable only if you actively check course over ground and shoal clearance."},
+    {label:"Aim up-current and monitor track",score:100,path:"M75,90 C245,75 505,96 715,80",detail:"This creates current allowance, keeps the boat in the channel, and gives the skipper time to correct before the shoal becomes a problem."},
+    {label:"Let current sweep you behind the shoal",score:35,path:"M75,90 C255,188 435,230 715,80",detail:"This turns drift into the plan and leaves little escape room near shallow water. It is a poor beginner habit."}
+  ]},
+  {id:"traffic-and-lee-shore",title:"Traffic, lee shore, and bailout margin",brief:"A ferry is expected in the fairway and the wind is pushing toward the shoreline. Choose the route with the best escape margin.",answer:2,coach:"The best beginner route gives commercial traffic room, avoids the lee-shore side, and keeps a bailout turn in deeper water before the channel narrows.",choices:[
+    {label:"Hug the shoreline to stay out of traffic",score:30,path:"M75,90 C180,205 300,260 520,248",detail:"This trades traffic risk for grounding and lee-shore risk. Wind pushing toward shore reduces your error margin."},
+    {label:"Cross close ahead of expected ferry track",score:40,path:"M75,90 C285,78 510,70 715,80",detail:"Crossing close ahead of commercial traffic is not a beginner plan. Keep clear early and make intentions obvious."},
+    {label:"Hold deep water, wait, then enter",score:100,path:"M75,90 C230,115 330,130 380,151 C455,170 560,130 715,80",detail:"This route preserves deep water and time. It lets the ferry pass, then uses the marked entrance with a clear bailout."}
+  ]}
+];
+function routeRuns(){return Array.isArray(chartState.routeRuns)?chartState.routeRuns:[]}
+function routeBest(){return routeRuns().reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0)}
+function routeSvg(route,selected){
+  const colors=["#2f7d57","#146a8c","#ad5b2b"];
+  return '<svg width="100%" viewBox="0 0 780 350" role="img" aria-label="Route planning chart challenge">'+
+    '<rect x="0" y="0" width="780" height="350" fill="#d7ecf3"></rect>'+
+    '<path d="M0,250 C115,220 155,280 260,235 C365,190 465,235 540,200 C625,160 690,190 780,130 L780,350 L0,350 Z" fill="#d9c99b" stroke="#927e56" stroke-width="2"></path>'+
+    '<path d="M75,90 C175,130 265,150 375,152 C510,154 610,125 715,80" fill="none" stroke="#f8fbff" stroke-width="74" opacity=".85"></path>'+
+    '<path d="M75,90 C175,130 265,150 375,152 C510,154 610,125 715,80" fill="none" stroke="#76a8c9" stroke-width="2" stroke-dasharray="8 8"></path>'+
+    '<circle cx="170" cy="118" r="15" fill="#12834a"></circle><text x="170" y="123" fill="#fff" font-size="12" text-anchor="middle">G3</text>'+
+    '<path d="M585,103 L604,137 L566,137 Z" fill="#b43030"></path><text x="585" y="128" fill="#fff" font-size="12" text-anchor="middle">R6</text>'+
+    '<circle cx="380" cy="151" r="16" fill="#fff" stroke="#b43030" stroke-width="5"></circle><text x="380" y="156" fill="#1f2e36" font-size="12" text-anchor="middle">RW</text>'+
+    '<ellipse cx="520" cy="248" rx="82" ry="33" fill="#c8e1d0" stroke="#48794f" stroke-width="2"></ellipse><text x="520" y="253" fill="#1f2e36" font-size="14" text-anchor="middle">shoal 4 ft</text>'+
+    '<rect x="470" y="38" width="150" height="34" rx="8" fill="rgba(173,91,43,.16)" stroke="#ad5b2b"></rect><text x="545" y="60" fill="#1f2e36" font-size="13" text-anchor="middle">fairway traffic</text>'+
+    route.choices.map(function(choice,i){const active=selected===i;return '<path d="'+choice.path+'" fill="none" stroke="'+colors[i]+'" stroke-width="'+(active?8:4)+'" stroke-linecap="round" stroke-dasharray="'+(active?"0":"10 8")+'" opacity="'+(selected===null||active?".95":".28")+'"></path><circle cx="'+(105+i*34)+'" cy="308" r="12" fill="'+colors[i]+'"></circle><text x="'+(105+i*34)+'" y="313" fill="#fff" font-size="12" text-anchor="middle">'+String.fromCharCode(65+i)+'</text>'}).join("")+
+    '<text x="60" y="42" fill="#1f2e36" font-size="14">returning from sea</text><path d="M210,40 L270,40" stroke="#1f2e36" stroke-width="2"></path><path d="M264,34 L275,40 L264,46" fill="none" stroke="#1f2e36" stroke-width="2"></path>'+
+    '<text x="344" y="205" fill="#1f2e36" font-size="12">6</text><text x="416" y="200" fill="#1f2e36" font-size="12">11</text><text x="502" y="172" fill="#1f2e36" font-size="12">14</text></svg>';
+}
+function renderRouteChallenge(){
+  const route=ROUTES[routeIndex%ROUTES.length], runs=routeRuns(), latest=runs[0]||null;
+  document.getElementById("routeRunBox").textContent=runs.length;
+  document.getElementById("routeScenarioBox").textContent=(routeIndex%ROUTES.length+1)+"/"+ROUTES.length;
+  document.getElementById("routeBestBox").textContent=routeBest()+"%";
+  document.getElementById("routeLatestBox").textContent=latest?latest.pct+"%":"-";
+  document.getElementById("routeChart").innerHTML=routeSvg(route,selectedRoute);
+  document.getElementById("routeChoices").innerHTML=route.choices.map(function(choice,i){return "<button class='choice' onclick='pickRoute("+i+")'><strong>"+String.fromCharCode(65+i)+". "+esc(choice.label)+"</strong><br><span class='mini'>"+esc(choice.detail)+"</span></button>"}).join("");
+  if(selectedRoute===null)document.getElementById("routeFeedback").innerHTML="<strong>"+esc(route.title)+"</strong><p>"+esc(route.brief)+"</p>";
+}
+function pickRoute(i){
+  const route=ROUTES[routeIndex%ROUTES.length], choice=route.choices[i], ok=i===route.answer;
+  selectedRoute=i;
+  const run={date:new Date().toISOString(),scenario:route.id,title:route.title,choice:choice.label,pct:choice.score,ok:ok,misses:ok?[]:["route-"+route.id]};
+  chartState.routeRuns=[run].concat(routeRuns()).slice(0,12);
+  chartState.misses=chartState.misses&&typeof chartState.misses==="object"?chartState.misses:{};
+  if(ok)delete chartState.misses["route-"+route.id];else{const existing=chartState.misses["route-"+route.id]||{};chartState.misses["route-"+route.id]={topic:"route planning",prompt:route.title,count:(Number(existing.count)||0)+1,lastMiss:new Date().toISOString()};}
+  saveChartState();
+  document.getElementById("routeFeedback").innerHTML="<strong>"+choice.score+"% - "+(ok?"Conservative route.":"Review route choice.")+"</strong><p>"+esc(choice.detail)+"</p><p>"+esc(route.coach)+"</p>";
+  if(window.va)window.va("event","chartwork_route_run",{pct:choice.score,scenario:route.id});
+  renderChartStats();
+  renderRouteChallenge();
+}
+function nextRouteScenario(){routeIndex=(routeIndex+1)%ROUTES.length;selectedRoute=null;renderRouteChallenge()}
+function saveLatestRouteToLogbook(){
+  const run=routeRuns()[0];
+  if(!run){document.getElementById("routeFeedback").innerHTML="<strong>Run a route scenario first.</strong>";return}
+  let logs=[];
+  try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}
+  logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Chartwork route challenge",location:"Browser chart planning",hours:0,weather:"",confidence:run.pct>=85?4:run.pct>=65?3:2,skills:["route planning","chartwork","aids to navigation","safe water"],notes:"Route-planning challenge: "+run.title+" - chose "+run.choice+" for "+run.pct+"%.",next:run.ok?"Repeat on a local harbor chart with an instructor.":"Review chart hazards, buoyage direction, current, and traffic margin before the next route run."});
+  try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("routeFeedback").innerHTML+="<p><strong>Saved latest route run to local logbook.</strong></p>";if(window.va)window.va("event","chartwork_route_logbook",{pct:run.pct})}catch(err){document.getElementById("routeFeedback").innerHTML+="<p>Could not save route run to the logbook in this browser.</p>"}
+}
 function shuffle(list){return list.map(function(item){return{item,sort:Math.random()}}).sort(function(a,b){return a.sort-b.sort}).map(function(row){return row.item})}
 function chartPercent(run){return run.total?Math.round(run.correct/run.total*100):0}
 function renderChartStats(){const runs=Array.isArray(chartState.runs)?chartState.runs:[];const best=runs.reduce(function(max,run){return Math.max(max,Number(run.pct)||chartPercent(run))},0);const weak=countWeak();document.getElementById("chartRunBox").textContent=runs.length;document.getElementById("chartBestBox").textContent=best+"%";document.getElementById("chartWeakBox").textContent=weak;document.getElementById("currentDrillBox").textContent=(chartState.current&&Number(chartState.current.attempts))||0;renderChartHistory()}
@@ -241,7 +324,7 @@ function pickChart(i){if(!session)return;const q=session.order[session.index],ok
 function finishChartDrill(){const pct=Math.round(session.correct/session.total*100);session.answers.forEach(function(answer){if(answer.ok){if(chartState.misses&&chartState.misses[answer.id])delete chartState.misses[answer.id]}else{chartState.misses=chartState.misses&&typeof chartState.misses==="object"?chartState.misses:{};const existing=chartState.misses[answer.id]||{};chartState.misses[answer.id]={topic:answer.topic,prompt:answer.prompt,count:(Number(existing.count)||0)+1,lastMiss:new Date().toISOString()}}});const run={date:new Date().toISOString(),mode:session.mode,correct:session.correct,total:session.total,pct:pct,topics:[...new Set(session.answers.map(function(answer){return answer.topic}))],misses:session.answers.filter(function(answer){return !answer.ok}).map(function(answer){return answer.id})};chartState.runs=Array.isArray(chartState.runs)?chartState.runs:[];chartState.runs.unshift(run);chartState.runs=chartState.runs.slice(0,12);saveChartState();document.getElementById("scoreBox").textContent=session.correct+"/"+session.total;document.getElementById("topicBox").textContent=session.mode;document.getElementById("questionBox").textContent="done";document.getElementById("quizStage").innerHTML="<h2 style='margin-top:0'>Chartwork report: "+pct+"%</h2><p>You answered "+session.correct+" of "+session.total+" correctly. "+(run.misses.length?run.misses.length+" weak topics were saved for review.":"No misses were saved.")+"</p><p><button class='btn' onclick='startChartDrill(\"mixed\")'>Run another drill</button><button class='btn secondary' onclick='startChartDrill(\"weak\")'>Review weak topics</button><button class='btn secondary' onclick='saveChartRunToLogbook()'>Save latest to logbook</button></p>";if(window.va)window.va("event","chartwork_drill_saved",{mode:session.mode,pct:pct,misses:run.misses.length});session=null;renderChartStats()}
 function saveChartRunToLogbook(){const run=Array.isArray(chartState.runs)?chartState.runs[0]:null;if(!run){document.getElementById("quizStage").insertAdjacentHTML("beforeend","<p class='callout'>Run a chartwork drill first.</p>");return}let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Chartwork trainer",location:"Browser chartwork drill",hours:0,weather:"",confidence:run.pct>=85?4:run.pct>=70?3:2,skills:["chartwork","navigation planning","aids to navigation","anchor scope"],notes:"Chartwork "+run.mode+" drill: "+run.pct+"% ("+run.correct+"/"+run.total+"). Topics: "+run.topics.join(", ")+".",next:run.misses.length?"Review weak chartwork topics and repeat the drill.":"Apply the same checks to a real local chart with an instructor."});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("quizStage").insertAdjacentHTML("beforeend","<p class='callout'><strong>Saved latest chartwork run to local logbook.</strong></p>");if(window.va)window.va("event","chartwork_saved_to_logbook",{pct:run.pct});}catch(err){document.getElementById("quizStage").insertAdjacentHTML("beforeend","<p class='callout'>Could not save to logbook in this browser.</p>")}}
 function renderIntro(){document.getElementById("scoreBox").textContent="0/0";document.getElementById("topicBox").textContent="mixed";document.getElementById("questionBox").textContent="-";document.getElementById("quizStage").innerHTML="<div class='callout'><strong>Start with mixed drill.</strong> It covers buoyage, safe water, bearings, distance/speed/time, scope, chart hazards, and current. Use weak review after a saved run.</div>"}
-solveSdt();bearingCalc();scopeCalc();calcCurrent();renderIntro();renderChartStats();
+solveSdt();bearingCalc();scopeCalc();calcCurrent();renderIntro();renderChartStats();renderRouteChallenge();
 </script>
 <!-- Offline support -->
 <script>

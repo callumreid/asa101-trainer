@@ -42,7 +42,7 @@ Core interactive practice:
 - **Progress backup** — export, import, review, and clear saved browser progress across the trainer
 - **Personalized exam cram** — printable final review that turns saved tests, weak areas, simulator weak decisions, checkride, practical skills, chartwork, weather, VHF, rules, COB, flashcards, and logbook data into final priorities
 - **Weather decision trainer** — saved go/no-go drills, marine forecast decoder practice, risk-cue review, and logbook export
-- **Chartwork trainer** — saved navigation-math drills for knots, nautical miles, ETA, reciprocal bearings, current set/drift, buoyage, chart symbols, anchor scope, weak-topic review, and logbook export
+- **Chartwork trainer** — saved navigation-math drills and visual route-planning challenge for knots, nautical miles, ETA, reciprocal bearings, current set/drift, buoyage, chart symbols, anchor scope, shoals, weak-topic review, and logbook export
 - **Tides and currents trainer** — saved depth-under-keel planner, flood/ebb/slack drill, set/drift calculator, weak-topic review, NOAA source links, and logbook export
 - **Rules of the road game** — saved mixed right-of-way, navigation lights, sound signals, fog, traffic, weak-topic review, and logbook export
 - **Reefing and heavy weather trainer** — saved reef timing, depowering, heaving-to, small craft advisory, gust/heel/weather-helm drills, reef plan lab, exact sequence practice, weak review, and logbook export
