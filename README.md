@@ -22,7 +22,7 @@ Core interactive practice:
 - **Rigging and sail handling trainer** — saved line-function quiz, hoist/lower sequence builder, winch and loaded-line safety decisions, weak review, and logbook export
 - **Maneuvers trainer** — saved decision drills plus close-quarters control labs for heading up, bearing away, tacking, jibing, speed control, backing the jib, irons recovery, reefing, heaving-to, and logbook export
 - **Practical skills coach** — on-water checkride-style drills for dockside prep, departure, sail handling, rules, crew overboard, docking, anchoring, maneuvers, and securing the boat
-- **Learning plan** — saved weekend, one-week, and four-week study roadmaps with an adaptive route panel from saved progress
+- **Learning plan** — saved weekend, one-week, and four-week study roadmaps with an adaptive route panel and daily review queue from saved progress
 - **Crew briefing builder** — saved pre-departure skipper script with topic coverage, rehearsal check, weak review, and logbook export for safety gear, movement, docking roles, weather limits, VHF, lookout, and crew overboard
 - **Helm commands trainer** — saved command-sequence lab and decision drill for Ready about, Helm's alee, Ready to jibe, Jibe-ho, not-ready holds, docking calls, crew-overboard first actions, weak review, and logbook export
 - **Float plan and day-sail planner** — saved shore-contact plan, weather/tide/current/route checklist, go/no-go planning drill, weak review, and logbook export

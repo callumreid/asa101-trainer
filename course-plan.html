@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ASA 101 Learning Plan - Step-by-Step Sailing Study Roadmap</title>
-<meta name="description" content="A saved ASA 101 learning roadmap for weekend, one-week, or four-week study. Follow lessons, drills, practice tests, and on-water readiness gates in order.">
+<meta name="description" content="A saved ASA 101 learning roadmap for weekend, one-week, or four-week study with an adaptive daily review queue for missed tests, flashcards, safety practice, simulator reps, and logbook gaps.">
 <link rel="canonical" href="https://sailingtrainer.com/course-plan">
 <meta property="og:title" content="ASA 101 Learning Plan">
-<meta property="og:description" content="A saved step-by-step study roadmap for ASA 101 basic keelboat sailing.">
+<meta property="og:description" content="A saved step-by-step study roadmap and daily review queue for ASA 101 basic keelboat sailing.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ASA 101 Learning Plan">
-<meta name="twitter:description" content="Follow a saved ASA 101 study path with drills, tests, and on-water readiness gates.">
+<meta name="twitter:description" content="Follow a saved ASA 101 study path with adaptive daily review, drills, tests, and on-water readiness gates.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -32,7 +32,7 @@
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/course-plan#learning-resource","url":"https://sailingtrainer.com/course-plan","name":"ASA 101 Learning Plan - Step-by-Step Sailing Study Roadmap","headline":"ASA 101 Learning Plan - Step-by-Step Sailing Study Roadmap","description":"A saved ASA 101 learning roadmap for weekend, one-week, or four-week study. Follow lessons, drills, practice tests, and on-water readiness gates in order.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Course","about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"basic keelboat sailing"},{"@type":"Thing","name":"sailing study plan"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/course-plan#learning-resource","url":"https://sailingtrainer.com/course-plan","name":"ASA 101 Learning Plan - Step-by-Step Sailing Study Roadmap","headline":"ASA 101 Learning Plan - Step-by-Step Sailing Study Roadmap","description":"A saved ASA 101 learning roadmap for weekend, one-week, or four-week study with an adaptive daily review queue for missed tests, flashcards, safety practice, simulator reps, and logbook gaps.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Course","about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"basic keelboat sailing"},{"@type":"Thing","name":"sailing study plan"},{"@type":"Thing","name":"daily sailing review"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -62,7 +62,7 @@
 </header>
 <main>
 <h1>ASA 101 learning plan</h1>
-<p class="lead">A practical route through the full beginner map: vocabulary, wind sense, sail handling, rules, navigation aids, safety, knots, weather, docking, anchoring, radio, and final practice tests.</p>
+<p class="lead">A practical route through the full beginner map: vocabulary, wind sense, sail handling, rules, navigation aids, safety, knots, weather, docking, anchoring, radio, daily review, and final practice tests.</p>
 
 <div class="callout">The fastest way to improve is not another random quiz. Work through the modules in order, then use the simulator and full practice tests to expose weak spots.</div>
 
@@ -71,6 +71,7 @@
   <div class="stat"><span class="mini">Plan type</span><b id="planBox">7 days</b></div>
   <div class="stat"><span class="mini">Next focus</span><b id="nextBox">start</b></div>
   <div class="stat"><span class="mini">Suggested route</span><b id="routeBox">checking</b></div>
+  <div class="stat"><span class="mini">Daily review</span><b id="dailyBox">0/0</b></div>
   <div class="stat"><span class="mini">Readiness target</span><b>80%+</b></div>
 </div>
 
@@ -89,6 +90,12 @@
   <h2 style="margin-top:0">Adaptive study route</h2>
   <p class="mini">This reads saved local progress from drills, tests, checklist, safety practice, and logbook. It does not replace the plan below; it tells you which block deserves attention next.</p>
   <div id="routeStage" class="grid"></div>
+</section>
+
+<section class="card">
+  <h2 style="margin-top:0">Today&apos;s review queue</h2>
+  <p class="mini">A short daily loop from saved progress: written misses, due flashcards, safety/emergency practice, handling reps, and logbook reflection. Checkoffs reset each local day.</p>
+  <div id="dailyReviewStage"></div>
 </section>
 
 <div id="planStage"></div>
@@ -119,8 +126,9 @@
   <p><a href="/">Trainer</a> · <a href="/course-plan">Learning plan</a> · <a href="/practical-skills">Practical skills</a> · <a href="/chartwork">Chartwork</a> · <a href="/rules-road-game">Rules game</a> · <a href="/simulator">Simulator</a> · <a href="/practice-tests">Practice tests</a> · <a href="/resources">Resources</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/callumreid/asa101-trainer">GitHub</a></p>
 </footer>
 <script>
-const planKey="asa101.coursePlan.v1";
+const planKey="asa101.coursePlan.v1", dailyKey="asa101.dailyReview.v1";
 const saved=loadSaved();
+const dailyState=loadDailyReview();
 const plans={
   weekend:[
     ["Friday evening","Orientation and wind map","90 min",[["Read the complete study guide","/study-guide"],["Review the ASA 101 checklist","/checklist"],["Drill points of sail until you can name each angle","/points-of-sail"],["Run 15 flashcards from wind and boat terms","/flashcards"]]],
@@ -149,10 +157,15 @@ function loadSaved(){try{const raw=JSON.parse(localStorage.getItem(planKey)||"{}
 function readJson(key,fallback){try{const raw=JSON.parse(localStorage.getItem(key)||"null");return raw==null?fallback:raw}catch(err){return fallback}}
 function bestPct(runs){return (Array.isArray(runs)?runs:[]).reduce(function(max,run){return Math.max(max,Number(run.pct)||Number(run.score)||0)},0)}
 function countObject(value){return value&&typeof value==="object"?Object.keys(value).length:0}
+function todayKey(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function loadDailyReview(){const fallback={date:todayKey(),done:{}};try{const raw=JSON.parse(localStorage.getItem(dailyKey)||"{}");if(!raw||typeof raw!=="object"||raw.date!==fallback.date)return fallback;return Object.assign(fallback,raw,{done:raw.done&&typeof raw.done==="object"?raw.done:{}})}catch(err){return fallback}}
+function writeDailyReview(){try{localStorage.setItem(dailyKey,JSON.stringify(dailyState))}catch(err){}}
 function savedRouteSnapshot(){
   const checklist=readJson("asa101.checklist.v1",[]);
   const tests=readJson("asa101.testSessions.v1",{});
   const testRuns=Array.isArray(tests.sessions)?tests.sessions:[];
+  const flashcards=readJson("asa101.flashcards.v1",{});
+  const flashRecords=flashcards&&typeof flashcards==="object"?Object.values(flashcards):[];
   const points=readJson("asa101.pointsOfSail.v1",{});
   const trim=readJson("asa101.sailTrim.v1",{});
   const rigging=readJson("asa101.rigging.v1",{});
@@ -175,6 +188,9 @@ function savedRouteSnapshot(){
     checklistDone:Array.isArray(checklist)?checklist.length:0,
     testBest:bestPct(testRuns),
     testRuns:testRuns.length,
+    testMisses:countObject(tests.misses),
+    flashStarted:flashRecords.length,
+    flashDue:flashRecords.filter(function(card){return Number(card.due||0)<=Date.now()}).length,
     windBest:Math.max(bestPct(points.runs),bestPct(trim.runs)),
     windRuns:(Array.isArray(points.runs)?points.runs.length:0)+(Array.isArray(trim.runs)?trim.runs.length:0),
     riggingBest:Math.max(bestPct(rigging.lineRuns),bestPct(rigging.sequences),bestPct(rigging.decisionRuns)),
@@ -210,9 +226,12 @@ function renderAdaptiveRoute(){
   document.getElementById("routeBox").textContent=route[0].title.length>18?route[0].title.slice(0,18)+"...":route[0].title;
   document.getElementById("routeStage").innerHTML=route.slice(0,4).map(function(step,index){return"<article class='coverage-card'><span class='pill'>"+(index===0?"start here":"then")+"</span><h3>"+step.title+"</h3><p>"+step.why+"</p><p>"+step.links.map(function(link){return"<a class='pill' href='"+link[1]+"'>"+link[0]+"</a>"}).join("")+"</p></article>"}).join("");
 }
+function dailyReviewItems(){const p=savedRouteSnapshot(), items=[];if(p.testMisses>0)items.push({id:"missed-tests",title:"Review missed written questions",why:p.testMisses+" saved missed questions are waiting in the practice-test notebook.",href:"/practice-tests"});else if(p.testRuns<1||p.testBest<80)items.push({id:"written-baseline",title:"Get a written-test baseline",why:"Run a short test so the site can start tracking weak written topics.",href:"/practice-tests"});if(p.flashDue>0)items.push({id:"flashcards-due",title:"Clear due flashcards",why:p.flashDue+" flashcard records are due or overdue for spaced recall.",href:"/flashcards"});else if(p.flashStarted<20)items.push({id:"flashcards-base",title:"Build flashcard recall",why:"Start the flashcard deck so terms, rules, safety, and knots come back without rereading.",href:"/flashcards"});if(p.safetyBest<80||p.emergencyRuns<2)items.push({id:"safety-emergency",title:"Run one safety emergency rep",why:"Emergency sequence practice should be automatic before the boat is busy.",href:"/safety"});if(p.handlingBest<80||p.handlingRuns<5)items.push({id:"handling-rep",title:"Do one handling or simulator rep",why:"Use a simulator, maneuver, docking, reefing, or crew-overboard drill to connect knowledge to boat control.",href:"/simulator"});if(p.logHours<2)items.push({id:"logbook-reflect",title:"Log one practice reflection",why:"A short logbook note turns today&apos;s drill into the next concrete rep.",href:"/logbook"});if(items.length<5)items.push({id:"adaptive-route",title:"Follow the top adaptive route card",why:"Your broad progress looks decent; use the first route card above to keep momentum.",href:"#routeStage"});return items.slice(0,5)}
+function renderDailyReview(){const items=dailyReviewItems();let done=0;document.getElementById("dailyReviewStage").innerHTML=items.map(function(item){const checked=!!dailyState.done[item.id];if(checked)done++;return"<label class='choice' style='cursor:pointer'><input type='checkbox' "+(checked?"checked":"")+" onchange='toggleDailyReview(\""+item.id+"\",this.checked)'> <strong>"+item.title+"</strong><br><span class='mini'>"+item.why+" <a href='"+item.href+"'>Open</a></span></label>"}).join("");document.getElementById("dailyBox").textContent=done+"/"+items.length}
+function toggleDailyReview(id,value){if(value)dailyState.done[id]=true;else delete dailyState.done[id];dailyState.date=todayKey();writeDailyReview();renderDailyReview()}
 function writeSaved(){try{localStorage.setItem(planKey,JSON.stringify(saved))}catch(err){}}
 function taskId(mode,i,j){return mode+"-"+i+"-"+j}
-function renderPlan(){const mode=document.getElementById("planMode").value;document.getElementById("planBox").textContent=mode==="weekend"?"weekend":mode==="month"?"4 weeks":"7 days";const rows=plans[mode];let total=0,done=0,next="complete";const html=rows.map((row,i)=>{const items=row[3].map((item,j)=>{total++;const id=taskId(mode,i,j);if(saved[id])done++;else if(next==="complete")next=item[0];return "<label class='choice' style='cursor:pointer'><input type='checkbox' "+(saved[id]?"checked":"")+" onchange='toggleTask(\""+id+"\",this.checked)'> <strong>"+item[0]+"</strong><br><span class='mini'><a href='"+item[1]+"'>Open lesson or drill</a></span></label>";}).join("");return "<section class='card'><span class='pill'>"+row[0]+"</span><h2 style='margin-top:8px'>"+row[1]+"</h2><p class='mini'>Estimated time: "+row[2]+"</p>"+items+"</section>"}).join("");document.getElementById("planStage").innerHTML=html;document.getElementById("doneBox").textContent=done+"/"+total;document.getElementById("nextBox").textContent=next.length>28?next.slice(0,28)+"...":next;renderAdaptiveRoute()}
+function renderPlan(){const mode=document.getElementById("planMode").value;document.getElementById("planBox").textContent=mode==="weekend"?"weekend":mode==="month"?"4 weeks":"7 days";const rows=plans[mode];let total=0,done=0,next="complete";const html=rows.map((row,i)=>{const items=row[3].map((item,j)=>{total++;const id=taskId(mode,i,j);if(saved[id])done++;else if(next==="complete")next=item[0];return "<label class='choice' style='cursor:pointer'><input type='checkbox' "+(saved[id]?"checked":"")+" onchange='toggleTask(\""+id+"\",this.checked)'> <strong>"+item[0]+"</strong><br><span class='mini'><a href='"+item[1]+"'>Open lesson or drill</a></span></label>";}).join("");return "<section class='card'><span class='pill'>"+row[0]+"</span><h2 style='margin-top:8px'>"+row[1]+"</h2><p class='mini'>Estimated time: "+row[2]+"</p>"+items+"</section>"}).join("");document.getElementById("planStage").innerHTML=html;document.getElementById("doneBox").textContent=done+"/"+total;document.getElementById("nextBox").textContent=next.length>28?next.slice(0,28)+"...":next;renderAdaptiveRoute();renderDailyReview()}
 function toggleTask(id,value){if(value)saved[id]=true;else delete saved[id];writeSaved();renderPlan()}
 function resetPlan(){if(!confirm("Clear saved learning-plan progress?"))return;Object.keys(saved).forEach(k=>delete saved[k]);writeSaved();renderPlan()}
 renderPlan();
