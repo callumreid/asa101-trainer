@@ -27,7 +27,7 @@ const pageChecks = [
   ["/points-of-sail", ["Saved wind-angle lab", "Wind shift and layline game", "shiftRunBox", "asa101.pointsOfSail.v1", "Save shift run to logbook", "Save latest to logbook"]],
   ["/right-of-way", ["Saved stand-on/give-way trainer", "asa101.rightOfWay.v1", "Save latest to logbook"]],
   ["/boat-parts", ["Saved boat-parts mastery", "asa101.boatParts.v1", "Save latest to logbook"]],
-  ["/rigging-sail-handling", ["Saved rigging and sail-handling trainer", "asa101.rigging.v1", "Sequence builder", "Save latest to logbook"]],
+  ["/rigging-sail-handling", ["Saved rigging and sail-handling trainer", "asa101.rigging.v1", "Winch and line-handling cockpit lab", "handlingRuns", "Start cockpit lab", "rigging_handling_lab_saved", "Sequence builder", "Save latest to logbook"]],
   ["/sail-trim", ["Saved sail-trim mastery", "Telltale trim lab", "trimLabRunBox", "asa101.sailTrim.v1", "Save trim lab run", "Save latest to logbook"]],
   ["/reefing-heavy-weather", ["Saved reefing mastery", "Heavy-weather tactics simulator", "tacticRunBox", "asa101.reefingHeavy.v1", "Reef plan lab", "Sequence builder", "Save latest to logbook"]],
   ["/maneuvers", ["Saved maneuver decision drill", "Close-quarters control lab", "Maneuver sequence trainer", "sequenceViz", "Save sequence run", "asa101.maneuvers.v1", "controlStage", "Save latest to logbook"]],
@@ -76,6 +76,7 @@ const pageChecks = [
   ["/search?q=route%20risk%20float%20plan", ["Float plan and day-sail planner", "/float-plan"]],
   ["/search?q=sail%20day%20run%20sheet", ["ASA 101 Sail Day run sheet", "/sail-day"]],
   ["/search?q=simulator%20instructor%20mode", ["Sailing simulator", "/simulator"]],
+  ["/search?q=winch%20line%20handling", ["Rigging and sail handling trainer", "/rigging-sail-handling"]],
   ["/search?q=today%20plan", ["ASA 101 Today plan", "/today"]],
   ["/search?q=start%20here%20placement", ["ASA 101 Start Here placement", "/start-here"]],
   ["/search?q=go%20no%20go%20weather", ["ASA 101 go/no-go skipper lab", "/go-no-go"]],
@@ -163,7 +164,7 @@ for (const route of sitemapRoutes) {
 }
 
 const serviceWorker = await textGet("/service-worker.js");
-for (const marker of ["pwa146", "/sail-day", "/today", "/start-here", "/go-no-go", "/simulator", "/checkride", "/standards-audit", "/instructor-packet", "/weak-areas", "/final-sail", "/daily-drill", "/skipper-challenge", "/practical-skills", "/drill-library", "/practice-session", "/crew-roles", "/study-guide", "/cockpit-cards", "/certification-path", "/learning-map", "/mistake-clinic", "/vessel-check", "/practice-tests", "/flashcards", "/points-of-sail", "/right-of-way", "/boat-parts", "/rigging-sail-handling", "/sail-trim", "/reefing-heavy-weather", "/maneuvers", "/knots", "/docking-anchoring", "/auxiliary-power", "/boat-systems", "/safety", "/float-plan", "/crew-briefing", "/helm-commands", "/progress", "/logbook", "/gear", "/community", "/boat-buying", "/chartwork", "/weather", "/weather-trainer", "/tides-currents", "/vhf-radio", "/navigation-aids", "/navigation-lights", "/sound-signals", "/rules-road-game", "/crew-overboard", "/resources", "/sailing-terms"]) {
+for (const marker of ["pwa147", "/sail-day", "/today", "/start-here", "/go-no-go", "/simulator", "/checkride", "/standards-audit", "/instructor-packet", "/weak-areas", "/final-sail", "/daily-drill", "/skipper-challenge", "/practical-skills", "/drill-library", "/practice-session", "/crew-roles", "/study-guide", "/cockpit-cards", "/certification-path", "/learning-map", "/mistake-clinic", "/vessel-check", "/practice-tests", "/flashcards", "/points-of-sail", "/right-of-way", "/boat-parts", "/rigging-sail-handling", "/sail-trim", "/reefing-heavy-weather", "/maneuvers", "/knots", "/docking-anchoring", "/auxiliary-power", "/boat-systems", "/safety", "/float-plan", "/crew-briefing", "/helm-commands", "/progress", "/logbook", "/gear", "/community", "/boat-buying", "/chartwork", "/weather", "/weather-trainer", "/tides-currents", "/vhf-radio", "/navigation-aids", "/navigation-lights", "/sound-signals", "/rules-road-game", "/crew-overboard", "/resources", "/sailing-terms"]) {
   if (!serviceWorker.includes(marker)) failures.push(`service-worker missing ${marker}`);
 }
 
