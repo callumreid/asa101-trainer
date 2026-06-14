@@ -10,6 +10,7 @@ Sitemap: https://sailingtrainer.com/sitemap.xml
 
 - https://sailingtrainer.com/course-plan - step-by-step ASA 101 learning plan with saved progress.
 - https://sailingtrainer.com/readiness - readiness dashboard and next-action recommendations from saved progress.
+- https://sailingtrainer.com/progress - export/import backup tool for saved browser progress across the trainer.
 - https://sailingtrainer.com/practical-skills - on-water practical skills coach with checkride-style scoring and logbook-ready debriefs.
 - https://sailingtrainer.com/crew-briefing - pre-departure crew briefing builder and safety script.
 - https://sailingtrainer.com/logbook - saved sailing practice logbook with skill analytics, confidence trend, stale-gap detection, drill queue, and CSV export.

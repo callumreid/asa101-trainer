@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sailing Trainer Progress Backup - Export and Restore ASA 101 Practice</title>
+<meta name="description" content="Export, import, and review saved Sailing Trainer progress from this browser: logbook, readiness, tests, checkride, simulator, flashcards, gear, and course plan.">
+<link rel="canonical" href="https://sailingtrainer.com/progress">
+<meta property="og:title" content="Sailing Trainer Progress Backup">
+<meta property="og:description" content="Export and restore saved ASA 101 trainer progress stored in your browser.">
+<meta property="og:type" content="article">
+<!-- SEO enhancements -->
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#146a8c">
+<meta property="og:site_name" content="ASA 101 Skipper Trainer">
+<meta property="og:url" content="https://sailingtrainer.com/progress">
+<meta property="og:image" content="https://sailingtrainer.com/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sailing Trainer Progress Backup">
+<meta name="twitter:description" content="Export and restore saved ASA 101 trainer progress stored in your browser.">
+<meta name="twitter:image" content="https://sailingtrainer.com/og.png">
+<!-- /SEO enhancements -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Sailing Trainer">
+<link rel="stylesheet" href="/site.css">
+<meta name="google-adsense-account" content="ca-pub-1188658046265173">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
+<!-- Structured data -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","@id":"https://sailingtrainer.com/progress#app","url":"https://sailingtrainer.com/progress","name":"Sailing Trainer Progress Backup","description":"Export, import, and review saved Sailing Trainer progress from this browser: logbook, readiness, tests, checkride, simulator, flashcards, gear, and course plan.","applicationCategory":"EducationalApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"inLanguage":"en-US","isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<!-- /Structured data -->
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/">⛵ ASA 101 Skipper Trainer</a>
+  <a href="/progress" class="on">Progress</a>
+  <a href="/readiness">Readiness</a>
+  <a href="/checkride">Checkride</a>
+  <a href="/practice-tests">Tests</a>
+  <a href="/simulator">Simulator</a>
+  <a href="/logbook">Logbook</a>
+  <a href="/course-plan">Plan</a>
+  <a href="/resources">Resources</a>
+</header>
+<main>
+<h1>Progress backup</h1>
+<p class="lead">Your trainer progress is stored in this browser. Export a backup before clearing browser data, switching devices, or resetting practice history.</p>
+
+<div class="statbar">
+  <div class="stat"><span class="mini">Saved areas</span><b id="savedCount">0</b></div>
+  <div class="stat"><span class="mini">Backup size</span><b id="sizeBox">0 KB</b></div>
+  <div class="stat"><span class="mini">Last action</span><b id="statusBox">ready</b></div>
+</div>
+
+<section class="card">
+  <h2 style="margin-top:0">Backup actions</h2>
+  <p class="mini">This page only reads and writes known <code>asa101.*</code> trainer keys. It does not export unrelated localStorage data.</p>
+  <p>
+    <button class="btn" onclick="downloadBackup()">Download JSON backup</button>
+    <button class="btn secondary" onclick="copySummary()">Copy progress summary</button>
+    <button class="btn secondary" onclick="clearTrainerProgress()">Clear trainer progress</button>
+  </p>
+</section>
+
+<section class="card">
+  <h2 style="margin-top:0">Restore from backup</h2>
+  <p class="mini">Paste a JSON backup exported from this page. Restore overwrites only whitelisted Sailing Trainer progress keys.</p>
+  <textarea id="restoreText" class="textarea" rows="8" placeholder="Paste sailingtrainer-progress.json contents here"></textarea>
+  <p><button class="btn" onclick="restoreBackup()">Restore backup</button></p>
+</section>
+
+<section class="card">
+  <h2 style="margin-top:0">Saved areas</h2>
+  <div id="progressGrid" class="grid"></div>
+</section>
+</main>
+<footer>
+  <p>A free practice aid for the ASA 101 basic keelboat written exam. Not affiliated with or endorsed by the American Sailing Association. Some links on this site may be affiliate links; as an Amazon Associate this site earns from qualifying purchases.</p>
+  <p><a href="/">Trainer</a> · <a href="/progress">Progress backup</a> · <a href="/readiness">Readiness</a> · <a href="/logbook">Logbook</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/callumreid/asa101-trainer">GitHub</a></p>
+</footer>
+<script>
+const PROGRESS_KEYS=[
+  ["asa101.stats.v1","Trainer quiz stats","/"],
+  ["asa101.weak.v1","Weak question queue","/practice-tests"],
+  ["asa101.checklist.v1","Checklist","/checklist"],
+  ["asa101.coursePlan.v1","Learning plan","/course-plan"],
+  ["asa101.readiness.v1","Readiness gates","/readiness"],
+  ["asa101.practicalSkills.v1","Practical skills","/practical-skills"],
+  ["asa101.checkride.v1","Checkride sessions","/checkride"],
+  ["asa101.simulator.v1","Simulator bests","/simulator"],
+  ["asa101.logbook.v1","Practice logbook","/logbook"],
+  ["asa101.flashcards.v1","Flashcards","/flashcards"],
+  ["asa101.terms.v1","Term trainer","/sailing-terms"],
+  ["asa101.knotLab.v1","Knot lab","/knots"],
+  ["asa101.gearProfile.v1","Gear profile","/gear"],
+  ["asa101.gearpack.v1","Packing list","/gear"],
+  ["asa101.communityPlan.v1","Community plan","/community"],
+  ["asa101.crewBrief.v1","Crew briefing","/crew-briefing"],
+  ["asa101.floatplan.v1","Float plan","/float-plan"]
+];
+function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function readValue(key){const raw=localStorage.getItem(key);if(raw==null)return null;try{return JSON.parse(raw)}catch(err){return raw}}
+function collectBackup(){const data={};PROGRESS_KEYS.forEach(function(item){const value=readValue(item[0]);if(value!==null)data[item[0]]=value});return{app:"sailingtrainer",version:1,exportedAt:new Date().toISOString(),data:data}}
+function byteSize(text){return new Blob([text]).size}
+function fmtSize(bytes){return bytes<1024?bytes+" B":(bytes/1024).toFixed(bytes<10240?1:0)+" KB"}
+function summarizeValue(value){if(Array.isArray(value))return value.length+" items";if(value&&typeof value==="object")return Object.keys(value).length+" fields";if(value==null)return"not saved";return"saved"}
+function render(){const backup=collectBackup();const text=JSON.stringify(backup,null,2);const present=Object.keys(backup.data).length;document.getElementById("savedCount").textContent=present+"/"+PROGRESS_KEYS.length;document.getElementById("sizeBox").textContent=fmtSize(byteSize(text));document.getElementById("progressGrid").innerHTML=PROGRESS_KEYS.map(function(item){const value=backup.data[item[0]];const saved=value!==undefined;return"<a class='card' href='"+item[2]+"' style='text-decoration:none;color:var(--text)'><span class='pill'>"+(saved?"saved":"empty")+"</span><h3 style='margin-top:8px'>"+esc(item[1])+"</h3><p class='mini'>"+esc(item[0])+"</p><p>"+esc(summarizeValue(value))+"</p></a>"}).join("")}
+function setStatus(text){document.getElementById("statusBox").textContent=text}
+function downloadBackup(){const backup=collectBackup();const text=JSON.stringify(backup,null,2);const blob=new Blob([text],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="sailingtrainer-progress-"+new Date().toISOString().slice(0,10)+".json";a.click();URL.revokeObjectURL(url);setStatus("exported");if(window.va)window.va("event","progress_backup_exported",{keys:Object.keys(backup.data).length})}
+function copySummary(){const backup=collectBackup();const lines=["Sailing Trainer progress backup",backup.exportedAt,""].concat(PROGRESS_KEYS.map(function(item){return item[1]+": "+summarizeValue(backup.data[item[0]])}));if(navigator.clipboard){navigator.clipboard.writeText(lines.join("\n")).then(function(){setStatus("copied")}).catch(function(){setStatus("copy failed")})}else{setStatus("copy unavailable")}}
+function restoreBackup(){let parsed;try{parsed=JSON.parse(document.getElementById("restoreText").value)}catch(err){setStatus("bad JSON");return}if(!parsed||parsed.app!=="sailingtrainer"||!parsed.data||typeof parsed.data!=="object"){setStatus("invalid backup");return}const keys=PROGRESS_KEYS.map(function(item){return item[0]});const incoming=Object.keys(parsed.data).filter(function(key){return keys.includes(key)});if(!incoming.length){setStatus("no known keys");return}if(!confirm("Restore "+incoming.length+" saved progress areas? This overwrites matching trainer progress in this browser."))return;incoming.forEach(function(key){localStorage.setItem(key,JSON.stringify(parsed.data[key]))});setStatus("restored");render();if(window.va)window.va("event","progress_backup_restored",{keys:incoming.length})}
+function clearTrainerProgress(){if(!confirm("Clear all saved ASA 101 trainer progress in this browser? Export first if you might want it later."))return;PROGRESS_KEYS.forEach(function(item){localStorage.removeItem(item[0])});setStatus("cleared");render()}
+render();
+</script>
+<!-- Offline support -->
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("/service-worker.js").catch(function () {});
+  });
+}
+</script>
+<!-- /Offline support -->
+<!-- Vercel Web Analytics -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+<!-- /Vercel Web Analytics -->
+</body>
+</html>
