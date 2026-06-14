@@ -52,7 +52,7 @@ const pageChecks = [
   ["/boat-buying", ["Listing compare board", "Save listing", "Listing triage game", "asa101.boatBuying.v1", "First-year budget worksheet", "Discover Boating"]],
   ["/chartwork", ["Visual route-planning challenge", "Saved chartwork drill", "asa101.chartwork.v1", "Save latest to logbook"]],
   ["/rules-road-game", ["Collision-risk watch simulator", "Saved rules mastery", "asa101.rulesGame.v1", "Save latest watch to logbook"]],
-  ["/crew-overboard", ["First-minute sequence", "Recovery approach simulator", "asa101.cob.v1", "Save latest approach to logbook"]],
+  ["/crew-overboard", ["First-minute sequence", "Recovery method selector", "methodRuns", "Recovery approach simulator", "asa101.cob.v1", "Save latest approach to logbook"]],
   ["/navigation-aids", ["Saved buoyage trainer", "Harbor marks challenge", "asa101.navigationAids.v1", "Save latest harbor run to logbook"]],
   ["/navigation-lights", ["Saved light mastery", "Night watch simulator", "asa101.navLights.v1", "watchRunBox", "Save watch run", "Save latest to logbook"]],
   ["/sound-signals", ["Saved signal mastery", "Listen by ear", "asa101.soundSignals.v1", "Save latest listening rep to logbook"]],
@@ -77,6 +77,7 @@ const pageChecks = [
   ["/search?q=sail%20day%20run%20sheet", ["ASA 101 Sail Day run sheet", "/sail-day"]],
   ["/search?q=simulator%20instructor%20mode", ["Sailing simulator", "/simulator"]],
   ["/search?q=winch%20line%20handling", ["Rigging and sail handling trainer", "/rigging-sail-handling"]],
+  ["/search?q=quick%20stop%20figure%208", ["Crew overboard trainer", "/crew-overboard"]],
   ["/search?q=today%20plan", ["ASA 101 Today plan", "/today"]],
   ["/search?q=start%20here%20placement", ["ASA 101 Start Here placement", "/start-here"]],
   ["/search?q=go%20no%20go%20weather", ["ASA 101 go/no-go skipper lab", "/go-no-go"]],
@@ -164,7 +165,7 @@ for (const route of sitemapRoutes) {
 }
 
 const serviceWorker = await textGet("/service-worker.js");
-for (const marker of ["pwa147", "/sail-day", "/today", "/start-here", "/go-no-go", "/simulator", "/checkride", "/standards-audit", "/instructor-packet", "/weak-areas", "/final-sail", "/daily-drill", "/skipper-challenge", "/practical-skills", "/drill-library", "/practice-session", "/crew-roles", "/study-guide", "/cockpit-cards", "/certification-path", "/learning-map", "/mistake-clinic", "/vessel-check", "/practice-tests", "/flashcards", "/points-of-sail", "/right-of-way", "/boat-parts", "/rigging-sail-handling", "/sail-trim", "/reefing-heavy-weather", "/maneuvers", "/knots", "/docking-anchoring", "/auxiliary-power", "/boat-systems", "/safety", "/float-plan", "/crew-briefing", "/helm-commands", "/progress", "/logbook", "/gear", "/community", "/boat-buying", "/chartwork", "/weather", "/weather-trainer", "/tides-currents", "/vhf-radio", "/navigation-aids", "/navigation-lights", "/sound-signals", "/rules-road-game", "/crew-overboard", "/resources", "/sailing-terms"]) {
+for (const marker of ["pwa148", "/sail-day", "/today", "/start-here", "/go-no-go", "/simulator", "/checkride", "/standards-audit", "/instructor-packet", "/weak-areas", "/final-sail", "/daily-drill", "/skipper-challenge", "/practical-skills", "/drill-library", "/practice-session", "/crew-roles", "/study-guide", "/cockpit-cards", "/certification-path", "/learning-map", "/mistake-clinic", "/vessel-check", "/practice-tests", "/flashcards", "/points-of-sail", "/right-of-way", "/boat-parts", "/rigging-sail-handling", "/sail-trim", "/reefing-heavy-weather", "/maneuvers", "/knots", "/docking-anchoring", "/auxiliary-power", "/boat-systems", "/safety", "/float-plan", "/crew-briefing", "/helm-commands", "/progress", "/logbook", "/gear", "/community", "/boat-buying", "/chartwork", "/weather", "/weather-trainer", "/tides-currents", "/vhf-radio", "/navigation-aids", "/navigation-lights", "/sound-signals", "/rules-road-game", "/crew-overboard", "/resources", "/sailing-terms"]) {
   if (!serviceWorker.includes(marker)) failures.push(`service-worker missing ${marker}`);
 }
 

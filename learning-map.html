@@ -100,7 +100,7 @@ function genericStatus(key){
   if(saved==null)return status("untouched","empty",0,"No saved progress yet.");
   if(Array.isArray(saved)){return saved.length?status(saved.length>=3?"solid":"started",saved.length>=3?"solid":"started",Math.min(100,saved.length*34),saved.length+" saved items"):status("untouched","empty",0,"No saved items yet.")}
   if(typeof saved!=="object")return status("started","started",30,"Saved value exists.");
-  const runs=[saved.runs,saved.sessions,saved.lineRuns,saved.handlingRuns,saved.decisionRuns,saved.labRuns,saved.controlRuns,saved.sequenceRuns,saved.timelineRuns,saved.skillRuns,saved.simRuns,saved.instructorRuns,saved.maneuverRuns,saved.customRuns,saved.harborRuns,saved.mooringRuns,saved.anchorRuns,saved.routeRuns,saved.watchRuns,saved.skyRuns,saved.briefRuns,saved.recoveryRuns,saved.faultRuns,saved.callRuns,saved.hotspotRuns,saved.composeRuns,saved.listenRuns,saved.tacticRuns,saved.emergencyRuns,saved.shiftRuns,saved.diagnosticRuns].filter(Array.isArray).flat();
+  const runs=[saved.runs,saved.sessions,saved.lineRuns,saved.handlingRuns,saved.decisionRuns,saved.labRuns,saved.controlRuns,saved.sequenceRuns,saved.timelineRuns,saved.skillRuns,saved.simRuns,saved.instructorRuns,saved.maneuverRuns,saved.customRuns,saved.harborRuns,saved.mooringRuns,saved.anchorRuns,saved.routeRuns,saved.watchRuns,saved.skyRuns,saved.briefRuns,saved.methodRuns,saved.recoveryRuns,saved.faultRuns,saved.callRuns,saved.hotspotRuns,saved.composeRuns,saved.listenRuns,saved.tacticRuns,saved.emergencyRuns,saved.shiftRuns,saved.diagnosticRuns].filter(Array.isArray).flat();
   const best=bestPct(runs);
   const checked=countObject(saved.checked);
   const fields=Object.keys(saved).length;
@@ -211,7 +211,7 @@ const AREAS=[
 	    {title:"Safety trainer",href:"/safety",key:"asa101.safety.v1",why:"PFDs, fire, flooding, grounding, squalls, lee shores, and safety gear."},
 		    {title:"Vessel safety check",href:"/vessel-check",key:"asa101.vesselCheck.v1",why:"Dockside pre-departure inspection for PFDs, throwable, VDS, extinguisher, lights, fuel smell, weather, float plan, and crew briefing."},
 		    {title:"Go/no-go skipper lab",href:"/go-no-go",key:"asa101.goNoGo.v1",why:"Saved scenario practice for weather, vessel, crew, route/current, daylight, reef, fix-first, turn-back, and stay-docked decisions."},
-		    {title:"Crew overboard",href:"/crew-overboard",key:"asa101.cob.v1",why:"Shout, throw, point, mark, return, recover, and choose a controlled final approach."},
+		    {title:"Crew overboard",href:"/crew-overboard",key:"asa101.cob.v1",why:"Shout, throw, point, mark, choose quick-stop/figure-8/engine-assisted priorities, return under control, and pick a safe final approach."},
     {title:"Crew briefing",href:"/crew-briefing",key:"asa101.crewBrief.v1",why:"PFDs, boom, movement, docking roles, VHF, weather, and COB."},
     {title:"Crew role rotation",href:"/crew-roles",key:"asa101.crewRoles.v1",why:"Saved role board plus cockpit call simulator for helm, trim, lookout, safety, dockline, COB, and weather-trigger responses."},
     {title:"Drill library",href:"/drill-library",kind:"drillLibrary",why:"Saved on-water drill queue for tacks, jibes, trim, docking, rules, safety, systems, and checkride reps."},

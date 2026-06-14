@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Crew Overboard Recovery Trainer - ASA 101 Sailing Safety Practice</title>
-<meta name="description" content="Practice saved ASA 101 crew-overboard decisions, first-minute sequence drills, and visual recovery approaches: shout, throw flotation, assign a spotter, keep sight, return under control, approach slowly, and recover safely.">
+<meta name="description" content="Practice saved ASA 101 crew-overboard decisions, recovery method selection, first-minute sequence drills, and visual recovery approaches: shout, throw flotation, assign a spotter, keep sight, return under control, approach slowly, and recover safely.">
 <link rel="canonical" href="https://sailingtrainer.com/crew-overboard">
 <meta property="og:title" content="Crew Overboard Recovery Trainer">
-<meta property="og:description" content="Interactive saved ASA 101 safety practice for crew-overboard first actions, sequence rehearsal, and recovery decisions.">
+<meta property="og:description" content="Interactive saved ASA 101 safety practice for crew-overboard first actions, method selection, sequence rehearsal, and recovery decisions.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Crew Overboard Recovery Trainer">
-<meta name="twitter:description" content="Interactive saved ASA 101 safety practice for crew-overboard first actions, sequence rehearsal, and recovery decisions.">
+<meta name="twitter:description" content="Interactive saved ASA 101 safety practice for crew-overboard first actions, method selection, sequence rehearsal, and recovery decisions.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -36,11 +36,14 @@
 .sequence-grid button.done{border-color:var(--ok);background:rgba(47,124,91,.14)}
 .recovery-art{width:100%;max-width:720px;aspect-ratio:13/8;display:block;margin:12px auto;border:1px solid var(--border);border-radius:8px;background:#d7eef5}
 .recovery-choices{display:grid;gap:8px;margin-top:10px}
+.method-card{border:1px solid var(--border);border-radius:8px;padding:12px;background:var(--card);margin:10px 0}
+.method-card strong{display:block;margin-bottom:4px}
+.method-options{display:grid;gap:8px;margin-top:10px}
 </style>
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/crew-overboard#learning-resource","url":"https://sailingtrainer.com/crew-overboard","name":"Crew Overboard Recovery Trainer - ASA 101 Sailing Safety Practice","headline":"Crew Overboard Recovery Trainer - ASA 101 Sailing Safety Practice","description":"Practice saved ASA 101 crew-overboard decisions, first-minute sequence drills, and visual recovery approaches: shout, throw flotation, assign a spotter, keep sight, return under control, approach slowly, and recover safely.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Simulation","Practice activity"],"about":[{"@type":"Thing","name":"crew overboard"},{"@type":"Thing","name":"man overboard recovery"},{"@type":"Thing","name":"sailing safety"},{"@type":"Thing","name":"ASA 101"}],"teaches":["crew overboard first actions","quick stop recovery","controlled final approach","spotter assignment","propeller safety"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/crew-overboard#learning-resource","url":"https://sailingtrainer.com/crew-overboard","name":"Crew Overboard Recovery Trainer - ASA 101 Sailing Safety Practice","headline":"Crew Overboard Recovery Trainer - ASA 101 Sailing Safety Practice","description":"Practice saved ASA 101 crew-overboard decisions, recovery method selection, first-minute sequence drills, and visual recovery approaches: shout, throw flotation, assign a spotter, keep sight, return under control, approach slowly, and recover safely.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Simulation","Practice activity"],"about":[{"@type":"Thing","name":"crew overboard"},{"@type":"Thing","name":"man overboard recovery"},{"@type":"Thing","name":"sailing safety"},{"@type":"Thing","name":"ASA 101"}],"teaches":["crew overboard first actions","recovery method selection","quick stop recovery","quick turn recovery","controlled final approach","spotter assignment","propeller safety"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -74,6 +77,7 @@
   <div class="stat"><span class="mini">Saved reps</span><b id="savedBox">0</b></div>
   <div class="stat"><span class="mini">Best saved</span><b id="bestBox">-</b></div>
   <div class="stat"><span class="mini">Sequence</span><b id="sequenceBox">-</b></div>
+  <div class="stat"><span class="mini">Method reps</span><b id="methodBox">0</b></div>
   <div class="stat"><span class="mini">Approach</span><b id="recoveryBox">0</b></div>
   <div class="stat"><span class="mini">Weak recovery</span><b id="weakBox">0</b></div>
   <div class="stat"><span class="mini">Priority</span><b>stay in sight</b></div>
@@ -88,6 +92,13 @@
   <h2 style="margin-top:0">First-minute sequence</h2>
   <p class="mini">Click the recovery actions in the order you want the crew to execute them. The goal is to make the first minute automatic.</p>
   <div id="sequenceStage"></div>
+</section>
+
+<section class="card" id="method-selector">
+  <h2 style="margin-top:0">Recovery method selector</h2>
+  <p class="mini">Choose the recovery method or skipper priority for the boat, crew, visibility, and distance. ASA-style training expects you to explain why the method fits the conditions, not just name a maneuver.</p>
+  <div id="methodStage" aria-live="polite"></div>
+  <p><button class="btn" onclick="nextMethodScenario()">Next method setup</button><button class="btn secondary" onclick="startMethodRun()">Restart method run</button><button class="btn secondary" onclick="saveCobToLogbook()">Save latest to logbook</button></p>
 </section>
 
 <section class="card" id="recovery-approach">
@@ -164,20 +175,29 @@ const APPROACH_SCENES=[
  {id:"under-power-final",title:"Engine-assisted final pickup",cue:"Sails are controlled and the engine is in use for the final pickup. A floating line and the person are near the bow quarter.",wind:"Light air",answer:0,weakTitle:"Prop and line safety on final pickup",coach:"The prop and loose lines are hazards. Shift to neutral for the final pickup and keep the person clear of the stern and prop.",style:"power",choices:[{label:"Shift neutral near the person and keep lines/prop clear",score:100},{label:"Use reverse while the floating line is near the stern",score:15},{label:"Approach stern-first so crew can grab faster",score:25}]},
  {id:"cold-shock-recovery",title:"Cold-water recovery side",cue:"The person is conscious but cold and tired. Crew is ready with a ladder and sling. The boom is swinging in puffs.",wind:"Gusty puffs",answer:1,weakTitle:"Safe recovery side and crew protection",coach:"Stop the boat before contact, keep the boom and hull from injuring anyone, and recover from the side your boat/instructor teaches with crew clipped into safe positions.",style:"cold",choices:[{label:"Let the boat drift over them while crew reaches down",score:30},{label:"Stop alongside, control boom, rig ladder/sling, recover deliberately",score:100},{label:"Circle close repeatedly until they grab a line",score:25}]}
 ];
-let order=[], i=0, score=0, answered=false, drillRecorded=false, sequence=[], approachIdx=0, approachPicked=null;
+const METHOD_SCENARIOS=[
+ {id:"quick-stop-close",title:"Close-hauled, person still close",setup:"A crew member falls to leeward while you are close-hauled. Flotation is in the water, a trained spotter is pointing, and the person is still close.",answer:0,topic:"quick-stop choice",why:"When the person is close and in sight, quick-stop thinking keeps the boat near them and reduces the chance of a long search.",choices:["Quick-stop: slow immediately and stay close","Figure-8 away first to create a long return","Start the engine before anyone points","Sail to the dock for help"]},
+ {id:"figure-eight-room",title:"Beam reach with room and good visibility",setup:"You are on a beam reach in open water. The person is visible, crew has thrown flotation and assigned a spotter, and there is enough room to sail a controlled return.",answer:1,topic:"figure-8 / quick-turn choice",why:"With room, visibility, and control, a quick-turn or figure-8 style return can set up a controlled close-reach final approach.",choices:["Drop all sails immediately with no plan","Quick-turn / figure-8 return to a controlled close-reach approach","Send the spotter to trim jib","Run downwind directly at the person"]},
+ {id:"lost-visual",title:"Pointer loses sight in chop",setup:"During the return, the pointer stops pointing to help with sheets. The marker is hard to see in chop and the helm is no longer certain where the person is.",answer:2,topic:"constant visual contact",why:"The recovery method is secondary until visual contact is restored. Assign one person to point, mark position, and call range/bearing.",choices:["Continue the maneuver and hope the helm sees them","Ask everyone to look while trimming normally","Re-establish a dedicated pointer and marked reference before continuing","Start a docking approach"]},
+ {id:"engine-assisted-final",title:"Sails controlled, auxiliary ready",setup:"The sails are controlled, the person is visible, and the auxiliary is running for a slow final pickup. A floating line is near the stern quarter.",answer:0,topic:"engine-assisted pickup safety",why:"Engine assistance can be useful only with prop and line discipline: slow speed, neutral near the person, and no loose line near the prop.",choices:["Engine-assisted final pickup with neutral near the person and lines clear","Back over the line so crew can grab it","Keep full throttle for steering authority","Put the person on the stern by the prop"]},
+ {id:"cold-tired-victim",title:"Cold, tired person alongside",setup:"The person is alongside but tired and cold. The boom is moving in puffs and crew is preparing a ladder or sling.",answer:3,topic:"recovery aboard",why:"A completed approach is not a completed recovery. Stop the boat, control the boom, protect crew, and recover with the boat-specific ladder, sling, or instructor-taught method.",choices:["Let the hull drift onto them","Circle until they climb aboard unaided","Leave sails drawing to save time","Stop alongside, control boom, rig recovery gear, and bring them aboard deliberately"]}
+];
+let order=[], i=0, score=0, answered=false, drillRecorded=false, sequence=[], methodRun=null, approachIdx=0, approachPicked=null;
 const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
 function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
-function defaultCobStore(){return{runs:[],recoveryRuns:[],misses:{},sequence:{attempts:0,exact:0},latest:null,latestRecovery:null}}
+function defaultCobStore(){return{runs:[],methodRuns:[],recoveryRuns:[],misses:{},sequence:{attempts:0,exact:0},latest:null,latestMethod:null,latestRecovery:null}}
 function loadCob(){try{const saved=JSON.parse(localStorage.getItem(COB_KEY)||"{}");return saved&&typeof saved==="object"?Object.assign(defaultCobStore(),saved):defaultCobStore()}catch(err){return defaultCobStore()}}
 let cobStore=loadCob();
 function saveCob(){try{localStorage.setItem(COB_KEY,JSON.stringify(cobStore))}catch(err){}}
 function cobRuns(){return Array.isArray(cobStore.runs)?cobStore.runs:[]}
+function methodRuns(){return Array.isArray(cobStore.methodRuns)?cobStore.methodRuns:[]}
 function recoveryRuns(){return Array.isArray(cobStore.recoveryRuns)?cobStore.recoveryRuns:[]}
 function bestPct(runs){return(Array.isArray(runs)?runs:[]).reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0)}
 function weakCount(){return cobStore.misses&&typeof cobStore.misses==="object"?Object.keys(cobStore.misses).length:0}
 function recordCob(mode,points,total,label,notes){const pct=Math.round(points/Math.max(1,total)*100), run={date:new Date().toISOString(),mode,points,total,pct,label,notes};cobStore.runs=[run].concat(Array.isArray(cobStore.runs)?cobStore.runs:[]).slice(0,20);cobStore.latest=run;saveCob();renderCob();if(window.va)window.va("event","cob_recorded",{mode,pct});return run}
-function renderCob(){const runs=cobRuns(), approaches=recoveryRuns(), best=Math.max(bestPct(runs),bestPct(approaches)), approachBest=bestPct(approaches), seq=cobStore.sequence||{attempts:0,exact:0};document.getElementById("savedBox").textContent=runs.length+approaches.length;document.getElementById("bestBox").textContent=(runs.length||approaches.length)?best+"%":"-";document.getElementById("sequenceBox").textContent=seq.attempts?seq.exact+"/"+seq.attempts:"-";document.getElementById("recoveryBox").textContent=approaches.length;document.getElementById("weakBox").textContent=weakCount();document.getElementById("approachBestBox").textContent=approaches.length?approachBest+"%":"0%";document.getElementById("approachWeakBox").textContent=weakCount();document.getElementById("cobReview").innerHTML=[
+function renderCob(){const runs=cobRuns(), methods=methodRuns(), approaches=recoveryRuns(), best=Math.max(bestPct(runs),bestPct(methods),bestPct(approaches)), approachBest=bestPct(approaches), seq=cobStore.sequence||{attempts:0,exact:0};document.getElementById("savedBox").textContent=runs.length+methods.length+approaches.length;document.getElementById("bestBox").textContent=(runs.length||methods.length||approaches.length)?best+"%":"-";document.getElementById("sequenceBox").textContent=seq.attempts?seq.exact+"/"+seq.attempts:"-";document.getElementById("methodBox").textContent=methods.length;document.getElementById("recoveryBox").textContent=approaches.length;document.getElementById("weakBox").textContent=weakCount();document.getElementById("approachBestBox").textContent=approaches.length?approachBest+"%":"0%";document.getElementById("approachWeakBox").textContent=weakCount();document.getElementById("cobReview").innerHTML=[
   ["Latest run",runs[0]?esc(runs[0].label)+" - "+runs[0].pct+"%":"No saved COB run yet"],
+  ["Method selector",methods[0]?esc(methods[0].pct+"% recovery method run, "+methods[0].misses.length+" missed method"+(methods[0].misses.length===1?"":"s")):"No method-selection run yet"],
   ["Recovery approach",approaches[0]?esc(approaches[0].title)+" - "+approaches[0].pct+"%, "+approaches.length+" rep"+(approaches.length===1?"":"s"):"No recovery approach yet"],
   ["Sequence reps",seq.attempts?seq.exact+"/"+seq.attempts+" exact first-minute sequences":"No sequence reps yet"],
   ["Weak recovery",weakCount()?weakCount()+" topic"+(weakCount()===1?"":"s")+" to repair":"No weak recovery topics"],
@@ -192,6 +212,51 @@ function startSequence(){sequence=[];paintSequence();}
 function clickStep(id){if(sequence.includes(id))return;sequence.push(id);paintSequence();if(sequence.length===STEPS.length)finishSequence();}
 function finishSequence(){const correct=sequence.filter((id,idx)=>id===STEPS[idx].id).length, exact=correct===STEPS.length;cobStore.sequence=cobStore.sequence||{attempts:0,exact:0};cobStore.sequence.attempts++;if(exact)cobStore.sequence.exact++;recordCob("sequence",correct,STEPS.length,"First-minute sequence",(exact?"Exact sequence. ":"Sequence needs review. ")+"Target order: shout, throw, point, mark, return, recover.");paintSequence({correct,exact});}
 function paintSequence(result){const picked=new Set(sequence);let html="<div class='sequence-grid'>"+STEPS.map(step=>"<button class='"+(picked.has(step.id)?"done":"")+"' onclick='clickStep(\""+step.id+"\")' "+(picked.has(step.id)?"disabled":"")+"><strong>"+(sequence.indexOf(step.id)>=0?sequence.indexOf(step.id)+1+". ":"")+esc(step.label)+"</strong></button>").join("")+"</div>";if(result){html+="<div class='callout'><strong>"+(result.exact?"Exact first-minute sequence.":"Sequence score "+result.correct+"/"+STEPS.length+".")+"</strong> Shout, throw, point, mark, return, recover.</div>";}else{html+="<p class='mini'>Current order: "+(sequence.map(id=>STEPS.find(s=>s.id===id).label).join(" -> ")||"none yet")+"</p>";}document.getElementById("sequenceStage").innerHTML=html;renderCob();}
+function startMethodRun(){methodRun={order:shuf(METHOD_SCENARIOS).slice(),index:0,correct:0,answers:[],done:false};renderMethodScenario();if(window.va)window.va("event","cob_method_run_started",{});}
+function currentMethodScenario(){return methodRun&&methodRun.order[methodRun.index]}
+function renderMethodScenario(){
+  const stage=document.getElementById("methodStage");
+  if(!methodRun)startMethodRun();
+  const scenario=currentMethodScenario();
+  if(!scenario){finishMethodRun();return;}
+  const answered=methodRun.answers.find(a=>a.id===scenario.id);
+  stage.innerHTML="<div class='method-card'><strong>"+esc(scenario.title)+"</strong><span class='mini'>"+esc(scenario.setup)+"</span></div><p class='mini'>Setup "+(methodRun.index+1)+"/"+methodRun.order.length+" · choose the safest method or priority.</p><div class='method-options'>"+scenario.choices.map(function(choice,idx){let cls="choice";if(answered){if(idx===scenario.answer)cls+=" ok";else if(idx===answered.choice)cls+=" no";}return"<button class='"+cls+"' onclick='answerMethod("+idx+")' "+(answered?"disabled":"")+">"+esc(choice)+"</button>"}).join("")+"</div>"+(answered?"<div class='callout'><strong>"+(answered.ok?"Correct method call.":"Better method call: "+esc(scenario.choices[scenario.answer])+".")+"</strong> "+esc(scenario.why)+"</div>":"");
+  renderCob();
+}
+function answerMethod(choice){
+  const scenario=currentMethodScenario();
+  if(!scenario||methodRun.answers.find(a=>a.id===scenario.id))return;
+  const ok=choice===scenario.answer;
+  if(ok)methodRun.correct++;
+  const answer={id:scenario.id,topic:scenario.topic,title:scenario.title,choice,choiceLabel:scenario.choices[choice],answer:scenario.choices[scenario.answer],ok};
+  methodRun.answers.push(answer);
+  cobStore.misses=cobStore.misses&&typeof cobStore.misses==="object"?cobStore.misses:{};
+  const key="method-"+scenario.id;
+  if(ok)delete cobStore.misses[key];
+  else cobStore.misses[key]={title:scenario.topic,choice:answer.choiceLabel,answer:answer.answer,count:(cobStore.misses[key]?Number(cobStore.misses[key].count)||0:0)+1,lastMiss:new Date().toISOString()};
+  saveCob();
+  if(window.va)window.va("event","cob_method_answered",{scenario:scenario.id,correct:ok});
+  renderMethodScenario();
+}
+function nextMethodScenario(){
+  if(!methodRun)startMethodRun();
+  const scenario=currentMethodScenario();
+  if(scenario&&!methodRun.answers.find(a=>a.id===scenario.id)){document.getElementById("methodStage").insertAdjacentHTML("beforeend","<div class='callout'>Choose a method before moving on.</div>");return;}
+  if(methodRun.index<methodRun.order.length-1){methodRun.index++;renderMethodScenario();}else finishMethodRun();
+}
+function finishMethodRun(){
+  if(!methodRun||methodRun.done)return;
+  methodRun.done=true;
+  const total=methodRun.order.length||1, pct=Math.round(methodRun.correct/total*100), misses=methodRun.answers.filter(a=>!a.ok);
+  const run={date:new Date().toISOString(),mode:"method-selector",correct:methodRun.correct,total,pct,label:"Recovery method selector",notes:pct+"% recovery method selection; missed topics: "+(misses.map(a=>a.topic).join(", ")||"none")+".",misses:misses.map(a=>a.topic),answers:methodRun.answers.slice()};
+  cobStore.methodRuns=[run].concat(methodRuns()).slice(0,20);
+  cobStore.latest=run;
+  cobStore.latestMethod=run;
+  saveCob();
+  document.getElementById("methodStage").innerHTML="<div class='callout'><strong>Method selector saved: "+pct+"%.</strong> "+(misses.length?misses.length+" recovery method topic"+(misses.length===1?"":"s")+" saved for repair.":"All method calls were correct.")+"</div><p><button class='btn' onclick='startMethodRun()'>Run methods again</button><button class='btn secondary' onclick='saveCobToLogbook()'>Save latest to logbook</button></p>";
+  if(window.va)window.va("event","cob_method_run_saved",{pct,misses:misses.length});
+  renderCob();
+}
 function approachSvg(scene,picked){
   const pickedScore=picked==null?"":(scene.choices[picked]&&scene.choices[picked].score)+"%";
   const sea="<rect x='0' y='0' width='520' height='320' fill='#d8eef4'/><rect x='0' y='155' width='520' height='165' fill='#28758e'/><g stroke='#d9f6ff' stroke-width='3' opacity='.55'><path d='M0 192c38-18 74 18 112 0s74 18 112 0 74-18 112 0 74 18 112 0 74-18 112 0'/><path d='M0 248c44-14 84 14 128 0s84 14 128 0 84-14 128 0 84 14 136 0'/></g>";
@@ -234,9 +299,10 @@ function chooseApproach(index){
 function nextApproachScene(){approachIdx=(approachIdx+1)%APPROACH_SCENES.length;approachPicked=null;renderApproachScene();}
 function saveCobToLogbook(){const latest=cobStore.latest;if(!latest){document.getElementById("stage").insertAdjacentHTML("beforeend","<div class='callout'>Finish a COB card drill or first-minute sequence first.</div>");return;}let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Crew overboard trainer",location:"Browser COB practice",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round(latest.pct/20))),skills:["crew overboard","safety briefing","emergency recovery"],notes:latest.label+": "+latest.notes,next:latest.pct>=80?"Brief shout-throw-point before the next sail and practice the physical recovery with an instructor.":"Repeat the first-minute sequence until it is exact, then rehearse the boat-specific maneuver."});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("stage").insertAdjacentHTML("beforeend","<div class='callout'>Saved latest COB practice to local logbook.</div>");if(window.va)window.va("event","cob_saved_to_logbook",{pct:latest.pct});}catch(err){document.getElementById("stage").insertAdjacentHTML("beforeend","<div class='callout'>Could not save to logbook in this browser.</div>")}}
 function saveApproachToLogbook(){const latest=cobStore.latestRecovery;if(!latest){document.getElementById("approachFeedback").innerHTML="<div class='callout'>Complete a recovery approach first, then save it to your logbook.</div>";return;}let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Crew overboard trainer",location:"Browser recovery approach",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round(latest.pct/20))),skills:["crew overboard","recovery approach","safety briefing"],notes:"COB approach: "+latest.title+" - "+latest.pct+"%. Chose: "+latest.choice+".",next:latest.correct?"Practice the same recovery approach with a marker and instructor on the actual boat.":"Repair approach topic: "+(latest.misses[0]||"recovery approach")+". Repeat the simulator, then rehearse with a marker."});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("approachFeedback").insertAdjacentHTML("beforeend","<div class='callout'>Saved latest recovery approach to local logbook.</div>");if(window.va)window.va("event","cob_approach_saved_to_logbook",{pct:latest.pct});}catch(err){document.getElementById("approachFeedback").insertAdjacentHTML("beforeend","<div class='callout'>Could not save to logbook in this browser.</div>")}}
-function resetCobProgress(){if(!confirm("Clear saved crew-overboard progress in this browser?"))return;cobStore=defaultCobStore();approachPicked=null;approachIdx=0;saveCob();renderCob();startSequence();renderApproachScene();}
+function resetCobProgress(){if(!confirm("Clear saved crew-overboard progress in this browser?"))return;cobStore=defaultCobStore();approachPicked=null;approachIdx=0;saveCob();renderCob();startSequence();startMethodRun();renderApproachScene();}
 restart();
 startSequence();
+startMethodRun();
 renderApproachScene();
 </script>
 <!-- Offline support -->
