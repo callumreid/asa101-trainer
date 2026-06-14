@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASA 101 Start Here - Sailing Placement and Study Route</title>
+<meta name="description" content="Start the free ASA 101 sailing trainer with a saved placement wizard. Pick your goal, timeline, experience, water access, and weak domains, then get a focused route through lessons, simulator challenges, drills, tests, safety, and practice sails.">
+<link rel="canonical" href="https://sailingtrainer.com/start-here">
+<meta property="og:title" content="ASA 101 Start Here">
+<meta property="og:description" content="A saved placement wizard that turns beginner sailing goals and weak areas into a focused ASA 101 study route.">
+<meta property="og:type" content="article">
+<!-- SEO enhancements -->
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#146a8c">
+<meta property="og:site_name" content="ASA 101 Skipper Trainer">
+<meta property="og:url" content="https://sailingtrainer.com/start-here">
+<meta property="og:image" content="https://sailingtrainer.com/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ASA 101 Start Here">
+<meta name="twitter:description" content="Generate a focused ASA 101 route from your goal, timeline, experience, and weak domains.">
+<meta name="twitter:image" content="https://sailingtrainer.com/og.png">
+<!-- /SEO enhancements -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Sailing Trainer">
+<link rel="stylesheet" href="/site.css">
+<style>
+.domain-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:12px 0}
+.domain-grid label{display:grid;gap:5px;font-size:14px;font-weight:600}
+.domain-grid select{width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit}
+.route-step{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;border:1px solid var(--border);border-radius:8px;background:var(--card);padding:12px 14px;margin:10px 0}
+.route-step .num{display:grid;place-items:center;width:30px;height:30px;border-radius:999px;background:var(--accent);color:#fff;font-weight:700}
+.route-step h3{margin:0 0 3px}
+.route-step p{margin:4px 0}
+.route-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.route-actions a{border:1px solid var(--border);border-radius:8px;padding:7px 10px;text-decoration:none;font-size:14px;background:var(--midbg)}
+.focus-band{border:1px solid var(--border);border-radius:8px;background:linear-gradient(135deg,var(--midbg),var(--card));padding:12px 14px;margin:12px 0}
+.focus-band strong{display:block}
+</style>
+<meta name="google-adsense-account" content="ca-pub-1188658046265173">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
+<!-- Structured data -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/start-here#learning-resource","url":"https://sailingtrainer.com/start-here","name":"ASA 101 Start Here - Sailing Placement and Study Route","headline":"ASA 101 Start Here - Sailing Placement and Study Route","description":"A free saved placement wizard for ASA 101 sailing students. Pick a goal, timeline, experience level, water access, and weak domains, then generate a focused route through lessons, simulator challenges, drills, tests, safety, and practice sails.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Assessment","Study guide","Learning path"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"beginner sailing"},{"@type":"Thing","name":"learning path"},{"@type":"Thing","name":"sailing placement"},{"@type":"Thing","name":"basic keelboat sailing"},{"@type":"Thing","name":"retrieval practice"},{"@type":"Thing","name":"on-water sailing practice"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<!-- /Structured data -->
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/">⛵ ASA 101 Skipper Trainer</a>
+  <a href="/start-here" class="on">Start</a>
+  <a href="/course-plan">Plan</a>
+  <a href="/readiness">Readiness</a>
+  <a href="/learning-map">Map</a>
+  <a href="/simulator">Simulator</a>
+  <a href="/practice-tests">Tests</a>
+  <a href="/drill-library">Drills</a>
+  <a href="/practice-session">Practice sail</a>
+  <a href="/progress">Progress</a>
+</header>
+<main>
+<h1>ASA 101 start here</h1>
+<p class="lead">A short placement tool for a very large trainer. Save a goal, rate the weak domains honestly, then follow a route that points into the existing lessons, simulator, tests, safety tools, drill library, and on-water practice builder.</p>
+
+<div class="statbar">
+  <div class="stat"><span class="mini">Placement saves</span><b id="placementBox">0</b></div>
+  <div class="stat"><span class="mini">Route focus</span><b id="routeFocusBox">new sailor</b></div>
+  <div class="stat"><span class="mini">Next proof</span><b id="routeProofBox">build route</b></div>
+</div>
+
+<div class="split">
+  <section class="card" id="placementForm">
+    <h2 style="margin-top:0">Placement</h2>
+    <div class="tool-grid">
+      <label for="goalSel">Goal
+        <select id="goalSel" onchange="generateRoute(false)">
+          <option value="complete">Learn the whole ASA 101 map</option>
+          <option value="class-soon">Class or checkride soon</option>
+          <option value="written">Pass the written test</option>
+          <option value="practical">Build on-water skills</option>
+          <option value="community">Get to the next sailing step</option>
+        </select>
+      </label>
+      <label for="timeSel">Timeline
+        <select id="timeSel" onchange="generateRoute(false)">
+          <option value="today">Today: 20-30 minutes</option>
+          <option value="weekend">Weekend cram</option>
+          <option value="week">One week</option>
+          <option value="month">Four weeks</option>
+        </select>
+      </label>
+      <label for="experienceSel">Experience
+        <select id="experienceSel" onchange="generateRoute(false)">
+          <option value="new">Brand new</option>
+          <option value="crewed">Crewed a few times</option>
+          <option value="rusty">Rusty returner</option>
+          <option value="confident">Confident, filling gaps</option>
+        </select>
+      </label>
+      <label for="waterSel">Water access
+        <select id="waterSel" onchange="generateRoute(false)">
+          <option value="none">Dryland only for now</option>
+          <option value="class">Class or instructor booked</option>
+          <option value="club">Club, school, or crew access</option>
+          <option value="boat">Boat access</option>
+        </select>
+      </label>
+    </div>
+
+    <h3>Rate the domains</h3>
+    <p class="mini">Use this as a placement check, not a grade. "New" and "Needs reps" become route priorities.</p>
+    <div id="domainRatings" class="domain-grid"></div>
+    <p>
+      <button class="btn" onclick="generateRoute(true)">Build route</button>
+      <button class="btn secondary" onclick="savePlacement()">Save placement</button>
+      <button class="btn secondary" onclick="queueStarterDrills()">Queue starter drills</button>
+      <button class="btn secondary" onclick="saveRouteToLogbook()">Save to logbook</button>
+    </p>
+  </section>
+
+  <aside>
+    <section class="card">
+      <h2 style="margin-top:0">Saved placement</h2>
+      <div id="savedBox" class="stack"></div>
+    </section>
+    <section class="card">
+      <h2 style="margin-top:0">Why this route</h2>
+      <p class="mini">ASA 101 is not just a written quiz. It combines terms, sail trim, helm commands, seamanship, navigation rules, safety, and practical competency on a 20-27 ft keelboat in light to moderate conditions.</p>
+      <p class="mini">The route keeps the first screen short, then links deeper when you are ready.</p>
+    </section>
+  </aside>
+</div>
+
+<section class="panel">
+  <h2>Generated route</h2>
+  <div id="routeBox"></div>
+</section>
+
+<section class="panel">
+  <h2>Source-backed design</h2>
+  <ul class="source-list">
+    <li><a href="https://americansailing.com/wp-content/uploads/2025/01/Certification-ASA-101-Standards.pdf">American Sailing ASA 101 certification standards PDF</a></li>
+    <li><a href="https://americansailing.com/certifications/asa-101-keelboat-sailing-1/">American Sailing ASA 101 Keelboat Sailing 1</a></li>
+    <li><a href="https://www.ussailing.org/education/adult/certification-courses-endorsements/basic-keelboat/">US Sailing Basic Keelboat certification</a></li>
+    <li><a href="https://files.eric.ed.gov/fulltext/EJ1303358.pdf">Low-stakes quizzes improve learning and reduce overconfidence</a></li>
+    <li><a href="https://www.nngroup.com/articles/progressive-disclosure/">Nielsen Norman Group on progressive disclosure</a></li>
+  </ul>
+</section>
+</main>
+<footer>
+  <p>A free practice aid for the ASA 101 basic keelboat written exam. Not affiliated with or endorsed by the American Sailing Association. Some links on this site may be affiliate links; as an Amazon Associate this site earns from qualifying purchases.</p>
+  <p><a href="/">Trainer</a> · <a href="/start-here">Start here</a> · <a href="/course-plan">Learning plan</a> · <a href="/readiness">Readiness</a> · <a href="/learning-map">Learning map</a> · <a href="/progress">Progress backup</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/callumreid/asa101-trainer">GitHub</a></p>
+</footer>
+<script>
+const START_KEY="asa101.startHere.v1", LOG_KEY="asa101.logbook.v1", DRILL_KEY="asa101.drillLibrary.v1";
+const DOMAIN_DEFS=[
+  {id:"boat",label:"Boat language and rig",href:"/study-guide",drill:"boat-rig-baseline",skill:"boat language"},
+  {id:"wind",label:"Wind, trim, and points of sail",href:"/points-of-sail",drill:"points-trim-baseline",skill:"wind and trim"},
+  {id:"rules",label:"Rules, aids, lights, signals",href:"/rules-road-game",drill:"rules-aids-baseline",skill:"rules and aids"},
+  {id:"safety",label:"Safety, weather, legal calls",href:"/safety",drill:"safety-weather-baseline",skill:"safety"},
+  {id:"handling",label:"Tack, jibe, reef, simulator",href:"/simulator",drill:"handling-simulator-baseline",skill:"boat handling"},
+  {id:"dock",label:"Docking, anchoring, auxiliary",href:"/docking-anchoring",drill:"dock-anchor-baseline",skill:"close quarters"},
+  {id:"crew",label:"Crew, VHF, crew overboard",href:"/crew-briefing",drill:"crew-communications-baseline",skill:"crew communication"},
+  {id:"written",label:"Written test and recall",href:"/practice-tests",drill:"written-retrieval-baseline",skill:"written exam"}
+];
+const RATING_LABELS=["New","Needs reps","OK","Strong"];
+const ACTIONS={
+  lesson:{id:"lesson",title:"Work one lesson-book chapter",why:"Start with one chapter, answer its recall check, and save one proof task before random practice.",href:"/study-guide",label:"Open lesson book",drill:"lesson-proof"},
+  daily:{id:"daily",title:"Do a low-stakes retrieval check",why:"Use the daily mixed drill or daily 10-question challenge to expose what feels familiar but is not recall-ready.",href:"/daily-drill",label:"Start daily drill",drill:"daily-retrieval"},
+  test:{id:"test",title:"Get a written baseline",why:"Run a 25-question test or the daily 10. Save the result so weak written topics can drive repair.",href:"/practice-tests",label:"Open tests",drill:"written-baseline"},
+  cert:{id:"cert",title:"Run the 100-question rehearsal",why:"When shorter tests clear 80%, use the balanced certification rehearsal to prove pace and category coverage.",href:"/practice-tests",label:"Open rehearsal",drill:"cert-rehearsal"},
+  vessel:{id:"vessel",title:"Run a dockside vessel safety check",why:"Check PFDs, throwable flotation, VDS, extinguisher, lights, fuel smell, weather, float plan, and crew briefing.",href:"/vessel-check",label:"Open vessel check",drill:"vessel-safety-check"},
+  simulator:{id:"simulator",title:"Build one custom simulator challenge",why:"Generate a focused closed-course, traffic, squall, close-quarters, night, or current challenge and save the criteria.",href:"/simulator",label:"Open simulator",drill:"custom-simulator-baseline"},
+  drills:{id:"drills",title:"Queue focused on-water drills",why:"Turn the first weak domains into tacks, trim, safety, docking, rules, or crew drills before your next practice sail.",href:"/drill-library",label:"Open drill library",drill:"starter-drill-queue"},
+  practice:{id:"practice",title:"Build an on-water practice sail",why:"Convert dryland study into a dock-to-dock plan with safety gates, drill blocks, proof tasks, and a debrief.",href:"/practice-session",label:"Build practice sail",drill:"practice-session-plan"},
+  cockpit:{id:"cockpit",title:"Review cockpit cards and commands",why:"Before class, compress tack/jibe calls, traffic calls, VHF order, reef/return triggers, and closeout into cockpit-ready language.",href:"/cockpit-cards",label:"Open cockpit cards",drill:"cockpit-command-recall"},
+  standards:{id:"standards",title:"Start the standards evidence audit",why:"Rate what is not tried, needs coach, ready, or instructor verified so gaps turn into drills instead of vague worry.",href:"/standards-audit",label:"Open standards",drill:"standards-baseline"},
+  checkride:{id:"checkride",title:"Run a mock checkride or final sail",why:"Connect dockside prep, underway handling, traffic, emergencies, close-quarters, and closeout as one station flow.",href:"/checkride",label:"Open checkride",drill:"mock-checkride-baseline"},
+  gear:{id:"gear",title:"Pack class kit and choose next community step",why:"Make gloves, foulies, PFD expectations, school questions, crew outreach, and next certification choices explicit.",href:"/gear",label:"Open gear",drill:"class-kit"},
+  community:{id:"community",title:"Plan your next real sailing rep",why:"Find a school, club, crew finder, forum, or next course so the study route turns into time aboard.",href:"/community",label:"Open community",drill:"next-sail-plan"}
+};
+function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function readJson(key,fallback){try{const raw=JSON.parse(localStorage.getItem(key)||"null");return raw==null?fallback:raw}catch(err){return fallback}}
+function writeJson(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(err){return false}}
+function countObject(value){return value&&typeof value==="object"?Object.keys(value).length:0}
+function bestPct(runs){return(Array.isArray(runs)?runs:[]).reduce(function(max,run){return Math.max(max,Number(run.pct)||Number(run.score)||0)},0)}
+function currentProgress(){
+  const lesson=readJson("asa101.lessonBook.v1",{read:{},proved:{},checks:{}}), tests=readJson("asa101.testSessions.v1",{}), sim=readJson("asa101.simulator.v1",{}), drills=readJson("asa101.drillLibrary.v1",{}), practice=readJson("asa101.practiceSession.v1",{}), safety=readJson("asa101.safety.v1",{}), vessel=readJson("asa101.vesselCheck.v1",{}), standards=readJson("asa101.standardsAudit.v1",{}), logs=readJson("asa101.logbook.v1",[]);
+  const missions=sim.missions&&typeof sim.missions==="object"?Object.values(sim.missions):[];
+  return{lessonRead:countObject(lesson.read),lessonProved:countObject(lesson.proved),testRuns:Array.isArray(tests.sessions)?tests.sessions.length:0,testBest:bestPct(tests.sessions),certRuns:Array.isArray(tests.certRuns)?tests.certRuns.length:0,simRuns:missions.reduce(function(sum,m){return sum+(Number(m.attempts)||0)},0),customRuns:Array.isArray(sim.customRuns)?sim.customRuns.length:0,drillQueued:Array.isArray(drills.queue)?drills.queue.length:0,practicePlans:Array.isArray(practice.plans)?practice.plans.length:0,safetyChecks:countObject(safety.checked),legalRuns:Array.isArray(safety.legalRuns)?safety.legalRuns.length:0,vesselRuns:Array.isArray(vessel.runs)?vessel.runs.length:0,standardsReady:Object.values(standards.ratings||{}).filter(function(v){return Number(v)>=2}).length,logs:Array.isArray(logs)?logs.length:0}
+}
+function renderDomains(){
+  document.getElementById("domainRatings").innerHTML=DOMAIN_DEFS.map(function(domain){
+    return"<label for='rating-"+domain.id+"'>"+esc(domain.label)+"<select id='rating-"+domain.id+"' onchange='generateRoute(false)'>"+RATING_LABELS.map(function(label,i){return"<option value='"+i+"'>"+label+"</option>"}).join("")+"</select></label>";
+  }).join("");
+}
+function selectText(id){const el=document.getElementById(id);return el&&el.options[el.selectedIndex]?el.options[el.selectedIndex].textContent:""}
+function ratingValue(id){const el=document.getElementById("rating-"+id);return el?Number(el.value)||0:0}
+function placementDraft(){
+  const ratings={};DOMAIN_DEFS.forEach(function(domain){ratings[domain.id]=ratingValue(domain.id)});
+  const weak=DOMAIN_DEFS.filter(function(domain){return ratings[domain.id]<=1});
+  const avg=DOMAIN_DEFS.reduce(function(sum,domain){return sum+ratings[domain.id]},0)/DOMAIN_DEFS.length;
+  return{id:"start-"+Date.now(),date:new Date().toISOString(),goal:document.getElementById("goalSel").value,timeline:document.getElementById("timeSel").value,experience:document.getElementById("experienceSel").value,water:document.getElementById("waterSel").value,goalLabel:selectText("goalSel"),timelineLabel:selectText("timeSel"),experienceLabel:selectText("experienceSel"),waterLabel:selectText("waterSel"),ratings:ratings,weak:weak.map(function(domain){return domain.id}),score:Math.round(avg/3*100),progress:currentProgress()};
+}
+function addUnique(actions,action){if(!actions.some(function(row){return row.id===action.id}))actions.push(action)}
+function domainAction(domain){
+  return{id:"domain-"+domain.id,title:"Repair "+domain.label.toLowerCase(),why:"Placement says this domain is "+RATING_LABELS[ratingValue(domain.id)].toLowerCase()+". Open the focused trainer, save one rep, then prove it again in a mixed drill.",href:domain.href,label:"Open trainer",drill:domain.drill,skill:domain.skill};
+}
+function buildActions(p){
+  const actions=[], progress=p.progress||{};
+  if(progress.lessonProved<1)addUnique(actions,ACTIONS.lesson);
+  if(p.goal==="class-soon"){addUnique(actions,ACTIONS.vessel);addUnique(actions,ACTIONS.cockpit);addUnique(actions,ACTIONS.simulator);addUnique(actions,ACTIONS.practice);addUnique(actions,ACTIONS.checkride)}
+  if(p.goal==="written"){addUnique(actions,ACTIONS.daily);addUnique(actions,ACTIONS.test);if(progress.testBest>=70||p.timeline!=="today")addUnique(actions,ACTIONS.cert)}
+  if(p.goal==="practical"){addUnique(actions,ACTIONS.simulator);addUnique(actions,ACTIONS.drills);addUnique(actions,ACTIONS.practice);addUnique(actions,ACTIONS.vessel)}
+  if(p.goal==="complete"){addUnique(actions,ACTIONS.standards);addUnique(actions,ACTIONS.daily);addUnique(actions,ACTIONS.simulator);addUnique(actions,ACTIONS.drills);addUnique(actions,ACTIONS.practice)}
+  if(p.goal==="community"){addUnique(actions,ACTIONS.gear);addUnique(actions,ACTIONS.community);addUnique(actions,ACTIONS.practice);addUnique(actions,ACTIONS.standards)}
+  DOMAIN_DEFS.filter(function(domain){return p.ratings[domain.id]<=1}).forEach(function(domain){addUnique(actions,domainAction(domain))});
+  if(progress.drillQueued<2)addUnique(actions,ACTIONS.drills);
+  if(progress.practicePlans<1&&p.water!=="none")addUnique(actions,ACTIONS.practice);
+  if(progress.vesselRuns<1&&p.timeline!=="today")addUnique(actions,ACTIONS.vessel);
+  if(progress.testRuns<1)addUnique(actions,ACTIONS.test);
+  return actions.slice(0,p.timeline==="today"?4:7);
+}
+function routeHeadline(p){
+  if(p.goal==="class-soon")return"Class-ready route";
+  if(p.goal==="written")return"Written-test route";
+  if(p.goal==="practical")return"On-water skills route";
+  if(p.goal==="community")return"Next-sail route";
+  return"Balanced ASA 101 route";
+}
+function renderRoute(p){
+  const actions=buildActions(p), weakNames=DOMAIN_DEFS.filter(function(domain){return p.weak.includes(domain.id)}).map(function(domain){return domain.label});
+  document.getElementById("routeFocusBox").textContent=routeHeadline(p);
+  document.getElementById("routeProofBox").textContent=actions[0]?actions[0].title:"complete";
+  document.getElementById("routeBox").innerHTML="<div class='focus-band'><strong>"+esc(routeHeadline(p))+"</strong><span class='mini'>"+esc(p.goalLabel+" · "+p.timelineLabel+" · "+p.experienceLabel+" · "+p.waterLabel)+"</span><p>"+esc(weakNames.length?"Top repair focus: "+weakNames.slice(0,4).join(", ")+".":"No weak domain selected; keep the route broad and prove with mixed drills.")+"</p></div>"+actions.map(function(action,i){return"<div class='route-step'><div class='num'>"+(i+1)+"</div><div><h3>"+esc(action.title)+"</h3><p>"+esc(action.why)+"</p><div class='route-actions'><a href='"+action.href+"'>"+esc(action.label)+"</a><a href='/course-plan'>Open plan</a><a href='/readiness'>Check readiness</a></div></div></div>"}).join("");
+  return actions;
+}
+function generateRoute(announce){const p=placementDraft();const actions=renderRoute(p);if(announce&&window.va)window.va("event","start_here_route_built",{goal:p.goal,timeline:p.timeline,weak:p.weak.length,actions:actions.length});return p}
+function savePlacement(){
+  const p=generateRoute(false), actions=buildActions(p);
+  p.actions=actions;
+  const store=readJson(START_KEY,{history:[]});
+  store.latest=p;
+  store.history=[p].concat(Array.isArray(store.history)?store.history:[]).slice(0,20);
+  if(writeJson(START_KEY,store)){renderSaved();if(window.va)window.va("event","start_here_saved",{goal:p.goal,timeline:p.timeline,weak:p.weak.length})}
+}
+function readDrillStore(){const store=readJson(DRILL_KEY,{queue:[],practiced:{},history:[]});store.queue=Array.isArray(store.queue)?store.queue:[];return store}
+function queueStarterDrills(){
+  const p=generateRoute(false), actions=buildActions(p).slice(0,4), store=readDrillStore();
+  const items=actions.map(function(action){return{id:"start-here-"+action.drill,area:action.skill||"planning",areaLabel:"Start here",level:"starter",water:action.href==="/practice-tests"||action.href==="/study-guide"?"dryland":"dock or open water",minutes:15,title:"Start here: "+action.title,brief:action.why,setup:"Open "+action.href+" from the Start Here route, complete one saved rep, and write one next action.",reps:"One focused rep, then one mixed recall check.",proof:"Save evidence from "+action.title+".",link:action.href,reason:"Generated by ASA 101 Start Here placement."}});
+  store.queue=items.concat(store.queue.filter(function(row){return row&&!items.some(function(item){return item.id===row.id})})).slice(0,12);
+  store.updatedAt=new Date().toISOString();
+  if(writeJson(DRILL_KEY,store)){document.getElementById("savedBox").innerHTML="<div class='callout'>Queued "+items.length+" starter drill"+(items.length===1?"":"s")+" in the drill library.</div>"+document.getElementById("savedBox").innerHTML;if(window.va)window.va("event","start_here_drills_queued",{count:items.length})}
+}
+function saveRouteToLogbook(){
+  const p=generateRoute(false), actions=buildActions(p);
+  let logs=readJson(LOG_KEY,[]);
+  if(!Array.isArray(logs))logs=[];
+  logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"ASA 101 Start Here",location:"Browser trainer",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round(p.score/20))),skills:["start here","ASA 101 route"].concat(DOMAIN_DEFS.filter(function(d){return p.weak.includes(d.id)}).map(function(d){return d.skill})),notes:routeHeadline(p)+": "+p.goalLabel+"; "+p.timelineLabel+"; "+p.experienceLabel+"; "+p.waterLabel+". Placement score "+p.score+"%. Route: "+actions.map(function(action){return action.title}).join("; ")+".",next:actions[0]?actions[0].title:"Maintain with one mixed drill."});
+  if(writeJson(LOG_KEY,logs)){document.getElementById("savedBox").innerHTML="<div class='callout'>Saved Start Here route to local logbook.</div>"+document.getElementById("savedBox").innerHTML;if(window.va)window.va("event","start_here_saved_to_logbook",{goal:p.goal,score:p.score})}
+}
+function renderSaved(){
+  const store=readJson(START_KEY,{history:[]}), latest=store.latest, history=Array.isArray(store.history)?store.history:[];
+  document.getElementById("placementBox").textContent=history.length;
+  if(!latest){document.getElementById("savedBox").innerHTML="<p class='mini'>No placement saved yet. Build a route, then save it so the rest of the trainer can see your first-session plan.</p>";return;}
+  document.getElementById("routeFocusBox").textContent=routeHeadline(latest);
+  document.getElementById("routeProofBox").textContent=latest.actions&&latest.actions[0]?latest.actions[0].title:"saved";
+  document.getElementById("savedBox").innerHTML="<div><strong>"+esc(routeHeadline(latest))+"</strong><p class='mini'>"+esc(String(latest.date||"").slice(0,10)+" · "+latest.timelineLabel+" · score "+latest.score+"%")+"</p></div><p class='mini'>Weak domains: "+esc((latest.weak||[]).length?latest.weak.join(", "):"none selected")+"</p><p><a class='btn secondary' href='/course-plan'>Open adaptive plan</a></p>";
+}
+renderDomains();
+renderSaved();
+generateRoute(false);
+</script>
+<!-- Offline support -->
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("/service-worker.js").catch(function () {});
+  });
+}
+</script>
+<!-- /Offline support -->
+<!-- Vercel Web Analytics -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+<!-- /Vercel Web Analytics -->
+</body>
+</html>

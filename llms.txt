@@ -8,6 +8,7 @@ Sitemap: https://sailingtrainer.com/sitemap.xml
 
 ## Primary Learning Pages
 
+- https://sailingtrainer.com/start-here - saved ASA 101 placement wizard and first-session route builder for goal, timeline, experience, water access, weak domains, starter drill queue, adaptive plan handoff, readiness handoff, and logbook export.
 - https://sailingtrainer.com/course-plan - step-by-step ASA 101 learning plan with saved progress, adaptive study route, daily skipper brief with logbook export, and daily review queue from saved lesson-book recall checks, tests, 100-question certification rehearsal pass/retest evidence, flashcards, safety legal-readiness and emergency practice, drill-library queues, timed practice-session reps, weak-area repair sprints, skipper challenge runs, simulator missions, custom simulator challenges, simulator maneuver reps, weak simulator decisions, and logbook gaps.
 - https://sailingtrainer.com/learning-map - progress-aware visual curriculum atlas grouping every Sailing Trainer module by skill area with untouched, started, solid, reference, and practical passport save statuses from saved browser data.
 - https://sailingtrainer.com/vessel-check - saved dockside vessel safety check game for 20-27 ft training keelboats, covering PFDs, throwable flotation, VDS, extinguishers, navigation lights, fuel smell, cooling water, bilge, weather, float plan, crew briefing, weak-item review, and logbook export.
