@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASA 101 Weak-Area Coach - Targeted Sailing Remediation Plan</title>
+<meta name="description" content="Turn saved ASA 101 weak areas into a targeted remediation plan. Reads missed tests, standards gaps, simulator decisions, checkride misses, weak drills, and logbook evidence, then creates learn, rehearse, and prove steps.">
+<link rel="canonical" href="https://sailingtrainer.com/weak-areas">
+<meta property="og:title" content="ASA 101 Weak-Area Coach">
+<meta property="og:description" content="A saved weak-area remediation coach for ASA 101 written knowledge and on-water sailing skills.">
+<meta property="og:type" content="article">
+<!-- SEO enhancements -->
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#146a8c">
+<meta property="og:site_name" content="ASA 101 Skipper Trainer">
+<meta property="og:url" content="https://sailingtrainer.com/weak-areas">
+<meta property="og:image" content="https://sailingtrainer.com/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ASA 101 Weak-Area Coach">
+<meta name="twitter:description" content="Convert saved sailing misses into learn, rehearse, and prove steps.">
+<meta name="twitter:image" content="https://sailingtrainer.com/og.png">
+<!-- /SEO enhancements -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Sailing Trainer">
+<link rel="stylesheet" href="/site.css">
+<style>
+.repair-card{display:grid;gap:9px}
+.repair-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.repair-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.repair-step{border:1px solid var(--border);border-radius:8px;padding:9px;background:var(--midbg)}
+.plan-text{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.55;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px;overflow:auto}
+@media(max-width:680px){.repair-top{display:block}.repair-steps{grid-template-columns:1fr}}
+</style>
+<meta name="google-adsense-account" content="ca-pub-1188658046265173">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
+<!-- Structured data -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/weak-areas#learning-resource","url":"https://sailingtrainer.com/weak-areas","name":"ASA 101 Weak-Area Coach - Targeted Sailing Remediation Plan","headline":"ASA 101 Weak-Area Coach - Targeted Sailing Remediation Plan","description":"Turn saved ASA 101 weak areas into a targeted remediation plan. Reads missed tests, standards gaps, simulator decisions, checkride misses, weak drills, and logbook evidence, then creates learn, rehearse, and prove steps.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Assessment","Study guide","Practice activity"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"sailing remediation"},{"@type":"Thing","name":"retrieval practice"},{"@type":"Thing","name":"basic keelboat sailing"}],"teaches":["ASA 101 weak-area review","targeted sailing practice","retrieval practice","on-water proof tasks","sailing checkride preparation"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<!-- /Structured data -->
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/">⛵ ASA 101 Skipper Trainer</a>
+  <a href="/weak-areas" class="on">Weak coach</a>
+  <a href="/readiness">Readiness</a>
+  <a href="/standards-audit">Standards</a>
+  <a href="/practice-tests">Tests</a>
+  <a href="/simulator">Simulator</a>
+  <a href="/checkride">Checkride</a>
+  <a href="/drill-library">Drills</a>
+  <a href="/practice-session">Practice sail</a>
+  <a href="/logbook">Logbook</a>
+  <a href="/resources">Resources</a>
+</header>
+<main>
+<h1>ASA 101 weak-area coach</h1>
+<p class="lead">This page reads the misses already saved across the trainer and converts them into a practical repair loop: recall the idea, rehearse the boat habit, prove it with a test, simulator, drill, or instructor-ready evidence.</p>
+
+<div class="statbar">
+  <div class="stat"><span class="mini">Repair topics</span><b id="topicBox">0</b></div>
+  <div class="stat"><span class="mini">High priority</span><b id="priorityBox">0</b></div>
+  <div class="stat"><span class="mini">Written misses</span><b id="writtenBox">0</b></div>
+  <div class="stat"><span class="mini">On-water misses</span><b id="waterBox">0</b></div>
+  <div class="stat"><span class="mini">Saved plans</span><b id="savedBox">0</b></div>
+</div>
+
+<section class="card">
+  <h2 style="margin-top:0">Repair actions</h2>
+  <p class="mini">Passive visits only read known Sailing Trainer progress keys. This page writes only when you save a plan, send top repairs to the drill library, or save a logbook note. Storage key: <code>asa101.weakCoach.v1</code>.</p>
+  <div class="toolbar" id="filters"></div>
+  <div class="toolbar">
+    <button class="btn" onclick="sendRepairsToDrills()">Send top repairs to drill library</button>
+    <button class="btn secondary" onclick="savePlan()">Save repair plan</button>
+    <button class="btn secondary" onclick="savePlanToLogbook()">Save plan to logbook</button>
+    <button class="btn secondary" onclick="copyPlan()">Copy plan</button>
+    <a class="btn secondary" href="/instructor-packet">Open instructor packet</a>
+  </div>
+</section>
+
+<section class="card">
+  <h2 style="margin-top:0">Repair plan preview</h2>
+  <div id="planPreview" class="plan-text"></div>
+</section>
+
+<div id="repairStage"></div>
+
+<section class="card">
+  <h2 style="margin-top:0">Why this page exists</h2>
+  <p>ASA 101 and Basic Keelboat learning are not only written recall. A useful repair plan should connect written misses to a visible boat habit, then force a new proof attempt.</p>
+  <ul class="source-list">
+    <li><a href="https://americansailing.com/certifications/asa-101-keelboat-sailing-1/">American Sailing ASA 101 course page</a> - beginner scope includes language, hoisting sails, tacking, and safe navigation.</li>
+    <li><a href="https://americansailing.com/wp-content/uploads/2025/01/Certification-ASA-101-Standards.pdf">American Sailing ASA 101 certification standards PDF</a> - public knowledge and skill standard used by the standards audit.</li>
+    <li><a href="https://www.ussailing.org/education/adult/certification-courses-endorsements/basic-keelboat/">US Sailing Basic Keelboat</a> - graduate outcome is responsible skippering and crewing in familiar waters.</li>
+    <li><a href="https://www.retrievalpractice.org/why-it-works">RetrievalPractice.org</a> - active recall helps learners find what they know and do not know.</li>
+  </ul>
+</section>
+</main>
+<footer>
+  <p>A free practice aid for the ASA 101 basic keelboat written exam. Not affiliated with or endorsed by the American Sailing Association. Some links on this site may be affiliate links; as an Amazon Associate this site earns from qualifying purchases.</p>
+  <p><a href="/">Trainer</a> · <a href="/weak-areas">Weak-area coach</a> · <a href="/readiness">Readiness</a> · <a href="/standards-audit">Standards audit</a> · <a href="/instructor-packet">Instructor packet</a> · <a href="/progress">Progress</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/callumreid/asa101-trainer">GitHub</a></p>
+</footer>
+<script>
+const STORE_KEY="asa101.weakCoach.v1";
+const DRILL_KEY="asa101.drillLibrary.v1";
+const LOG_KEY="asa101.logbook.v1";
+const FILTERS=[["all","All"],["written","Written"],["rules","Rules"],["handling","Handling"],["safety","Safety"],["planning","Planning"],["assessment","Assessment"]];
+let activeFilter="all";
+const CAT_META={
+  Boat:{area:"handling",href:"/boat-parts",learn:"Review boat language and point to each part on a real boat.",rehearse:"Walk bow to stern and say each part's job and hazard.",prove:"Run boat-parts trainer above 80% or rate the linked standards ready."},
+  Wind:{area:"handling",href:"/points-of-sail",learn:"Redraw the wind clock from memory.",rehearse:"Sail or simulate close-hauled, reaches, and run while calling trim changes.",prove:"Run points of sail or simulator until the weak angle stops repeating."},
+  Rules:{area:"rules",href:"/rules-road-game",learn:"Say the rule in plain English before seeing choices.",rehearse:"Draw three traffic diagrams and choose early action.",prove:"Run rules game weak review above 80%."},
+  Aids:{area:"rules",href:"/navigation-aids",learn:"Review lateral, preferred-channel, safe-water, special, and regulatory marks.",rehearse:"Trace a real harbor entrance and call each mark.",prove:"Run navigation-aids trainer above 80%."},
+  Safety:{area:"safety",href:"/vessel-check",learn:"List required gear and no-go safety triggers from memory.",rehearse:"Physically locate gear and brief PFD, VHF, weather, and COB jobs.",prove:"Run vessel-check or safety trainer above 80%."},
+  Knots:{area:"handling",href:"/knots",learn:"Name the job of each ASA 101 knot.",rehearse:"Tie each weak knot five times with real line.",prove:"Mark all six clean or run knot-use trainer above 80%."},
+  Seamanship:{area:"planning",href:"/float-plan",learn:"Review conservative skipper habits: margins, dockline safety, swing room, debriefs.",rehearse:"Build a float plan and closeout checklist.",prove:"Save a logbook entry with one improved habit and one next drill."},
+  Weather:{area:"planning",href:"/weather-trainer",learn:"Read the marine forecast in order: wind, gusts, waves, hazards, visibility, tide/current.",rehearse:"Make go, reef, shorten, or stay-docked calls for three scenarios.",prove:"Run weather trainer above 80%."},
+  Practical:{area:"assessment",href:"/practical-skills",learn:"Name the boat habit behind the miss.",rehearse:"Run a short dry sequence before an on-water rep.",prove:"Mark the skill done or get instructor feedback."}
+};
+const STANDARD_LABELS={
+  "hull-deck-rig":["Boat parts and functions","handling","/boat-parts"],
+  "sails-controls":["Sails, sail parts, and controls","handling","/rigging-sail-handling"],
+  "points-maneuvers":["Points of sail and maneuver names","handling","/points-of-sail"],
+  "helm-commands":["Helm commands and crew responses","handling","/helm-commands"],
+  lookout:["Lookout responsibility","rules","/simulator"],
+  "opposite-tacks":["Sailboats on opposite tacks","rules","/right-of-way"],
+  "same-tack":["Sailboats on same tack","rules","/right-of-way"],
+  overtaking:["Overtaking","rules","/rules-road-game"],
+  "lateral-aids":["Lateral aids to navigation","rules","/navigation-aids"],
+  "federal-equipment":["Required safety equipment","safety","/vessel-check"],
+  "float-plan":["Float plan","planning","/float-plan"],
+  "pfd-use":["PFD use","safety","/vessel-check"],
+  "tack":["Tack","handling","/maneuvers"],
+  "jibe":["Jibe","handling","/maneuvers"],
+  "man-overboard":["Crew overboard under sail","safety","/crew-overboard"],
+  "return-dock":["Return to dock or mooring","handling","/docking-anchoring"],
+  "figure-eight":["Figure-8 knot","handling","/knots"],
+  "bowline":["Bowline","handling","/knots"]
+};
+function $(id){return document.getElementById(id)}
+function esc(value){return String(value??"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function readJson(key,fallback){try{const raw=JSON.parse(localStorage.getItem(key)||"null");return raw==null?fallback:raw}catch(err){return fallback}}
+function bestPct(list){return(Array.isArray(list)?list:[]).reduce(function(max,item){return Math.max(max,Number(item.pct)||Number(item.score)||0)},0)}
+function countObject(value){return value&&typeof value==="object"?Object.keys(value).length:0}
+function slug(value){return String(value||"repair").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,70)||"repair"}
+function baseRepair(id,title,area,source,score,detail,href){
+  const meta=CAT_META[title]||{};
+  return {id,title,area:area||meta.area||"assessment",source,score:Number(score)||1,detail:detail||"",href:href||meta.href||"/readiness",learn:meta.learn||"Recall the rule, command, or skipper habit without looking at answer choices.",rehearse:meta.rehearse||"Run a short focused drill with one clear correction.",prove:meta.prove||"Retest the topic or save instructor-ready evidence."};
+}
+function addRepair(map,item){
+  const key=item.id;
+  if(map[key]){
+    map[key].score+=item.score;
+    map[key].detail=[map[key].detail,item.detail].filter(Boolean).join(" ");
+    map[key].source=Array.from(new Set(String(map[key].source+"; "+item.source).split("; ").filter(Boolean))).join("; ");
+  }else map[key]=item;
+}
+function collectWritten(map){
+  const tests=readJson("asa101.testSessions.v1",{});
+  Object.entries(tests.categories||{}).forEach(function(entry){
+    const cat=entry[0], stats=entry[1]||{}, missed=Number(stats.missed)||0, seen=Number(stats.seen)||0, correct=Number(stats.correct)||0;
+    if(!missed)return;
+    const acc=seen?Math.round(correct/seen*100):0, meta=CAT_META[cat]||CAT_META.Practical;
+    addRepair(map,baseRepair("written-"+cat,cat,meta.area||"written","Practice test categories",missed*3+(acc<80?4:0),missed+" misses across "+seen+" seen; category accuracy "+acc+"%.",meta.href));
+  });
+  const misses=Object.values(tests.misses||{}).filter(Boolean).slice(0,8);
+  misses.forEach(function(miss){
+    const cat=miss.cat||"Practical", meta=CAT_META[cat]||CAT_META.Practical, raw=miss.raw!=null?miss.raw:miss.q;
+    addRepair(map,baseRepair("missed-question-"+raw,"Missed question: "+cat,meta.area||"written","Missed-question notebook",Number(miss.count)||1,miss.q?String(miss.q).slice(0,160):"Saved missed written question.",meta.href));
+  });
+  const weak=readJson("asa101.weak.v1",[]);
+  if(Array.isArray(weak)&&weak.length)addRepair(map,baseRepair("written-weak-queue","Written weak-area queue","written","Weak question queue",weak.length,""+weak.length+" raw missed-question prompts are saved for weak-area review.","/practice-tests"));
+}
+function collectStandards(map){
+  const saved=readJson("asa101.standardsAudit.v1",{});
+  const ratings=saved.ratings&&typeof saved.ratings==="object"?saved.ratings:{};
+  Object.entries(ratings).forEach(function(entry){
+    const id=entry[0], rating=Number(entry[1])||0;
+    if(rating>=2)return;
+    const known=STANDARD_LABELS[id]||[id.replace(/-/g," "),"assessment","/standards-audit"];
+    addRepair(map,baseRepair("standard-"+id,"Standards gap: "+known[0],known[1],"Standards audit",rating===1?6:4,"Rated "+(rating===1?"Needs coach":"Not ready")+" in the standards evidence audit.",known[2]));
+  });
+}
+function collectWeakMap(map,key,source,area,href){
+  const saved=readJson(key,{});
+  const weak=saved.weak||saved.misses||saved.decisionWeak||{};
+  if(!weak||typeof weak!=="object")return;
+  Object.entries(weak).slice(0,8).forEach(function(entry){
+    const id=entry[0], value=entry[1], count=typeof value==="number"?value:(Number(value.count)||1), title=(value&&typeof value==="object"&&(value.title||value.topic||value.prompt||value.station))||id.replace(/[-_]/g," ");
+    addRepair(map,baseRepair(key+"-"+id,title,area,source,count*3,(count||1)+" saved miss"+(count===1?"":"es")+" from "+source+".",href));
+  });
+}
+function collectRuns(map,key,source,area,href){
+  const saved=readJson(key,{});
+  const runs=[saved.runs,saved.sessions,saved.lineRuns,saved.decisionRuns,saved.controlRuns,saved.emergencyRuns,saved.shiftRuns].filter(Array.isArray).flat();
+  const best=bestPct(runs);
+  if(runs.length&&best<80)addRepair(map,baseRepair(key+"-below-80",source+" below 80%",area,source,5,source+" best saved score is "+best+"%; repeat after targeted review.",href));
+}
+function collectPractical(map){
+  const practical=readJson("asa101.practicalSkills.v1",{});
+  const ratings=practical.ratings&&typeof practical.ratings==="object"?practical.ratings:{};
+  const reps=Object.values(ratings).filter(function(v){return v==="rep"}).length;
+  if(reps)addRepair(map,baseRepair("practical-needs-reps","Practical skills marked needs reps","assessment","Practical skills coach",reps*3,reps+" practical skills are marked as needing more reps.","/practical-skills"));
+  const lesson=readJson("asa101.lessonBook.v1",{read:{},proved:{}});
+  const proved=countObject(lesson.proved), read=countObject(lesson.read);
+  if(read>=4&&proved<Math.min(read,8))addRepair(map,baseRepair("lesson-proof-gap","Lesson proof tasks lag reading","assessment","Lesson book",6,read+" chapters read but only "+proved+" proof tasks saved.","/study-guide"));
+}
+function collectAllRepairs(){
+  const map={};
+  collectWritten(map);
+  collectStandards(map);
+  collectPractical(map);
+  collectWeakMap(map,"asa101.simulator.v1","Simulator decisions","assessment","/simulator");
+  collectWeakMap(map,"asa101.checkride.v1","Checkride prompts","assessment","/checkride");
+  collectWeakMap(map,"asa101.finalSail.v1","Final sail scenarios","assessment","/final-sail");
+  collectWeakMap(map,"asa101.mistakeClinic.v1","Mistake clinic","handling","/mistake-clinic");
+  collectWeakMap(map,"asa101.vesselCheck.v1","Vessel safety check","safety","/vessel-check");
+  collectWeakMap(map,"asa101.rulesGame.v1","Rules game","rules","/rules-road-game");
+  collectWeakMap(map,"asa101.rightOfWay.v1","Right-of-way trainer","rules","/right-of-way");
+  collectWeakMap(map,"asa101.sailTrim.v1","Sail-trim trainer","handling","/sail-trim");
+  collectWeakMap(map,"asa101.pointsOfSail.v1","Points-of-sail trainer","handling","/points-of-sail");
+  collectWeakMap(map,"asa101.rigging.v1","Rigging trainer","handling","/rigging-sail-handling");
+  collectWeakMap(map,"asa101.safety.v1","Safety trainer","safety","/safety");
+  collectWeakMap(map,"asa101.knotLab.v1","Knot trainer","handling","/knots");
+  collectWeakMap(map,"asa101.weather.v1","Weather trainer","planning","/weather-trainer");
+  collectWeakMap(map,"asa101.tidesCurrents.v1","Tides and currents","planning","/tides-currents");
+  collectWeakMap(map,"asa101.chartwork.v1","Chartwork trainer","planning","/chartwork");
+  collectWeakMap(map,"asa101.vhf.v1","VHF trainer","safety","/vhf-radio");
+  collectWeakMap(map,"asa101.cob.v1","Crew overboard trainer","safety","/crew-overboard");
+  collectWeakMap(map,"asa101.navLights.v1","Navigation-lights trainer","rules","/navigation-lights");
+  collectWeakMap(map,"asa101.soundSignals.v1","Sound-signals trainer","rules","/sound-signals");
+  collectRuns(map,"asa101.testSessions.v1","Practice tests","written","/practice-tests");
+  collectRuns(map,"asa101.checkride.v1","Checkride sessions","assessment","/checkride");
+  collectRuns(map,"asa101.finalSail.v1","Final sail runs","assessment","/final-sail");
+  collectRuns(map,"asa101.vesselCheck.v1","Vessel safety check","safety","/vessel-check");
+  collectRuns(map,"asa101.rulesGame.v1","Rules game","rules","/rules-road-game");
+  return Object.values(map).sort(function(a,b){return b.score-a.score||a.title.localeCompare(b.title)});
+}
+function filteredRepairs(){const repairs=collectAllRepairs();return activeFilter==="all"?repairs:repairs.filter(function(item){return item.area===activeFilter || (activeFilter==="written"&&item.area==="written")})}
+function planText(){
+  const repairs=filteredRepairs().slice(0,8);
+  if(!repairs.length)return "ASA 101 WEAK-AREA REPAIR PLAN\n\nNo saved weak areas yet.\n\nStart with one practice test, one simulator mission, one standards audit pass, and one vessel safety check. Then return here for a targeted repair plan.";
+  return ["ASA 101 WEAK-AREA REPAIR PLAN","Generated: "+new Date().toLocaleString(),"","Top repairs"].concat(repairs.map(function(item,i){
+    return (i+1)+". "+item.title+" ["+item.area+"]\n   Source: "+item.source+"\n   Why: "+item.detail+"\n   Learn: "+item.learn+"\n   Rehearse: "+item.rehearse+"\n   Prove: "+item.prove+"\n   Open: https://sailingtrainer.com"+item.href;
+  })).concat(["","Closeout","- Work only 3 to 5 repairs before retesting.","- Retest with a different mode than the one that exposed the miss.","- Save the repair plan or send top repairs to the drill library if the next step is on-water."]).join("\n");
+}
+function renderFilters(){ $("filters").innerHTML=FILTERS.map(function(pair){return"<button class='"+(activeFilter===pair[0]?"on":"")+"' onclick='activeFilter=\""+pair[0]+"\";render()'>"+esc(pair[1])+"</button>"}).join("")}
+function render(){
+  renderFilters();
+  const repairs=filteredRepairs(), all=collectAllRepairs(), saved=readJson(STORE_KEY,{});
+  $("topicBox").textContent=all.length;
+  $("priorityBox").textContent=all.filter(function(item){return item.score>=6}).length;
+  $("writtenBox").textContent=all.filter(function(item){return item.area==="written"}).length;
+  $("waterBox").textContent=all.filter(function(item){return item.area!=="written"}).length;
+  $("savedBox").textContent=Array.isArray(saved.plans)?saved.plans.length:0;
+  $("planPreview").textContent=planText();
+  $("repairStage").innerHTML=repairs.length?repairs.map(function(item,i){
+    return "<article class='card repair-card'><div class='repair-top'><div><span class='pill'>priority "+esc(item.score)+"</span><span class='pill'>"+esc(item.area)+"</span><h2 style='margin-top:6px'>"+esc(item.title)+"</h2><p class='mini'>"+esc(item.source)+"</p></div><a class='btn secondary' href='"+item.href+"'>Open trainer</a></div><p>"+esc(item.detail)+"</p><div class='repair-steps'><div class='repair-step'><strong>Learn</strong><p>"+esc(item.learn)+"</p></div><div class='repair-step'><strong>Rehearse</strong><p>"+esc(item.rehearse)+"</p></div><div class='repair-step'><strong>Prove</strong><p>"+esc(item.prove)+"</p></div></div></article>";
+  }).join(""):"<section class='card'><h2 style='margin-top:0'>No saved weak areas yet</h2><p>Run a practice test, standards audit, simulator mission, vessel safety check, or mistake clinic. Misses will appear here as repair topics.</p><p><a class='btn' href='/practice-tests'>Start practice test</a><a class='btn secondary' href='/standards-audit'>Open standards audit</a><a class='btn secondary' href='/simulator'>Run simulator</a></p></section>";
+}
+function topRepairs(){return collectAllRepairs().slice(0,6)}
+function savePlan(){
+  const saved=readJson(STORE_KEY,{plans:[]});
+  const plans=Array.isArray(saved.plans)?saved.plans:[];
+  plans.unshift({date:new Date().toISOString(),repairs:topRepairs(),text:planText()});
+  localStorage.setItem(STORE_KEY,JSON.stringify({plans:plans.slice(0,10),updatedAt:new Date().toISOString()}));
+  if(window.va)window.va("event","weak_coach_plan_saved",{repairs:topRepairs().length});
+  render();
+  alert("Saved weak-area repair plan.");
+}
+function sendRepairsToDrills(){
+  const repairs=topRepairs();
+  if(!repairs.length){alert("No saved weak areas to send yet.");return}
+  const store=readJson(DRILL_KEY,{});
+  const queue=Array.isArray(store.queue)?store.queue:[];
+  repairs.forEach(function(item){
+    const id="weak-coach-"+slug(item.id);
+    if(queue.some(function(existing){return existing&&existing.id===id}))return;
+    queue.push({id:id,title:"Weak repair: "+item.title,area:item.area==="written"?"assessment":item.area,areaLabel:"Weak-area coach",level:"targeted",water:item.area==="written"?"dock":"dock and underway",minutes:15,brief:item.detail,setup:item.learn,reps:item.rehearse,proof:item.prove,link:item.href});
+  });
+  store.queue=queue.slice(0,12);
+  store.updatedAt=new Date().toISOString();
+  localStorage.setItem(DRILL_KEY,JSON.stringify(store));
+  if(window.va)window.va("event","weak_coach_sent_to_drills",{count:repairs.length});
+  alert("Sent top repairs to the drill library.");
+}
+function savePlanToLogbook(){
+  const repairs=topRepairs();
+  if(!repairs.length){alert("No weak-area plan to save yet.");return}
+  const logs=readJson(LOG_KEY,[]);
+  const safeLogs=Array.isArray(logs)?logs:[];
+  safeLogs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Weak-area coach",location:"ASA 101 repair plan",hours:0,weather:"",confidence:2,skills:["weak-area repair","retrieval practice","targeted drills"].concat(Array.from(new Set(repairs.map(function(item){return item.area})))),notes:"Weak-area repair plan: "+repairs.map(function(item){return item.title}).join("; ")+".",next:repairs[0]?repairs[0].prove:"Run a practice test and simulator mission."});
+  localStorage.setItem(LOG_KEY,JSON.stringify(safeLogs));
+  if(window.va)window.va("event","weak_coach_logbook_saved",{repairs:repairs.length});
+  alert("Saved weak-area plan to logbook.");
+}
+async function copyPlan(){try{await navigator.clipboard.writeText(planText());alert("Copied repair plan.")}catch(err){alert(planText())}}
+render();
+</script>
+<!-- Offline support -->
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("/service-worker.js").catch(function () {});
+  });
+}
+</script>
+<!-- /Offline support -->
+<!-- Vercel Web Analytics -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+<!-- /Vercel Web Analytics -->
+</body>
+</html>
