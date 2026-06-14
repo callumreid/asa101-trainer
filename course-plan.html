@@ -70,6 +70,7 @@
   <div class="stat"><span class="mini">Saved progress</span><b id="doneBox">0/0</b></div>
   <div class="stat"><span class="mini">Plan type</span><b id="planBox">7 days</b></div>
   <div class="stat"><span class="mini">Next focus</span><b id="nextBox">start</b></div>
+  <div class="stat"><span class="mini">Suggested route</span><b id="routeBox">checking</b></div>
   <div class="stat"><span class="mini">Readiness target</span><b>80%+</b></div>
 </div>
 
@@ -82,6 +83,12 @@
   </select>
   <p class="mini">Checkboxes save in this browser. Use reset only when you want a fresh run through the course.</p>
   <button class="btn secondary" onclick="resetPlan()">Reset saved plan</button>
+</section>
+
+<section class="card">
+  <h2 style="margin-top:0">Adaptive study route</h2>
+  <p class="mini">This reads saved local progress from drills, tests, checklist, safety practice, and logbook. It does not replace the plan below; it tells you which block deserves attention next.</p>
+  <div id="routeStage" class="grid"></div>
 </section>
 
 <div id="planStage"></div>
@@ -139,9 +146,73 @@ const plans={
   ]
 };
 function loadSaved(){try{const raw=JSON.parse(localStorage.getItem(planKey)||"{}");return raw&&typeof raw==="object"?raw:{}}catch(err){return{}}}
+function readJson(key,fallback){try{const raw=JSON.parse(localStorage.getItem(key)||"null");return raw==null?fallback:raw}catch(err){return fallback}}
+function bestPct(runs){return (Array.isArray(runs)?runs:[]).reduce(function(max,run){return Math.max(max,Number(run.pct)||Number(run.score)||0)},0)}
+function countObject(value){return value&&typeof value==="object"?Object.keys(value).length:0}
+function savedRouteSnapshot(){
+  const checklist=readJson("asa101.checklist.v1",[]);
+  const tests=readJson("asa101.testSessions.v1",{});
+  const testRuns=Array.isArray(tests.sessions)?tests.sessions:[];
+  const points=readJson("asa101.pointsOfSail.v1",{});
+  const trim=readJson("asa101.sailTrim.v1",{});
+  const rigging=readJson("asa101.rigging.v1",{});
+  const rules=readJson("asa101.rightOfWay.v1",{});
+  const aids=readJson("asa101.navigationAids.v1",{});
+  const lights=readJson("asa101.navLights.v1",{});
+  const signals=readJson("asa101.soundSignals.v1",{});
+  const safety=readJson("asa101.safety.v1",{});
+  const briefing=readJson("asa101.crewBrief.v1",{});
+  const floatPlan=readJson("asa101.floatplan.v1",{});
+  const vhf=readJson("asa101.vhf.v1",{});
+  const maneuvers=readJson("asa101.maneuvers.v1",{});
+  const docking=readJson("asa101.dockingAnchoring.v1",{});
+  const reefing=readJson("asa101.reefingHeavy.v1",{});
+  const cob=readJson("asa101.cob.v1",{});
+  const checkride=readJson("asa101.checkride.v1",{});
+  const finalSail=readJson("asa101.finalSail.v1",{});
+  const logs=readJson("asa101.logbook.v1",[]);
+  return {
+    checklistDone:Array.isArray(checklist)?checklist.length:0,
+    testBest:bestPct(testRuns),
+    testRuns:testRuns.length,
+    windBest:Math.max(bestPct(points.runs),bestPct(trim.runs)),
+    windRuns:(Array.isArray(points.runs)?points.runs.length:0)+(Array.isArray(trim.runs)?trim.runs.length:0),
+    riggingBest:Math.max(bestPct(rigging.lineRuns),bestPct(rigging.sequences),bestPct(rigging.decisionRuns)),
+    riggingRuns:(Array.isArray(rigging.lineRuns)?rigging.lineRuns.length:0)+(Array.isArray(rigging.sequences)?rigging.sequences.length:0)+(Array.isArray(rigging.decisionRuns)?rigging.decisionRuns.length:0),
+    rulesBest:Math.max(bestPct(rules.runs),bestPct(aids.runs),bestPct(lights.runs),bestPct(signals.runs)),
+    rulesRuns:(Array.isArray(rules.runs)?rules.runs.length:0)+(Array.isArray(aids.runs)?aids.runs.length:0)+(Array.isArray(lights.runs)?lights.runs.length:0)+(Array.isArray(signals.runs)?signals.runs.length:0),
+    safetyBest:Math.max(bestPct(safety.runs),bestPct(safety.emergencyRuns),bestPct(vhf.runs),bestPct(briefing.runs),bestPct(floatPlan.runs)),
+    safetyChecks:countObject(safety.checked),
+    emergencyRuns:Array.isArray(safety.emergencyRuns)?safety.emergencyRuns.length:0,
+    briefingTopics:countObject(briefing.checked),
+    floatFields:["operator","boat","color","registration","crew","shore","emergency","depart","return","route","weather","comms","gear","late"].filter(function(id){return floatPlan&&floatPlan[id]}).length,
+    handlingBest:Math.max(bestPct(maneuvers.runs),bestPct(maneuvers.controlRuns),bestPct(docking.runs),bestPct(docking.simRuns),bestPct(reefing.runs),bestPct(cob.runs)),
+    handlingRuns:(Array.isArray(maneuvers.runs)?maneuvers.runs.length:0)+(Array.isArray(maneuvers.controlRuns)?maneuvers.controlRuns.length:0)+(Array.isArray(docking.runs)?docking.runs.length:0)+(Array.isArray(docking.simRuns)?docking.simRuns.length:0)+(Array.isArray(reefing.runs)?reefing.runs.length:0)+(Array.isArray(cob.runs)?cob.runs.length:0),
+    finalBest:Math.max(bestPct(checkride.sessions),bestPct(finalSail.runs)),
+    finalRuns:(Array.isArray(checkride.sessions)?checkride.sessions.length:0)+(Array.isArray(finalSail.runs)?finalSail.runs.length:0),
+    logHours:Array.isArray(logs)?logs.reduce(function(sum,entry){return sum+(Number(entry.hours)||0)},0):0
+  };
+}
+function adaptiveRoute(){
+  const p=savedRouteSnapshot();
+  const route=[];
+  if(p.checklistDone<16||p.riggingRuns<2||p.riggingBest<80)route.push({title:"Build the boat and rig base",why:"Checklist "+p.checklistDone+"/40; rigging best "+(p.riggingRuns?p.riggingBest+"%":"not started")+".",links:[["Checklist","/checklist"],["Boat parts","/boat-parts"],["Rigging","/rigging-sail-handling"]]});
+  if(p.windRuns<3||p.windBest<80)route.push({title:"Make wind and trim automatic",why:"Wind/trim best "+(p.windRuns?p.windBest+"%":"not started")+".",links:[["Points of sail","/points-of-sail"],["Sail trim","/sail-trim"],["Simulator","/simulator"]]});
+  if(p.rulesRuns<4||p.rulesBest<80)route.push({title:"Drill rules, aids, lights, and signals",why:"Rules/aids/lights/signals best "+(p.rulesRuns?p.rulesBest+"%":"not started")+".",links:[["Right of way","/right-of-way"],["Rules game","/rules-road-game"],["Navigation aids","/navigation-aids"],["Lights","/navigation-lights"],["Signals","/sound-signals"]]});
+  if(p.safetyChecks<10||p.emergencyRuns<1||p.safetyBest<80||p.briefingTopics<8||p.floatFields<10)route.push({title:"Close safety and skipper-prep gaps",why:"Safety checks "+p.safetyChecks+"/10, emergency reps "+p.emergencyRuns+", briefing topics "+p.briefingTopics+"/12, float-plan fields "+p.floatFields+"/14.",links:[["Safety","/safety"],["Crew briefing","/crew-briefing"],["Float plan","/float-plan"],["VHF","/vhf-radio"]]});
+  if(p.handlingRuns<5||p.handlingBest<80)route.push({title:"Practice boat-handling sequences",why:"Maneuver/docking/reefing/COB best "+(p.handlingRuns?p.handlingBest+"%":"not started")+".",links:[["Maneuvers","/maneuvers"],["Docking","/docking-anchoring"],["Reefing","/reefing-heavy-weather"],["Crew overboard","/crew-overboard"]]});
+  if(p.testRuns<2||p.testBest<80||p.finalRuns<2||p.finalBest<80)route.push({title:"Run final assessment loops",why:"Test best "+(p.testRuns?p.testBest+"%":"not started")+", checkride/final-sail best "+(p.finalRuns?p.finalBest+"%":"not started")+".",links:[["Practice tests","/practice-tests"],["Checkride","/checkride"],["Final sail","/final-sail"],["Exam cram","/exam-cram"]]});
+  if(p.logHours<2)route.push({title:"Log one real or simulated session",why:"Logged practice is "+(p.logHours?p.logHours.toFixed(p.logHours%1?1:0):"0")+" hours. Notes make the next drill obvious.",links:[["Logbook","/logbook"],["Readiness","/readiness"]]});
+  return route.length?route:[{title:"Final polish route",why:"Saved progress looks broad. Run one mixed test, one simulator mission, one final-sail scenario, and one checkride session.",links:[["Exam cram","/exam-cram"],["Simulator","/simulator"],["Practice tests","/practice-tests"],["Readiness","/readiness"]]}];
+}
+function renderAdaptiveRoute(){
+  const route=adaptiveRoute();
+  document.getElementById("routeBox").textContent=route[0].title.length>18?route[0].title.slice(0,18)+"...":route[0].title;
+  document.getElementById("routeStage").innerHTML=route.slice(0,4).map(function(step,index){return"<article class='coverage-card'><span class='pill'>"+(index===0?"start here":"then")+"</span><h3>"+step.title+"</h3><p>"+step.why+"</p><p>"+step.links.map(function(link){return"<a class='pill' href='"+link[1]+"'>"+link[0]+"</a>"}).join("")+"</p></article>"}).join("");
+}
 function writeSaved(){try{localStorage.setItem(planKey,JSON.stringify(saved))}catch(err){}}
 function taskId(mode,i,j){return mode+"-"+i+"-"+j}
-function renderPlan(){const mode=document.getElementById("planMode").value;document.getElementById("planBox").textContent=mode==="weekend"?"weekend":mode==="month"?"4 weeks":"7 days";const rows=plans[mode];let total=0,done=0,next="complete";const html=rows.map((row,i)=>{const items=row[3].map((item,j)=>{total++;const id=taskId(mode,i,j);if(saved[id])done++;else if(next==="complete")next=item[0];return "<label class='choice' style='cursor:pointer'><input type='checkbox' "+(saved[id]?"checked":"")+" onchange='toggleTask(\""+id+"\",this.checked)'> <strong>"+item[0]+"</strong><br><span class='mini'><a href='"+item[1]+"'>Open lesson or drill</a></span></label>";}).join("");return "<section class='card'><span class='pill'>"+row[0]+"</span><h2 style='margin-top:8px'>"+row[1]+"</h2><p class='mini'>Estimated time: "+row[2]+"</p>"+items+"</section>"}).join("");document.getElementById("planStage").innerHTML=html;document.getElementById("doneBox").textContent=done+"/"+total;document.getElementById("nextBox").textContent=next.length>28?next.slice(0,28)+"...":next}
+function renderPlan(){const mode=document.getElementById("planMode").value;document.getElementById("planBox").textContent=mode==="weekend"?"weekend":mode==="month"?"4 weeks":"7 days";const rows=plans[mode];let total=0,done=0,next="complete";const html=rows.map((row,i)=>{const items=row[3].map((item,j)=>{total++;const id=taskId(mode,i,j);if(saved[id])done++;else if(next==="complete")next=item[0];return "<label class='choice' style='cursor:pointer'><input type='checkbox' "+(saved[id]?"checked":"")+" onchange='toggleTask(\""+id+"\",this.checked)'> <strong>"+item[0]+"</strong><br><span class='mini'><a href='"+item[1]+"'>Open lesson or drill</a></span></label>";}).join("");return "<section class='card'><span class='pill'>"+row[0]+"</span><h2 style='margin-top:8px'>"+row[1]+"</h2><p class='mini'>Estimated time: "+row[2]+"</p>"+items+"</section>"}).join("");document.getElementById("planStage").innerHTML=html;document.getElementById("doneBox").textContent=done+"/"+total;document.getElementById("nextBox").textContent=next.length>28?next.slice(0,28)+"...":next;renderAdaptiveRoute()}
 function toggleTask(id,value){if(value)saved[id]=true;else delete saved[id];writeSaved();renderPlan()}
 function resetPlan(){if(!confirm("Clear saved learning-plan progress?"))return;Object.keys(saved).forEach(k=>delete saved[k]);writeSaved();renderPlan()}
 renderPlan();
