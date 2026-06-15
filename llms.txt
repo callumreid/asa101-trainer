@@ -6,6 +6,7 @@ Canonical site: https://sailingtrainer.com/
 Repository: https://github.com/callumreid/asa101-trainer
 Sitemap: https://sailingtrainer.com/sitemap.xml
 Shared navigation: site-nav.js adds the skip link and quick-jump page finder across HTML pages.
+Homepage: https://sailingtrainer.com/ - progress-aware training cockpit with saved study-contract next actions, proof-gate progress, skill radar, route cards, Today plan state, real-world setup state, and station filtering.
 
 ## Primary Learning Pages
 
