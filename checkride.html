@@ -299,7 +299,7 @@ function evidenceSnapshot(){
     windWeak:countObject(points.misses)+countObject(trim.misses),
     maneuverBest:Math.max(bestPct(maneuvers.runs),bestPct(maneuvers.controlRuns),bestPct(maneuvers.sequenceRuns),bestPct(maneuvers.closedCourseRuns)),
     maneuverWeak:countObject(maneuvers.misses),
-    rulesBest:Math.max(bestPct(rules.runs),bestPct(rules.watchRuns),bestPct(right.runs),bestPct(aids.runs),bestPct(aids.harborRuns)),
+    rulesBest:Math.max(bestPct(rules.runs),bestPct(rules.watchRuns),bestPct(right.runs),bestPct(aids.runs),bestPct(aids.harborRuns),bestPct(aids.pilotageRuns)),
     rulesWeak:countObject(rules.misses)+countObject(right.misses)+countObject(aids.misses),
     safetyBest:Math.max(bestPct(safety.runs),bestPct(safety.emergencyRuns),bestPct(safety.vdsRuns)),
     vdsRuns:Array.isArray(safety.vdsRuns)?safety.vdsRuns.length:0,
