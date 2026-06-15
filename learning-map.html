@@ -142,8 +142,8 @@ function statusFor(module){
     const saved=loadJson("asa101.testSessions.v1",{});
     const sessions=Array.isArray(saved.sessions)?saved.sessions:[];
     const best=bestPct(sessions);
-    const debriefs=Array.isArray(saved.debriefs)?saved.debriefs.length:0;
-    return best>=80&&debriefs?status("solid","solid",best,"Best practice test "+best+"% with "+debriefs+" debrief plan"+(debriefs===1?"":"s")+"."):sessions.length?status("started","started",Math.max(35,best),sessions.length+" saved test sessions, "+debriefs+" debrief plans."):status("untouched","empty",0,"No saved practice tests.");
+    const debriefs=Array.isArray(saved.debriefs)?saved.debriefs.length:0, teachbacks=Array.isArray(saved.teachbacks)?saved.teachbacks.length:0;
+    return best>=80&&debriefs?status("solid","solid",best,"Best practice test "+best+"% with "+debriefs+" debrief plan"+(debriefs===1?"":"s")+" and "+teachbacks+" teach-back repair"+(teachbacks===1?"":"s")+"."):sessions.length?status("started","started",Math.max(35,best),sessions.length+" saved test sessions, "+debriefs+" debrief plans, "+teachbacks+" teach-back repairs."):status("untouched","empty",0,"No saved practice tests.");
   }
   if(module.kind==="lessonBook"){
     const saved=loadJson("asa101.lessonBook.v1",{read:{},proved:{}});
@@ -222,7 +222,7 @@ const AREAS=[
     {title:"VHF radio",href:"/vhf-radio",key:"asa101.vhf.v1",why:"Mayday, Pan-Pan, Securite, typed call challenges, full-call checkoffs, radio checks, hailing, and DSC habits."}
   ]},
   {name:"Assessment and next steps",filter:"next",goal:"Prove readiness, keep records, then decide what comes next.",modules:[
-    {title:"Practice tests",href:"/practice-tests",kind:"test",why:"300+ question bank, adaptive mastery, answer coaching, balanced 100-question certification rehearsal, timed exam, weak review, missed-question notebook, and saved exam debrief plans."},
+    {title:"Practice tests",href:"/practice-tests",kind:"test",why:"300+ question bank, adaptive mastery, answer coaching, balanced 100-question certification rehearsal, timed exam, weak review, missed-question notebook, saved teach-back repairs, and saved exam debrief plans."},
     {title:"Skipper challenge",href:"/skipper-challenge",key:"asa101.skipperChallenge.v1",why:"Mixed visual decision game for traffic, trim, weather, safety, docking, VHF, navigation aids, crew overboard, weak-call review, drill handoff, and logbook export."},
     {title:"Flashcards",href:"/flashcards",key:"asa101.flashcards.v1",why:"Spaced recall plus typed answer sprints across terms, rules, safety, weather, docking, VHF, and knots."},
     {title:"Practical skills coach",href:"/practical-skills",kind:"practical",why:"On-water checkride-style self-assessment with phase passport saves."},

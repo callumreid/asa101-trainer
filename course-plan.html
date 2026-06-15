@@ -187,6 +187,7 @@ function savedRouteSnapshot(){
   const tests=readJson("asa101.testSessions.v1",{});
   const testRuns=Array.isArray(tests.sessions)?tests.sessions:[];
   const certRuns=Array.isArray(tests.certRuns)?tests.certRuns:[];
+  const teachbacks=Array.isArray(tests.teachbacks)?tests.teachbacks:[];
   const latestCert=certRuns[0]||null;
   const daily=dailyTestSnapshot(tests);
   const weakWritten=weakestWrittenCategory(tests);
@@ -321,6 +322,7 @@ function savedRouteSnapshot(){
     certLatest:latestCert?Number(latestCert.pct)||0:0,
     certPassed:certRuns.some(function(run){return Number(run.pct)>=80&&!run.timeExpired}),
     testMisses:countObject(tests.misses),
+    teachbacks:teachbacks.length,
     dailyDone:daily.doneToday,
     dailyPct:daily.todayPct,
     dailyStreak:daily.streak,
@@ -494,6 +496,7 @@ function dailyReviewItems(){
 	  const p=savedRouteSnapshot(), items=[];
 	  if(p.simInstructorWeak>0)items.push({id:"simulator-instructor-repair",title:"Repair a simulator instructor gate",why:p.simInstructorWeak+" instructor gate topic"+(p.simInstructorWeak===1?" needs":"s need")+" a drill-library repair and another gate exam while sailing.",href:"/simulator"});
   if(p.helmCallWeak>0)items.push({id:"helm-cadence-repair",title:"Repair helm command cadence",why:p.helmCallWeak+" cadence call"+(p.helmCallWeak===1?" needs":"s need")+" a clean transcript pass before practical command work.",href:"/helm-commands#callLab"});
+  if(p.testMisses>0&&p.teachbacks<Math.min(3,p.testMisses))items.push({id:"written-teachbacks",title:"Write teach-back repairs",why:p.teachbacks+" teach-back repair"+(p.teachbacks===1?" is":"s are")+" saved for "+p.testMisses+" written miss"+(p.testMisses===1?"":"es")+". Explain the rule, risk, action, and margin before another broad run.",href:"/practice-tests"});
 	  if(!p.startSaved)items.push({id:"start-here-placement",title:"Save Start Here placement",why:"Pick goal, timeline, water access, and weak domains once so the whole trainer can route your first session.",href:"/start-here"});
 	  else if(p.startWeak>0)items.push({id:"start-here-first-proof",title:"Prove one Start Here weak domain",why:"Start Here saved "+p.startWeak+" weak domain"+(p.startWeak===1?"":"s")+". Use the first route item as today's proof before widening practice.",href:"/start-here"});
 	  if(!p.todaySaved)items.push({id:"today-plan-build",title:"Build today's ASA 101 plan",why:"Generate one focused Learn, Recall, Simulate, Plan, and Prove loop so today's work has a finish line.",href:"/today"});
