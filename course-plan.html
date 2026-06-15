@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ASA 101 Learning Plan - Step-by-Step Sailing Study Roadmap</title>
-<meta name="description" content="A saved ASA 101 learning roadmap for weekend, one-week, or four-week study with cockpit line-handling, dockline and fender setup, winch safety, a Sail Day run sheet, Today plan, go/no-go decisions, simulator instructor gate exams, tests, and logbook gaps.">
+<meta name="description" content="A saved ASA 101 learning roadmap for weekend, one-week, or four-week study with chart-symbol recognition, cockpit line-handling, dockline and fender setup, winch safety, a Sail Day run sheet, Today plan, go/no-go decisions, simulator instructor gate exams, tests, and logbook gaps.">
 <link rel="canonical" href="https://sailingtrainer.com/course-plan">
 <meta property="og:title" content="ASA 101 Learning Plan">
 <meta property="og:description" content="A saved step-by-step study roadmap with a Today plan, dockline and fender setup, go/no-go skipper calls, daily skipper brief, and review queue for ASA 101 basic keelboat sailing.">
@@ -215,6 +215,7 @@ function savedRouteSnapshot(){
   const briefing=readJson("asa101.crewBrief.v1",{});
   const floatPlan=readJson("asa101.floatplan.v1",{});
   const weather=readJson("asa101.weather.v1",{});
+  const chartwork=readJson("asa101.chartwork.v1",{});
   const vhf=readJson("asa101.vhf.v1",{});
   const maneuvers=readJson("asa101.maneuvers.v1",{});
   const docking=readJson("asa101.dockingAnchoring.v1",{});
@@ -353,6 +354,14 @@ function savedRouteSnapshot(){
     rulesSpeedRuns:Array.isArray(rulesGame.speedRuns)?rulesGame.speedRuns.length:0,
     rulesSpeedBest:bestPct(rulesGame.speedRuns),
     rulesSpeedWeak:countObject(rulesGame.speedWeak),
+    chartRuns:Array.isArray(chartwork.runs)?chartwork.runs.length:0,
+    chartBest:bestPct(chartwork.runs),
+    chartRouteRuns:Array.isArray(chartwork.routeRuns)?chartwork.routeRuns.length:0,
+    chartRouteBest:bestPct(chartwork.routeRuns),
+    chartSymbolRuns:Array.isArray(chartwork.symbolRuns)?chartwork.symbolRuns.length:0,
+    chartSymbolBest:bestPct(chartwork.symbolRuns),
+    chartSymbolWeak:countObject(chartwork.symbolWeak),
+    chartCurrentAttempts:chartwork.current&&typeof chartwork.current==="object"?Number(chartwork.current.attempts)||0:0,
     safetyBest:Math.max(bestPct(safety.runs),bestPct(safety.legalRuns),bestPct(safety.vdsRuns),bestPct(safety.emergencyRuns),bestPct(vhf.runs),bestPct(vhf.checkoffRuns),bestPct(briefing.runs),bestPct(floatPlan.runs)),
     safetyChecks:countObject(safety.checked),
     legalRuns:Array.isArray(safety.legalRuns)?safety.legalRuns.length:0,
@@ -446,6 +455,9 @@ function adaptiveRoute(){
   else if(p.rulesSpeedRuns<1||p.rulesSpeedBest<80)route.push({title:"Add a safe-speed baseline",why:"No passing safe-speed lab is saved. Practice visibility, traffic density, maneuvering room, wind/current, background light, and stopping distance before treating collision avoidance as complete.",links:[["Safe speed lab","/rules-road-game#speedLab"],["Right of way","/right-of-way"],["Exam cram","/exam-cram"]]});
   if(p.rulesBearingWeak>0)route.push({title:"Repair bearing-risk calls",why:p.rulesBearingWeak+" bearing-risk topic"+(p.rulesBearingWeak===1?" is":"s are")+" weak. Rerun the Rule 7/8 lab and call bearing trend, range, risk, action, and verification.",links:[["Bearing drift lab","/rules-road-game#bearingLab"],["Weak coach","/weak-areas"],["Readiness","/readiness"]]});
   else if(p.rulesBearingRuns<1||p.rulesBearingBest<80)route.push({title:"Add a bearing-risk baseline",why:"No passing bearing-drift lab is saved. Practice steady bearing, close-range caution, early substantial action, and checking effectiveness before treating collision avoidance as complete.",links:[["Bearing drift lab","/rules-road-game#bearingLab"],["Right of way","/right-of-way"],["Exam cram","/exam-cram"]]});
+  if(p.chartSymbolWeak>0)route.push({title:"Repair chart-symbol recognition",why:p.chartSymbolWeak+" chart-symbol cue"+(p.chartSymbolWeak===1?" is":"s are")+" weak. Rerun the NOAA Chart No. 1-style scavenger and identify the exact chart clue before choosing a route.",links:[["Chart symbol lab","/chartwork#symbolLab"],["Weak coach","/weak-areas"],["Exam cram","/exam-cram"]]});
+  else if(p.chartSymbolRuns<1||p.chartSymbolBest<80)route.push({title:"Add a chart-symbol baseline",why:"No passing symbol scavenger is saved. Practice soundings, rocks, cables, restricted areas, anchorages, and light characteristics before treating chartwork as complete.",links:[["Chart symbol lab","/chartwork#symbolLab"],["Navigation aids","/navigation-aids"],["Readiness","/readiness"]]});
+  if(p.chartRuns<2||p.chartBest<80||p.chartRouteRuns<1||p.chartRouteBest<80||p.chartCurrentAttempts<1)route.push({title:"Practice chartwork and route planning",why:"Chartwork best "+(p.chartRuns?p.chartBest+"%":"not started")+", route-planning best "+(p.chartRouteRuns?p.chartRouteBest+"%":"not started")+", current drills "+p.chartCurrentAttempts+". Drill ETA, bearings, scope, symbols, shoals, route choices, and set/drift.",links:[["Chartwork","/chartwork"],["Float plan","/float-plan"],["Tides and currents","/tides-currents"]]});
   if(p.rulesRuns<4||p.rulesBest<80)route.push({title:"Drill rules, aids, lights, and signals",why:"Rules/aids/lights/signals best "+(p.rulesRuns?p.rulesBest+"%":"not started")+".",links:[["Right of way","/right-of-way"],["Rules game","/rules-road-game"],["Navigation aids","/navigation-aids"],["Lights","/navigation-lights"],["Signals","/sound-signals"]]});
 	  if(p.safetyChecks<10||p.legalRuns<1||p.legalBest<80||p.vdsRuns<1||p.vdsBest<80||p.emergencyRuns<1||p.safetyBest<80||p.vesselRuns<1||p.vesselBest<80||p.vhfCheckoffRuns<1||p.vhfCheckoffBest<80||p.briefingTopics<8||p.floatFields<10||p.weatherBriefRuns<1||p.weatherBriefBest<80||p.auxChecks<8||p.auxFuelingRuns<1||p.auxFuelingBest<80||p.auxPropRuns<1||p.auxPropBest<80)route.push({title:"Close safety and skipper-prep gaps",why:"Safety checks "+p.safetyChecks+"/10, legal reps "+p.legalRuns+" at "+(p.legalRuns?p.legalBest+"% best":"not started")+", VDS checkoffs "+p.vdsRuns+" at "+(p.vdsRuns?p.vdsBest+"% best":"not started")+", vessel best "+(p.vesselRuns?p.vesselBest+"%":"not started")+", VHF checkoffs "+p.vhfCheckoffRuns+" at "+(p.vhfCheckoffRuns?p.vhfCheckoffBest+"% best":"not started")+", fueling checkoffs "+p.auxFuelingRuns+" at "+(p.auxFuelingRuns?p.auxFuelingBest+"% best":"not started")+", prop safety checkoffs "+p.auxPropRuns+" at "+(p.auxPropRuns?p.auxPropBest+"% best":"not started")+", emergency reps "+p.emergencyRuns+", briefing topics "+p.briefingTopics+"/12, float-plan fields "+p.floatFields+"/14, weather briefs "+p.weatherBriefRuns+" at "+(p.weatherBriefRuns?p.weatherBriefBest+"% best":"not started")+", auxiliary checks "+p.auxChecks+"/12.",links:[["Vessel check","/vessel-check"],["Safety","/safety"],["Weather brief","/weather"],["Crew briefing","/crew-briefing"],["Float plan","/float-plan"],["Aux power","/auxiliary-power"],["VHF","/vhf-radio"]]});
   if(p.handlingRuns<5||p.handlingBest<80||p.auxRuns<2||p.auxBest<80)route.push({title:"Practice boat-handling sequences",why:"Maneuver/docking/reefing/COB best "+(p.handlingRuns?p.handlingBest+"%":"not started")+", auxiliary best "+(p.auxRuns?p.auxBest+"%":"not started")+".",links:[["Maneuvers","/maneuvers"],["Docking","/docking-anchoring"],["Aux power","/auxiliary-power"],["Reefing","/reefing-heavy-weather"],["Crew overboard","/crew-overboard"]]});

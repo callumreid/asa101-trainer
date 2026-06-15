@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ASA 101 Chartwork Trainer - ETA, Bearings, Scope, Current, Buoys</title>
-<meta name="description" content="Saved ASA 101 chartwork trainer for nautical miles, knots, ETA math, reciprocal bearings, visual route-planning challenge, current set and drift, anchor scope, buoyage, chart symbols, weak review, and logbook export.">
+<title>ASA 101 Chartwork Trainer - Chart Symbols, ETA, Bearings, Current</title>
+<meta name="description" content="Saved ASA 101 chartwork trainer with NOAA Chart No. 1-style symbol scavenger, nautical miles, knots, ETA math, reciprocal bearings, visual route-planning challenge, current set and drift, anchor scope, buoyage, weak review, and logbook export.">
 <link rel="canonical" href="https://sailingtrainer.com/chartwork">
 <meta property="og:title" content="ASA 101 Chartwork Trainer">
-<meta property="og:description" content="Saved chartwork drills for ETA math, route planning, bearings, buoyage, current set and drift, anchor scope, weak review, and logbook export.">
+<meta property="og:description" content="Saved chartwork drills for NOAA Chart No. 1-style symbols, ETA math, route planning, bearings, buoyage, current set and drift, anchor scope, weak review, and logbook export.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ASA 101 Chartwork Trainer">
-<meta name="twitter:description" content="Practice saved chartwork drills: ETA, route planning, bearings, scope, current, buoyage, weak review, and logbook export.">
+<meta name="twitter:description" content="Practice saved chartwork drills: chart symbols, ETA, route planning, bearings, scope, current, buoyage, weak review, and logbook export.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -29,10 +29,18 @@
 <link rel="apple-touch-icon" href="/icon-192.png">
 <meta name="apple-mobile-web-app-title" content="Sailing Trainer">
 <link rel="stylesheet" href="/site.css">
+<style>
+.symbol-chart-wrap{border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#d7ecf3}
+.symbol-hotspot{cursor:pointer}
+.symbol-hotspot .hit{fill:rgba(255,255,255,.02);stroke:rgba(20,106,140,.18);stroke-width:2}
+.symbol-hotspot:hover .hit,.symbol-hotspot.active .hit{fill:rgba(255,255,255,.42);stroke:#146a8c;stroke-width:4}
+.symbol-hotspot.wrong .hit{fill:rgba(173,91,43,.18);stroke:#ad5b2b;stroke-width:4}
+.symbol-hotspot.correct .hit{fill:rgba(47,125,87,.18);stroke:#2f7d57;stroke-width:4}
+</style>
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/chartwork#learning-resource","url":"https://sailingtrainer.com/chartwork","name":"ASA 101 Chartwork Trainer - ETA, Bearings, Scope, Current, Buoys","headline":"ASA 101 Chartwork Trainer - ETA, Bearings, Scope, Current, Buoys","description":"Saved ASA 101 chartwork trainer for nautical miles, knots, ETA math, reciprocal bearings, visual route-planning challenge, current set and drift, anchor scope, buoyage, chart symbols, weak review, and logbook export.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Interactive tool","Practice activity"],"about":[{"@type":"Thing","name":"nautical chart basics"},{"@type":"Thing","name":"ASA 101 navigation"},{"@type":"Thing","name":"aids to navigation"},{"@type":"Thing","name":"anchor scope"},{"@type":"Thing","name":"current set and drift"},{"@type":"Thing","name":"route planning"}],"teaches":["nautical miles and knots","ETA math","reciprocal bearings","anchor scope","aids to navigation","current set and drift","safe-water decisions","route planning"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/chartwork#learning-resource","url":"https://sailingtrainer.com/chartwork","name":"ASA 101 Chartwork Trainer - Chart Symbols, ETA, Bearings, Current","headline":"ASA 101 Chartwork Trainer - Chart Symbols, ETA, Bearings, Current","description":"Saved ASA 101 chartwork trainer with NOAA Chart No. 1-style symbol scavenger, nautical miles, knots, ETA math, reciprocal bearings, visual route-planning challenge, current set and drift, anchor scope, buoyage, weak review, and logbook export.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Interactive tool","Practice activity"],"about":[{"@type":"Thing","name":"nautical chart basics"},{"@type":"Thing","name":"ASA 101 navigation"},{"@type":"Thing","name":"nautical chart symbols"},{"@type":"Thing","name":"aids to navigation"},{"@type":"Thing","name":"anchor scope"},{"@type":"Thing","name":"current set and drift"},{"@type":"Thing","name":"route planning"}],"teaches":["nautical chart symbols","chart notes and restricted areas","soundings and hazards","nautical miles and knots","ETA math","reciprocal bearings","anchor scope","aids to navigation","current set and drift","safe-water decisions","route planning"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -65,6 +73,7 @@
   <div class="stat"><span class="mini">Best score</span><b id="chartBestBox">0%</b></div>
   <div class="stat"><span class="mini">Weak topics</span><b id="chartWeakBox">0</b></div>
   <div class="stat"><span class="mini">Current drills</span><b id="currentDrillBox">0</b></div>
+  <div class="stat"><span class="mini">Symbol labs</span><b id="symbolRunBox">0</b></div>
   <div class="stat"><span class="mini">Route runs</span><b id="routeRunBox">0</b></div>
 </div>
 
@@ -142,6 +151,20 @@
   <p class="mini">This is a simplified training sketch, not a chart for navigation. Use real, current charts and local knowledge on the water.</p>
 </section>
 
+<section class="card" id="symbolLab">
+  <h2 style="margin-top:0">NOAA Chart No. 1 symbol scavenger</h2>
+  <p class="mini">Identify beginner-critical chart cues: soundings, hazards, cables, restricted areas, anchorages, light characteristics, and chart-note warnings. This is a training sketch based on Chart No. 1 categories, not a real chart.</p>
+  <div class="statbar">
+    <div class="stat"><span class="mini">Prompt</span><b id="symbolPromptBox">-</b></div>
+    <div class="stat"><span class="mini">Symbol best</span><b id="symbolBestBox">0%</b></div>
+    <div class="stat"><span class="mini">Symbol weak</span><b id="symbolWeakBox">0</b></div>
+  </div>
+  <div id="symbolStage"></div>
+  <div id="symbolChoices" class="grid"></div>
+  <div id="symbolFeedback" class="callout">Start the symbol lab, then click the chart clue that answers the prompt.</div>
+  <p><button class="btn" onclick="startSymbolLab()">Start symbol lab</button><button class="btn secondary" onclick="saveLatestSymbolsToLogbook()">Save latest symbol lab to logbook</button></p>
+</section>
+
 <section class="card" id="routeChallenge">
   <h2 style="margin-top:0">Visual route-planning challenge</h2>
   <p class="mini">Pick the safest beginner track from the chart sketch. The goal is not a perfect navigator's plot; it is building the habit of checking depths, aids, current, commercial traffic, and escape room before drawing a straight GPS line.</p>
@@ -210,6 +233,7 @@ const LOG_KEY="asa101.logbook.v1";
 let chartState=loadJson(CHART_KEY,{runs:[],misses:{},current:{attempts:0}});
 let session=null;
 let routeIndex=0, selectedRoute=null;
+let symbolSession=null, symbolPicked=null, symbolLocked=false;
 function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
 function loadJson(key,fallback){try{const raw=JSON.parse(localStorage.getItem(key)||"null");return raw==null?fallback:raw}catch(err){return fallback}}
 function saveChartState(){try{localStorage.setItem(CHART_KEY,JSON.stringify(chartState))}catch(err){}}
@@ -263,6 +287,129 @@ const ROUTES=[
     {label:"Hold deep water, wait, then enter",score:100,path:"M75,90 C230,115 330,130 380,151 C455,170 560,130 715,80",detail:"This route preserves deep water and time. It lets the ferry pass, then uses the marked entrance with a clear bailout."}
   ]}
 ];
+const SYMBOL_TARGETS=[
+  {id:"shoal",label:"Shallow soundings and contour",weak:"soundings and shoals",why:"Depth numbers, contours, and tint changes are the first grounding check. A beginner route needs keel clearance after tide, waves, and error."},
+  {id:"rock",label:"Rock or obstruction",weak:"rocks and obstructions",why:"Rock and obstruction symbols mean do not treat that water as open, even if the shortcut looks clean on a plotter line."},
+  {id:"restricted",label:"Restricted area or chart note",weak:"restricted areas and notes",why:"Restricted and caution areas demand the chart note, local rule, or Coast Pilot text before planning a route or drill."},
+  {id:"cable",label:"Submarine cable or pipeline",weak:"cables and no-anchor areas",why:"Cable and pipeline areas are not anchoring targets. Dragging ground tackle across them can be dangerous and expensive."},
+  {id:"anchorage",label:"Designated anchorage",weak:"anchorage recognition",why:"Anchorage symbols show an area intended for anchoring, but you still check depth, holding, swing room, local rules, and weather exposure."},
+  {id:"light",label:"Light characteristic",weak:"light characteristics",why:"A light label such as Fl G 4s identifies the aid at night by color and rhythm, not only by its daytime shape."}
+];
+const SYMBOL_SCENARIOS=[
+  {prompt:"Click the chart cue that should trigger a keel-depth and tide check before crossing.",answer:"shoal"},
+  {prompt:"Click the obstruction that should not be treated as open water just because the GPS line is straight.",answer:"rock"},
+  {prompt:"Click the area where you must read the chart note or local restriction before using the water.",answer:"restricted"},
+  {prompt:"Click the place where you should avoid anchoring because ground tackle can foul protected infrastructure.",answer:"cable"},
+  {prompt:"Click the charted anchorage symbol, then remember that swing room and holding still matter.",answer:"anchorage"},
+  {prompt:"Click the night-identification clue that gives the aid's light color and rhythm.",answer:"light"}
+];
+function targetLabel(id){const target=SYMBOL_TARGETS.find(function(row){return row.id===id});return target?target.label:id}
+function symbolRuns(){return Array.isArray(chartState.symbolRuns)?chartState.symbolRuns:[]}
+function symbolBest(){return symbolRuns().reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0)}
+function symbolWeakCount(){return chartState.symbolWeak&&typeof chartState.symbolWeak==="object"?Object.keys(chartState.symbolWeak).length:0}
+function symbolHotspotClass(id){
+  let cls="symbol-hotspot";
+  if(symbolPicked===id)cls+=" "+(symbolSession&&symbolSession.current&&id===symbolSession.current.answer?"correct":"wrong");
+  else if(symbolLocked&&symbolSession&&symbolSession.current&&id===symbolSession.current.answer)cls+=" correct";
+  return cls;
+}
+function symbolChartSvg(){
+  return '<div class="symbol-chart-wrap"><svg width="100%" viewBox="0 0 820 420" role="img" aria-label="Training chart symbols for soundings hazards restricted areas cables anchorages and lights">'+
+    '<rect x="0" y="0" width="820" height="420" fill="#d8eef5"></rect>'+
+    '<path d="M0,285 C80,255 130,315 210,270 C305,218 390,260 470,220 C575,168 640,195 820,122 L820,420 L0,420 Z" fill="#dacb9e" stroke="#927e56" stroke-width="2"></path>'+
+    '<path d="M70,118 C168,162 265,184 385,184 C540,185 632,142 760,92" fill="none" stroke="#f8fbff" stroke-width="78" opacity=".88"></path>'+
+    '<path d="M70,118 C168,162 265,184 385,184 C540,185 632,142 760,92" fill="none" stroke="#76a8c9" stroke-width="2" stroke-dasharray="8 8"></path>'+
+    '<g class="'+symbolHotspotClass("shoal")+'" onclick="pickSymbolTarget(\'shoal\')" tabindex="0" role="button" aria-label="Shallow soundings and shoal"><ellipse class="hit" cx="540" cy="298" rx="92" ry="42"></ellipse><ellipse cx="540" cy="298" rx="82" ry="33" fill="#c8e1d0" stroke="#48794f" stroke-width="2"></ellipse><text x="505" y="292" fill="#1f2e36" font-size="15">3</text><text x="546" y="302" fill="#1f2e36" font-size="15">4</text><text x="584" y="289" fill="#1f2e36" font-size="15">5</text><path d="M478,316 C515,333 574,330 620,309" fill="none" stroke="#48794f" stroke-width="2" stroke-dasharray="6 5"></path></g>'+
+    '<g class="'+symbolHotspotClass("rock")+'" onclick="pickSymbolTarget(\'rock\')" tabindex="0" role="button" aria-label="Rock obstruction"><circle class="hit" cx="300" cy="246" r="42"></circle><circle cx="300" cy="246" r="18" fill="none" stroke="#1f2e36" stroke-width="2"></circle><path d="M288,246 L312,246 M300,234 L300,258 M292,238 L308,254 M308,238 L292,254" stroke="#1f2e36" stroke-width="2"></path><text x="300" y="287" text-anchor="middle" fill="#1f2e36" font-size="12">Rk</text></g>'+
+    '<g class="'+symbolHotspotClass("restricted")+'" onclick="pickSymbolTarget(\'restricted\')" tabindex="0" role="button" aria-label="Restricted area with chart note"><rect class="hit" x="632" y="214" width="128" height="92" rx="8"></rect><rect x="646" y="225" width="100" height="66" fill="rgba(173,91,43,.12)" stroke="#ad5b2b" stroke-width="2" stroke-dasharray="7 5"></rect><text x="696" y="252" text-anchor="middle" fill="#1f2e36" font-size="13">AREA</text><text x="696" y="270" text-anchor="middle" fill="#1f2e36" font-size="13">SEE NOTE</text></g>'+
+    '<g class="'+symbolHotspotClass("cable")+'" onclick="pickSymbolTarget(\'cable\')" tabindex="0" role="button" aria-label="Submarine cable"><rect class="hit" x="80" y="210" width="190" height="64" rx="8"></rect><path d="M95,254 C145,216 208,288 255,236" fill="none" stroke="#8d3c65" stroke-width="4" stroke-dasharray="12 7"></path><text x="176" y="224" text-anchor="middle" fill="#1f2e36" font-size="13">Cable</text></g>'+
+    '<g class="'+symbolHotspotClass("anchorage")+'" onclick="pickSymbolTarget(\'anchorage\')" tabindex="0" role="button" aria-label="Designated anchorage"><circle class="hit" cx="170" cy="80" r="46"></circle><circle cx="170" cy="80" r="28" fill="#fff" stroke="#146a8c" stroke-width="2"></circle><path d="M170,55 L170,92 M156,78 L184,78 M158,92 C164,102 176,102 182,92" fill="none" stroke="#146a8c" stroke-width="3" stroke-linecap="round"></path><text x="170" y="126" text-anchor="middle" fill="#1f2e36" font-size="12">Anchorage</text></g>'+
+    '<g class="'+symbolHotspotClass("light")+'" onclick="pickSymbolTarget(\'light\')" tabindex="0" role="button" aria-label="Light characteristic"><circle class="hit" cx="620" cy="108" r="52"></circle><circle cx="620" cy="108" r="16" fill="#fff" stroke="#12834a" stroke-width="4"></circle><path d="M620,74 L620,91 M620,125 L620,142 M586,108 L603,108 M637,108 L654,108 M596,84 L608,96 M632,120 L644,132 M644,84 L632,96 M608,120 L596,132" stroke="#12834a" stroke-width="2"></path><text x="620" y="165" text-anchor="middle" fill="#1f2e36" font-size="13">Fl G 4s</text></g>'+
+    '<circle cx="210" cy="154" r="15" fill="#12834a"></circle><text x="210" y="159" fill="#fff" font-size="12" text-anchor="middle">G3</text>'+
+    '<path d="M704,103 L723,137 L685,137 Z" fill="#b43030"></path><text x="704" y="128" fill="#fff" font-size="12" text-anchor="middle">R6</text>'+
+    '<circle cx="405" cy="184" r="16" fill="#fff" stroke="#b43030" stroke-width="5"></circle><text x="405" y="189" fill="#1f2e36" font-size="12" text-anchor="middle">RW</text>'+
+    '<text x="70" y="42" fill="#1f2e36" font-size="14">training chart sketch - read symbols, notes, depths, and restrictions</text>'+
+    '<text x="368" y="236" fill="#1f2e36" font-size="12">9</text><text x="444" y="226" fill="#1f2e36" font-size="12">14</text><text x="505" y="196" fill="#1f2e36" font-size="12">18</text>'+
+    '</svg></div>';
+}
+function startSymbolLab(){
+  symbolSession={order:shuffle(SYMBOL_SCENARIOS).slice(0,6),index:0,correct:0,total:0,answers:[],current:null};
+  symbolPicked=null;
+  symbolLocked=false;
+  nextSymbolPrompt(true);
+  if(window.va)window.va("event","chartwork_symbol_started",{prompts:symbolSession.order.length});
+}
+function nextSymbolPrompt(skipIncrement){
+  if(!symbolSession)return;
+  if(!skipIncrement)symbolSession.index++;
+  symbolPicked=null;
+  symbolLocked=false;
+  if(symbolSession.index>=symbolSession.order.length){finishSymbolLab();return}
+  symbolSession.current=symbolSession.order[symbolSession.index];
+  renderSymbolLab();
+}
+function renderSymbolLab(){
+  const runs=symbolRuns();
+  document.getElementById("symbolRunBox").textContent=runs.length;
+  document.getElementById("symbolBestBox").textContent=symbolBest()+"%";
+  document.getElementById("symbolWeakBox").textContent=symbolWeakCount();
+  if(!symbolSession){
+    document.getElementById("symbolPromptBox").textContent="-";
+    document.getElementById("symbolStage").innerHTML=symbolChartSvg();
+    document.getElementById("symbolChoices").innerHTML=SYMBOL_TARGETS.map(function(target){return"<button class='choice' onclick='pickSymbolTarget(\""+target.id+"\")'><strong>"+esc(target.label)+"</strong><br><span class='mini'>"+esc(target.why)+"</span></button>"}).join("");
+    return;
+  }
+  document.getElementById("symbolPromptBox").textContent=(symbolSession.index+1)+"/"+symbolSession.order.length;
+  document.getElementById("symbolStage").innerHTML="<p><strong>"+esc(symbolSession.current.prompt)+"</strong></p>"+symbolChartSvg();
+  document.getElementById("symbolChoices").innerHTML=SYMBOL_TARGETS.map(function(target){return"<button class='choice' onclick='pickSymbolTarget(\""+target.id+"\")' "+(symbolLocked?"disabled":"")+"><strong>"+esc(target.label)+"</strong><br><span class='mini'>"+esc(target.why)+"</span></button>"}).join("");
+}
+function pickSymbolTarget(id){
+  if(!symbolSession){document.getElementById("symbolFeedback").innerHTML="<strong>Start the symbol lab first.</strong><p>Then click the chart clue that answers each prompt.</p>";return}
+  if(symbolLocked)return;
+  const current=symbolSession.current, target=SYMBOL_TARGETS.find(function(row){return row.id===current.answer}), picked=SYMBOL_TARGETS.find(function(row){return row.id===id});
+  const ok=id===current.answer;
+  symbolPicked=id;
+  symbolLocked=true;
+  symbolSession.total++;
+  if(ok)symbolSession.correct++;
+  symbolSession.answers.push({id:current.answer,picked:id,ok:ok,weak:target.weak,prompt:current.prompt});
+  document.getElementById("symbolFeedback").innerHTML="<strong>"+(ok?"Correct.":"Review this symbol.")+"</strong><p>"+esc(ok?target.why:("You clicked "+(picked?picked.label:id)+". The target was "+target.label+". "+target.why))+"</p><p><button class='btn' onclick='nextSymbolPrompt(false)'>"+(symbolSession.index+1>=symbolSession.order.length?"Save symbol report":"Next symbol prompt")+"</button></p>";
+  renderSymbolLab();
+}
+function finishSymbolLab(){
+  const pct=Math.round(symbolSession.correct/symbolSession.total*100), wrong=symbolSession.answers.filter(function(answer){return !answer.ok});
+  chartState.symbolWeak=chartState.symbolWeak&&typeof chartState.symbolWeak==="object"?chartState.symbolWeak:{};
+  chartState.misses=chartState.misses&&typeof chartState.misses==="object"?chartState.misses:{};
+  symbolSession.answers.forEach(function(answer){
+    const key="symbol - "+answer.weak;
+    if(answer.ok){
+      delete chartState.symbolWeak[key];
+      delete chartState.misses[key];
+    }else{
+      const existing=chartState.symbolWeak[key]||{};
+      chartState.symbolWeak[key]={topic:"chart symbols",prompt:answer.prompt,count:(Number(existing.count)||0)+1,lastMiss:new Date().toISOString()};
+      chartState.misses[key]=chartState.symbolWeak[key];
+    }
+  });
+  const run={date:new Date().toISOString(),mode:"symbol scavenger",correct:symbolSession.correct,total:symbolSession.total,pct:pct,misses:wrong.map(function(answer){return "symbol - "+answer.weak})};
+  chartState.symbolRuns=[run].concat(symbolRuns()).slice(0,12);
+  saveChartState();
+  document.getElementById("symbolFeedback").innerHTML="<strong>Symbol lab saved: "+pct+"%</strong><p>"+symbolSession.correct+" of "+symbolSession.total+" chart cues identified. "+(wrong.length?wrong.length+" weak symbol topic"+(wrong.length===1?" was":"s were")+" saved.":"No weak symbol topics were saved.")+"</p><p><button class='btn' onclick='startSymbolLab()'>Run another symbol lab</button><button class='btn secondary' onclick='saveLatestSymbolsToLogbook()'>Save latest symbol lab to logbook</button></p>";
+  if(window.va)window.va("event","chartwork_symbol_completed",{pct:pct,misses:wrong.length});
+  symbolSession=null;
+  symbolPicked=null;
+  symbolLocked=false;
+  renderChartStats();
+  renderSymbolLab();
+}
+function saveLatestSymbolsToLogbook(){
+  const run=symbolRuns()[0];
+  if(!run){document.getElementById("symbolFeedback").innerHTML="<strong>Run the symbol lab first.</strong>";return}
+  let logs=[];
+  try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}
+  logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Chart No. 1 symbol lab",location:"Browser chartwork drill",hours:0,weather:"",confidence:run.pct>=85?4:run.pct>=65?3:2,skills:["chart symbols","chartwork","hazard recognition","route planning"],notes:"NOAA Chart No. 1-style symbol scavenger: "+run.pct+"% ("+run.correct+"/"+run.total+"). Misses: "+(run.misses.length?run.misses.join(", "):"none")+".",next:run.misses.length?"Review Chart No. 1 categories for the weak symbol topics, then rerun the lab.":"Open a real local training chart and identify depths, hazards, lights, notes, and restricted areas with an instructor."});
+  try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("symbolFeedback").innerHTML+="<p><strong>Saved latest symbol lab to local logbook.</strong></p>";if(window.va)window.va("event","chartwork_symbol_logbook",{pct:run.pct})}catch(err){document.getElementById("symbolFeedback").innerHTML+="<p>Could not save symbol lab to the logbook in this browser.</p>"}
+}
 function routeRuns(){return Array.isArray(chartState.routeRuns)?chartState.routeRuns:[]}
 function routeBest(){return routeRuns().reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0)}
 function routeSvg(route,selected){
@@ -324,7 +471,7 @@ function pickChart(i){if(!session)return;const q=session.order[session.index],ok
 function finishChartDrill(){const pct=Math.round(session.correct/session.total*100);session.answers.forEach(function(answer){if(answer.ok){if(chartState.misses&&chartState.misses[answer.id])delete chartState.misses[answer.id]}else{chartState.misses=chartState.misses&&typeof chartState.misses==="object"?chartState.misses:{};const existing=chartState.misses[answer.id]||{};chartState.misses[answer.id]={topic:answer.topic,prompt:answer.prompt,count:(Number(existing.count)||0)+1,lastMiss:new Date().toISOString()}}});const run={date:new Date().toISOString(),mode:session.mode,correct:session.correct,total:session.total,pct:pct,topics:[...new Set(session.answers.map(function(answer){return answer.topic}))],misses:session.answers.filter(function(answer){return !answer.ok}).map(function(answer){return answer.id})};chartState.runs=Array.isArray(chartState.runs)?chartState.runs:[];chartState.runs.unshift(run);chartState.runs=chartState.runs.slice(0,12);saveChartState();document.getElementById("scoreBox").textContent=session.correct+"/"+session.total;document.getElementById("topicBox").textContent=session.mode;document.getElementById("questionBox").textContent="done";document.getElementById("quizStage").innerHTML="<h2 style='margin-top:0'>Chartwork report: "+pct+"%</h2><p>You answered "+session.correct+" of "+session.total+" correctly. "+(run.misses.length?run.misses.length+" weak topics were saved for review.":"No misses were saved.")+"</p><p><button class='btn' onclick='startChartDrill(\"mixed\")'>Run another drill</button><button class='btn secondary' onclick='startChartDrill(\"weak\")'>Review weak topics</button><button class='btn secondary' onclick='saveChartRunToLogbook()'>Save latest to logbook</button></p>";if(window.va)window.va("event","chartwork_drill_saved",{mode:session.mode,pct:pct,misses:run.misses.length});session=null;renderChartStats()}
 function saveChartRunToLogbook(){const run=Array.isArray(chartState.runs)?chartState.runs[0]:null;if(!run){document.getElementById("quizStage").insertAdjacentHTML("beforeend","<p class='callout'>Run a chartwork drill first.</p>");return}let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Chartwork trainer",location:"Browser chartwork drill",hours:0,weather:"",confidence:run.pct>=85?4:run.pct>=70?3:2,skills:["chartwork","navigation planning","aids to navigation","anchor scope"],notes:"Chartwork "+run.mode+" drill: "+run.pct+"% ("+run.correct+"/"+run.total+"). Topics: "+run.topics.join(", ")+".",next:run.misses.length?"Review weak chartwork topics and repeat the drill.":"Apply the same checks to a real local chart with an instructor."});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("quizStage").insertAdjacentHTML("beforeend","<p class='callout'><strong>Saved latest chartwork run to local logbook.</strong></p>");if(window.va)window.va("event","chartwork_saved_to_logbook",{pct:run.pct});}catch(err){document.getElementById("quizStage").insertAdjacentHTML("beforeend","<p class='callout'>Could not save to logbook in this browser.</p>")}}
 function renderIntro(){document.getElementById("scoreBox").textContent="0/0";document.getElementById("topicBox").textContent="mixed";document.getElementById("questionBox").textContent="-";document.getElementById("quizStage").innerHTML="<div class='callout'><strong>Start with mixed drill.</strong> It covers buoyage, safe water, bearings, distance/speed/time, scope, chart hazards, and current. Use weak review after a saved run.</div>"}
-solveSdt();bearingCalc();scopeCalc();calcCurrent();renderIntro();renderChartStats();renderRouteChallenge();
+solveSdt();bearingCalc();scopeCalc();calcCurrent();renderIntro();renderChartStats();renderSymbolLab();renderRouteChallenge();
 </script>
 <!-- Offline support -->
 <script>
