@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ASA 101 Crew Role Rotation Board & Call Simulator</title>
-<meta name="description" content="Build a saved ASA 101 crew role rotation board and practice scored cockpit call-and-response scenarios for helm, trim, lookout, safety, weather, crew-overboard, and dockline jobs.">
+<title>ASA 101 Crew Role Rotation Board, Call Simulator & Crew Response Checkoff</title>
+<meta name="description" content="Build a saved ASA 101 crew role rotation board, practice scored cockpit call-and-response scenarios, and save a multi-station crew-response checkoff for helm, trim, lookout, safety, weather, crew-overboard, and dockline jobs.">
 <link rel="canonical" href="https://sailingtrainer.com/crew-roles">
-<meta property="og:title" content="ASA 101 Crew Role Rotation Board & Call Simulator">
-<meta property="og:description" content="Assign crew jobs and practice scored cockpit calls for tacks, traffic, gusts, docklines, weather triggers, and crew-overboard roles.">
+<meta property="og:title" content="ASA 101 Crew Role Rotation Board, Call Simulator & Crew Response Checkoff">
+<meta property="og:description" content="Assign crew jobs, practice scored cockpit calls, and save a crew-response checkoff for tacks, traffic, gusts, docklines, weather triggers, and crew-overboard roles.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -20,8 +20,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ASA 101 Crew Role Rotation Board & Call Simulator">
-<meta name="twitter:description" content="Saved crew coordination practice for role rotations, cockpit calls, weak-role review, and logbook export.">
+<meta name="twitter:title" content="ASA 101 Crew Role Rotation Board, Call Simulator & Crew Response Checkoff">
+<meta name="twitter:description" content="Saved crew coordination practice for role rotations, cockpit calls, multi-station response checkoffs, weak-role review, and logbook export.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -60,7 +60,7 @@ textarea{min-height:98px;resize:vertical}
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/crew-roles#learning-resource","url":"https://sailingtrainer.com/crew-roles","name":"ASA 101 Crew Role Rotation Board and Call Simulator","headline":"ASA 101 Crew Role Rotation Board and Call Simulator","description":"Build a saved ASA 101 crew role rotation board and practice scored cockpit call-and-response scenarios for helm, trim, lookout, safety, weather, crew-overboard, and dockline jobs.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Practice activity","Worksheet","Simulation","Quiz"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"basic keelboat sailing"},{"@type":"Thing","name":"crew coordination"},{"@type":"Thing","name":"helm commands"}],"teaches":["crew coordination","helm commands","crew responses","line handling","lookout duties","crew-overboard roles","docking roles","weather trigger calls"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/crew-roles#learning-resource","url":"https://sailingtrainer.com/crew-roles","name":"ASA 101 Crew Role Rotation Board and Crew Response Checkoff","headline":"ASA 101 Crew Role Rotation Board, Call Simulator and Crew Response Checkoff","description":"Build a saved ASA 101 crew role rotation board, practice scored cockpit call-and-response scenarios, and save a multi-station crew-response checkoff for helm, trim, lookout, safety, weather, crew-overboard, and dockline jobs.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Practice activity","Worksheet","Simulation","Quiz","Assessment"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"basic keelboat sailing"},{"@type":"Thing","name":"crew coordination"},{"@type":"Thing","name":"helm commands"}],"teaches":["crew coordination","helm commands","crew responses","line handling","lookout duties","crew-overboard roles","docking roles","weather trigger calls"],"assesses":["ASA 101 crew responses and actions","role-specific cockpit communication","lookout and line-handling calls"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -77,8 +77,8 @@ textarea{min-height:98px;resize:vertical}
   <a href="/logbook">Logbook</a>
 </header>
 <main>
-<h1>ASA 101 crew role rotation board and call simulator</h1>
-<p class="lead">Practice like a crew, not a passenger list. Build a rotation for helm, trim, lookout, navigator, safety observer, and dockline jobs, then rehearse the exact cockpit calls that keep maneuvers controlled.</p>
+<h1>ASA 101 crew role rotation board, call simulator, and response checkoff</h1>
+<p class="lead">Practice like a crew, not a passenger list. Build a rotation for helm, trim, lookout, navigator, safety observer, and dockline jobs, rehearse the exact cockpit calls, then save a crew-response checkoff that proves the calls hold together across a full maneuver set.</p>
 
 <div class="callout"><strong>Why this matters:</strong> beginner keelboat standards expect both skipper and crew ability. Good role rotation makes every student give commands, respond correctly, trim, watch traffic, handle lines, and brief safety. The call simulator turns those standards into scored, repeatable cockpit decisions.</div>
 
@@ -87,6 +87,8 @@ textarea{min-height:98px;resize:vertical}
   <div class="stat"><span class="mini">Completed rotations</span><b id="completeBox">0</b></div>
   <div class="stat"><span class="mini">Call reps</span><b id="callRepBox">0</b></div>
   <div class="stat"><span class="mini">Best call</span><b id="callBestBox">0%</b></div>
+  <div class="stat"><span class="mini">Checkoffs</span><b id="responseRunBox">0</b></div>
+  <div class="stat"><span class="mini">Best checkoff</span><b id="responseBestBox">0%</b></div>
   <div class="stat"><span class="mini">Weak roles</span><b id="weakRoleBox">0</b></div>
   <div class="stat"><span class="mini">Crew size</span><b id="crewBox">0</b></div>
   <div class="stat"><span class="mini">Drills in plan</span><b id="drillBox">0</b></div>
@@ -110,6 +112,13 @@ textarea{min-height:98px;resize:vertical}
   </div>
   <h3>Weak call review</h3>
   <div id="weakCallStage" class="weak-list"></div>
+</section>
+
+<section class="card" id="responseCheckoff">
+  <h2 style="margin-top:0">Crew-response checkoff</h2>
+  <p class="mini">A multi-station checkoff for the ASA 101 crew-actions standard: respond clearly, name hazards, keep the boat under control, and perform the assigned role during tacks, traffic, crew-overboard, docking, gust, and weather-return situations.</p>
+  <div id="responseStage"></div>
+  <p class="toolbar"><button class="btn" onclick="startResponseCheckoff()">Start crew-response checkoff</button><button class="btn secondary" onclick="queueResponseCheckoffWeak()">Queue weak response drills</button><button class="btn secondary" onclick="saveResponseCheckoffToLogbook()">Save checkoff to logbook</button></p>
 </section>
 
 <section class="card">
@@ -204,18 +213,25 @@ const CALL_SCENARIOS=[
     {text:"The forecast did not mention a warning, so keep sailing.",score:30,why:"The actual sky and water still matter. Forecasts do not replace onboard judgment."}
   ]}
 ];
+const RESPONSE_CHECKOFF_IDS=["not-ready-tack","traffic-lookout","cob-pointer","dockline-fender","gust-main-trim","weather-return"];
 let store=loadStore();
 let currentCallIndex=0;
 let lastCallRun=null;
+let responseCheckoff={active:false,index:0,answers:[]};
 function loadStore(){try{const parsed=JSON.parse(localStorage.getItem(KEY)||"{}");return parsed&&typeof parsed==="object"?parsed:{}}catch(err){return{}}}
 function writeStore(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(err){}}
 function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function slug(value){return String(value||"crew-response").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,70)||"crew-response"}
 function countMap(value){return value&&typeof value==="object"?Object.keys(value).length:0}
 function names(){const raw=document.getElementById("crewNames").value.split(/\n|,/).map(function(name){return name.trim()}).filter(Boolean);return raw.length?raw:["Skipper","Crew A","Crew B"]}
 function libraryDrills(){try{const saved=JSON.parse(localStorage.getItem(DRILL_KEY)||"{}");return Array.isArray(saved.queue)?saved.queue.map(function(item){return item&&item.title?item.title:String(item)}).filter(Boolean):[]}catch(err){return[]}}
 function selectedDrills(){const focus=document.getElementById("focus").value, source=document.getElementById("source").value, lib=libraryDrills();return source==="library"&&lib.length?lib.slice(0,8):DEFAULT_DRILLS[focus].slice()}
 function rotationPlan(){const crew=names(), drills=selectedDrills();return drills.map(function(drill,index){const assignments={};ROLE_DEFS.forEach(function(role,rIndex){const person=crew[(index+rIndex)%crew.length];assignments[role.id]=person});return{index:index+1,drill,assignments,complete:!!(store.completed&&store.completed[index])}})}
-function callStats(){const runs=Array.isArray(store.callRuns)?store.callRuns:[];return{runs:runs.length,best:runs.reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0),weak:countMap(store.misses)}}
+function bestPct(runs){return(Array.isArray(runs)?runs:[]).reduce(function(max,run){return Math.max(max,Number(run&&run.pct)||0)},0)}
+function callStats(){const runs=Array.isArray(store.callRuns)?store.callRuns:[], response=responseRuns();return{runs:runs.length,best:bestPct(runs),responseRuns:response.length,responseBest:bestPct(response),weak:Math.max(countMap(store.misses),countMap(store.responseWeak))}}
+function scenarioById(id){return CALL_SCENARIOS.find(function(item){return item.id===id})||CALL_SCENARIOS[0]}
+function responseRuns(){return Array.isArray(store.responseRuns)?store.responseRuns:[]}
+function responseWeakRows(){const weak=store.responseWeak&&typeof store.responseWeak==="object"?store.responseWeak:{};return Object.keys(weak).map(function(key){return weak[key]}).filter(Boolean)}
 function callSceneSvg(scenario){
   const label=esc(scenario.role), title=esc(scenario.title);
   const extras={
@@ -282,6 +298,75 @@ function chooseCall(index){
   render();
 }
 function nextCall(){currentCallIndex=(currentCallIndex+1)%CALL_SCENARIOS.length;lastCallRun=null;renderCall()}
+function startResponseCheckoff(){responseCheckoff={active:true,index:0,answers:[]};setStatus("Crew-response checkoff started.");if(window.va)window.va("event","crew_response_checkoff_started");renderResponseCheckoff()}
+function responseIntroHtml(){
+  const runs=responseRuns(), latest=store.latestResponseCheckoff||runs[0]||null, weak=responseWeakRows();
+  return "<div class='statbar'><div class='stat'><span class='mini'>Saved checkoffs</span><b>"+runs.length+"</b></div><div class='stat'><span class='mini'>Best checkoff</span><b>"+bestPct(runs)+"%</b></div><div class='stat'><span class='mini'>Weak checkoff calls</span><b>"+weak.length+"</b></div><div class='stat'><span class='mini'>Latest</span><b>"+(latest?latest.pct+"%":"none")+"</b></div></div>"+
+    (latest?"<p class='callout'><strong>Latest checkoff saved: "+latest.pct+"%.</strong> "+latest.stations+" stations, "+(Array.isArray(latest.missed)?latest.missed.length:0)+" weak response"+((latest.missed||[]).length===1?"":"s")+".</p>":"<p class='callout'><strong>No crew-response checkoff saved yet.</strong> Run one full station set to prove crew-role responses beyond single prompts.</p>")+
+    (weak.length?"<div class='weak-list'>"+weak.slice(0,6).map(function(row){return"<article class='card'><h4 style='margin:0 0 6px'>"+esc(row.topic||row.title)+"</h4><p class='mini'>"+(Number(row.count)||1)+" miss"+((Number(row.count)||1)===1?"":"es")+(row.role?" · "+esc(row.role):"")+"</p><p>"+esc(row.fix||row.prompt||"Repeat this crew response until it is automatic.")+"</p></article>"}).join("")+"</div>":"<p class='mini'>No weak crew-response checkoff calls saved.</p>");
+}
+function renderResponseCheckoff(){
+  const stage=document.getElementById("responseStage");
+  if(!stage)return;
+  if(!responseCheckoff.active){stage.innerHTML=responseIntroHtml();return}
+  const total=RESPONSE_CHECKOFF_IDS.length, scenario=scenarioById(RESPONSE_CHECKOFF_IDS[responseCheckoff.index]), answered=responseCheckoff.answers.length, current=answered+1;
+  stage.innerHTML="<p class='mini'>Station "+current+" of "+total+" · "+esc(scenario.standard)+" · "+esc(scenario.role)+"</p><div class='call-layout'><div class='cockpit-scene' aria-label='Crew-response checkoff station'>"+callSceneSvg(scenario)+"</div><div class='call-panel'><h3 style='margin-top:0'>"+esc(scenario.title)+"</h3><p>"+esc(scenario.prompt)+"</p><div class='call-feed'>"+scenario.cues.map(function(cue){return"<span class='role-chip'><strong>cue</strong> "+esc(cue)+"</span>"}).join("")+"</div><div class='choice-grid'>"+scenario.choices.map(function(choice,index){return"<button onclick='chooseResponseCheckoff("+index+")'><strong>"+esc(choice.text)+"</strong></button>"}).join("")+"</div></div></div><p class='mini'>Saved answers this run: "+answered+"/"+total+". The checkoff saves automatically after the final station.</p>";
+}
+function chooseResponseCheckoff(index){
+  if(!responseCheckoff.active)return;
+  const scenario=scenarioById(RESPONSE_CHECKOFF_IDS[responseCheckoff.index]), choice=scenario.choices[index];
+  if(!choice)return;
+  responseCheckoff.answers.push({id:scenario.id,title:scenario.title,role:scenario.role,standard:scenario.standard,choice:choice.text,score:Number(choice.score)||0,why:choice.why,fix:scenario.fix,topic:scenario.weakTitle,critical:(Number(choice.score)||0)<50});
+  responseCheckoff.index+=1;
+  if(responseCheckoff.index>=RESPONSE_CHECKOFF_IDS.length){saveResponseCheckoff();return}
+  renderResponseCheckoff();
+}
+function saveResponseCheckoff(){
+  const answers=responseCheckoff.answers.slice();
+  if(!answers.length)return;
+  const pct=Math.round(answers.reduce(function(sum,row){return sum+(Number(row.score)||0)},0)/answers.length), missed=answers.filter(function(row){return Number(row.score)<100});
+  const run={id:Date.now(),date:new Date().toISOString(),title:"Crew-response checkoff",stations:answers.length,pct:pct,critical:missed.filter(function(row){return row.critical}).length,answers:answers,missed:missed.map(function(row){return{id:row.id,title:row.title,topic:row.topic,role:row.role,score:row.score,choice:row.choice,why:row.why,fix:row.fix,critical:row.critical}})};
+  store.responseRuns=Array.isArray(store.responseRuns)?store.responseRuns:[];
+  store.responseRuns.unshift(run);
+  store.responseRuns=store.responseRuns.slice(0,30);
+  store.latestResponseCheckoff=run;
+  if(missed.length){
+    store.responseWeak=store.responseWeak&&typeof store.responseWeak==="object"?store.responseWeak:{};
+    store.misses=store.misses&&typeof store.misses==="object"?store.misses:{};
+    missed.forEach(function(row){
+      const key="response-"+row.id, prior=store.responseWeak[key]&&typeof store.responseWeak[key]==="object"?store.responseWeak[key]:{};
+      const weak={count:(Number(prior.count)||0)+1,title:row.topic,topic:row.topic,prompt:row.title,station:row.title,role:row.role,fix:row.fix,critical:row.critical};
+      store.responseWeak[key]=weak;
+      store.misses[key]=weak;
+    });
+  }
+  store.updatedAt=run.date;
+  responseCheckoff={active:false,index:0,answers:[]};
+  writeStore();
+  setStatus("Crew-response checkoff saved: "+run.pct+"%.");
+  if(window.va)window.va("event","crew_response_checkoff_saved",{pct:run.pct,misses:missed.length});
+  render();
+}
+function queueResponseCheckoffWeak(){
+  const stage=document.getElementById("responseStage"), latest=store.latestResponseCheckoff||responseRuns()[0]||null;
+  const weak=((latest&&Array.isArray(latest.missed)&&latest.missed.length)?latest.missed:responseWeakRows()).filter(Boolean);
+  if(!weak.length){if(stage)stage.insertAdjacentHTML("beforeend","<p class='callout'>No weak crew-response calls to queue.</p>");return}
+  let drillStore={};try{drillStore=JSON.parse(localStorage.getItem(DRILL_KEY)||"{}")||{}}catch(err){drillStore={}}
+  const queue=Array.isArray(drillStore.queue)?drillStore.queue.slice():[], incoming=[];
+  weak.slice(0,6).forEach(function(row){
+    const id="crew-response-checkoff-"+slug(row.topic||row.title||row.id);
+    if(queue.some(function(item){return item&&item.id===id})||incoming.some(function(item){return item.id===id}))return;
+    incoming.push({id:id,area:"crew",areaLabel:"Crew roles",level:row.critical?"targeted":"maintenance",water:"dockside rehearsal or protected water with instructor",minutes:12,title:"Crew response repair: "+(row.topic||row.title||"crew call"),brief:"Repair the crew-response miss: "+(row.title||row.prompt||"repeat the assigned role call")+".",setup:"Open /crew-roles#responseCheckoff and rehearse the assigned role, hazard, call, and action before answering.",reps:row.fix||"Repeat the response checkoff station until the safe cockpit call is automatic.",proof:"Save a crew-response checkoff at 80%+ with no weak response calls.",link:"/crew-roles#responseCheckoff",reason:"Generated by the crew-response checkoff."});
+  });
+  if(!incoming.length){if(stage)stage.insertAdjacentHTML("beforeend","<p class='callout'>Those crew-response repairs are already queued.</p>");return}
+  drillStore.queue=incoming.concat(queue).slice(0,18);
+  drillStore.updatedAt=new Date().toISOString();
+  try{localStorage.setItem(DRILL_KEY,JSON.stringify(drillStore));store.responseQueueSaves=(Number(store.responseQueueSaves)||0)+incoming.length;writeStore();render();if(stage)stage.insertAdjacentHTML("beforeend","<p class='callout'><strong>Queued "+incoming.length+" crew-response repair drill"+(incoming.length===1?"":"s")+" in the drill library.</strong></p>");if(window.va)window.va("event","crew_response_drills_queued",{count:incoming.length})}catch(err){if(stage)stage.insertAdjacentHTML("beforeend","<p class='callout'>Could not queue crew-response drills in this browser.</p>")}}
+function saveResponseCheckoffToLogbook(){
+  const run=store.latestResponseCheckoff||responseRuns()[0]||null;
+  if(!run){const stage=document.getElementById("responseStage");if(stage)stage.insertAdjacentHTML("beforeend","<p class='callout'>Save a crew-response checkoff first.</p>");return}
+  const missed=Array.isArray(run.missed)?run.missed:[];
+  try{const logs=readLogs();logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Crew-response checkoff",location:"Browser crew-role checkoff",hours:0,weather:"Not set",confidence:run.pct>=85?4:run.pct>=70?3:2,skills:["crew responses","crew coordination","helm commands","lookout","line handling","crew overboard"],notes:"Crew-response checkoff: "+run.pct+"% across "+run.stations+" stations. Misses: "+missed.length+".",next:run.pct>=85?"Practice the same assigned-role calls during the next instructor-approved maneuver block.":"Repeat the crew-response checkoff and queue weak role calls to the drill library."});localStorage.setItem(LOG_KEY,JSON.stringify(logs));const stage=document.getElementById("responseStage");if(stage)stage.insertAdjacentHTML("beforeend","<p class='callout'><strong>Saved crew-response checkoff to local logbook.</strong></p>");if(window.va)window.va("event","crew_response_checkoff_logbook_saved",{pct:run.pct})}catch(err){const stage=document.getElementById("responseStage");if(stage)stage.insertAdjacentHTML("beforeend","<p class='callout'>Could not save crew-response checkoff to logbook in this browser.</p>")}}
 function render(){
   const plan=rotationPlan(), crew=names(), stats=callStats();
   document.getElementById("crewBox").textContent=crew.length;
@@ -290,12 +375,15 @@ function render(){
   document.getElementById("completeBox").textContent=store.completed&&typeof store.completed==="object"?Object.keys(store.completed).length:0;
   document.getElementById("callRepBox").textContent=stats.runs;
   document.getElementById("callBestBox").textContent=stats.best+"%";
+  document.getElementById("responseRunBox").textContent=stats.responseRuns;
+  document.getElementById("responseBestBox").textContent=stats.responseBest+"%";
   document.getElementById("weakRoleBox").textContent=stats.weak;
   document.getElementById("focusBox").textContent=document.getElementById("focus").selectedOptions[0].textContent;
   document.getElementById("rotationStage").innerHTML=tableHtml(plan);
   document.getElementById("scriptStage").innerHTML=ROLE_DEFS.map(function(role){return"<article class='card'><h3 style='margin-top:0'>"+esc(role.name)+"</h3><p>"+esc(role.script)+"</p></article>"}).join("");
   document.getElementById("briefStage").textContent=briefText(plan);
   renderCall();
+  renderResponseCheckoff();
   renderWeakCalls();
 }
 function tableHtml(plan){return"<table class='role-table'><thead><tr><th>Done</th><th>Drill</th>"+ROLE_DEFS.map(function(role){return"<th>"+esc(role.name)+"</th>"}).join("")+"</tr></thead><tbody>"+plan.map(function(row,i){return"<tr><td><input type='checkbox' "+(row.complete?"checked":"")+" onchange='toggleComplete("+i+",this.checked)'></td><td><strong>"+row.index+". "+esc(row.drill)+"</strong></td>"+ROLE_DEFS.map(function(role){return"<td>"+esc(row.assignments[role.id])+"</td>"}).join("")+"</tr>"}).join("")+"</tbody></table>"}
@@ -308,7 +396,7 @@ async function copyBrief(){try{await navigator.clipboard.writeText(briefText(rot
 function readLogs(){try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");return Array.isArray(raw)?raw:[]}catch(err){return[]}}
 function saveCallToLogbook(){const run=store.latestCall||lastCallRun;if(!run){setStatus("Answer one cockpit-call scenario before saving it to the logbook.");return}try{const logs=readLogs();logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Crew-call simulator",location:"Browser role practice",hours:0.1,weather:"Not set",confidence:run.pct>=80?4:2,skills:["crew communication","crew roles",run.role,run.standard],notes:"Crew-call rep: "+run.title+". Chosen response: "+run.choice+". Score: "+run.pct+"%. "+run.why,next:run.pct>=100?"Repeat a different crew-role call and then practice it afloat.":run.fix});localStorage.setItem(LOG_KEY,JSON.stringify(logs));setStatus("Saved latest crew-call rep to local logbook.");if(window.va)window.va("event","crew_roles_call_logbook_saved",{pct:run.pct,role:run.role});}catch(err){setStatus("Could not save call rep to logbook in this browser.")}}
 function saveToLogbook(){const plan=currentPlan();try{const logs=readLogs();logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Crew-role rotation",location:"Practice plan",hours:Math.round(plan.drills.length*0.2*10)/10,weather:"Not set",confidence:2,skills:["crew roles","helm commands","crew coordination","lookout","line handling"],notes:"Crew-role plan for "+plan.focusLabel+": "+plan.drills.join("; ")+". Crew: "+plan.crew.join(", ")+".",next:"Run the role rotation on the next practice sail and mark completed rotations after docking."});localStorage.setItem(LOG_KEY,JSON.stringify(logs));setStatus("Saved crew-role plan to local logbook.");if(window.va)window.va("event","crew_roles_logbook_saved",{drills:plan.drills.length});}catch(err){setStatus("Could not save to logbook in this browser.")}}
-function clearCrewRoles(){if(!confirm("Clear saved crew-role plans, call runs, weak roles, and completed rotations from this browser?"))return;localStorage.removeItem(KEY);store={};lastCallRun=null;setStatus("Cleared saved crew-role data.");render()}
+function clearCrewRoles(){if(!confirm("Clear saved crew-role plans, call runs, response checkoffs, weak roles, and completed rotations from this browser?"))return;localStorage.removeItem(KEY);store={};lastCallRun=null;responseCheckoff={active:false,index:0,answers:[]};setStatus("Cleared saved crew-role data.");render()}
 function setStatus(text){document.getElementById("statusBox").textContent=text}
 function hydrate(){if(store.latestPlan&&Array.isArray(store.latestPlan.crew)){document.getElementById("crewNames").value=store.latestPlan.crew.join("\n");document.getElementById("focus").value=store.latestPlan.focus||"balanced";document.getElementById("interval").value=store.latestPlan.interval||"drill"}render()}
 hydrate();
