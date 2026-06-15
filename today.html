@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ASA 101 Today Plan - Daily Sailing Training Loop</title>
-<meta name="description" content="Generate a saved daily ASA 101 sailing training plan from your browser progress. Build a focused Learn, Recall, Simulate, Plan, and Prove loop with drill-library handoff, logbook export, and readiness integration.">
+<meta name="description" content="Generate a saved daily ASA 101 sailing training plan from your browser progress and study contract. Build a focused Learn, Recall, Simulate, Plan, and Prove loop with proof-gate tasks, drill-library handoff, logbook export, and readiness integration.">
 <link rel="canonical" href="https://sailingtrainer.com/today">
 <meta property="og:title" content="ASA 101 Today Plan">
-<meta property="og:description" content="A focused daily sailing training plan that turns saved ASA 101 progress into the next short learning loop.">
+<meta property="og:description" content="A focused daily sailing training plan that turns saved ASA 101 progress and study-contract proof gates into the next short learning loop.">
 <meta property="og:type" content="article">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#146a8c">
@@ -20,7 +20,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ASA 101 Today Plan">
-<meta name="twitter:description" content="Generate today's focused ASA 101 Learn, Recall, Simulate, Plan, and Prove loop from saved progress.">
+<meta name="twitter:description" content="Generate today's focused ASA 101 Learn, Recall, Simulate, Plan, and Prove loop from saved progress and study-contract gates.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
 <link rel="manifest" href="/site.webmanifest">
@@ -29,11 +29,11 @@
 <link rel="stylesheet" href="/site.css">
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["LearningResource","WebApplication"],"@id":"https://sailingtrainer.com/today#app","url":"https://sailingtrainer.com/today","name":"ASA 101 Today Plan","headline":"ASA 101 Today Plan - Daily Sailing Training Loop","description":"Generate a saved daily ASA 101 sailing training plan from browser progress. Build a focused Learn, Recall, Simulate, Plan, and Prove loop with drill-library handoff, logbook export, and readiness integration.","applicationCategory":"EducationalApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Learning path","Practice activity","Progress dashboard"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"daily sailing practice"},{"@type":"Thing","name":"retrieval practice"},{"@type":"Thing","name":"basic keelboat sailing"},{"@type":"Thing","name":"sailing simulator"},{"@type":"Thing","name":"sailing drill library"},{"@type":"Thing","name":"go/no-go sailing decisions"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["LearningResource","WebApplication"],"@id":"https://sailingtrainer.com/today#app","url":"https://sailingtrainer.com/today","name":"ASA 101 Today Plan","headline":"ASA 101 Today Plan - Daily Sailing Training Loop","description":"Generate a saved daily ASA 101 sailing training plan from browser progress and study-contract proof gates. Build a focused Learn, Recall, Simulate, Plan, and Prove loop with drill-library handoff, logbook export, and readiness integration.","applicationCategory":"EducationalApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Learning path","Practice activity","Study contract","Progress dashboard"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"ASA 101 study contract"},{"@type":"Thing","name":"daily sailing practice"},{"@type":"Thing","name":"retrieval practice"},{"@type":"Thing","name":"basic keelboat sailing"},{"@type":"Thing","name":"sailing simulator"},{"@type":"Thing","name":"sailing drill library"},{"@type":"Thing","name":"go/no-go sailing decisions"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <style>
 .today-board{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(270px,.92fr);gap:16px;align-items:start}
 .today-visual{border:1px solid var(--border);border-radius:8px;background:linear-gradient(180deg,#2b6e91,#174861);color:#fff;min-height:270px;padding:14px;position:relative;overflow:hidden}
-.today-visual:before{content:"";position:absolute;left:-6%;right:-6%;bottom:-44px;height:110px;background:rgba(238,230,198,.38);transform:rotate(-2deg)}
+.today-visual:before{content:"";position:absolute;left:0;right:0;bottom:-44px;height:110px;background:rgba(238,230,198,.38);transform:rotate(-2deg) scaleX(1.12)}
 .today-visual svg{display:block;width:100%;height:auto;position:relative;z-index:1}
 .today-kpis{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
 .today-kpis div{border:1px solid rgba(255,255,255,.38);border-radius:8px;padding:8px;background:rgba(255,255,255,.12)}
@@ -48,6 +48,10 @@
 .task-actions a,.task-actions button{border:1px solid var(--border);border-radius:8px;background:var(--midbg);color:var(--text);padding:7px 10px;text-decoration:none;font:inherit;font-size:14px;cursor:pointer}
 .task-actions a:hover,.task-actions button:hover{border-color:var(--accent)}
 .focus-timer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.contract-strip{border:1px solid var(--border);border-radius:8px;background:var(--midbg);padding:9px 10px;margin-top:8px;font-size:14px}
+.contract-strip a{color:var(--accent);text-decoration:none;font-weight:600}
+.contract-strip b{display:inline-block;margin-right:6px}
+.stat code{white-space:normal;overflow-wrap:anywhere}
 .focus-timer .timer-box{border:1px solid var(--border);border-radius:8px;background:var(--midbg);padding:10px}
 .timer-readout{font-size:26px;font-weight:700}
 .source-strip a{display:inline-block;margin:4px 8px 4px 0}
@@ -73,13 +77,14 @@
 </header>
 <main>
 <h1>ASA 101 today plan</h1>
-<p class="lead">A short daily training loop for a large trainer. Generate one focused route from your saved progress, then finish enough Learn, Recall, Simulate, Plan, and Prove reps to move the next real sail forward.</p>
+<p class="lead">A short daily training loop for a large trainer. Generate one focused route from saved progress and your study contract, then finish enough Learn, Recall, Simulate, Plan, and Prove reps to move the next real sail forward.</p>
 
 <div class="statbar">
   <div class="stat"><span class="mini">Saved plans</span><b id="planCountBox">0</b></div>
   <div class="stat"><span class="mini">Today</span><b id="todayStatusBox">not saved</b></div>
   <div class="stat"><span class="mini">Complete</span><b id="completeBox">0/0</b></div>
   <div class="stat"><span class="mini">Focus</span><b id="focusBox">adaptive</b></div>
+  <div class="stat"><span class="mini">Contract gate</span><b id="contractGateBox">none</b></div>
   <div class="stat"><span class="mini">VDS proof</span><b id="vdsProofBox">0%</b></div>
   <div class="stat"><span class="mini">Storage</span><b><code>asa101.todayPlan.v1</code></b></div>
 </div>
@@ -119,6 +124,7 @@
       <button class="btn secondary" onclick="savePlanToLogbook()">Save to logbook</button>
     </p>
     <div id="statusLine" class="mini"></div>
+    <div id="contractStrip" class="contract-strip"></div>
   </div>
   <div class="today-visual" aria-label="Today training loop visual">
     <svg viewBox="0 0 360 210" role="img">
@@ -186,7 +192,7 @@
   <p><a href="/">Trainer</a> · <a href="/sail-day">Sail day</a> · <a href="/today">Today plan</a> · <a href="/start-here">Start here</a> · <a href="/course-plan">Learning plan</a> · <a href="/readiness">Readiness</a> · <a href="/learning-map">Learning map</a> · <a href="/drill-library">Drill library</a> · <a href="/logbook">Logbook</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/callumreid/asa101-trainer">GitHub</a></p>
 </footer>
 <script>
-const TODAY_KEY="asa101.todayPlan.v1", DRILL_KEY="asa101.drillLibrary.v1", LOG_KEY="asa101.logbook.v1";
+const TODAY_KEY="asa101.todayPlan.v1", CONTRACT_KEY="asa101.studyContract.v1", DRILL_KEY="asa101.drillLibrary.v1", LOG_KEY="asa101.logbook.v1";
 let activePlan=null,timer=null,timerRemaining=0,timerInitial=0,timerTaskId="";
 function $(id){return document.getElementById(id)}
 function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
@@ -202,6 +208,17 @@ function progressSnapshot(){
   const simMissions=sim.missions&&typeof sim.missions==="object"?Object.values(sim.missions):[], simAttempts=simMissions.reduce(function(sum,row){return sum+(Number(row.attempts)||0)},0), simBest=simMissions.reduce(function(max,row){return Math.max(max,Number(row.best)||0)},0);
   const testRuns=Array.isArray(tests.sessions)?tests.sessions:[], certRuns=Array.isArray(tests.certRuns)?tests.certRuns:[], goRuns=Array.isArray(go.runs)?go.runs:[], vesselRuns=Array.isArray(vessel.runs)?vessel.runs:[], safetyRuns=Array.isArray(safety.runs)?safety.runs:[], legalRuns=Array.isArray(safety.legalRuns)?safety.legalRuns:[], emergencyRuns=Array.isArray(safety.emergencyRuns)?safety.emergencyRuns:[], vdsRuns=Array.isArray(safety.vdsRuns)?safety.vdsRuns:[], checkrideRuns=Array.isArray(checkride.sessions)?checkride.sessions:[], mockRuns=Array.isArray(checkride.mockRuns)?checkride.mockRuns:[], finalRuns=(Array.isArray(finalSail.runs)?finalSail.runs:[]).concat(Array.isArray(finalSail.timelineRuns)?finalSail.timelineRuns:[],Array.isArray(finalSail.skillRuns)?finalSail.skillRuns:[]);
   return{startSaved:!!start.latest,startWeak:start.latest&&Array.isArray(start.latest.weak)?start.latest.weak.length:0,lessonRead:countObject(lesson.read),lessonChecks:Object.values(lesson.checks||{}).filter(function(row){return row&&row.correct}).length,lessonProved:countObject(lesson.proved),dailyDone:todayDaily,dailyStreak:Number(daily.streak)||0,testRuns:testRuns.length,testBest:bestPct(testRuns),certRuns:certRuns.length,certBest:bestPct(certRuns),goRuns:goRuns.length,goBest:bestPct(goRuns),goWeak:countObject(go.weak),vesselRuns:vesselRuns.length,vesselBest:bestPct(vesselRuns),vesselWeak:countObject(vessel.weak),simRuns:simAttempts,simBest:simBest,simWeak:countObject(sim.decisionWeak)+countObject(sim.maneuverWeak)+countObject(sim.customWeak),drillQueued:Array.isArray(drills.queue)?drills.queue.length:0,drillPracticed:countObject(drills.practiced),practicePlans:Array.isArray(practice.plans)?practice.plans.length:0,guidedRuns:Array.isArray(practice.guidedRuns)?practice.guidedRuns.length:0,weakSprints:Array.isArray(weak.sprints)?weak.sprints.length:0,safetyBest:Math.max(bestPct(safetyRuns),bestPct(legalRuns),bestPct(emergencyRuns),bestPct(vdsRuns)),legalRuns:legalRuns.length,emergencyRuns:emergencyRuns.length,vdsRuns:vdsRuns.length,vdsBest:bestPct(vdsRuns),vdsWeak:countObject(safety.vdsWeak),safetyChecks:countObject(safety.checked),checkrideRuns:checkrideRuns.length,mockRuns:mockRuns.length,finalRuns:finalRuns.length,finalBest:Math.max(bestPct(checkrideRuns),bestPct(mockRuns),bestPct(finalRuns)),logEntries:Array.isArray(logs)?logs.length:0,latestTest:latestPct(testRuns),latestGo:latestPct(goRuns),latestVessel:latestPct(vesselRuns)}
+}
+function contractSnapshot(){
+  const saved=readJson(CONTRACT_KEY,{}), latest=saved.latest||null, gates=latest&&Array.isArray(latest.gates)?latest.gates:[], open=gates.filter(function(gate){return gate&&!gate.done}), ready=gates.length-open.length, next=latest&&latest.nextGate?latest.nextGate:(open[0]||null);
+  return{contractSaved:!!latest,contractTarget:latest&&latest.targetDate?latest.targetDate:"",contractGoal:latest&&latest.goalLabel?latest.goalLabel:"",contractWeeklyMinutes:latest?Number(latest.weeklyMinutes)||0:0,contractReady:ready,contractTotal:gates.length,contractOpen:open.length,contractNextTitle:next&&next.title?next.title:"",contractNextHref:next&&next.href?next.href:"/course-plan#studyContract",contractNextProof:next&&next.proof?next.proof:"Open the saved study contract and complete the next proof gate.",contractNextMinutes:next&&next.minutes?Number(next.minutes)||15:15,contractQueueSaves:Number(saved.queueSaves)||0}
+}
+const rawProgressSnapshot=progressSnapshot;
+progressSnapshot=function(){return Object.assign(rawProgressSnapshot(),contractSnapshot())}
+function slugId(value){return String(value||"proof").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,48)||"proof"}
+function contractTask(progress){
+  if(!progress.contractSaved){return{type:"Plan",title:"Build ASA 101 study contract",body:"Set a target date, weekly minutes, water access, and seven proof gates before adding another broad training loop.",href:"/course-plan#studyContract",label:"Build contract",minutes:10,proof:"Save one study contract under asa101.studyContract.v1.",drillId:"today-study-contract",area:"planning"}}
+  return{type:"Prove",title:"Work study contract: "+(progress.contractNextTitle||"next proof gate"),body:"Your saved contract has "+progress.contractOpen+" open proof gate"+(progress.contractOpen===1?"":"s")+(progress.contractTarget?" before "+progress.contractTarget:"")+". Work the next linked gate or queue it before widening today's plan.",href:progress.contractNextHref||"/course-plan#studyContract",label:"Open proof gate",minutes:Math.max(8,Math.min(35,progress.contractNextMinutes||15)),proof:progress.contractNextProof,drillId:"today-contract-"+slugId(progress.contractNextTitle),area:"contract"}
 }
 function baseTasks(){
   return {
@@ -227,6 +244,7 @@ function planTasks(progress,controls){
   const T=baseTasks(), tasks=[];
   if(!progress.startSaved)addTask(tasks,T.start);
   else if(progress.startWeak>0)addTask(tasks,T.lesson);
+  if(!progress.contractSaved||progress.contractOpen>0)addTask(tasks,contractTask(progress));
   if(controls.focus==="written"){addTask(tasks,T.daily);addTask(tasks,T.dailyDrill);addTask(tasks,T.test)}
   if(controls.focus==="onwater"){addTask(tasks,T.sim);addTask(tasks,T.drill);addTask(tasks,controls.water==="dry"?T.practice:T.practice)}
   if(controls.focus==="safety"){addTask(tasks,T.go);addTask(tasks,T.vessel);addTask(tasks,T.safety)}
@@ -281,7 +299,9 @@ function savePlanToLogbook(){
   if(!activePlan)generatePlan(false);
   const logs=readJson(LOG_KEY,[]), entries=Array.isArray(logs)?logs:[], done=countDone(activePlan);
   const notes="Today plan "+activePlan.length+" min, focus "+activePlan.focus+": "+activePlan.tasks.map(function(task){return task.title+(activePlan.done&&activePlan.done[task.id]?" [done]":"")}).join("; ")+".";
-  entries.unshift({id:Date.now(),date:todayKey(),boat:"ASA 101 Today Plan",location:"Browser training plan",hours:activePlan.length/60,weather:"",confidence:done===activePlan.tasks.length?4:3,skills:["daily training plan","retrieval practice","ASA 101"],notes:notes,next:nextOpenTask(activePlan)});
+  const skills=["daily training plan","retrieval practice","ASA 101"];
+  if(activePlan.tasks.some(function(task){return (task.id&&task.id.indexOf("today-contract-")===0)||task.id==="today-study-contract"}))skills.push("study contract");
+  entries.unshift({id:Date.now(),date:todayKey(),boat:"ASA 101 Today Plan",location:"Browser training plan",hours:activePlan.length/60,weather:"",confidence:done===activePlan.tasks.length?4:3,skills:skills,notes:notes,next:nextOpenTask(activePlan)});
   if(writeJson(LOG_KEY,entries)){$("statusLine").textContent="Saved today's plan to the logbook.";if(window.va)window.va("event","today_plan_logbook_saved",{done:done,tasks:activePlan.tasks.length})}
 }
 function countDone(plan){return plan&&plan.done?Object.keys(plan.done).length:0}
@@ -296,7 +316,14 @@ function renderStats(){
   $("todayStatusBox").textContent=savedToday?"saved":"not saved";
   $("focusBox").textContent=activePlan?activePlan.focus:"adaptive";
   const progress=activePlan&&activePlan.progress?activePlan.progress:progressSnapshot();
+  $("contractGateBox").textContent=progress.contractSaved?(progress.contractReady+"/"+progress.contractTotal):(progress.startSaved?"build":"none");
   $("vdsProofBox").textContent=progress.vdsRuns?progress.vdsBest+"%":"0%";
+  renderContractStrip(progress);
+}
+function renderContractStrip(progress){
+  const box=$("contractStrip");if(!box)return;
+  if(!progress.contractSaved){box.innerHTML="<b>No study contract yet.</b> <a href='/course-plan#studyContract'>Build the target date and proof gates</a> before today's plan gets too broad.";return}
+  box.innerHTML="<b>Study contract:</b> "+esc(progress.contractReady)+"/"+esc(progress.contractTotal)+" proof gates ready, "+esc(progress.contractOpen)+" open"+(progress.contractTarget?", target "+esc(progress.contractTarget):"")+". Next: <a href='"+esc(progress.contractNextHref||"/course-plan#studyContract")+"'>"+esc(progress.contractNextTitle||"open contract")+"</a>.";
 }
 function renderPlan(){
   if(!activePlan)return;
