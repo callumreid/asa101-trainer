@@ -320,7 +320,7 @@ function renderRoutePanel(){const host=$("routePanel");if(!host)return;const p=w
 	  {title:"Pilotage",body:p.pilotageRuns?p.pilotageBest+"% best":"Harbor checkoff",href:"/navigation-aids#pilotageCheckoff",primary:p.pilotageRuns<1||p.pilotageCritical>0},
 	  {title:"Closed course",body:p.closedCourseRuns?p.closedCourseBest+"% best":"Under-sail checkoff",href:"/maneuvers#closedCourse",primary:p.closedCourseRuns<1||p.closedCourseCritical>0},
 	  {title:"Go/no-go",body:p.goNoGoRuns?p.goNoGoBest+"% best":"Skipper decisions",href:"/go-no-go",primary:p.goNoGoRuns<1||p.goNoGoWeak>0},
-	  {title:"Written test",body:"300+ questions",href:"/practice-tests",primary:p.testRuns>0&&p.testBest<80},
+	  {title:"Written test",body:"360 questions + oral board",href:"/practice-tests",primary:p.testRuns>0&&p.testBest<80},
 	  {title:"Boat skills",body:"Practical and simulator",href:"/practical-skills",primary:p.practicalDone<6&&p.planDone>=2},
 	  {title:"Drills",body:"Queue on-water reps",href:"/drill-library",primary:p.drillQueued<3&&p.lessonProved>=1},
 	  {title:"Practice sail",body:"Dock-to-dock drill plan",href:"/practice-session",primary:p.practiceSessionRuns<1&&p.lessonProved>=1},
