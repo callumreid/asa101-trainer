@@ -263,16 +263,17 @@ function collectManeuverWeak(map){
 }
 function collectSafetyWeak(map){
   const saved=readJson("asa101.safety.v1",{});
-  collectWeakObject(map,saved.misses||{},"Safety trainer","safety","/safety","safety-decision");
-  collectWeakObject(map,saved.legalWeak||{},"Safety legal readiness","safety","/safety","safety-legal");
-  collectWeakObject(map,saved.exposureWeak||{},"Exposure hazard checkoff","safety","/safety#exposureHazardCheckoff","safety-exposure");
+	  collectWeakObject(map,saved.misses||{},"Safety trainer","safety","/safety","safety-decision");
+	  collectWeakObject(map,saved.legalWeak||{},"Safety legal readiness","safety","/safety","safety-legal");
+	  collectWeakObject(map,saved.chainWeak||{},"Accident chain breaker","safety","/safety#accidentChain","safety-chain");
+	  collectWeakObject(map,saved.exposureWeak||{},"Exposure hazard checkoff","safety","/safety#exposureHazardCheckoff","safety-exposure");
   collectWeakObject(map,saved.aftercareWeak||{},"Cold-water aftercare checkoff","safety","/safety#coldWaterAftercare","safety-aftercare");
   collectWeakObject(map,saved.emergencyWeak||{},"Safety emergencies","safety","/safety","safety-emergency");
   collectWeakObject(map,saved.vdsWeak||{},"Visual distress signals","safety","/safety","safety-vds");
 }
 function collectRuns(map,key,source,area,href){
   const saved=readJson(key,{});
-		  const runs=[saved.runs,saved.sessions,saved.checkoffs,saved.rigCheckRuns,saved.lineRuns,saved.handlingRuns,saved.winchSafetyRuns,saved.decisionRuns,saved.labRuns,saved.telltaleRuns,saved.controlRuns,saved.sequenceRuns,saved.jibeSafetyRuns,saved.closedCourseRuns,saved.pilotageRuns,saved.timelineRuns,saved.skillRuns,saved.checkoffRuns,saved.simRuns,saved.maneuverRuns,saved.secureRuns,saved.harborRuns,saved.mooringRuns,saved.anchorRuns,saved.anchorCheckoffRuns,saved.reefCheckoffRuns,saved.cobCheckoffRuns,saved.responseRuns,saved.courseRuns,saved.routeRuns,saved.symbolRuns,saved.watchRuns,saved.bearingRuns,saved.speedRuns,saved.skyRuns,saved.briefRuns,saved.methodRuns,saved.recoveryRuns,saved.faultRuns,saved.callRuns,saved.hotspotRuns,saved.composeRuns,saved.listenRuns,saved.tacticRuns,saved.legalRuns,saved.exposureRuns,saved.aftercareRuns,saved.emergencyRuns,saved.vdsRuns,saved.shiftRuns,saved.diagnosticRuns,saved.fuelingRuns,saved.propRuns,saved.powerApproachRuns,saved.powerCobRuns].filter(Array.isArray).flat();
+			  const runs=[saved.runs,saved.sessions,saved.checkoffs,saved.rigCheckRuns,saved.lineRuns,saved.handlingRuns,saved.winchSafetyRuns,saved.decisionRuns,saved.labRuns,saved.telltaleRuns,saved.controlRuns,saved.sequenceRuns,saved.jibeSafetyRuns,saved.closedCourseRuns,saved.pilotageRuns,saved.timelineRuns,saved.skillRuns,saved.checkoffRuns,saved.simRuns,saved.maneuverRuns,saved.secureRuns,saved.harborRuns,saved.mooringRuns,saved.anchorRuns,saved.anchorCheckoffRuns,saved.reefCheckoffRuns,saved.cobCheckoffRuns,saved.responseRuns,saved.courseRuns,saved.routeRuns,saved.symbolRuns,saved.watchRuns,saved.bearingRuns,saved.speedRuns,saved.skyRuns,saved.briefRuns,saved.methodRuns,saved.recoveryRuns,saved.faultRuns,saved.callRuns,saved.hotspotRuns,saved.composeRuns,saved.listenRuns,saved.tacticRuns,saved.legalRuns,saved.chainRuns,saved.exposureRuns,saved.aftercareRuns,saved.emergencyRuns,saved.vdsRuns,saved.shiftRuns,saved.diagnosticRuns,saved.fuelingRuns,saved.propRuns,saved.powerApproachRuns,saved.powerCobRuns].filter(Array.isArray).flat();
   collectRunArray(map,key,runs,source,area,href);
 }
 function collectRunArray(map,idPrefix,runs,source,area,href){
