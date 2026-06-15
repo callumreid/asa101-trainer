@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ASA 101 Sail Day Run Sheet - Dock-to-Dock Sailing Checklist</title>
-<meta name="description" content="Build a saved ASA 101 sail day run sheet from your Today plan, drill queue, vessel check, weather brief, float plan, crew briefing, practice session, and logbook progress.">
+<meta name="description" content="Build a saved ASA 101 sail day run sheet from your Today plan, departure and return sequence practice, drill queue, vessel check, weather brief, float plan, crew briefing, practice session, and logbook progress.">
 <link rel="canonical" href="https://sailingtrainer.com/sail-day">
 <meta property="og:title" content="ASA 101 Sail Day Run Sheet">
 <meta property="og:description" content="A saved dock-to-dock sailing checklist for ASA 101 practice days, built from your trainer progress.">
@@ -20,7 +20,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ASA 101 Sail Day Run Sheet">
-<meta name="twitter:description" content="Build a dock-to-dock ASA 101 run sheet from saved progress, then queue drills and save a logbook debrief.">
+<meta name="twitter:description" content="Build a dock-to-dock ASA 101 run sheet from saved progress, departure/return practice, then queue drills and save a logbook debrief.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
 <link rel="manifest" href="/site.webmanifest">
@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="/site.css">
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["LearningResource","WebApplication"],"@id":"https://sailingtrainer.com/sail-day#app","url":"https://sailingtrainer.com/sail-day","name":"ASA 101 Sail Day Run Sheet","headline":"ASA 101 Sail Day Run Sheet - Dock-to-Dock Sailing Checklist","description":"Build a saved ASA 101 sail day run sheet from Today plan, drill queue, vessel check, weather brief, float plan, crew briefing, practice session, and logbook progress.","applicationCategory":"EducationalApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Checklist","Practice activity","Learning path"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"pre-departure checklist"},{"@type":"Thing","name":"basic keelboat sailing"},{"@type":"Thing","name":"vessel safety check"},{"@type":"Thing","name":"marine weather"},{"@type":"Thing","name":"crew briefing"},{"@type":"Thing","name":"sailing logbook"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["LearningResource","WebApplication"],"@id":"https://sailingtrainer.com/sail-day#app","url":"https://sailingtrainer.com/sail-day","name":"ASA 101 Sail Day Run Sheet","headline":"ASA 101 Sail Day Run Sheet - Dock-to-Dock Sailing Checklist","description":"Build a saved ASA 101 sail day run sheet from Today plan, departure and return sequence practice, drill queue, vessel check, weather brief, float plan, crew briefing, practice session, and logbook progress.","applicationCategory":"EducationalApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Checklist","Practice activity","Learning path"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"pre-departure checklist"},{"@type":"Thing","name":"ASA 101 departure and return"},{"@type":"Thing","name":"basic keelboat sailing"},{"@type":"Thing","name":"vessel safety check"},{"@type":"Thing","name":"marine weather"},{"@type":"Thing","name":"crew briefing"},{"@type":"Thing","name":"sailing logbook"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <style>
 .sailday-board{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(280px,.96fr);gap:16px;align-items:start}
 .dock-visual{border:1px solid var(--border);border-radius:8px;background:linear-gradient(180deg,#256782,#153f52);min-height:300px;padding:14px;color:#fff;overflow:hidden;position:relative}
@@ -63,6 +63,7 @@
   <a href="/start-here">Start</a>
 	  <a href="/go-no-go">Go/no-go</a>
 	  <a href="/personal-minimums">Minimums</a>
+	  <a href="/departure-return">Departure</a>
   <a href="/vessel-check">Vessel</a>
   <a href="/weather">Weather</a>
   <a href="/float-plan">Float plan</a>
@@ -76,7 +77,7 @@
 </header>
 <main>
 <h1>ASA 101 sail day run sheet</h1>
-	<p class="lead">A dock-to-dock practice sheet for the day you actually sail. Pull saved progress into one checklist: personal operating limits, weather, go/no-go, vessel, crew, drills, return, and debrief.</p>
+	<p class="lead">A dock-to-dock practice sheet for the day you actually sail. Pull saved progress into one checklist: personal operating limits, weather, go/no-go, vessel, crew, drills, departure, return, and debrief.</p>
 
 <div class="statbar">
   <div class="stat"><span class="mini">Saved sheets</span><b id="sheetCountBox">0</b></div>
@@ -177,11 +178,11 @@
   </p>
 </section>
 
-	<p><a class="btn" href="/today">Open Today plan</a><a class="btn secondary" href="/personal-minimums">Set minimums</a><a class="btn secondary" href="/vessel-check">Run vessel check</a><a class="btn secondary" href="/weather">Build weather brief</a><a class="btn secondary" href="/float-plan">Open float plan</a><a class="btn secondary" href="/logbook">Open logbook</a></p>
+	<p><a class="btn" href="/today">Open Today plan</a><a class="btn secondary" href="/personal-minimums">Set minimums</a><a class="btn secondary" href="/departure-return">Run departure sequence</a><a class="btn secondary" href="/vessel-check">Run vessel check</a><a class="btn secondary" href="/weather">Build weather brief</a><a class="btn secondary" href="/float-plan">Open float plan</a><a class="btn secondary" href="/logbook">Open logbook</a></p>
 </main>
 <footer>
   <p>A free practice aid for the ASA 101 basic keelboat written exam. Not affiliated with or endorsed by the American Sailing Association. Some links on this site may be affiliate links; as an Amazon Associate this site earns from qualifying purchases.</p>
-	  <p><a href="/">Trainer</a> · <a href="/sail-day">Sail day</a> · <a href="/today">Today plan</a> · <a href="/start-here">Start here</a> · <a href="/go-no-go">Go/no-go</a> · <a href="/personal-minimums">Minimums</a> · <a href="/vessel-check">Vessel check</a> · <a href="/weather">Weather</a> · <a href="/float-plan">Float plan</a> · <a href="/crew-briefing">Crew briefing</a> · <a href="/drill-library">Drill library</a> · <a href="/practice-session">Practice session</a> · <a href="/logbook">Logbook</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/callumreid/asa101-trainer">GitHub</a></p>
+	  <p><a href="/">Trainer</a> · <a href="/sail-day">Sail day</a> · <a href="/today">Today plan</a> · <a href="/start-here">Start here</a> · <a href="/go-no-go">Go/no-go</a> · <a href="/personal-minimums">Minimums</a> · <a href="/departure-return">Departure</a> · <a href="/vessel-check">Vessel check</a> · <a href="/weather">Weather</a> · <a href="/float-plan">Float plan</a> · <a href="/crew-briefing">Crew briefing</a> · <a href="/drill-library">Drill library</a> · <a href="/practice-session">Practice session</a> · <a href="/logbook">Logbook</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/callumreid/asa101-trainer">GitHub</a></p>
 </footer>
 <script>
 const SAIL_KEY="asa101.sailDay.v1", TODAY_KEY="asa101.todayPlan.v1", DRILL_KEY="asa101.drillLibrary.v1", LOG_KEY="asa101.logbook.v1";
@@ -201,11 +202,12 @@ function progressSnapshot(){
 	const personal=readJson("asa101.personalMinimums.v1",{}), personalRuns=Array.isArray(personal.runs)?personal.runs:[], personalLatest=personal.latest||null;
 	const weather=readJson("asa101.weather.v1",{}), weatherBriefs=Array.isArray(weather.briefRuns)?weather.briefRuns:[];
   const go=readJson("asa101.goNoGo.v1",{}), goRuns=Array.isArray(go.runs)?go.runs:[];
+  const departure=readJson("asa101.departureReturn.v1",{}), departureRuns=Array.isArray(departure.runs)?departure.runs:[], departureCheckoffs=Array.isArray(departure.checkoffs)?departure.checkoffs:[];
   const floatPlan=readJson("asa101.floatplan.v1",{}), floatFields=fieldCount(floatPlan,["operator","boat","crew","shore","depart","return","route","weather","comms","gear"]);
   const briefing=readJson("asa101.crewBrief.v1",{}), briefingTopics=countObject(briefing.checked);
   const practice=readJson("asa101.practiceSession.v1",{}), guided=Array.isArray(practice.guidedRuns)?practice.guidedRuns:[], sessions=Array.isArray(practice.sessions)?practice.sessions:[], plans=Array.isArray(practice.plans)?practice.plans:[];
   const logs=readJson(LOG_KEY,[]);
-	  return{todaySaved:!!(todayLatest&&todayLatest.date===todayKey()),todayTasks:todayTasks.length,todayDone:todayDone,todayOpen:Math.max(0,todayTasks.length-todayDone),drillQueue:drillQueue.length,drillTitles:drillQueue.slice(0,3).map(function(row){return row&&row.title?row.title:"Queued drill"}),personalSaved:!!personalLatest,personalStatus:personalLatest&&personalLatest.evaluation?personalLatest.evaluation.status:"",personalWeak:countObject(personal.weak),personalRuns:personalRuns.length,personalBest:bestPct(personalRuns),vesselRuns:vesselRuns.length,vesselBest:bestPct(vesselRuns),vesselWeak:countObject(vessel.weak),weatherBriefs:weatherBriefs.length,weatherBest:bestPct(weatherBriefs),goRuns:goRuns.length,goBest:bestPct(goRuns),goWeak:countObject(go.weak),floatFields:floatFields,briefingTopics:briefingTopics,practicePlans:plans.length,practiceGuided:guided.length,practiceSessions:sessions.length,logEntries:Array.isArray(logs)?logs.length:0}
+	  return{todaySaved:!!(todayLatest&&todayLatest.date===todayKey()),todayTasks:todayTasks.length,todayDone:todayDone,todayOpen:Math.max(0,todayTasks.length-todayDone),drillQueue:drillQueue.length,drillTitles:drillQueue.slice(0,3).map(function(row){return row&&row.title?row.title:"Queued drill"}),personalSaved:!!personalLatest,personalStatus:personalLatest&&personalLatest.evaluation?personalLatest.evaluation.status:"",personalWeak:countObject(personal.weak),personalRuns:personalRuns.length,personalBest:bestPct(personalRuns),vesselRuns:vesselRuns.length,vesselBest:bestPct(vesselRuns),vesselWeak:countObject(vessel.weak),weatherBriefs:weatherBriefs.length,weatherBest:bestPct(weatherBriefs),goRuns:goRuns.length,goBest:bestPct(goRuns),goWeak:countObject(go.weak),departureRuns:departureRuns.length,departureBest:bestPct(departureRuns),departureWeak:countObject(departure.weak),departureCheckoffs:departureCheckoffs.length,floatFields:floatFields,briefingTopics:briefingTopics,practicePlans:plans.length,practiceGuided:guided.length,practiceSessions:sessions.length,logEntries:Array.isArray(logs)?logs.length:0}
 }
 function controls(){return{window:Number($("windowSel").value)||150,crew:Number($("crewSel").value)||3,conditions:$("conditionSel").value,venue:$("venueSel").value}}
 function step(id,phase,title,body,href,label,critical,minutes,proof){return{id:id,phase:phase,title:title,body:body,href:href,label:label,critical:!!critical,minutes:minutes,proof:proof}}
@@ -218,6 +220,8 @@ function generateSteps(p,c){
 	  else if(p.personalRuns<1)steps.push(step("personal-minimums","weather","Pressure-test personal operating limits","Apply the saved limits card to advisory, thunder, missing gear, gust, and daylight scenarios before using it as a departure gate.","/personal-minimums","Pressure-test",true,8,"Personal minimums pressure test saved."));
 	  steps.push(step("weather","weather","Read the marine weather first","Check current advisories, wind, gusts, waves, thunderstorms, daylight margin, and a conservative return trigger.","/weather","Build weather brief",true,10,"Weather brief or no-go trigger recorded."));
   steps.push(step("go-no-go","weather","Make the go/no-go call","Name the reef, shorten-route, turn-back, fix-first, stay-docked, or go decision before leaving the dock.","/go-no-go","Run go/no-go",true,10,"Skipper call is explicit."));
+  if(p.departureWeak>0)steps.push(step("departure-return","dock","Repair departure and return weak steps","Rerun the saved dock-to-dock sequence before boarding so cast-off, fairway, return setup, go-around, first line, mooring, and closeout calls are not improvised.","/departure-return","Run departure trainer",true,10,"Weak departure/return steps repaired."));
+  else if(p.departureRuns<1||p.departureBest<80||p.departureCheckoffs<1)steps.push(step("departure-return","dock","Run the departure and return sequence","Practice the before-cast-off, fairway, return, go-around, first-line or pendant, and secure-closeout order before the boat gets busy.","/departure-return","Run departure trainer",true,10,"Departure and return sequence/checkoff saved."));
   steps.push(step("vessel","dock","Inspect the vessel","Check PFD fit/count, throwable, VDS, extinguisher, nav lights, fuel smell, cooling water, bilge, anchor, and loaded-line hazards.","/vessel-check","Run vessel check",true,15,"Vessel go/fix/no-go call made."));
   steps.push(step("float-plan","dock","Set the float plan and shore contact","Record boat, crew, route, return time, weather, communications, and late-return plan.","/float-plan","Open float plan",true,8,"Float plan shared or logged."));
   steps.push(step("briefing","dock","Brief crew jobs and safety calls","Cover movement, boom, PFDs, lookout, line handling, traffic, VHF, crew overboard, weather return, and docking roles.","/crew-briefing","Build briefing",true,10,"Crew can repeat jobs and stop calls."));
@@ -225,7 +229,7 @@ function generateSteps(p,c){
   else steps.push(step("queue-drills","underway","Queue focused on-water drills","Pick tacks, jibes, trim, rules, docking, safety, or simulator repairs before the boat gets busy.","/drill-library","Queue drills",false,10,"Three drill reps queued."));
   if(c.venue==="boat")steps.push(step("practice-session","underway","Run the practice-session blocks","Keep the sail plan tight: safety gate, two focused reps, one recovery drill, and a return margin.","/practice-session","Open practice sail",false,Math.min(45,Math.max(15,Math.round(c.window/3))),"Practice-session run or guided block saved."));
   else if(c.venue==="sim")steps.push(step("simulator","underway","Run simulator pressure before the dock","Use the simulator for traffic, current, squall, close-quarters, or night-return pressure when the boat is not available.","/simulator","Open simulator",false,20,"One simulator mission, maneuver rep, or challenge saved."));
-  steps.push(step("return","return","Return and secure deliberately","Call the return plan early, brief dock lines and fenders, slow down, go around when needed, flake lines, and close the boat.","/docking-anchoring","Open docking",true,12,"Return and secure checklist complete."));
+  steps.push(step("return","return","Return and secure deliberately","Call the return plan early, brief dock lines and fenders, slow down, go around when needed, make the first line or pendant safe, flake lines, and close the boat.","/departure-return","Open return trainer",true,12,"Return and secure checklist complete."));
   steps.push(step("debrief","debrief","Debrief and choose the next rep","Write conditions, what improved, one weak habit, and the next drill while the sail is still fresh.","/logbook","Open logbook",false,8,"Logbook debrief saved."));
   if(c.conditions==="gusty")steps.splice(2,0,step("reef","weather","Set the reef and return trigger","Before departure, choose the reef threshold, protected-water fallback, and hard turn-back trigger.","/reefing-heavy-weather","Open reefing",true,8,"Reef/return trigger stated."));
   return steps;
@@ -246,8 +250,9 @@ function renderRiskGrid(){
   const p=progressSnapshot(), rows=[
     ["Today plan",p.todaySaved?(p.todayDone+"/"+p.todayTasks+" done, "+p.todayOpen+" open"):"not saved","/today"],
 	    ["Personal minimums",p.personalSaved?(p.personalStatus||"saved")+", "+p.personalWeak+" weak gate"+(p.personalWeak===1?"":"s")+", "+p.personalRuns+" pressure test"+(p.personalRuns===1?"":"s"):"no saved limits card","/personal-minimums"],
-	    ["Weather brief",p.weatherBriefs?p.weatherBriefs+" brief"+(p.weatherBriefs===1?"":"s")+", best "+p.weatherBest+"%":"no saved brief","/weather"],
+    ["Weather brief",p.weatherBriefs?p.weatherBriefs+" brief"+(p.weatherBriefs===1?"":"s")+", best "+p.weatherBest+"%":"no saved brief","/weather"],
     ["Go/no-go",p.goRuns?p.goBest+"% best, "+p.goWeak+" weak":"no saved skipper call","/go-no-go"],
+    ["Departure/return",p.departureRuns?p.departureBest+"% best, "+p.departureWeak+" weak, "+p.departureCheckoffs+" checkoff"+(p.departureCheckoffs===1?"":"s"):"no saved sequence","/departure-return"],
     ["Vessel check",p.vesselRuns?p.vesselBest+"% best, "+p.vesselWeak+" weak":"no saved vessel check","/vessel-check"],
     ["Float plan",p.floatFields+"/10 fields","/float-plan"],
     ["Crew briefing",p.briefingTopics+" topics checked","/crew-briefing"],

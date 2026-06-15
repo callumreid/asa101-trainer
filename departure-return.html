@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASA 101 Departure and Return Trainer - Sailing Trainer</title>
+<meta name="description" content="Practice the ASA 101 dock-to-dock departure and return sequence with saved cast-off, fairway, mooring, return setup, go-around, first-line, secure-closeout, drill handoff, checkoff, and logbook evidence.">
+<link rel="canonical" href="https://sailingtrainer.com/departure-return">
+<meta property="og:title" content="ASA 101 Departure and Return Trainer">
+<meta property="og:description" content="Build and test the before-cast-off and coming-home sequence for beginner keelboat sailing.">
+<meta property="og:type" content="article">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#146a8c">
+<meta property="og:site_name" content="ASA 101 Skipper Trainer">
+<meta property="og:url" content="https://sailingtrainer.com/departure-return">
+<meta property="og:image" content="https://sailingtrainer.com/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ASA 101 Departure and Return Trainer">
+<meta name="twitter:description" content="Saved sequence practice for leaving, returning, mooring, aborting, and securing a beginner keelboat.">
+<meta name="twitter:image" content="https://sailingtrainer.com/og.png">
+<link rel="icon" href="/icon-192.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Sailing Trainer">
+<link rel="stylesheet" href="/site.css">
+<meta name="google-adsense-account" content="ca-pub-1188658046265173">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["LearningResource","WebApplication"],"@id":"https://sailingtrainer.com/departure-return#app","url":"https://sailingtrainer.com/departure-return","name":"ASA 101 Departure and Return Trainer","headline":"ASA 101 Departure and Return Trainer","description":"Practice the ASA 101 dock-to-dock departure and return sequence with saved cast-off, fairway, mooring, return setup, go-around, first-line, secure-closeout, drill handoff, checkoff, and logbook evidence.","applicationCategory":"EducationalApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Simulation","Scenario-based practice","Checklist"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"leaving the dock"},{"@type":"Thing","name":"returning to dock"},{"@type":"Thing","name":"mooring pickup"},{"@type":"Thing","name":"close-quarters sailing"},{"@type":"Thing","name":"crew coordination"},{"@type":"Thing","name":"pre-departure checklist"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<style>
+.departure-board{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(280px,.92fr);gap:16px;align-items:start}
+.harbor-card{border:1px solid var(--border);border-radius:8px;background:linear-gradient(180deg,#2b6e91,#174861);min-height:310px;color:#fff;padding:14px;position:relative;overflow:hidden}
+.harbor-card:before{content:"";position:absolute;left:-8%;right:-8%;bottom:-58px;height:130px;background:rgba(238,230,198,.34);transform:rotate(-2deg)}
+.harbor-card svg{display:block;width:100%;height:auto;position:relative;z-index:1}
+.harbor-labels{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.harbor-labels div{border:1px solid rgba(255,255,255,.38);border-radius:8px;padding:8px;background:rgba(255,255,255,.12)}
+.harbor-labels b{display:block;font-size:17px}
+.step-palette,.sequence-row{display:grid;gap:8px;margin:12px 0}
+.step-card{border:1px solid var(--border);border-radius:8px;background:var(--card);padding:10px 12px;text-align:left;cursor:pointer;color:var(--text)}
+.step-card:hover{border-color:var(--accent)}
+.step-card.selected{opacity:.55}
+.sequence-row{counter-reset:seq}
+.sequence-card{border:1px solid var(--border);border-radius:8px;background:var(--midbg);padding:10px 12px;display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:8px;align-items:start}
+.sequence-card:before{counter-increment:seq;content:counter(seq);width:28px;height:28px;border:1px solid var(--border);border-radius:999px;display:grid;place-items:center;color:var(--muted);background:var(--card);font-size:13px}
+.sequence-card.good{border-color:rgba(47,125,87,.62);background:rgba(47,125,87,.1)}
+.sequence-card.miss{border-color:rgba(169,67,67,.62);background:rgba(169,67,67,.1)}
+.sequence-card button{border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);padding:5px 8px;cursor:pointer}
+.check-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:12px 0}
+.check-grid label{border:1px solid var(--border);border-radius:8px;background:var(--card);padding:10px 12px}
+.check-grid input{margin-right:7px}
+.run-card{border:1px solid var(--border);border-radius:8px;background:var(--midbg);padding:12px;margin:12px 0}
+.run-card.good{border-color:rgba(47,125,87,.55);background:rgba(47,125,87,.1)}
+.run-card.review{border-color:rgba(173,91,43,.55);background:rgba(173,91,43,.1)}
+.weak-list{display:grid;gap:8px;margin:12px 0}
+.weak-list article{border:1px solid var(--border);border-radius:8px;background:var(--midbg);padding:10px 12px}
+@media(max-width:820px){.departure-board{grid-template-columns:1fr}.harbor-card{min-height:220px}.harbor-labels{grid-template-columns:1fr}.sequence-card{grid-template-columns:30px minmax(0,1fr)}.sequence-card button{grid-column:2}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/">ASA 101 Skipper Trainer</a>
+  <a href="/departure-return" class="on">Departure</a>
+  <a href="/sail-day">Sail day</a>
+  <a href="/personal-minimums">Minimums</a>
+  <a href="/go-no-go">Go/no-go</a>
+  <a href="/docking-anchoring">Docking</a>
+  <a href="/auxiliary-power">Aux power</a>
+  <a href="/crew-briefing">Briefing</a>
+  <a href="/vessel-check">Vessel</a>
+  <a href="/readiness">Readiness</a>
+  <a href="/course-plan">Plan</a>
+  <a href="/resources">Resources</a>
+</header>
+<main>
+<h1>ASA 101 departure and return trainer</h1>
+<p class="lead">Practice the whole dock-to-dock order, not just the final docking move. This trainer connects weather limits, vessel checks, crew roles, cast-off, fairway control, mooring pickup, go-arounds, first-line choice, and secure closeout into a saved sequence drill.</p>
+
+<div class="statbar">
+  <div class="stat"><span class="mini">Runs</span><b id="runBox">0</b></div>
+  <div class="stat"><span class="mini">Best sequence</span><b id="bestBox">0%</b></div>
+  <div class="stat"><span class="mini">Latest checkoff</span><b id="checkBox">none</b></div>
+  <div class="stat"><span class="mini">Weak steps</span><b id="weakBox">0</b></div>
+  <div class="stat"><span class="mini">Storage</span><b><code>asa101.departureReturn.v1</code></b></div>
+</div>
+
+<section class="card departure-board">
+  <div>
+    <h2 style="margin-top:0">Departure and return sequence drill</h2>
+    <div class="tool-grid">
+      <label for="scenarioSelect">Scenario
+        <select id="scenarioSelect" onchange="startSequence(false)"></select>
+      </label>
+      <label for="sequenceMode">Mode
+        <select id="sequenceMode">
+          <option value="full">Full checkride order</option>
+          <option value="quick">Six-step quick rep</option>
+        </select>
+      </label>
+    </div>
+    <p class="toolbar">
+      <button class="btn" onclick="startSequence(true)">Start sequence drill</button>
+      <button class="btn secondary" onclick="gradeSequence()">Grade sequence</button>
+      <button class="btn secondary" onclick="queueWeakSteps()">Queue weak steps</button>
+      <button class="btn secondary" onclick="saveLatestToLogbook()">Save latest to logbook</button>
+    </p>
+    <div id="statusLine" class="mini"></div>
+    <div id="scenarioBrief" class="callout"></div>
+  </div>
+  <div class="harbor-card" aria-label="Departure and return harbor visual">
+    <svg viewBox="0 0 360 230" role="img">
+      <path d="M18 176 H126 V205 H18 Z" fill="rgba(238,230,198,.82)" stroke="#123847" stroke-width="2"/>
+      <path d="M238 34 C290 38 326 74 330 123 C333 171 294 201 238 196 C191 192 160 166 156 124 C152 75 184 42 238 34 Z" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="4" stroke-dasharray="10 8"/>
+      <path d="M66 164 C100 135 147 132 181 112 C212 94 241 91 282 105" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <path d="M282 105 C252 133 214 135 179 150 C144 165 109 186 67 183" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="4" stroke-linecap="round"/>
+      <g fill="#fff" stroke="#123847" stroke-width="2">
+        <circle cx="66" cy="164" r="8"/><circle cx="282" cy="105" r="8"/><circle cx="67" cy="183" r="8"/>
+      </g>
+      <path d="M170 70 C188 89 194 132 184 166 L145 166 C136 125 143 88 170 70 Z" fill="#f2eee2" stroke="#123847" stroke-width="2"/>
+      <line x1="170" y1="89" x2="225" y2="115" stroke="#123847" stroke-width="3"/>
+      <path d="M170 89 Q196 87 225 115" fill="none" stroke="#fff" stroke-width="3"/>
+      <path d="M50 56 L50 91 M37 78 L50 95 L63 78" fill="none" stroke="#fff" stroke-width="2"/>
+      <text x="70" y="78" fill="#fff" font-size="12">wind/current</text>
+      <text x="24" y="156" fill="#fff" font-size="12">dock</text>
+      <text x="248" y="88" fill="#fff" font-size="12">turning room</text>
+      <text x="74" y="207" fill="#fff" font-size="12">secure</text>
+    </svg>
+    <div class="harbor-labels">
+      <div><span class="mini" style="color:rgba(255,255,255,.82)">Before cast-off</span><b id="beforeKpi">0</b></div>
+      <div><span class="mini" style="color:rgba(255,255,255,.82)">Underway</span><b id="underwayKpi">0</b></div>
+      <div><span class="mini" style="color:rgba(255,255,255,.82)">Return</span><b id="returnKpi">0</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2 style="margin-top:0">Build the order</h2>
+  <p class="mini">Click cards into the order you would brief and perform them. The drill grades exact sequence and saves the missed step categories for repair.</p>
+  <div id="palette" class="step-palette" aria-label="Available departure and return steps"></div>
+  <h3>Your order</h3>
+  <div id="sequence" class="sequence-row" aria-live="polite"></div>
+</section>
+
+<section class="card">
+  <h2 style="margin-top:0">Before-cast-off and closeout checkoff</h2>
+  <p class="mini">This checkoff is separate from the sequence game. Save it when the required gates are truly ready for a practice sail.</p>
+  <div id="checkGrid" class="check-grid"></div>
+  <p class="toolbar"><button class="btn" onclick="saveCheckoff()">Save checkoff</button><button class="btn secondary" onclick="resetCheckoff()">Reset checkoff</button></p>
+  <div id="checkStatus" class="mini"></div>
+</section>
+
+<section class="card">
+  <h2 style="margin-top:0">Saved run review</h2>
+  <div id="latestStage" aria-live="polite"></div>
+  <div id="weakStage" class="weak-list"></div>
+</section>
+
+<section class="card source-list">
+  <h2 style="margin-top:0">Research basis</h2>
+  <p class="mini">The drill emphasizes official beginner-keelboat outcomes: preparation, crew coordination, leaving and returning safely, mooring or slip handling, close-quarters control, required gear, and weather-warning awareness. Use local instructor judgment for the actual boat and harbor.</p>
+  <a class="pill" href="https://americansailing.com/wp-content/uploads/2025/01/Certification-ASA-101-Standards.pdf">American Sailing ASA 101 certification standards PDF</a>
+  <a class="pill" href="https://www.ussailing.org/education/adult/certification-courses-endorsements/basic-keelboat/">US Sailing Basic Keelboat</a>
+  <a class="pill" href="https://www.ussailing.org/news/learn-to-sail-with-us-sailings-basic-keelboat-course/">US Sailing course overview</a>
+  <a class="pill" href="https://www.weather.gov/safety/safeboating-marine">NWS safe boating marine forecast guidance</a>
+  <a class="pill" href="https://www.uscgboating.org/assets/1/AssetManager/Boaters-Guide-to-Federal-Requirements-for-Receational-Boats-20231108.pdf">USCG federal requirements guide</a>
+</section>
+
+<p><a class="btn" href="/docking-anchoring">Drill docking mechanics</a><a class="btn secondary" href="/sail-day">Build Sail Day sheet</a><a class="btn secondary" href="/go-no-go">Run go/no-go lab</a><a class="btn secondary" href="/practice-session">Build practice session</a></p>
+</main>
+<footer>
+  <p>A free practice aid for the ASA 101 basic keelboat written exam. Not affiliated with or endorsed by the American Sailing Association. Some links on this site may be affiliate links; as an Amazon Associate this site earns from qualifying purchases.</p>
+  <p><a href="/">Trainer</a> · <a href="/departure-return">Departure and return</a> · <a href="/sail-day">Sail day</a> · <a href="/personal-minimums">Minimums</a> · <a href="/go-no-go">Go/no-go</a> · <a href="/docking-anchoring">Docking</a> · <a href="/auxiliary-power">Aux power</a> · <a href="/readiness">Readiness</a> · <a href="/course-plan">Learning plan</a> · <a href="/progress">Progress</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/callumreid/asa101-trainer">GitHub</a></p>
+</footer>
+<script>
+const STORE_KEY="asa101.departureReturn.v1", DRILL_KEY="asa101.drillLibrary.v1", LOG_KEY="asa101.logbook.v1";
+const STEPS={
+  forecast:{label:"Weather, limits, and current checked",phase:"before",why:"Use official forecast, warnings, personal minimums, tide/current, and return timing before the cast-off decision."},
+  vessel:{label:"Vessel and auxiliary ready",phase:"before",why:"PFDs, throwable, VDS, extinguisher, docklines, fenders, fuel smell, neutral, cooling water, and steering are checked."},
+  brief:{label:"Crew roles and abort plan briefed",phase:"before",why:"Name helm, lookout, line handlers, boom awareness, not-ready hold, return trigger, and who calls a go-around."},
+  rig:{label:"Fenders, docklines, and sail/engine plan set",phase:"before",why:"Rig for the windward/leeward side, keep the right line last, and choose sail-up or engine-out order for the harbor."},
+  traffic:{label:"Lookout confirms fairway and traffic",phase:"before",why:"Check prop area, traffic, wind/current set, and escape room before releasing the last line or pendant."},
+  castoff:{label:"Cast off in planned order",phase:"underway",why:"Release lines without trapping fingers, fouling the prop, or losing bow/stern control."},
+  slow:{label:"Idle speed and steerage in the fairway",phase:"underway",why:"Stay slow enough to stop, but fast enough for control. Hold crew low and inside until clear."},
+  clear:{label:"Clear the harbor before full lesson mode",phase:"underway",why:"Do not teach trim, tacks, or gear changes in the tightest water unless that is the planned drill."},
+  setup:{label:"Set return approach outside the fairway",phase:"return",why:"Brief wind/current, side, first line, fender side, go-around trigger, and who speaks to the dock."},
+  approach:{label:"Approach under control with escape room",phase:"return",why:"Use short bursts or sails as appropriate, keep speed low, and preserve room to abandon the approach early."},
+  abort:{label:"Go around if angle, speed, traffic, or crew readiness is wrong",phase:"return",why:"A go-around is a normal skipper decision, not a failure."},
+  firstline:{label:"Make the first line or pendant secure",phase:"return",why:"Choose the line that controls the boat for the condition, then keep hands and feet out of pinch zones."},
+  secure:{label:"Secure, engine/sails safe, and debrief",phase:"return",why:"Finish docklines, fenders, engine shutdown, sail flake, gear check, logbook, and next drill."},
+  mooringApproach:{label:"Approach mooring from downwind or down-current",phase:"return",why:"Use the stronger force, assign bow pointer, and keep speed low enough to stop at the pendant."},
+  pendant:{label:"Bow crew retrieves and secures pendant",phase:"return",why:"Use a boat hook safely, secure at the bow, and keep the line out of the prop and under control."}
+};
+const SCENARIOS=[
+  {id:"side-tie-crosswind",title:"Side-tie departure with crosswind",summary:"Leave a side-tie berth in light crosswind, run a protected loop, then return to the same side.",steps:["forecast","vessel","brief","rig","traffic","castoff","slow","clear","setup","approach","abort","firstline","secure"],distractors:["pendant","mooringApproach"],focus:"side tie, fairway, go-around"},
+  {id:"slip-return-current",title:"Slip return with current in the fairway",summary:"Depart a slip under auxiliary power, avoid traffic pressure, then return with current setting across the slip.",steps:["forecast","vessel","brief","rig","traffic","castoff","slow","clear","setup","approach","abort","firstline","secure"],distractors:["pendant","mooringApproach"],focus:"current set, first line, speed control"},
+  {id:"mooring-depart-return",title:"Mooring departure and pickup",summary:"Leave a training mooring, sail a short loop, then return to pick up and secure the pendant.",steps:["forecast","vessel","brief","traffic","castoff","slow","clear","setup","mooringApproach","abort","pendant","secure"],distractors:["firstline","rig"],focus:"mooring pendant, bow crew, prop-safe line handling"},
+  {id:"late-return-goaround",title:"Late return with a necessary go-around",summary:"A tired crew returns close to the planned time. The first approach is too fast and must be abandoned early.",steps:["forecast","vessel","brief","rig","traffic","castoff","slow","clear","setup","approach","abort","approach","firstline","secure"],distractors:["pendant","mooringApproach"],focus:"return trigger, go-around, crew fatigue"}
+];
+const CHECKS=[
+  {id:"limits",label:"Personal limits and official forecast checked",critical:true,link:"/personal-minimums"},
+  {id:"weather",label:"Warnings, tide/current, visibility, and daylight return margin checked",critical:true,link:"/weather"},
+  {id:"vessel",label:"PFDs, required gear, lines, fenders, steering, fuel, cooling water, and neutral checked",critical:true,link:"/vessel-check"},
+  {id:"crew",label:"Crew brief covers roles, boom, movement, not-ready hold, lookout, COB, and return trigger",critical:true,link:"/crew-briefing"},
+  {id:"route",label:"Bailout, turning room, traffic, and go-around path identified",critical:true,link:"/float-plan"},
+  {id:"firstline",label:"First line or mooring pendant plan named before return",critical:false,link:"/docking-anchoring"},
+  {id:"secure",label:"Secure-closeout plan includes engine, sails, gear, debrief, and logbook",critical:false,link:"/logbook"},
+  {id:"drill",label:"One next drill is chosen for the next practice session",critical:false,link:"/practice-session"}
+];
+let store=readJson(STORE_KEY,{runs:[],weak:{},checkoffs:[]});
+let active={scenario:SCENARIOS[0].id,available:[],selected:[],graded:false,results:[]};
+let checkState=store.checkState&&typeof store.checkState==="object"?store.checkState:{};
+function $(id){return document.getElementById(id)}
+function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function readJson(key,fallback){try{const raw=JSON.parse(localStorage.getItem(key)||"null");return raw==null?fallback:raw}catch(err){return fallback}}
+function writeJson(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(err){return false}}
+function todayKey(){return new Date().toISOString().slice(0,10)}
+function countObject(value){return value&&typeof value==="object"?Object.keys(value).length:0}
+function bestPct(runs){return(Array.isArray(runs)?runs:[]).reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0)}
+function scenarioById(id){return SCENARIOS.find(function(row){return row.id===id})||SCENARIOS[0]}
+function stepById(id){return STEPS[id]||{label:id,phase:"",why:""}}
+function uniqueIds(ids){const seen={};return ids.filter(function(id){if(seen[id])return false;seen[id]=true;return true})}
+function shuffle(items){return items.map(function(item){return[Math.random(),item]}).sort(function(a,b){return a[0]-b[0]}).map(function(pair){return pair[1]})}
+function renderScenarioOptions(){
+  $("scenarioSelect").innerHTML=SCENARIOS.map(function(sc){return"<option value='"+sc.id+"'>"+esc(sc.title)+"</option>"}).join("");
+  $("scenarioSelect").value=active.scenario;
+}
+function startSequence(announce){
+  const sc=scenarioById($("scenarioSelect").value||active.scenario), mode=$("sequenceMode").value;
+  const correct=mode==="quick"?sc.steps.slice(0,6).concat(sc.steps.slice(-3)):sc.steps.slice();
+  active={scenario:sc.id,correct:correct,available:shuffle(uniqueIds(correct.concat(sc.distractors||[]))),selected:[],graded:false,results:[]};
+  $("statusLine").textContent=announce?"Sequence drill started.":"";
+  renderAll();
+  if(announce&&window.va)window.va("event","departure_return_sequence_started",{scenario:sc.id,steps:correct.length});
+}
+function pickStep(id){
+  if(active.graded)return;
+  const allowed=(active.correct||[]).filter(function(row){return row===id}).length||1;
+  if(active.selected.filter(function(row){return row===id}).length>=allowed)return;
+  active.selected.push(id);
+  renderAll();
+}
+function removeStep(index){
+  if(active.graded)return;
+  active.selected.splice(index,1);
+  renderAll();
+}
+function gradeSequence(){
+  if(!active.correct||!active.correct.length)startSequence(false);
+  const correct=active.correct, selected=active.selected.slice(), results=[], weak={};
+  let hits=0;
+  for(let i=0;i<correct.length;i++){
+    const expected=correct[i], got=selected[i]||"";
+    const ok=got===expected;
+    if(ok)hits++;
+    else weak[expected]={id:expected,expected:expected,got:got,step:stepById(expected),scenario:active.scenario};
+    results.push({index:i,expected:expected,got:got,ok:ok});
+  }
+  selected.slice(correct.length).forEach(function(extra,i){results.push({index:correct.length+i,expected:"",got:extra,ok:false});weak["extra-"+extra]={id:"extra-"+extra,expected:"",got:extra,step:stepById(extra),scenario:active.scenario}});
+  const pct=Math.max(0,Math.round(hits/correct.length*100));
+  const misses=results.filter(function(row){return !row.ok});
+  const sc=scenarioById(active.scenario);
+  const run={id:"departure-return-"+Date.now(),date:new Date().toISOString(),scenario:sc.id,title:sc.title,pct:pct,correct:hits,total:correct.length,misses:misses,selected:selected,expected:correct};
+  store.runs=[run].concat(Array.isArray(store.runs)?store.runs:[]).slice(0,30);
+  store.latestRun=run;
+  store.weak=Object.assign({},store.weak||{});
+  Object.keys(weak).forEach(function(key){const row=weak[key], old=store.weak[key]||{};store.weak[key]={id:key,step:row.expected||row.got,label:(row.expected?stepById(row.expected):row.step).label,count:(Number(old.count)||0)+1,last:run.date,scenario:sc.title,got:row.got?stepById(row.got).label:"missing"}});
+  active.graded=true;
+  active.results=results;
+  writeJson(STORE_KEY,store);
+  $("statusLine").textContent="Saved sequence run: "+pct+"% ("+hits+"/"+correct.length+").";
+  renderAll();
+  if(window.va)window.va("event","departure_return_sequence_completed",{scenario:sc.id,pct:pct,misses:misses.length});
+}
+function saveCheckoff(){
+  const checks={};
+  CHECKS.forEach(function(row){checks[row.id]=!!$("check-"+row.id).checked});
+  const checked=CHECKS.filter(function(row){return checks[row.id]}), criticalMisses=CHECKS.filter(function(row){return row.critical&&!checks[row.id]});
+  const pct=Math.round(checked.length/CHECKS.length*100);
+  const run={id:"departure-return-checkoff-"+Date.now(),date:new Date().toISOString(),pct:pct,checked:checked.length,total:CHECKS.length,criticalMisses:criticalMisses.map(function(row){return row.label}),checks:checks};
+  store.checkoffs=[run].concat(Array.isArray(store.checkoffs)?store.checkoffs:[]).slice(0,20);
+  store.latestCheckoff=run;
+  store.checkState=checks;
+  checkState=checks;
+  writeJson(STORE_KEY,store);
+  $("checkStatus").textContent="Saved departure/return checkoff: "+pct+"%"+(criticalMisses.length?", critical open: "+criticalMisses.length:"")+".";
+  renderAll();
+  if(window.va)window.va("event","departure_return_checkoff_saved",{pct:pct,critical:criticalMisses.length});
+}
+function resetCheckoff(){
+  checkState={};
+  store.checkState={};
+  writeJson(STORE_KEY,store);
+  renderChecks();
+  renderAll();
+}
+function queueWeakSteps(){
+  const weak=store.weak&&typeof store.weak==="object"?Object.keys(store.weak).map(function(key){return store.weak[key]}):[];
+  if(!weak.length){$("statusLine").textContent="No weak departure/return steps to queue.";return}
+  const drillStore=readJson(DRILL_KEY,{}), queue=Array.isArray(drillStore.queue)?drillStore.queue.slice():[];
+  const incoming=weak.slice(0,6).map(function(row){return{id:"departure-return-"+row.id,area:"close quarters",areaLabel:"Departure and return",level:"targeted",water:"dockside briefing or protected fairway",minutes:15,title:"Departure/return repair: "+row.label,brief:"Repair the sequence step: "+row.label+". Scenario: "+(row.scenario||"departure and return")+".",setup:"Open /departure-return, say the before-cast-off, fairway, return, and secure-closeout order out loud, then run the sequence drill.",reps:"Brief the step, name the risk it controls, then perform or point to the action on the actual boat.",proof:"Score 80%+ in the departure/return sequence drill and save the checkoff when critical gates are closed.",link:"/departure-return",reason:"Generated by departure and return trainer."}});
+  drillStore.queue=incoming.concat(queue.filter(function(row){return row&&!incoming.some(function(item){return item.id===row.id})})).slice(0,18);
+  drillStore.updatedAt=new Date().toISOString();
+  if(writeJson(DRILL_KEY,drillStore)){store.queueSaves=(Number(store.queueSaves)||0)+1;writeJson(STORE_KEY,store);$("statusLine").textContent="Queued "+incoming.length+" departure/return repair drill"+(incoming.length===1?"":"s")+".";if(window.va)window.va("event","departure_return_drills_queued",{count:incoming.length})}
+}
+function saveLatestToLogbook(){
+  const run=store.latestRun;
+  if(!run){$("statusLine").textContent="Finish a sequence drill before saving to logbook.";return}
+  const logs=readJson(LOG_KEY,[]), entries=Array.isArray(logs)?logs:[];
+  const missed=Array.isArray(run.misses)?run.misses:[];
+  entries.unshift({id:Date.now(),date:todayKey(),boat:"Departure and return sequence",location:"Browser sequence trainer",hours:0.2,weather:"Scenario practice",confidence:run.pct>=80?4:2,skills:["departure sequence","return sequence","crew coordination","close-quarters control","secure closeout"],notes:"Departure/return trainer: "+run.title+" scored "+run.pct+"% ("+run.correct+"/"+run.total+"). Misses: "+(missed.length?missed.map(function(row){return row.expected?stepById(row.expected).label:"extra "+stepById(row.got).label}).join("; "):"none")+".",next:missed.length?"Queue weak sequence steps and rerun the scenario.":"Use the sequence in the next Sail Day sheet or practice session."});
+  if(writeJson(LOG_KEY,entries)){store.logbookSaves=(Number(store.logbookSaves)||0)+1;writeJson(STORE_KEY,store);$("statusLine").textContent="Saved departure/return sequence to logbook.";if(window.va)window.va("event","departure_return_logbook_saved",{pct:run.pct})}
+}
+function renderStats(){
+  const runs=Array.isArray(store.runs)?store.runs:[], latestCheckoff=(Array.isArray(store.checkoffs)?store.checkoffs[0]:null)||store.latestCheckoff||null;
+  $("runBox").textContent=runs.length;
+  $("bestBox").textContent=bestPct(runs)+"%";
+  $("checkBox").textContent=latestCheckoff?latestCheckoff.pct+"%":"none";
+  $("weakBox").textContent=countObject(store.weak);
+  const counts={before:0,underway:0,return:0};
+  (active.correct||[]).forEach(function(id){counts[stepById(id).phase]=(counts[stepById(id).phase]||0)+1});
+  $("beforeKpi").textContent=counts.before||0;
+  $("underwayKpi").textContent=counts.underway||0;
+  $("returnKpi").textContent=counts.return||0;
+}
+function renderPalette(){
+  const selectedCounts={};
+  active.selected.forEach(function(id){selectedCounts[id]=(selectedCounts[id]||0)+1});
+  $("palette").innerHTML=active.available.map(function(id){const step=stepById(id), used=selectedCounts[id]||0, allowed=(active.correct||[]).filter(function(row){return row===id}).length||1;return"<button class='step-card "+(used>=allowed?"selected":"")+"' onclick='pickStep(\""+id+"\")'><strong>"+esc(step.label)+"</strong><br><span class='mini'>"+esc(step.why)+"</span></button>"}).join("");
+}
+function renderSequence(){
+  if(!active.selected.length){$("sequence").innerHTML="<div class='callout'>No steps selected yet. Click the step cards above in the order you would brief and perform them.</div>";return}
+  $("sequence").innerHTML=active.selected.map(function(id,index){const step=stepById(id), result=active.results.find(function(row){return row.index===index}), cls=active.graded?(result&&result.ok?"good":"miss"):"";return"<article class='sequence-card "+cls+"'><div><strong>"+esc(step.label)+"</strong><br><span class='mini'>"+esc(step.why)+"</span>"+(active.graded&&result&&!result.ok?"<br><span class='mini'><strong>Expected:</strong> "+esc(stepById(result.expected).label||"none")+"</span>":"")+"</div><button onclick='removeStep("+index+")' aria-label='Remove step'>Remove</button></article>"}).join("");
+}
+function renderBrief(){
+  const sc=scenarioById(active.scenario);
+  $("scenarioBrief").innerHTML="<strong>"+esc(sc.title)+"</strong><br>"+esc(sc.summary)+"<br><span class='mini'>Focus: "+esc(sc.focus)+".</span>";
+}
+function renderChecks(){
+  $("checkGrid").innerHTML=CHECKS.map(function(row){return"<label><input type='checkbox' id='check-"+row.id+"' "+(checkState[row.id]?"checked":"")+"> <strong>"+esc(row.label)+"</strong><br><a class='mini' href='"+row.link+"'>Related trainer</a></label>"}).join("");
+}
+function renderLatest(){
+  const run=store.latestRun||(Array.isArray(store.runs)?store.runs[0]:null);
+  $("latestStage").innerHTML=run?"<article class='run-card "+(run.pct>=80?"good":"review")+"'><span class='pill'>"+esc(run.title)+"</span><h3>Latest sequence: "+run.pct+"%</h3><p>"+run.correct+"/"+run.total+" steps in exact order. "+(run.misses&&run.misses.length?run.misses.length+" missed or extra step"+(run.misses.length===1?"":"s")+" saved for repair.":"No sequence misses saved.")+"</p></article>":"<div class='callout'>Run a departure/return sequence drill to save proof here.</div>";
+  const weak=store.weak&&typeof store.weak==="object"?Object.keys(store.weak).map(function(key){return store.weak[key]}):[];
+  $("weakStage").innerHTML=weak.length?weak.slice(0,8).map(function(row){return"<article><span class='pill'>"+esc(row.scenario||"sequence")+"</span><h3>"+esc(row.label||"Weak step")+"</h3><p class='mini'>"+esc((row.count||1)+" miss"+(Number(row.count)===1?"":"es")+". Last chosen: "+(row.got||"missing")+"." )+"</p></article>"}).join(""):"<div class='callout'>Weak departure and return steps will appear here after a missed sequence.</div>";
+}
+function renderAll(){renderStats();renderBrief();renderPalette();renderSequence();renderLatest()}
+renderScenarioOptions();
+renderChecks();
+startSequence(false);
+renderAll();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("/service-worker.js").catch(function () {});
+  });
+}
+</script>
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+</body>
+</html>
