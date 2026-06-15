@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Docking and Anchoring Trainer - Saved ASA 101 Seamanship Practice</title>
-<meta name="description" content="Saved ASA 101 docking and anchoring trainer with visual docking simulator, dockline and fender setup lab, harbor departure and return simulation, mooring pickup simulator, anchor swing/drag simulator, wind/current approaches, spring lines, go-arounds, anchor scope, drag decisions, weak review, and logbook export.">
+<meta name="description" content="Saved ASA 101 docking and anchoring trainer with visual docking simulator, dockline and fender setup lab, harbor departure and return simulation, mooring pickup simulator, anchor swing/drag simulator, anchor set and drag-watch checkoff, wind/current approaches, spring lines, go-arounds, anchor scope, drag decisions, weak review, and logbook export.">
 <link rel="canonical" href="https://sailingtrainer.com/docking-anchoring">
 <meta property="og:title" content="Docking and Anchoring Trainer">
-<meta property="og:description" content="Saved docking and anchoring practice for ASA 101 sailors: visual docking simulator, dockline/fender setup lab, harbor departure and return loop, mooring pickup simulator, anchor swing/drag simulator, wind/current setup, spring lines, scope, drag checks, and logbook export.">
+<meta property="og:description" content="Saved docking and anchoring practice for ASA 101 sailors: visual docking simulator, dockline/fender setup lab, harbor departure and return loop, mooring pickup simulator, anchor swing/drag simulator, anchor set and drag-watch checkoff, wind/current setup, spring lines, scope, drag checks, and logbook export.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Docking and Anchoring Trainer">
-<meta name="twitter:description" content="Saved docking and anchoring practice with visual docking, dockline/fender setup, harbor return, mooring pickup, and anchor swing/drag simulators, spring lines, scope, weak review, and logbook export.">
+<meta name="twitter:description" content="Saved docking and anchoring practice with visual docking, dockline/fender setup, harbor return, mooring pickup, anchor swing/drag simulators, and a saved anchor set/watch checkoff.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -32,7 +32,7 @@
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/docking-anchoring#learning-resource","url":"https://sailingtrainer.com/docking-anchoring","name":"Docking and Anchoring Trainer - Saved ASA 101 Seamanship Practice","headline":"Docking and Anchoring Trainer - Saved ASA 101 Seamanship Practice","description":"Saved ASA 101 docking and anchoring trainer with a visual docking simulator, dockline and fender setup lab, harbor departure and return loop, mooring pickup simulator, anchor swing and drag simulator, wind/current approaches, spring lines, go-arounds, mooring buoy and pendant safety, anchor scope, swing room, dragging-anchor decisions, weak review, and logbook export.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Simulation","Practice activity"],"about":[{"@type":"Thing","name":"sailboat docking"},{"@type":"Thing","name":"dock lines and fenders"},{"@type":"Thing","name":"harbor departure and return"},{"@type":"Thing","name":"mooring pickup"},{"@type":"Thing","name":"anchoring a sailboat"},{"@type":"Thing","name":"spring lines"},{"@type":"Thing","name":"anchor scope"},{"@type":"Thing","name":"anchor swing room"},{"@type":"Thing","name":"ASA 101 seamanship"}],"teaches":["docking preparation","dockline and fender setup","harbor departure","return to dock","wind and current approach planning","spring line use","go-around decisions","mooring pickup","mooring pendant safety","anchor scope","swing room","dragging-anchor checks","anchor reset decisions"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/docking-anchoring#learning-resource","url":"https://sailingtrainer.com/docking-anchoring","name":"Docking and Anchoring Trainer - Saved ASA 101 Seamanship Practice","headline":"Docking and Anchoring Trainer - Saved ASA 101 Seamanship Practice","description":"Saved ASA 101 docking and anchoring trainer with a visual docking simulator, dockline and fender setup lab, harbor departure and return loop, mooring pickup simulator, anchor swing and drag simulator, anchor set and drag-watch checkoff, wind/current approaches, spring lines, go-arounds, mooring buoy and pendant safety, anchor scope, swing room, dragging-anchor decisions, weak review, and logbook export.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Simulation","Practice activity"],"about":[{"@type":"Thing","name":"sailboat docking"},{"@type":"Thing","name":"dock lines and fenders"},{"@type":"Thing","name":"harbor departure and return"},{"@type":"Thing","name":"mooring pickup"},{"@type":"Thing","name":"anchoring a sailboat"},{"@type":"Thing","name":"anchor watch"},{"@type":"Thing","name":"spring lines"},{"@type":"Thing","name":"anchor scope"},{"@type":"Thing","name":"anchor swing room"},{"@type":"Thing","name":"ASA 101 seamanship"}],"teaches":["docking preparation","dockline and fender setup","harbor departure","return to dock","wind and current approach planning","spring line use","go-around decisions","mooring pickup","mooring pendant safety","anchor scope","anchor set verification","anchor drag watch","swing room","dragging-anchor checks","anchor reset decisions"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -76,6 +76,9 @@
   <div class="stat"><span class="mini">Best mooring</span><b id="mooringBestBox">0%</b></div>
   <div class="stat"><span class="mini">Anchor runs</span><b id="anchorRunBox">0</b></div>
   <div class="stat"><span class="mini">Best anchor</span><b id="anchorBestBox">0%</b></div>
+  <div class="stat"><span class="mini">Anchor checkoffs</span><b id="anchorCheckoffRunBox">0</b></div>
+  <div class="stat"><span class="mini">Best set/watch</span><b id="anchorCheckoffBestBox">0%</b></div>
+  <div class="stat"><span class="mini">Anchor weak</span><b id="anchorCheckoffWeakBox">0</b></div>
 </div>
 
 <h2>Docking approach lab</h2>
@@ -165,6 +168,23 @@
   <div id="anchorStage" aria-live="polite"></div>
 </section>
 
+<h2>Anchor set and drag-watch checkoff</h2>
+<section class="card" id="anchorCheckoff">
+  <div class="split">
+    <div>
+      <p class="mini">Prove the full anchoring habit: pick the spot, calculate scope from bow-to-bottom height, brief the bow crew, lower and set the anchor, then watch transits, depth, GPS, rode load, and nearby boats for dragging.</p>
+      <p>
+        <button class="btn secondary anchor-checkoff-choice" data-anchor-checkoff="lunch-stop" aria-pressed="false" onclick="startAnchorCheckoff('lunch-stop')">Planned lunch stop</button>
+        <button class="btn secondary anchor-checkoff-choice" data-anchor-checkoff="wind-shift-watch" aria-pressed="false" onclick="startAnchorCheckoff('wind-shift-watch')">Wind shift watch</button>
+        <button class="btn secondary anchor-checkoff-choice" data-anchor-checkoff="dragging-response" aria-pressed="false" onclick="startAnchorCheckoff('dragging-response')">Dragging response</button>
+      </p>
+      <p><button class="btn secondary" onclick="queueAnchorCheckoffWeak()">Queue weak anchor checks</button><button class="btn secondary" onclick="saveAnchorCheckoffToLogbook()">Save anchor checkoff</button></p>
+    </div>
+    <div id="anchorCheckoffViz"></div>
+  </div>
+  <div id="anchorCheckoffStage" aria-live="polite"></div>
+</section>
+
 <section id="stage" class="card" aria-live="polite"></section>
 
 <p>
@@ -228,13 +248,17 @@
 <script>
 const DOCK_KEY="asa101.dockingAnchoring.v1";
 const LOG_KEY="asa101.logbook.v1";
-let dockState=loadJson(DOCK_KEY,{runs:[],misses:{},approach:{attempts:0},scope:{attempts:0},secureRuns:[],mooringRuns:[]});
+const DRILL_KEY="asa101.drillLibrary.v1";
+let dockState=loadJson(DOCK_KEY,{runs:[],misses:{},approach:{attempts:0},scope:{attempts:0},secureRuns:[],mooringRuns:[],anchorCheckoffRuns:[],anchorCheckoffWeak:{}});
 let sessionAnswers=[];
 let currentMode="mixed";
 let secureLab=null;
+let anchorCheckoffSession=null;
+let anchorCheckoffLastRun=dockState.latestAnchorCheckoff||null;
 function loadJson(key,fallback){try{const raw=JSON.parse(localStorage.getItem(key)||"null");return raw==null?fallback:raw}catch(err){return fallback}}
 function saveDockState(){try{localStorage.setItem(DOCK_KEY,JSON.stringify(dockState))}catch(err){}}
 function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function slug(value){return String(value||"repair").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,70)||"repair"}
 const APPROACHES=[
  {id:"pinned",title:"Crosswind pins you onto the dock",windText:"Wind pushes toward dock",currentText:"Slack current",plan:"Rig fenders on the dock side, prepare a spring line, keep speed minimal, and use the spring or gentle engine thrust to control the pivot.",hazard:"Crew trying to stop the boat with hands or legs.",abort:"If angle or speed is wrong, neutral, back clear while there is room, and try again.",boat:[105,252,12],path:"M86 272 C190 235 292 212 410 188 C486 172 542 150 610 118",windArrow:[150,92,335,92],currentArrow:[150,132,265,132]},
  {id:"blown-off",title:"Crosswind blows you off the dock",windText:"Wind pushes away from dock",currentText:"Slack current",plan:"Set a slightly steeper approach, have lines ready before the turn, and plan which line gets ashore first without jumping.",hazard:"Coming in too shallow and drifting out of reach.",abort:"If the bow falls off and the line cannot be passed safely, go around early.",boat:[102,258,-8],path:"M84 274 C202 260 330 220 440 182 C515 156 570 132 620 112",windArrow:[345,92,165,92],currentArrow:[150,132,265,132]},
@@ -379,6 +403,74 @@ const ANCHOR_SIMS=[
   {id:"drag-close",topic:"Emergency margin",prompt:"You now have enough control to move but the original spot still points toward hazards.",actions:["reset","wait","stern"],best:"reset",scores:{reset:3,wait:1,stern:0},why:{reset:"Retrieve and choose a better holding/swing-room spot before you run out of water.",wait:"Waiting aboard is not a plan when the spot is known bad.",stern:"Stern anchoring does not solve holding or swing room."},boat:[308,232,-8],radius:132}
  ]}
 ];
+const ANCHOR_CHECKOFFS=[
+ {id:"lunch-stop",title:"Planned lunch stop",subtitle:"Calm lunch hook with room to swing",wind:[112,70,250,70],current:[142,116,246,116],anchor:[346,184],boat:[410,232,0],radius:120,hazards:[[488,142,"neighbor"],[262,96,"shoal"],[540,260,"channel"]],steps:[
+  {id:"lunch-spot",topic:"Spot and swing room",prompt:"Before anyone goes forward, what proves this lunch-stop spot is acceptable?",drill:"Circle the anchorage, check permission, depth, holding, traffic, and the full 360-degree swing circle.",choices:[
+   {text:"Circle the area, check holding, depth, traffic, and the full swing circle.",why:"Correct. A usable anchorage is selected by room and holding before the anchor leaves the roller."},
+   {text:"Drop in the closest open patch and shorten scope if another boat swings nearby.",why:"Short scope is not a fix for a crowded or poorly chosen anchorage."},
+   {text:"Let the bow crew choose the spot once the anchor is ready to go.",why:"The skipper chooses the anchorage before crew work starts."}
+  ]},
+  {id:"lunch-scope",topic:"Scope calculation",prompt:"Depth is 10 ft, the bow roller is 3 ft above the water, and tide may rise 2 ft. What rode target matches a conservative 7:1 beginner set?",drill:"Use bow-to-bottom height: depth plus bow height plus tide allowance, then multiply by the scope ratio.",choices:[
+   {text:"About 105 ft: (10 + 3 + 2) x 7.",why:"Correct. Scope starts from bow-to-bottom height, not water depth alone."},
+   {text:"About 70 ft because water depth is 10 ft and 7:1 uses depth only.",why:"Water depth alone misses bow height and tide allowance."},
+   {text:"About 45 ft because settled lunch stops do not need full scope.",why:"Convenience scope is not the calculation."}
+  ]},
+  {id:"lunch-lower",topic:"Bow crew and lowering",prompt:"The spot is chosen and the rode is ready. What should the bow team do?",drill:"Brief the bow crew, PFDs on, lower from the bow, keep feet clear of rode, and pay out as the boat drifts back.",choices:[
+   {text:"Brief the crew, lower from the bow, keep clear of the rode, and pay out as the boat drifts back.",why:"Correct. Controlled lowering and rode awareness prevent injuries and fouls."},
+   {text:"Throw the anchor forward so it lands clear of the bow.",why:"Throwing risks fouling, poor placement, and crew injury."},
+   {text:"Drop from the stern so the cockpit can manage the line.",why:"Stern anchoring is a poor beginner habit and can load the boat dangerously."}
+  ]},
+  {id:"lunch-set",topic:"Set and watch",prompt:"The anchor is down and the boat has drifted back. What proves the set before lunch starts?",drill:"Set gently, check transits, depth, GPS or anchor alarm, rode angle and load, and nearby boats for movement.",choices:[
+   {text:"Set gently, then watch transits, depth, GPS, rode load, and nearby boats.",why:"Correct. The anchor is not trusted until the set and watch references agree."},
+   {text:"Wait ten minutes because a dragging anchor usually resets itself.",why:"Dragging tends to get worse when load increases or hazards get closer."},
+   {text:"Pull rode back in until the boat fits the original pocket.",why:"Taking in rode can reduce holding and swing margin."}
+  ]}
+ ]},
+ {id:"wind-shift-watch",title:"Wind shift watch",subtitle:"Set holds, but the swing circle changes",wind:[94,72,220,72],current:[136,116,246,116],anchor:[346,176],boat:[420,120,-18],radius:128,hazards:[[456,72,"lee shore"],[242,230,"moored boat"],[520,238,"sand bar"]],steps:[
+  {id:"shift-forecast",topic:"Forecast and swing plan",prompt:"The forecast calls for a 120-degree wind shift after the anchor is set. What should be in the plan before the crew relaxes?",drill:"Plan the future swing circle, not just the current boat position.",choices:[
+   {text:"Confirm the full future swing circle and name the reset trigger before the shift arrives.",why:"Correct. A wind shift changes where the boat can safely lie."},
+   {text:"Use less scope so the shift cannot move the boat as far.",why:"Shortening scope weakens the set and does not guarantee clearance."},
+   {text:"Ignore the shift if the anchor is currently holding.",why:"Holding now does not prove safe clearance after the shift."}
+  ]},
+  {id:"shift-references",topic:"Watch references",prompt:"Which watch references are most useful after the boat settles?",drill:"Use fixed transits, depth trend, GPS/anchor alarm, bearing to hazards, and nearby boat spacing.",choices:[
+   {text:"Two fixed transits, depth trend, GPS/anchor alarm, hazard bearings, and nearby boat spacing.",why:"Correct. Multiple references catch drag and swing-risk sooner than one cue."},
+   {text:"The rode angle only, because a tight rode means the anchor is set.",why:"A loaded rode can also mean the boat is dragging or surging."},
+   {text:"Only the chartplotter track, checked when lunch is over.",why:"A watch needs repeated checks while risk is changing."}
+  ]},
+  {id:"shift-cue",topic:"Shift warning cue",prompt:"After the shift starts, the lee shore bearing opens and depth is decreasing. What is the beginner skipper call?",drill:"Reset early when watch references trend toward shore, shoal, traffic, or the edge of the planned circle.",choices:[
+   {text:"Start the engine, brief crew, retrieve, and reset while there is still room.",why:"Correct. Early reset is a seamanship win, not a failure."},
+   {text:"Wait for the anchor alarm to sound before acting.",why:"The visual and depth cues are already enough to act."},
+   {text:"Send crew forward to pull hard on the rode by hand.",why:"Loaded rode belongs clear of hands and feet."}
+  ]},
+  {id:"shift-closeout",topic:"Anchor watch closeout",prompt:"The reset works. What should be saved in the debrief or logbook?",drill:"Record depth, scope, set checks, watch references, the reset trigger, and what changed.",choices:[
+   {text:"Depth, scope, holding check, watch references, reset trigger, and the observed wind shift.",why:"Correct. The debrief turns anchoring into a repeatable checklist."},
+   {text:"Only that the boat stopped drifting after the second drop.",why:"That loses the decision cues that made the second set better."},
+   {text:"Nothing; anchoring is complete once the boat stops moving.",why:"The habit includes proof and review, not only stopping."}
+  ]}
+ ]},
+ {id:"dragging-response",title:"Dragging response",subtitle:"Recognize drag and reset safely",wind:[112,70,258,70],current:[146,116,278,116],anchor:[326,178],boat:[444,204,16],radius:116,hazards:[[520,142,"rocks"],[470,252,"shoal"],[238,96,"safe water"]],steps:[
+  {id:"drag-signs",topic:"Drag recognition",prompt:"Two shore transits no longer line up, depth is changing, and the GPS track creeps toward rocks. What is happening?",drill:"Call dragging from changing transits, GPS track, depth trend, and hazard closure before it becomes urgent.",choices:[
+   {text:"Treat it as a dragging anchor and start the reset plan early.",why:"Correct. Multiple drag cues mean act while there is still margin."},
+   {text:"Assume the anchor will dig in deeper if everyone stays quiet.",why:"Hope is not an anchor watch."},
+   {text:"Shorten the rode so the boat stops moving toward the rocks.",why:"Shortening rode usually worsens holding."}
+  ]},
+  {id:"drag-load",topic:"Loaded gear safety",prompt:"The rode is tight and snatching. A crew member reaches toward it with bare hands. What is first?",drill:"Keep crew clear of loaded gear, reduce load with helm or engine as appropriate, then retrieve deliberately.",choices:[
+   {text:"Keep crew clear, reduce load with helm/engine, and brief the retrieval.",why:"Correct. Crew safety comes before handling loaded anchoring gear."},
+   {text:"Have two crew pull hard while the rode is tight.",why:"Loaded rode can injure hands and feet and can surge without warning."},
+   {text:"Cut the rode immediately.",why:"Cutting away is an emergency last resort, not the first training response."}
+  ]},
+  {id:"drag-reset",topic:"Reset decision",prompt:"The engine is on, crew is clear, and you have steerage. What is the best next move?",drill:"Retrieve and reset in safer water with better swing room and holding, rather than trying to salvage the bad set.",choices:[
+   {text:"Retrieve and move to safer water with better holding and swing room.",why:"Correct. The original set has already failed its proof."},
+   {text:"Stay over the same anchor and wait for it to bite again.",why:"A failed set near hazards needs a reset, not patience."},
+   {text:"Back down harder to force the anchor in.",why:"More load near hazards can reduce options and increase risk."}
+  ]},
+  {id:"drag-after",topic:"After-action check",prompt:"The new set holds. What should the anchor watch focus on for the next 15 minutes?",drill:"Repeat the set proof, then monitor transits, GPS/depth, rode load, and hazard clearance at short intervals.",choices:[
+   {text:"Repeat set proof and recheck transits, GPS/depth, rode load, and hazard clearance at short intervals.",why:"Correct. A reset is not done until the new set is watched."},
+   {text:"Stop watching because the first reset proves the problem is solved.",why:"The first minutes after a reset are when proof matters most."},
+   {text:"Leave the engine in gear against the rode until everyone is comfortable.",why:"Use power deliberately; do not create a new loaded-line hazard."}
+  ]}
+ ]}
+];
 const MOORING_ACTIONS={
  fieldCheck:"Confirm public mooring rules, depth, traffic, and assigned ball",
  bowBrief:"Brief bow crew: PFD, boat hook, pickup line, and no leaning outside lifelines",
@@ -511,6 +603,62 @@ function paintAnchorSim(){if(!anchorSim)return;const step=anchorSim.sim.steps[an
 function answerAnchorSim(action){if(!anchorSim||anchorSim.answered||anchorSim.done)return;anchorSim.answered=true;const step=anchorSim.sim.steps[anchorSim.step], score=Number(step.scores[action])||0, bestScore=Number(step.scores[step.best])||3;anchorSim.points+=score;anchorSim.answers.push({id:step.id,topic:step.topic,prompt:step.prompt,action,score,best:step.best,ok:score===bestScore});[...document.querySelectorAll("#anchorStage .choice")].forEach(function(button){const id=button.getAttribute("data-action");if(id===step.best)button.classList.add("ok");else if(id===action)button.classList.add("no");button.disabled=true});document.getElementById("anchorStage").insertAdjacentHTML("beforeend","<div class='callout'><strong>"+(score===bestScore?"Best anchoring call.":score>=2?"Partly right; tighten the sequence.":"Review this before anchoring.")+"</strong> "+esc(step.why[action]||step.why[step.best])+"</div><p><button class='btn' onclick='nextAnchorStep()'>"+(anchorSim.step+1>=anchorSim.sim.steps.length?"Save anchor run":"Next anchor checkpoint")+"</button></p>")}
 function nextAnchorStep(){if(!anchorSim)return;if(anchorSim.step+1>=anchorSim.sim.steps.length){finishAnchorSim();return}anchorSim.step++;anchorSim.answered=false;paintAnchorSim()}
 function finishAnchorSim(){if(!anchorSim||anchorSim.done)return;anchorSim.done=true;const pct=Math.round(anchorSim.points/anchorSim.max*100), misses=[];anchorSim.answers.forEach(function(answer){const key="anchor-"+answer.id;if(answer.ok){if(dockState.misses&&dockState.misses[key])delete dockState.misses[key]}else{misses.push(key);dockState.misses=dockState.misses&&typeof dockState.misses==="object"?dockState.misses:{};const existing=dockState.misses[key]||{};dockState.misses[key]={topic:"Anchoring swing and drag",title:answer.topic,prompt:answer.prompt,count:(Number(existing.count)||0)+1,lastMiss:new Date().toISOString()}}});const run={date:new Date().toISOString(),id:anchorSim.sim.id,title:anchorSim.sim.title,pct,points:anchorSim.points,max:anchorSim.max,answers:anchorSim.answers,misses};dockState.anchorRuns=Array.isArray(dockState.anchorRuns)?dockState.anchorRuns:[];dockState.anchorRuns.unshift(run);dockState.anchorRuns=dockState.anchorRuns.slice(0,12);dockState.latestAnchor=run;saveDockState();drawAnchorSim(anchorSim.sim.steps[anchorSim.sim.steps.length-1].boat,anchorSim.sim.steps[anchorSim.sim.steps.length-1].radius);document.getElementById("anchorStage").innerHTML="<div class='callout'><strong>Anchor run saved: "+pct+"%.</strong> "+(pct>=85?"Good anchorage, scope, set, and reset thinking.":pct>=65?"Repeat the weak anchor checkpoint before using this as a real script.":"Slow down and prioritize swing room, scope, and crew safety.")+" "+(misses.length?misses.length+" weak anchor call"+(misses.length===1?" was":"s were")+" saved.":"No weak anchor calls were saved.")+"</div><p><button class='btn' onclick='startAnchorSim(\""+anchorSim.sim.id+"\")'>Run again</button><button class='btn secondary' onclick='saveAnchorToLogbook()'>Save anchor run</button></p>";renderDockStats();if(window.va)window.va("event","anchor_sim_saved",{id:run.id,pct,misses:misses.length})}
+function anchorCheckoffById(id){return ANCHOR_CHECKOFFS.find(function(item){return item.id===id})||ANCHOR_CHECKOFFS[0]}
+function anchorCheckoffRuns(){return Array.isArray(dockState.anchorCheckoffRuns)?dockState.anchorCheckoffRuns:[]}
+function anchorCheckoffBest(){return anchorCheckoffRuns().reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0)}
+function anchorCheckoffWeakRows(){const weak=dockState.anchorCheckoffWeak&&typeof dockState.anchorCheckoffWeak==="object"?dockState.anchorCheckoffWeak:{};return Object.keys(weak).map(function(key){return Object.assign({key:key},weak[key])}).sort(function(a,b){return (Number(b.count)||0)-(Number(a.count)||0)||String(b.lastMissed||"").localeCompare(String(a.lastMissed||""))})}
+function setAnchorCheckoffButtons(id){Array.from(document.querySelectorAll(".anchor-checkoff-choice")).forEach(function(button){const active=button.getAttribute("data-anchor-checkoff")===id;button.classList.toggle("secondary",!active);button.setAttribute("aria-pressed",active?"true":"false")})}
+function drawAnchorCheckoffViz(){
+  const sc=anchorCheckoffSession?anchorCheckoffSession.scenario:anchorCheckoffById(anchorCheckoffLastRun&&anchorCheckoffLastRun.id), step=anchorCheckoffSession?sc.steps[anchorCheckoffSession.step]:sc.steps[0], boat=sc.boat||[410,220,0], hazards=sc.hazards||[];
+  const host=document.getElementById("anchorCheckoffViz");if(!host)return;
+  host.innerHTML="<svg width='100%' viewBox='0 0 700 360' role='img' aria-label='Anchor set and drag-watch checkoff'><rect x='0' y='0' width='700' height='360' rx='8' fill='#2b6e91'/><path d='M0 306 C82 266 152 280 230 232 C314 180 372 198 448 150 C524 102 596 114 700 76 L700 360 L0 360 Z' fill='#d8c996'/><circle cx='"+sc.anchor[0]+"' cy='"+sc.anchor[1]+"' r='"+sc.radius+"' fill='rgba(255,255,255,.12)' stroke='#ffffff' stroke-width='3' stroke-dasharray='9 7'/><line x1='"+sc.anchor[0]+"' y1='"+sc.anchor[1]+"' x2='"+boat[0]+"' y2='"+boat[1]+"' stroke='#f0c36a' stroke-width='4' stroke-linecap='round'/><circle cx='"+sc.anchor[0]+"' cy='"+sc.anchor[1]+"' r='8' fill='#f0c36a'/><text x='"+(sc.anchor[0]-34)+"' y='"+(sc.anchor[1]-14)+"' fill='#fff' font-size='13' font-weight='700'>anchor</text>"+hazards.map(function(item){return"<ellipse cx='"+item[0]+"' cy='"+item[1]+"' rx='52' ry='22' fill='rgba(216,95,74,.78)'/><text x='"+(item[0]-36)+"' y='"+(item[1]+5)+"' fill='#fff' font-size='12' font-weight='700'>"+esc(item[2])+"</text>"}).join("")+boatIcon(boat[0],boat[1],boat[2])+arrow(sc.wind[0],sc.wind[1],sc.wind[2],sc.wind[3],'wind','#ffffff')+arrow(sc.current[0],sc.current[1],sc.current[2],sc.current[3],'current','#f0c36a')+"<rect x='46' y='42' width='218' height='96' rx='8' fill='rgba(255,255,255,.16)' stroke='rgba(255,255,255,.45)'/><text x='62' y='70' fill='#fff' font-size='13'>set/watch checkoff</text><text x='62' y='96' fill='#fff' font-size='15' font-weight='700'>"+esc(sc.title)+"</text><text x='62' y='118' fill='#fff' font-size='13'>"+esc(step.topic)+"</text><text x='430' y='326' fill='#fff' font-size='14'>watch transits, depth, GPS</text><text x='430' y='346' fill='#fff' font-size='14'>reset before hazards are close</text></svg>";
+}
+function renderAnchorCheckoffStage(){
+  const stage=document.getElementById("anchorCheckoffStage");if(!stage)return;
+  drawAnchorCheckoffViz();renderAnchorCheckoffStats();
+  if(!anchorCheckoffSession){const latest=anchorCheckoffLastRun||anchorCheckoffRuns()[0]||null;stage.innerHTML="<div class='callout'><strong>Choose an anchor set/watch scenario.</strong> Save one checkoff to prove the complete anchoring loop. "+(latest?"Latest checkoff: "+esc(latest.title)+" at "+esc(latest.pct)+"%.":"No anchor set/watch checkoff saved yet.")+"</div>";return}
+  if(anchorCheckoffSession.done)return;
+  const sc=anchorCheckoffSession.scenario, step=sc.steps[anchorCheckoffSession.step], answerIndex=Number(step.answer)||0;
+  stage.innerHTML="<div class='callout'><strong>"+esc(sc.title)+"</strong> - "+esc(sc.subtitle)+"<br>Checkpoint "+(anchorCheckoffSession.step+1)+"/"+sc.steps.length+" - "+esc(step.topic)+": "+esc(step.prompt)+"</div>"+step.choices.map(function(choice,i){let cls="choice";if(anchorCheckoffSession.answered){if(i===answerIndex)cls+=" ok";else if(i===anchorCheckoffSession.picked)cls+=" no"}return"<button class='"+cls+"' data-choice='"+i+"' onclick='answerAnchorCheckoff("+i+")' "+(anchorCheckoffSession.answered?"disabled":"")+">"+esc(choice.text)+"</button>"}).join("");
+}
+function startAnchorCheckoff(id){const scenario=anchorCheckoffById(id);setAnchorCheckoffButtons(scenario.id);anchorCheckoffSession={scenario:scenario,step:0,score:0,total:scenario.steps.length,answers:[],answered:false,done:false,picked:null};renderAnchorCheckoffStage();if(window.va)window.va("event","anchor_checkoff_started",{id:scenario.id})}
+function answerAnchorCheckoff(choiceIndex){
+  if(!anchorCheckoffSession||anchorCheckoffSession.answered||anchorCheckoffSession.done)return;
+  const step=anchorCheckoffSession.scenario.steps[anchorCheckoffSession.step], correctIndex=Number(step.answer)||0, choice=step.choices[choiceIndex]||step.choices[0], correct=choiceIndex===correctIndex;
+  anchorCheckoffSession.answered=true;anchorCheckoffSession.picked=choiceIndex;if(correct)anchorCheckoffSession.score++;
+  anchorCheckoffSession.answers.push({id:step.id,topic:step.topic,prompt:step.prompt,choice:choice.text,correct:step.choices[correctIndex].text,ok:correct,why:choice.why,drill:step.drill});
+  renderAnchorCheckoffStage();
+  document.getElementById("anchorCheckoffStage").insertAdjacentHTML("beforeend","<div class='callout'><strong>"+(correct?"Correct set/watch call.":"Better set/watch call: "+esc(step.choices[correctIndex].text)+".")+"</strong> "+esc(choice.why)+"</div><p><button class='btn' onclick='nextAnchorCheckoffCard()'>"+(anchorCheckoffSession.step+1>=anchorCheckoffSession.total?"Save anchor checkoff":"Next anchor check")+"</button></p>");
+}
+function nextAnchorCheckoffCard(){if(!anchorCheckoffSession)return;if(anchorCheckoffSession.step+1>=anchorCheckoffSession.total){finishAnchorCheckoff();return}anchorCheckoffSession.step++;anchorCheckoffSession.answered=false;anchorCheckoffSession.picked=null;renderAnchorCheckoffStage()}
+function finishAnchorCheckoff(){
+  if(!anchorCheckoffSession||anchorCheckoffSession.done)return;
+  anchorCheckoffSession.done=true;
+  const pct=Math.round(anchorCheckoffSession.score/anchorCheckoffSession.total*100), missed=[], now=new Date().toISOString();
+  dockState.anchorCheckoffWeak=dockState.anchorCheckoffWeak&&typeof dockState.anchorCheckoffWeak==="object"?dockState.anchorCheckoffWeak:{};dockState.misses=dockState.misses&&typeof dockState.misses==="object"?dockState.misses:{};
+  anchorCheckoffSession.answers.forEach(function(answer){
+    const key="anchor-checkoff-"+slug(answer.id||answer.topic);
+    if(answer.ok){delete dockState.anchorCheckoffWeak[key];if(dockState.misses[key])delete dockState.misses[key];return}
+    const existing=dockState.anchorCheckoffWeak[key]||{};
+    const weak={topic:answer.topic,prompt:answer.prompt,sample:answer.correct,why:answer.why,drill:answer.drill,count:(Number(existing.count)||0)+1,lastMissed:now};
+    dockState.anchorCheckoffWeak[key]=weak;dockState.misses[key]={topic:"Anchor set/watch checkoff",title:answer.topic,prompt:answer.prompt,count:weak.count,lastMiss:now};
+    missed.push(Object.assign({key:key},weak));
+  });
+  const run={date:now,id:anchorCheckoffSession.scenario.id,title:anchorCheckoffSession.scenario.title,pct:pct,correct:anchorCheckoffSession.score,total:anchorCheckoffSession.total,answers:anchorCheckoffSession.answers,missed:missed};
+  dockState.anchorCheckoffRuns=anchorCheckoffRuns();dockState.anchorCheckoffRuns.unshift(run);dockState.anchorCheckoffRuns=dockState.anchorCheckoffRuns.slice(0,12);dockState.latestAnchorCheckoff=run;anchorCheckoffLastRun=run;saveDockState();
+  renderAnchorCheckoffStats();renderDockStats();drawAnchorCheckoffViz();
+  document.getElementById("anchorCheckoffStage").innerHTML="<div class='callout'><strong>Anchor set/watch checkoff saved: "+pct+"%.</strong> "+(pct>=85?"Good spot, set, watch, and reset habit.":pct>=65?"Repeat the weak anchor check before relying on this script afloat.":"Slow down and rebuild the anchoring sequence from spot to watch.")+" "+(missed.length?missed.length+" weak anchor check"+(missed.length===1?" was":"s were")+" saved.":"No weak anchor checks were saved.")+"</div><p><button class='btn' onclick='startAnchorCheckoff(\""+run.id+"\")'>Run again</button><button class='btn secondary' onclick='queueAnchorCheckoffWeak()'>Queue weak anchor checks</button><button class='btn secondary' onclick='saveAnchorCheckoffToLogbook()'>Save anchor checkoff</button></p>";
+  anchorCheckoffSession=null;if(window.va)window.va("event","anchor_checkoff_saved",{id:run.id,pct:pct,misses:missed.length});
+}
+function renderAnchorCheckoffStats(){const runBox=document.getElementById("anchorCheckoffRunBox"), bestBox=document.getElementById("anchorCheckoffBestBox"), weakBox=document.getElementById("anchorCheckoffWeakBox");if(runBox)runBox.textContent=anchorCheckoffRuns().length;if(bestBox)bestBox.textContent=anchorCheckoffBest()+"%";if(weakBox)weakBox.textContent=anchorCheckoffWeakRows().length}
+function queueAnchorCheckoffWeak(){
+  const latest=anchorCheckoffRuns()[0], weak=(latest&&Array.isArray(latest.missed)&&latest.missed.length?latest.missed:anchorCheckoffWeakRows()).filter(Boolean), stage=document.getElementById("anchorCheckoffStage");
+  if(!weak.length){if(stage)stage.insertAdjacentHTML("beforeend","<p class='callout'>No weak anchor set/watch checks to queue.</p>");return}
+  const drillStore=loadJson(DRILL_KEY,{}), queue=Array.isArray(drillStore.queue)?drillStore.queue.slice():[], incoming=[];
+  weak.slice(0,5).forEach(function(row){const id="docking-anchor-checkoff-"+slug(row.topic||row.prompt);if(queue.some(function(item){return item&&item.id===id})||incoming.some(function(item){return item.id===id}))return;incoming.push({id:id,area:"dock",areaLabel:"Docking and anchoring",level:"targeted",water:"open water or dockside rehearsal",minutes:12,title:"Anchor set/watch repair: "+(row.topic||"anchor check"),brief:"Repair the anchor set/watch miss: "+(row.sample||row.prompt||"repeat the full anchoring checklist")+".",setup:"Open /docking-anchoring#anchorCheckoff and say the spot, scope, bow crew, set proof, watch reference, and reset trigger before answering.",reps:row.drill||"Repeat the anchor set/watch checkoff until the safe call is automatic.",proof:"Save an anchor set/watch checkoff at 80%+ with no weak anchor checks.",link:"/docking-anchoring#anchorCheckoff",reason:"Generated by the anchor set and drag-watch checkoff."})});
+  if(!incoming.length){if(stage)stage.insertAdjacentHTML("beforeend","<p class='callout'>Those weak anchor checks are already queued in the drill library.</p>");return}
+  drillStore.queue=incoming.concat(queue).slice(0,18);drillStore.updatedAt=new Date().toISOString();
+  try{localStorage.setItem(DRILL_KEY,JSON.stringify(drillStore));dockState.anchorCheckoffQueueSaves=(Number(dockState.anchorCheckoffQueueSaves)||0)+incoming.length;saveDockState();renderAnchorCheckoffStats();if(stage)stage.insertAdjacentHTML("beforeend","<p class='callout'><strong>Queued "+incoming.length+" anchor set/watch repair drill"+(incoming.length===1?"":"s")+" in the drill library.</strong></p>");if(window.va)window.va("event","anchor_checkoff_drills_queued",{count:incoming.length});}catch(err){if(stage)stage.insertAdjacentHTML("beforeend","<p class='callout'>Could not queue anchor checks in this browser.</p>")}}
 function mooringById(id){return MOORING_SIMS.find(function(sim){return sim.id===id})||MOORING_SIMS[0]}
 function setMooringButtons(id){Array.from(document.querySelectorAll(".mooring-choice")).forEach(function(button){const active=button.getAttribute("data-mooring")===id;button.classList.toggle("secondary",!active);button.setAttribute("aria-pressed",active?"true":"false")})}
 function drawMooringSim(boatPos,line){const sim=mooringSim?mooringSim.sim:MOORING_SIMS[0], boat=boatPos||sim.steps[0].boat, ball=sim.ball, hazards=sim.hazards||[], hasLine=line===undefined?!!sim.steps[0].line:line;document.getElementById("mooringBoard").innerHTML="<svg width='100%' viewBox='0 0 700 360' role='img' aria-label='Mooring pickup simulator'><rect x='0' y='0' width='700' height='360' rx='8' fill='#2b6e91'/><path d='M76 300 C180 260 275 226 390 168 C486 120 560 112 642 138' fill='none' stroke='rgba(255,255,255,.48)' stroke-width='3' stroke-dasharray='9 8'/><circle cx='"+ball[0]+"' cy='"+ball[1]+"' r='18' fill='#f2eee2' stroke='#20313b' stroke-width='3'/><circle cx='"+ball[0]+"' cy='"+(ball[1]+2)+"' r='6' fill='#f0c36a'/><text x='"+(ball[0]-42)+"' y='"+(ball[1]-28)+"' fill='#fff' font-size='14' font-weight='700'>mooring ball</text>"+(hasLine?"<path d='M"+ball[0]+" "+(ball[1]+18)+" C"+(ball[0]-8)+" "+(ball[1]+54)+" "+boat[0]+" "+(boat[1]-34)+" "+boat[0]+" "+(boat[1]-16)+"' fill='none' stroke='#f0c36a' stroke-width='5' stroke-linecap='round'/>":"<path d='M"+ball[0]+" "+(ball[1]+18)+" C"+(ball[0]+10)+" "+(ball[1]+48)+" "+(ball[0]+28)+" "+(ball[1]+72)+" "+(ball[0]+48)+" "+(ball[1]+92)+"' fill='none' stroke='#f0c36a' stroke-width='4' stroke-dasharray='8 7' stroke-linecap='round'/>")+hazards.map(function(item){return"<ellipse cx='"+item[0]+"' cy='"+item[1]+"' rx='58' ry='22' fill='rgba(32,49,59,.45)' stroke='rgba(255,255,255,.42)'/><text x='"+(item[0]-44)+"' y='"+(item[1]+5)+"' fill='#fff' font-size='12' font-weight='700'>"+esc(item[2])+"</text>"}).join("")+boatIcon(boat[0],boat[1],boat[2])+arrow(sim.wind[0],sim.wind[1],sim.wind[2],sim.wind[3],'wind','#ffffff')+arrow(sim.current[0],sim.current[1],sim.current[2],sim.current[3],'current','#f0c36a')+"<rect x='42' y='42' width='144' height='82' rx='8' fill='rgba(255,255,255,.16)' stroke='rgba(255,255,255,.45)'/><text x='58' y='68' fill='#fff' font-size='13'>pickup script</text><text x='58' y='92' fill='#fff' font-size='15' font-weight='700'>slow / bow / neutral</text><text x='58' y='112' fill='#fff' font-size='13'>go around if late</text></svg>"}
@@ -538,11 +686,13 @@ function renderDockStats(){
   const harborRuns=Array.isArray(dockState.harborRuns)?dockState.harborRuns:[];
   const mooringRuns=Array.isArray(dockState.mooringRuns)?dockState.mooringRuns:[];
   const anchorRuns=Array.isArray(dockState.anchorRuns)?dockState.anchorRuns:[];
-  const best=Math.max(runs.reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0),simRuns.reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0),secureRuns.reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0),harborRuns.reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0),mooringRuns.reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0),anchorRuns.reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0));
+  const anchorCheckoffRuns=Array.isArray(dockState.anchorCheckoffRuns)?dockState.anchorCheckoffRuns:[];
+  const best=Math.max(runs.reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0),simRuns.reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0),secureRuns.reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0),harborRuns.reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0),mooringRuns.reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0),anchorRuns.reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0),anchorCheckoffRuns.reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0));
   const secureBest=secureRuns.reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0);
   const harborBest=harborRuns.reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0);
   const mooringBest=mooringRuns.reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0);
   const anchorBest=anchorRuns.reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0);
+  const anchorCheckoffBest=anchorCheckoffRuns.reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0);
   const weak=dockState.misses&&typeof dockState.misses==="object"?Object.values(dockState.misses):[];
   const approach=(dockState.approach&&Number(dockState.approach.attempts))||0;
   const scope=(dockState.scope&&Number(dockState.scope.attempts))||0;
@@ -551,6 +701,7 @@ function renderDockStats(){
   const latestHarbor=harborRuns[0]?("<p><strong>"+harborRuns[0].pct+"%</strong> harbor - "+esc(harborRuns[0].title)+" on "+esc((harborRuns[0].date||'').slice(0,10))+"</p>"):"";
   const latestMooring=mooringRuns[0]?("<p><strong>"+mooringRuns[0].pct+"%</strong> mooring - "+esc(mooringRuns[0].title)+" on "+esc((mooringRuns[0].date||'').slice(0,10))+"</p>"):"";
   const latestAnchor=anchorRuns[0]?("<p><strong>"+anchorRuns[0].pct+"%</strong> anchor - "+esc(anchorRuns[0].title)+" on "+esc((anchorRuns[0].date||'').slice(0,10))+"</p>"):"";
+  const latestAnchorCheckoff=anchorCheckoffRuns[0]?("<p><strong>"+anchorCheckoffRuns[0].pct+"%</strong> anchor checkoff - "+esc(anchorCheckoffRuns[0].title)+" on "+esc((anchorCheckoffRuns[0].date||'').slice(0,10))+"</p>"):"";
   document.getElementById("dockRunBox").textContent=runs.length;
   document.getElementById("dockBestBox").textContent=best+"%";
   document.getElementById("dockWeakBox").textContent=weak.length;
@@ -564,7 +715,10 @@ function renderDockStats(){
   document.getElementById("mooringBestBox").textContent=mooringBest+"%";
   document.getElementById("anchorRunBox").textContent=anchorRuns.length;
   document.getElementById("anchorBestBox").textContent=anchorBest+"%";
-  document.getElementById("dockHistory").innerHTML="<div class='card'><h3 style='margin-top:0'>Recent runs</h3>"+latestAnchor+latestMooring+latestHarbor+latestSecure+latestSim+(runs.length?runs.slice(0,3).map(function(run){return"<p><strong>"+run.pct+"%</strong> "+esc(run.mode)+" - "+run.correct+"/"+run.total+" on "+esc((run.date||'').slice(0,10))+"</p>"}).join(""):"<p>No saved docking decision runs yet.</p>")+"<p class='mini'>Anchor runs: "+anchorRuns.length+"; mooring runs: "+mooringRuns.length+"; harbor loops: "+harborRuns.length+"; secure runs: "+secureRuns.length+"; simulator runs: "+simRuns.length+"; approach rehearsals: "+approach+"; scope calculations: "+scope+".</p></div><div class='card'><h3 style='margin-top:0'>Weak calls</h3>"+(weak.length?weak.sort(function(a,b){return b.count-a.count}).slice(0,5).map(function(item){return"<p><strong>"+esc(item.topic)+"</strong>: "+esc(item.prompt)+"</p>"}).join(""):"<p>No weak docking, mooring, or anchoring calls saved.</p>")+"</div>";
+  document.getElementById("anchorCheckoffRunBox").textContent=anchorCheckoffRuns.length;
+  document.getElementById("anchorCheckoffBestBox").textContent=anchorCheckoffBest+"%";
+  document.getElementById("anchorCheckoffWeakBox").textContent=anchorCheckoffWeakRows().length;
+  document.getElementById("dockHistory").innerHTML="<div class='card'><h3 style='margin-top:0'>Recent runs</h3>"+latestAnchorCheckoff+latestAnchor+latestMooring+latestHarbor+latestSecure+latestSim+(runs.length?runs.slice(0,3).map(function(run){return"<p><strong>"+run.pct+"%</strong> "+esc(run.mode)+" - "+run.correct+"/"+run.total+" on "+esc((run.date||'').slice(0,10))+"</p>"}).join(""):"<p>No saved docking decision runs yet.</p>")+"<p class='mini'>Anchor checkoffs: "+anchorCheckoffRuns.length+"; anchor runs: "+anchorRuns.length+"; mooring runs: "+mooringRuns.length+"; harbor loops: "+harborRuns.length+"; secure runs: "+secureRuns.length+"; simulator runs: "+simRuns.length+"; approach rehearsals: "+approach+"; scope calculations: "+scope+".</p></div><div class='card'><h3 style='margin-top:0'>Weak calls</h3>"+(weak.length?weak.sort(function(a,b){return b.count-a.count}).slice(0,5).map(function(item){return"<p><strong>"+esc(item.topic)+"</strong>: "+esc(item.prompt)+"</p>"}).join(""):"<p>No weak docking, mooring, or anchoring calls saved.</p>")+"</div>";
 }
 function saveApproachRehearsal(){const a=APPROACHES.find(item=>item.id===document.getElementById("approachMode").value)||APPROACHES[0];dockState.approach=dockState.approach&&typeof dockState.approach==="object"?dockState.approach:{};dockState.approach.attempts=(Number(dockState.approach.attempts)||0)+1;dockState.approach.latest={at:new Date().toISOString(),id:a.id,title:a.title,plan:a.plan};saveDockState();renderDockStats();if(window.va)window.va("event","docking_approach_saved",{id:a.id})}
 function saveScopeCalculation(){const summary=calcScope();dockState.scope=dockState.scope&&typeof dockState.scope==="object"?dockState.scope:{};dockState.scope.attempts=(Number(dockState.scope.attempts)||0)+1;dockState.scope.latest={at:new Date().toISOString(),summary:summary};saveDockState();renderDockStats();if(window.va)window.va("event","docking_scope_saved",{attempts:dockState.scope.attempts})}
@@ -574,6 +728,7 @@ function saveSecureToLogbook(){const run=dockState.latestSecure||(Array.isArray(
 function saveHarborToLogbook(){const run=dockState.latestHarbor||(Array.isArray(dockState.harborRuns)?dockState.harborRuns[0]:null);if(!run){document.getElementById("harborStage").insertAdjacentHTML("beforeend","<p class='callout'>Finish a harbor departure and return loop first.</p>");return}const misses=Array.isArray(run.misses)?run.misses:[];let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Harbor loop simulator",location:"Browser dock-to-dock sim",hours:0,weather:"",confidence:run.pct>=85?4:run.pct>=70?3:2,skills:["harbor departure and return","docking","fairway traffic","spring lines","crew briefing"],notes:run.title+": "+run.pct+"% harbor departure/return loop. Misses: "+misses.length+".",next:run.pct>=85?"Rehearse the same dock-to-dock script aloud with crew roles and line names.":"Repeat the harbor loop and focus on "+(misses.length?"the saved weak checkpoint.":"crew setup, speed, traffic, and first-line timing.")});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("harborStage").insertAdjacentHTML("beforeend","<p class='callout'><strong>Saved harbor loop to local logbook.</strong></p>");if(window.va)window.va("event","harbor_saved_to_logbook",{pct:run.pct});}catch(err){document.getElementById("harborStage").insertAdjacentHTML("beforeend","<p class='callout'>Could not save to logbook in this browser.</p>")}}
 function saveMooringToLogbook(){const run=dockState.latestMooring||(Array.isArray(dockState.mooringRuns)?dockState.mooringRuns[0]:null);if(!run){document.getElementById("mooringStage").insertAdjacentHTML("beforeend","<p class='callout'>Finish a mooring pickup run first.</p>");return}const misses=Array.isArray(run.misses)?run.misses:[];let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Mooring pickup simulator",location:"Browser mooring field sim",hours:0,weather:"",confidence:run.pct>=85?4:run.pct>=70?3:2,skills:["mooring pickup","boat hook","bow crew","pendant safety","go-around"],notes:run.title+": "+run.pct+"% mooring pickup simulator. Misses: "+misses.length+".",next:run.pct>=85?"Rehearse the mooring script aloud: field check, bow crew, slow approach, stop at bow, secure, and settle back.":"Repeat the mooring simulator and focus on the bow setup, neutral, pendant/prop clearance, and missed-pickup reset."});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("mooringStage").insertAdjacentHTML("beforeend","<p class='callout'><strong>Saved mooring run to local logbook.</strong></p>");if(window.va)window.va("event","mooring_saved_to_logbook",{pct:run.pct});}catch(err){document.getElementById("mooringStage").insertAdjacentHTML("beforeend","<p class='callout'>Could not save to logbook in this browser.</p>")}}
 function saveAnchorToLogbook(){const run=dockState.latestAnchor||(Array.isArray(dockState.anchorRuns)?dockState.anchorRuns[0]:null);if(!run){document.getElementById("anchorStage").insertAdjacentHTML("beforeend","<p class='callout'>Finish an anchor swing and drag run first.</p>");return}const misses=Array.isArray(run.misses)?run.misses:[];let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Anchor swing simulator",location:"Browser anchoring sim",hours:0,weather:"",confidence:run.pct>=85?4:run.pct>=70?3:2,skills:["anchoring","swing room","anchor scope","drag checks","crew safety"],notes:run.title+": "+run.pct+"% anchor swing/drag simulator. Misses: "+misses.length+".",next:run.pct>=85?"Rehearse the real anchor brief: spot, depth, scope, bow crew, transits, and reset trigger.":"Repeat the anchor simulator and focus on swing room, scope, loaded rode, and early reset calls."});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("anchorStage").insertAdjacentHTML("beforeend","<p class='callout'><strong>Saved anchor run to local logbook.</strong></p>");if(window.va)window.va("event","anchor_saved_to_logbook",{pct:run.pct});}catch(err){document.getElementById("anchorStage").insertAdjacentHTML("beforeend","<p class='callout'>Could not save to logbook in this browser.</p>")}}
+function saveAnchorCheckoffToLogbook(){const run=anchorCheckoffLastRun||dockState.latestAnchorCheckoff||anchorCheckoffRuns()[0]||null;if(!run){document.getElementById("anchorCheckoffStage").insertAdjacentHTML("beforeend","<p class='callout'>Save an anchor set/watch checkoff first.</p>");return}const missed=Array.isArray(run.missed)?run.missed:[];let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Anchor set/watch checkoff",location:"Browser anchoring checkoff",hours:0,weather:"",confidence:run.pct>=85?4:run.pct>=70?3:2,skills:["anchoring","anchor watch","drag checks","scope","crew safety"],notes:run.title+": "+run.pct+"% anchor set/watch checkoff. Misses: "+missed.length+".",next:run.pct>=85?"Use the same spot, scope, bow-crew, set, watch, and reset script during the next instructor-approved anchoring rep.":"Repeat the anchor set/watch checkoff and queue the weak anchor checks to the drill library."});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("anchorCheckoffStage").insertAdjacentHTML("beforeend","<p class='callout'><strong>Saved anchor checkoff to local logbook.</strong></p>");if(window.va)window.va("event","anchor_checkoff_saved_to_logbook",{pct:run.pct});}catch(err){document.getElementById("anchorCheckoffStage").insertAdjacentHTML("beforeend","<p class='callout'>Could not save anchor checkoff to logbook in this browser.</p>")}}
 renderApproachSelect();
 renderApproachLab();
 renderSecureSelect();
@@ -582,6 +737,7 @@ renderDockSimSelect();
 renderHarborIdle();
 renderMooringIdle();
 renderAnchorIdle();
+renderAnchorCheckoffStage();
 startDockSim();
 restart("mixed");
 calcScope();
