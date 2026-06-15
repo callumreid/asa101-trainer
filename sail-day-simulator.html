@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASA 101 Sail Day Simulator - Dock-to-Dock Scenario Exam</title>
+<meta name="description" content="Run a saved ASA 101 sail day scenario exam: weather, personal minimums, vessel safety, crew briefing, right-of-way, incidents, return decisions, debrief, drill queue, and logbook evidence.">
+<link rel="canonical" href="https://sailingtrainer.com/sail-day-simulator">
+<meta property="og:title" content="ASA 101 Sail Day Simulator">
+<meta property="og:description" content="A dock-to-dock sailing scenario exam for ASA 101 skipper decisions, weak-area repair, drill queue handoff, and logbook proof.">
+<meta property="og:type" content="article">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#146a8c">
+<meta property="og:site_name" content="ASA 101 Skipper Trainer">
+<meta property="og:url" content="https://sailingtrainer.com/sail-day-simulator">
+<meta property="og:image" content="https://sailingtrainer.com/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ASA 101 Sail Day Simulator">
+<meta name="twitter:description" content="Practice a full dock-to-dock ASA 101 sail day with scenario gates, incident decisions, weak-area repairs, and logbook evidence.">
+<meta name="twitter:image" content="https://sailingtrainer.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Sailing Trainer">
+<link rel="stylesheet" href="/site.css">
+<meta name="google-adsense-account" content="ca-pub-1188658046265173">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["LearningResource","WebApplication"],"@id":"https://sailingtrainer.com/sail-day-simulator#app","url":"https://sailingtrainer.com/sail-day-simulator","name":"ASA 101 Sail Day Simulator","headline":"ASA 101 Sail Day Simulator - Dock-to-Dock Scenario Exam","description":"Run a saved ASA 101 sail day scenario exam: weather, personal minimums, vessel safety, crew briefing, right-of-way, incidents, return decisions, debrief, drill queue, and logbook evidence.","applicationCategory":"EducationalApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Simulation","Scenario-based learning","Practice activity"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"sail day simulator"},{"@type":"Thing","name":"dock-to-dock sailing"},{"@type":"Thing","name":"scenario-based sailing training"},{"@type":"Thing","name":"marine weather decisions"},{"@type":"Thing","name":"proper lookout"},{"@type":"Thing","name":"vessel safety check"},{"@type":"Thing","name":"crew briefing"},{"@type":"Thing","name":"right-of-way"},{"@type":"Thing","name":"sailing debrief"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<style>
+.scenario-shell{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(300px,.92fr);gap:16px;align-items:start}
+.chart-panel{border:1px solid var(--border);border-radius:8px;background:linear-gradient(180deg,#176982,#0e4055);color:#fff;min-height:352px;padding:14px;position:relative;overflow:hidden}
+.chart-panel:after{content:"";position:absolute;left:-8%;right:-8%;bottom:-44px;height:118px;background:#d5c39b;transform:rotate(-1deg)}
+.chart-panel svg,.route-legend{position:relative;z-index:1}
+.route-legend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.route-legend div{border:1px solid rgba(255,255,255,.34);border-radius:8px;background:rgba(255,255,255,.12);padding:8px}
+.route-legend b{display:block;font-size:18px}
+.gate-card{border:1px solid var(--border);border-radius:8px;background:var(--card);padding:14px;margin-top:12px}
+.gate-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.answer-grid{display:grid;gap:8px;margin-top:12px}
+.answer-grid button{border:1px solid var(--border);border-radius:8px;background:var(--midbg);color:var(--text);font:inherit;text-align:left;padding:10px;cursor:pointer}
+.answer-grid button:hover{border-color:var(--accent)}
+.answer-grid button.correct{border-color:#2f7d57;background:rgba(47,125,87,.14)}
+.answer-grid button.wrong{border-color:#b42318;background:rgba(180,35,24,.1)}
+.timeline{display:grid;gap:8px}
+.timeline-row{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:8px;align-items:start;border:1px solid var(--border);border-radius:8px;background:var(--midbg);padding:8px}
+.timeline-row b{display:block}
+.timeline-row .dot{width:24px;height:24px;border-radius:999px;display:grid;place-items:center;background:var(--card);border:1px solid var(--border);font-weight:700}
+.timeline-row.done .dot{background:#d8f6e1;color:#174b2b;border-color:#9ccfac}
+.timeline-row.miss .dot{background:#ffe3df;color:#76160f;border-color:#efa09a}
+.risk-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.risk-board div{border:1px solid var(--border);border-radius:8px;background:var(--midbg);padding:10px}
+.risk-board b{display:block}
+.debrief-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.debrief-grid div{border:1px solid var(--border);border-radius:8px;background:var(--midbg);padding:10px}
+.source-list{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:900px){.scenario-shell{grid-template-columns:1fr}.route-legend,.risk-board,.debrief-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/">⛵ ASA 101 Skipper Trainer</a>
+  <a href="/sail-day-simulator" class="on">Sail day sim</a>
+  <a href="/sail-day">Run sheet</a>
+  <a href="/simulator">Boat sim</a>
+  <a href="/go-no-go">Go/no-go</a>
+  <a href="/vessel-check">Vessel</a>
+  <a href="/weather">Weather</a>
+  <a href="/crew-briefing">Briefing</a>
+  <a href="/drill-library">Drills</a>
+  <a href="/readiness">Readiness</a>
+  <a href="/course-plan">Plan</a>
+  <a href="/weak-areas">Weak coach</a>
+  <a href="/logbook">Logbook</a>
+</header>
+<main>
+<h1>ASA 101 sail day simulator</h1>
+<p class="lead">Run the whole beginner skipper loop as a scenario exam: weather, limits, vessel, crew, departure, traffic, incidents, return, and debrief. Misses become saved weak calls, targeted drills, and logbook proof.</p>
+
+<div class="statbar">
+  <div class="stat"><span class="mini">Scenario runs</span><b id="runBox">0</b></div>
+  <div class="stat"><span class="mini">Best score</span><b id="bestBox">0%</b></div>
+  <div class="stat"><span class="mini">Weak calls</span><b id="weakBox">0</b></div>
+  <div class="stat"><span class="mini">Drill saves</span><b id="queueBox">0</b></div>
+  <div class="stat"><span class="mini">Storage</span><b><code>asa101.sailDaySim.v1</code></b></div>
+</div>
+
+<section class="card scenario-shell">
+  <div>
+    <h2 style="margin-top:0">Scenario bridge</h2>
+    <div class="tool-grid">
+      <label for="scenarioSel">Sail day
+        <select id="scenarioSel" onchange="selectScenario()"></select>
+      </label>
+      <label for="modeSel">Mode
+        <select id="modeSel" onchange="selectScenario()">
+          <option value="coach" selected>Coach mode</option>
+          <option value="exam">Exam mode</option>
+        </select>
+      </label>
+      <label for="pressureSel">Pressure
+        <select id="pressureSel" onchange="selectScenario()">
+          <option value="standard" selected>Standard</option>
+          <option value="extra">Extra incident</option>
+        </select>
+      </label>
+    </div>
+    <p class="toolbar">
+      <button class="btn" onclick="startScenario()">Start scenario</button>
+      <button class="btn secondary" onclick="restartScenario()">Restart</button>
+      <button class="btn secondary" onclick="queueWeakDrills()">Queue weak drills</button>
+      <button class="btn secondary" onclick="saveLatestToLogbook()">Save latest to logbook</button>
+    </p>
+    <div class="chart-panel" aria-label="Dock-to-dock sail day scenario visual">
+      <svg id="scenarioChart" viewBox="0 0 560 300" role="img"></svg>
+      <div class="route-legend">
+        <div><span class="mini" style="color:rgba(255,255,255,.82)">Phase</span><b id="phaseBox">Setup</b></div>
+        <div><span class="mini" style="color:rgba(255,255,255,.82)">Gate</span><b id="gateBox">0/0</b></div>
+        <div><span class="mini" style="color:rgba(255,255,255,.82)">Score</span><b id="scoreBox">0%</b></div>
+        <div><span class="mini" style="color:rgba(255,255,255,.82)">Status</span><b id="statusBox">Ready</b></div>
+      </div>
+    </div>
+    <div id="gateStage" class="gate-card"></div>
+  </div>
+  <aside>
+    <h2 style="margin-top:0">Scenario profile</h2>
+    <p id="scenarioBrief" class="mini"></p>
+    <div id="riskBoard" class="risk-board"></div>
+    <h3>Gate timeline</h3>
+    <div id="timeline" class="timeline"></div>
+  </aside>
+</section>
+
+<section class="card">
+  <h2 style="margin-top:0">Debrief</h2>
+  <div id="debriefBox" class="debrief-grid"></div>
+</section>
+
+<section class="card">
+  <h2 style="margin-top:0">Research-backed scenario sources</h2>
+  <p class="mini">The scenario gates emphasize official course skills, marine forecast interpretation, accident-chain prevention, proper lookout, PFD and prop hazards, and retrieval/debrief practice.</p>
+  <p class="source-list">
+    <a class="pill" href="https://www.ussailing.org/education/instructor/keelboat-instructor-programs/basic-keelboat-instructor/">US Sailing Basic Keelboat skills</a>
+    <a class="pill" href="https://www.uscgboating.org/library/accident-statistics/Recreational-Boating-Statistics-2024.pdf">USCG 2024 accident statistics</a>
+    <a class="pill" href="https://www.weather.gov/marine/">NOAA/NWS marine forecasts</a>
+    <a class="pill" href="https://www.weather.gov/mlb/windsea_rules">NWS marine warning terms</a>
+    <a class="pill" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12292765/">Retrieval practice evidence</a>
+    <a class="pill" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11224887/">Simulation and debrief evidence</a>
+  </p>
+</section>
+
+<p><a class="btn" href="/sail-day">Build run sheet</a><a class="btn secondary" href="/simulator">Open boat simulator</a><a class="btn secondary" href="/readiness">Readiness dashboard</a><a class="btn secondary" href="/weak-areas">Repair weak calls</a><a class="btn secondary" href="/logbook">Open logbook</a></p>
+</main>
+<footer>
+  <p>A free practice aid for the ASA 101 basic keelboat written exam. Not affiliated with or endorsed by the American Sailing Association. Some links on this site may be affiliate links; as an Amazon Associate this site earns from qualifying purchases.</p>
+  <p><a href="/">Trainer</a> · <a href="/sail-day-simulator">Sail day simulator</a> · <a href="/sail-day">Sail day run sheet</a> · <a href="/simulator">Boat simulator</a> · <a href="/go-no-go">Go/no-go</a> · <a href="/vessel-check">Vessel check</a> · <a href="/weather">Weather</a> · <a href="/drill-library">Drill library</a> · <a href="/logbook">Logbook</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/callumreid/asa101-trainer">GitHub</a></p>
+</footer>
+<script>
+const SIM_KEY="asa101.sailDaySim.v1", DRILL_KEY="asa101.drillLibrary.v1", LOG_KEY="asa101.logbook.v1";
+const SCENARIOS=[
+  {id:"protected-morning",title:"Protected morning class sail",weather:"SW 8-12 kt, gusts 15, clear, slack current",crew:"three beginners, one nervous trimmer",risk:"moderate traffic near the harbor mouth",brief:"A normal ASA 101 practice day. The goal is to avoid normalizing shortcuts: brief the crew, verify required gear, keep a lookout, and return with margin.",gates:[
+    gate("weather","Weather and limits","The forecast is inside your saved wind limit, but gusts are near your first-reef trigger. What is the skipper call before leaving?",["Go now and decide reefing only after heel exceeds comfort.","State the reef/return trigger, pick protected water, and keep the first reef ready.","Cancel because any gust above 12 kt is unsafe for ASA 101.","Skip the weather brief because the sky is clear."],1,"Name the trigger before departure. Conservative limits are useful only when the crew hears the decision line.","weather limits",true),
+    gate("vessel","Vessel check","A throwable flotation cushion is buried under bags in the cabin. What is the right action?",["Leave it because it is technically aboard.","Move it within immediate reach before departure.","Ask the strongest crew to remember where it is.","Count PFDs instead; throwable access is optional."],1,"Required and emergency gear must be accessible, not just somewhere aboard.","vessel safety",true),
+    gate("briefing","Crew brief","The nervous trimmer asks what to do if they are not ready during a tack. What answer best builds crew safety?",["Stay quiet so the skipper can keep the boat moving.","Say 'not ready' loudly and keep hands clear until the skipper resets.","Drop the jib sheet completely every time.","Move to the bow where the sheet loads are lower."],1,"A not-ready call is a safety signal. The skipper pauses and resets the maneuver.","crew communication",false),
+    gate("departure","Departure","A crosswind starts setting the bow down before the stern line is free. What is the best departure choice?",["Power out harder and hope the rudder bites.","Pause, reset lines/fenders, brief the sequence, and use spring-line control if needed.","Send a crew member to push between boat and dock with their foot.","Cast off every line quickly so the boat can spin."],1,"Close-quarters control starts with a reset, not speed or body parts between boat and dock.","departure control",true),
+    gate("traffic","Traffic watch","A powerboat on your starboard bow keeps the same relative bearing while range closes. What call should the lookout make?",["Bearing steady, range closing; collision risk, take early action.","It is power-driven, so it always must avoid us.","No call until it is within a boat length.","We are sailing, so hold course no matter what."],0,"Steady bearing plus closing range is the lookout's collision-risk call. Stand-on duties still require monitoring and early substantial action when needed.","proper lookout",true),
+    gate("trim","Underway trim","The jib's windward telltale lifts and stalls after a tack. What is the first trim correction?",["Ease the jib sheet slightly or bear away until flow returns.","Sheet in harder because the sail looks loose.","Start the engine.","Jibe to clear the stall."],0,"Windward telltale lift points to pinching or over-trim. Restore flow before chasing speed.","sail trim",false),
+    gate("return","Return window","The crew is tiring and the afternoon breeze is forecast to build in 45 minutes. What is the skipper call?",["Add one more drill because practice time is valuable.","Return now with daylight and crew margin, then debrief on the dock.","Wait until the wind actually builds before changing plan.","Let the tired crew steer the final approach for experience."],1,"A good sail day protects the return. Fatigue and a building forecast are enough to shorten the plan.","return margin",true)
+  ]},
+  {id:"fog-traffic",title:"Fog and ferry traffic return",weather:"patchy fog, visibility 1-2 NM, ebb beginning, ferry lane nearby",crew:"two students plus instructor",risk:"restricted visibility and commercial traffic",brief:"A visibility scenario that tests whether the skipper slows down, posts lookout, uses sound/light cues, and chooses a conservative return.",gates:[
+    gate("go-no-go","Go/no-go","Patchy fog is forming near the route home and visibility is falling. What is the best decision?",["Continue the full route because GPS is working.","Shorten the sail, stay in protected water, post a lookout, and preserve the return option.","Leave the dock only if the horn works.","Anchor in the ferry lane until fog clears."],1,"Fog is a planning problem before it is a navigation problem. Reduce exposure and keep the return simple.","fog planning",true),
+    gate("lookout","Lookout","What crew assignment is most important after visibility drops?",["One person trims both sheets.","A dedicated lookout listens, scans, and reports bearings/range changes.","Everyone watches the chartplotter only.","The skipper handles lookout alone while steering."],1,"Restricted visibility needs a dedicated human lookout, not just electronics.","proper lookout",true),
+    gate("sound","Sound signal","Under sail in restricted visibility, what signal should you know cold?",["One prolonged blast at intervals not more than two minutes.","One prolonged plus two short blasts at intervals not more than two minutes.","Five short blasts every minute.","Three short blasts whenever tacking."],1,"A sailing vessel underway in restricted visibility uses one prolonged followed by two short blasts.","sound signals",false),
+    gate("ferry","Ferry bearing","A ferry's bearing remains steady and the range closes. What is the safest beginner-skipper action?",["Make an early, obvious course change away from the ferry lane and communicate the plan.","Hold course to prove sailboats have priority.","Cross ahead if your speed over ground looks adequate.","Turn off navigation lights so you are not distracting."],0,"Large commercial traffic deserves conservative early action and a clear escape from the lane.","commercial traffic",true),
+    gate("electronics","Electronics check","A crew member says the phone chart is enough. What should the skipper add?",["Paper/mental pilotage references, compass heading, sound signals, and a bailout plan.","Only a louder phone speaker.","Nothing; phones replace lookout in fog.","A social media location share."],0,"Electronics help, but fog decisions still need pilotage, compass discipline, signals, and an exit plan.","navigation discipline",false),
+    gate("return","Return","The harbor entrance is still visible, but another drill would push return into thicker fog. What is the call?",["Return while the entrance is visible and debrief the shortened sail.","Run one more tack because the crew needs fog experience.","Heave-to in the fairway.","Send a crew member below so they stay warm."],0,"Returning early is a positive skipper decision when margins are shrinking.","return margin",true)
+  ]},
+  {id:"systems-incident",title:"Fuel smell and cooling-water no-start",weather:"warm dockside start, light wind, afternoon chop later",crew:"two-person crew",risk:"engine-start discipline and prop hazards",brief:"A systems and safety scenario for auxiliary-power habits before and after a short sail.",gates:[
+    gate("fuel","Fuel vapor","Before starting, you smell gasoline in the cabin. What is the skipper call?",["Run the blower for thirty seconds and try anyway.","Do not start; ventilate, investigate, eliminate the source, and keep ignition sources off.","Start quickly before fumes build.","Ask crew to smell closer to confirm."],1,"Fuel vapor is a no-start condition until cleared. Starting can ignite vapors.","fuel vapor",true),
+    gate("cooling","Cooling water","After a safe start, no cooling water appears at the exhaust. What should you do?",["Shut down promptly and troubleshoot intake/impeller path before overheating.","Rev the engine until water appears.","Ignore it if temperature alarm is silent.","Leave under power and watch for steam."],0,"No cooling water means stop and troubleshoot before the engine overheats.","cooling water",true),
+    gate("prop","Prop hazard","A dockline is near the prop while you are preparing to shift. What is the right habit?",["Shift quickly before it reaches the prop.","Engine neutral/off as needed, line controlled, no hands near loaded or moving line.","Ask crew to pull the line from the water while in gear.","Use reverse to throw the line clear."],1,"Line and prop hazards are handled with neutral/off discipline and controlled lines.","prop hazard",true),
+    gate("departure","Backup plan","The engine is unavailable but wind is light and a tow from the club launch is offered. What is the best beginner choice?",["Accept a controlled tow or reschedule instead of improvising a tight sail-off.","Sail out anyway to show confidence.","Ask crew to paddle with a boat hook.","Use the jib alone in the marina fairway."],0,"A beginner skipper should choose the controlled option when propulsion margin is gone in close quarters.","conservative seamanship",true),
+    gate("underway","Sailing drill","Once safely under sail in open protected water, what is the best training focus?",["Short controlled tacks and return early with the tow plan still available.","Downwind wing-on-wing near the marina entrance.","Crew-overboard drill without engine backup in traffic.","Anchor practice under a lee shore."],0,"Match drills to available margins. Keep the failed system in the plan.","drill selection",false),
+    gate("debrief","Debrief","What should the logbook capture?",["Only the fun parts of the sail.","Fuel smell response, cooling-water no-start, tow/return decision, and next engine-start checklist rep.","Nothing because the sail was shortened.","Only engine brand and horsepower."],1,"Systems incidents are valuable only if the decision path becomes repeatable.","debrief quality",false)
+  ]},
+  {id:"lee-shore-squall",title:"Lee shore squall and tired crew",weather:"12-16 kt building, dark line to windward, chop against ebb",crew:"four aboard, one seasick, one cold",risk:"squall timing, exposure, reefing, lee-shore margin",brief:"A weather-and-human-factors scenario that forces reef/return choices before the boat is overpowered.",gates:[
+    gate("forecast","Forecast timeline","The marine forecast mentions thunderstorms later and gusts building. What is the best pre-departure rule?",["Go, but promise to watch the sky casually.","Pick a hard turn-back time, reef trigger, protected fallback, and no-go thunder buffer.","Ignore thunder unless lightning is visible.","Plan the longest route while wind is still manageable."],1,"Thunder and gust forecasts need time gates and escape routes before departure.","weather timeline",true),
+    gate("reef","Reefing","Heel and weather helm build while a dark gust line approaches. What is the first skipper move?",["Reef early or turn down/return before the gust arrives.","Wait for the first round-up to prove reefing is needed.","Send crew forward without briefing.","Ease nothing because speed helps escape."],0,"Reefing early is seamanship, especially with visible gust pressure.","reef timing",true),
+    gate("crew","Human factors","One crew is cold and another is seasick. What should change?",["Shorten the sail and assign stable seated roles with PFDs zipped and warm layers on.","Tell them to tough it out until the lesson is done.","Move them to the bow for fresh air.","Give them loaded-line jobs to stay busy."],0,"Exposure and fatigue reduce safety margin. The plan must shrink around people, not just wind.","crew welfare",true),
+    gate("lee","Lee shore","Current and wind are setting the boat toward a lee shore. What is the best risk call?",["Maintain extra offing, start the return early, and avoid drills that consume escape room.","Sail closer to shore so the crew can see landmarks.","Anchor near the lee shore for a break.","Heave-to only after the boat is in shallow water."],0,"Lee-shore margin is spatial. Do not spend it on optional drills.","lee shore",true),
+    gate("cob","COB risk","A hat blows overboard while crew are tired and conditions are building. What is the right beginner-skipper response?",["Treat it as a discussion point, do not create a risky recovery, and keep crew aboard.","Run a full crew-overboard recovery for the hat near the lee shore.","Send a swimmer because it is close.","Turn downwind immediately without assigning a spotter."],0,"Do not manufacture a higher-risk recovery for gear when crew and weather margins are poor.","COB judgment",false),
+    gate("return","Return","You are back near the harbor before the squall, with one drill still planned. What is the call?",["Return and secure; the unused drill becomes next session's first rep.","Run the drill because the plan says so.","Wait outside the harbor for the squall to pass.","Ask the cold crew to handle docking lines without briefing."],0,"A completed safe return beats completing the planned drill list.","return margin",true)
+  ]}
+];
+let active=null, answered=false;
+function gate(phase,title,prompt,answers,correct,why,weak,critical){return{phase:phase,title:title,prompt:prompt,answers:answers,correct:correct,why:why,weak:weak,critical:!!critical}}
+function $(id){return document.getElementById(id)}
+function esc(value){return String(value).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function readJson(key,fallback){try{const value=JSON.parse(localStorage.getItem(key)||"null");return value==null?fallback:value}catch(err){return fallback}}
+function writeJson(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(err){return false}}
+function todayKey(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function store(){const saved=readJson(SIM_KEY,{runs:[],weak:{},queueSaves:0});if(!Array.isArray(saved.runs))saved.runs=[];if(!saved.weak||typeof saved.weak!=="object")saved.weak={};if(!saved.queueSaves)saved.queueSaves=0;return saved}
+function scenario(){return SCENARIOS[Number($("scenarioSel").value)||0]||SCENARIOS[0]}
+function gatesFor(s){const gates=s.gates.slice();if($("pressureSel").value==="extra")gates.push(gate("incident","Late inject","On the way in, the crew reports a burning smell near the battery switch. What is the skipper call?",["Keep sailing and check after docking.","Reduce electrical load, assess smoke/fire risk, prepare extinguisher, and return/anchor safely with crew briefed.","Pour water on the switch panel immediately.","Ask a crew member to hold the switch in place."],1,"Late incidents need calm isolation, fire readiness, and a conservative return.", "electrical/fire risk", true));return gates}
+function selectScenario(){active=null;answered=false;render()}
+function startScenario(){const s=scenario(), gates=gatesFor(s);active={id:"saildaysim-"+Date.now(),scenario:s.id,title:s.title,date:todayKey(),startedAt:new Date().toISOString(),mode:$("modeSel").value,pressure:$("pressureSel").value,index:0,correct:0,answers:[],gates:gates};answered=false;render();if(window.va)window.va("event","sail_day_sim_started",{scenario:s.id,mode:active.mode,pressure:active.pressure})}
+function restartScenario(){startScenario()}
+function answerGate(index){if(!active||answered)return;const gate=active.gates[active.index], ok=index===gate.correct;active.answers.push({phase:gate.phase,title:gate.title,choice:index,correct:ok,weak:gate.weak,critical:gate.critical,answeredAt:new Date().toISOString()});if(ok)active.correct+=1;else rememberWeak(gate);answered=true;render();if(window.va)window.va("event","sail_day_sim_answered",{scenario:active.scenario,phase:gate.phase,correct:ok})}
+function rememberWeak(gate){const saved=store(), key=gate.weak;const row=saved.weak[key]||{topic:key,misses:0,critical:!!gate.critical,phase:gate.phase,lastTitle:gate.title};row.misses+=1;row.critical=row.critical||!!gate.critical;row.phase=gate.phase;row.lastTitle=gate.title;row.updatedAt=new Date().toISOString();saved.weak[key]=row;writeJson(SIM_KEY,saved)}
+function clearWeak(topic){const saved=store();delete saved.weak[topic];writeJson(SIM_KEY,saved);render()}
+function nextGate(){if(!active)return;if(active.index<active.gates.length-1){active.index+=1;answered=false;render()}else finishScenario()}
+function finishScenario(){if(!active)return;active.completedAt=new Date().toISOString();active.pct=Math.round(active.correct/active.gates.length*100);const saved=store();saved.latest=active;saved.runs=[active].concat(saved.runs.filter(function(run){return run&&run.id!==active.id})).slice(0,30);writeJson(SIM_KEY,saved);answered=true;render();if(window.va)window.va("event","sail_day_sim_completed",{scenario:active.scenario,pct:active.pct,misses:active.gates.length-active.correct})}
+function bestRun(runs){return runs.reduce(function(best,run){return Math.max(best,Number(run.pct)||0)},0)}
+function latestPct(){const saved=store();return saved.latest?Number(saved.latest.pct)||0:0}
+function renderStats(){const saved=store(), weak=Object.keys(saved.weak).length;$("runBox").textContent=saved.runs.length;$("bestBox").textContent=bestRun(saved.runs)+"%";$("weakBox").textContent=weak;$("queueBox").textContent=saved.queueSaves||0}
+function renderScenarioProfile(){const s=scenario();$("scenarioBrief").textContent=s.brief;$("riskBoard").innerHTML=[["Weather",s.weather],["Crew",s.crew],["Primary risk",s.risk]].map(function(row){return"<div><span class='mini'>"+esc(row[0])+"</span><b>"+esc(row[1])+"</b></div>"}).join("")}
+function renderChart(){const s=scenario(), gates=active?active.gates:gatesFor(s), idx=active?active.index:0;const coords=[[55,220],[118,155],[198,115],[284,142],[365,84],[452,126],[508,54],[290,52]];let line="";gates.forEach(function(g,i){const c=coords[i%coords.length];line+=(i?" L":"M")+c[0]+" "+c[1]});const circles=gates.map(function(g,i){const c=coords[i%coords.length], ans=active&&active.answers[i], cls=ans?(ans.correct?"#d8f6e1":"#ffe3df"):(i===idx?"#ffd166":"#fff");return"<g><circle cx='"+c[0]+"' cy='"+c[1]+"' r='14' fill='"+cls+"' stroke='#123847' stroke-width='2'/><text x='"+c[0]+"' y='"+(c[1]+5)+"' text-anchor='middle' fill='#123847' font-size='13' font-weight='700'>"+(i+1)+"</text></g>"}).join("");$("scenarioChart").innerHTML="<path d='"+line+"' fill='none' stroke='rgba(255,255,255,.7)' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/>"+circles+"<path d='M258 188 C292 166 328 187 354 156 C330 214 289 219 258 188 Z' fill='#f2eee2' stroke='#123847' stroke-width='2'/><line x1='309' y1='167' x2='309' y2='80' stroke='#123847' stroke-width='3'/><path d='M309 82 Q355 120 310 167' fill='none' stroke='#fff' stroke-width='3'/><rect x='26' y='238' width='190' height='22' fill='#5c4c34' stroke='rgba(255,255,255,.85)'/><text x='36' y='272' fill='#fff' font-size='13'>dock - briefing - underway - return - debrief</text>";}
+function renderTimeline(){const gates=active?active.gates:gatesFor(scenario());$("timeline").innerHTML=gates.map(function(g,i){const ans=active&&active.answers[i], cls=ans?(ans.correct?"done":"miss"):"";return"<div class='timeline-row "+cls+"'><span class='dot'>"+(i+1)+"</span><div><span class='mini'>"+esc(g.phase)+(g.critical?" · critical":"")+"</span><b>"+esc(g.title)+"</b><span class='mini'>"+esc(g.weak)+"</span></div><span class='pill'>"+(ans?(ans.correct?"pass":"miss"):(active&&i===active.index?"now":"pending"))+"</span></div>"}).join("")}
+function renderGate(){if(!active){$("gateStage").innerHTML="<span class='pill'>Scenario exam</span><h2>Start a sail day scenario</h2><p>Select a sail day and press Start scenario. Coach mode shows the teaching point after each answer; exam mode saves the same evidence but keeps the pace tighter.</p>";return}const g=active.gates[active.index], ans=active.answers[active.index], exam=active.mode==="exam";const buttons=g.answers.map(function(answer,i){let cls="";if(answered&&i===g.correct)cls="correct";else if(answered&&ans&&i===ans.choice&&!ans.correct)cls="wrong";return"<button class='"+cls+"' "+(answered?"disabled":"")+" onclick='answerGate("+i+")'>"+esc(answer)+"</button>"}).join("");let feedback="";if(answered&&ans)feedback="<p><strong>"+(ans.correct?"Correct.":"Missed gate.")+"</strong> "+(!exam||!ans.correct?esc(g.why):"Gate saved.")+"</p><p><button class='btn' onclick='nextGate()'>"+(active.index<active.gates.length-1?"Next gate":"Finish scenario")+"</button></p>";$("gateStage").innerHTML="<div class='gate-meta'><span class='pill'>Gate "+(active.index+1)+" of "+active.gates.length+"</span><span class='pill'>"+esc(g.phase)+"</span>"+(g.critical?"<span class='pill'>critical</span>":"")+"</div><h2>"+esc(g.title)+"</h2><p>"+esc(g.prompt)+"</p><div class='answer-grid'>"+buttons+"</div>"+feedback}
+function renderDebrief(){const saved=store(), weak=Object.values(saved.weak).sort(function(a,b){return (b.critical-a.critical)||(b.misses-a.misses)||a.topic.localeCompare(b.topic)});const latest=saved.latest;const latestBox=latest?"<div><span class='mini'>Latest scenario</span><b>"+esc(latest.title)+"</b><p>"+latest.pct+"% with "+(latest.gates.length-latest.correct)+" miss"+(latest.gates.length-latest.correct===1?"":"es")+".</p></div>":"<div><span class='mini'>Latest scenario</span><b>No completed run yet</b><p>Complete one dock-to-dock scenario to save debrief evidence.</p></div>";const weakBox="<div><span class='mini'>Weak calls</span><b>"+weak.length+" saved</b><p>"+(weak.length?weak.slice(0,5).map(function(row){return esc(row.topic)+" ("+row.misses+") <button onclick='clearWeak(\""+esc(row.topic)+"\")'>clear</button>"}).join("<br>"):"No saved weak calls.")+"</p></div>";$("debriefBox").innerHTML=latestBox+weakBox+"<div><span class='mini'>Repair loop</span><b>Queue drills</b><p>Missed gates become drill-library cards with setup, reps, proof, and source scenario context.</p></div><div><span class='mini'>Pass target</span><b>"+(bestRun(saved.runs)>=85?"Ready":"85%+")+"</b><p>Use 85% with zero critical misses as a practical confidence target before an on-water class day.</p></div>"}
+function render(){renderStats();renderScenarioProfile();renderChart();renderTimeline();renderGate();renderDebrief();const total=active?active.gates.length:gatesFor(scenario()).length, idx=active?active.index+1:0, pct=active?Math.round(active.correct/total*100):latestPct();$("phaseBox").textContent=active?active.gates[active.index].phase:"Setup";$("gateBox").textContent=idx+"/"+total;$("scoreBox").textContent=pct+"%";$("statusBox").textContent=active?(active.completedAt?"Saved":(answered?"Answered":"In progress")):"Ready"}
+function queueWeakDrills(){const saved=store(), weak=Object.values(saved.weak);if(!weak.length)return;const drills=readJson(DRILL_KEY,{queue:[]}), queue=Array.isArray(drills.queue)?drills.queue.slice():[];const incoming=weak.slice(0,8).map(function(row){return{id:"sail-day-sim-"+row.topic.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""),area:"sail-day-simulator",areaLabel:"Sail day simulator",level:row.critical?"critical":"practice",water:"dockside or simulator",minutes:10,title:"Sail day sim: "+row.topic,brief:"Repair the missed "+row.phase+" call from the dock-to-dock scenario exam.",setup:"Open /sail-day-simulator, rerun the scenario gate, then connect it to /sail-day or /simulator.",reps:"Say the call aloud, choose the conservative action, and explain the margin protected.",proof:"Pass the matching scenario gate and save a logbook debrief.",link:"/sail-day-simulator",reason:"Generated by ASA 101 Sail Day Simulator."}});drills.queue=incoming.concat(queue.filter(function(item){return item&&!incoming.some(function(row){return row.id===item.id})})).slice(0,24);drills.updatedAt=new Date().toISOString();saved.queueSaves=(saved.queueSaves||0)+1;writeJson(DRILL_KEY,drills);writeJson(SIM_KEY,saved);render();if(window.va)window.va("event","sail_day_sim_drills_queued",{count:incoming.length})}
+function latestText(run){return"ASA 101 Sail Day Simulator\nScenario: "+run.title+"\nScore: "+run.pct+"%\nMode: "+run.mode+" / "+run.pressure+"\n\n"+run.gates.map(function(g,i){const ans=run.answers[i];return(i+1)+". "+g.phase.toUpperCase()+" - "+g.title+": "+(ans&&ans.correct?"pass":"miss")+" - "+g.weak}).join("\n")}
+function saveLatestToLogbook(){const saved=store(), run=saved.latest;if(!run)return;const logs=readJson(LOG_KEY,[]), entries=Array.isArray(logs)?logs:[];entries.unshift({id:Date.now(),date:todayKey(),boat:"ASA 101 Sail Day Simulator",location:"Dock-to-dock scenario exam",hours:.4,weather:scenario().weather,confidence:run.pct>=85?4:run.pct>=70?3:2,skills:["sail day simulator","scenario exam","skipper decisions","debrief"],notes:latestText(run),next:(run.answers.find(function(ans){return !ans.correct})||{}).weak||"Run the boat simulator or build a sail-day run sheet."});writeJson(LOG_KEY,entries);if(window.va)window.va("event","sail_day_sim_logbook_saved",{pct:run.pct,scenario:run.scenario})}
+function init(){const sel=$("scenarioSel");sel.innerHTML=SCENARIOS.map(function(s,i){return"<option value='"+i+"'>"+(i+1)+". "+esc(s.title)+"</option>"}).join("");render()}
+init();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("/service-worker.js").catch(function () {});
+  });
+}
+</script>
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+<script defer src="/site-nav.js"></script>
+</body>
+</html>

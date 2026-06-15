@@ -5,6 +5,7 @@
     ["Start Here placement", "/start-here", "start placement route first session weak domains"],
     ["Today plan", "/today", "daily learn recall simulate plan prove timer"],
     ["Sail Day run sheet", "/sail-day", "dock to dock weather vessel float plan crew briefing debrief"],
+    ["Sail Day simulator", "/sail-day-simulator", "dock to dock scenario exam weather vessel crew traffic incident return debrief"],
     ["Learning map", "/learning-map", "curriculum atlas module gap finder progress"],
     ["Search topics", "/search", "topic finder site search lessons games tests"],
     ["Readiness dashboard", "/readiness", "progress score recommended next actions"],
