@@ -258,7 +258,7 @@ function collectSafetyWeak(map){
 }
 function collectRuns(map,key,source,area,href){
   const saved=readJson(key,{});
-		  const runs=[saved.runs,saved.sessions,saved.lineRuns,saved.handlingRuns,saved.decisionRuns,saved.labRuns,saved.controlRuns,saved.sequenceRuns,saved.jibeSafetyRuns,saved.closedCourseRuns,saved.pilotageRuns,saved.timelineRuns,saved.skillRuns,saved.checkoffRuns,saved.simRuns,saved.maneuverRuns,saved.secureRuns,saved.harborRuns,saved.mooringRuns,saved.anchorRuns,saved.anchorCheckoffRuns,saved.reefCheckoffRuns,saved.cobCheckoffRuns,saved.responseRuns,saved.routeRuns,saved.symbolRuns,saved.watchRuns,saved.bearingRuns,saved.speedRuns,saved.skyRuns,saved.briefRuns,saved.methodRuns,saved.recoveryRuns,saved.faultRuns,saved.callRuns,saved.hotspotRuns,saved.composeRuns,saved.listenRuns,saved.tacticRuns,saved.legalRuns,saved.emergencyRuns,saved.vdsRuns,saved.shiftRuns,saved.diagnosticRuns,saved.fuelingRuns,saved.propRuns].filter(Array.isArray).flat();
+		  const runs=[saved.runs,saved.sessions,saved.lineRuns,saved.handlingRuns,saved.decisionRuns,saved.labRuns,saved.controlRuns,saved.sequenceRuns,saved.jibeSafetyRuns,saved.closedCourseRuns,saved.pilotageRuns,saved.timelineRuns,saved.skillRuns,saved.checkoffRuns,saved.simRuns,saved.maneuverRuns,saved.secureRuns,saved.harborRuns,saved.mooringRuns,saved.anchorRuns,saved.anchorCheckoffRuns,saved.reefCheckoffRuns,saved.cobCheckoffRuns,saved.responseRuns,saved.courseRuns,saved.routeRuns,saved.symbolRuns,saved.watchRuns,saved.bearingRuns,saved.speedRuns,saved.skyRuns,saved.briefRuns,saved.methodRuns,saved.recoveryRuns,saved.faultRuns,saved.callRuns,saved.hotspotRuns,saved.composeRuns,saved.listenRuns,saved.tacticRuns,saved.legalRuns,saved.emergencyRuns,saved.vdsRuns,saved.shiftRuns,saved.diagnosticRuns,saved.fuelingRuns,saved.propRuns].filter(Array.isArray).flat();
   collectRunArray(map,key,runs,source,area,href);
 }
 function collectRunArray(map,idPrefix,runs,source,area,href){
@@ -311,7 +311,7 @@ function collectAllRepairs(){
   collectWeakMap(map,"asa101.navigationAids.v1","Navigation aids and pilotage","rules","/navigation-aids#pilotageCheckoff");
   collectWeakMap(map,"asa101.rightOfWay.v1","Right-of-way trainer","rules","/right-of-way");
   collectWeakMap(map,"asa101.sailTrim.v1","Sail-trim trainer","handling","/sail-trim");
-  collectWeakMap(map,"asa101.pointsOfSail.v1","Points-of-sail trainer","handling","/points-of-sail");
+  collectWeakMap(map,"asa101.pointsOfSail.v1","Points-of-sail trainer","handling","/points-of-sail#courseCheckoff");
   collectWeakMap(map,"asa101.maneuvers.v1","Maneuver trainer","handling","/maneuvers");
   collectWeakMap(map,"asa101.dockingAnchoring.v1","Docking and anchoring","handling","/docking-anchoring");
 	  collectWeakObject(map,readJson("asa101.dockingAnchoring.v1",{}).anchorCheckoffWeak||{},"Anchor set/watch checkoff","handling","/docking-anchoring#anchorCheckoff","docking-anchor-checkoff");
@@ -341,7 +341,7 @@ function collectAllRepairs(){
   collectRuns(map,"asa101.checkride.v1","Checkride sessions","assessment","/checkride");
   collectRuns(map,"asa101.finalSail.v1","Final sail runs","assessment","/final-sail");
   collectRuns(map,"asa101.vesselCheck.v1","Vessel safety check","safety","/vessel-check");
-  collectRuns(map,"asa101.pointsOfSail.v1","Points-of-sail trainer","handling","/points-of-sail");
+  collectRuns(map,"asa101.pointsOfSail.v1","Points-of-sail trainer","handling","/points-of-sail#courseCheckoff");
   collectRuns(map,"asa101.sailTrim.v1","Sail-trim trainer","handling","/sail-trim");
   collectRuns(map,"asa101.rulesGame.v1","Rules game","rules","/rules-road-game");
   collectRuns(map,"asa101.navigationAids.v1","Navigation aids and pilotage","rules","/navigation-aids#pilotageCheckoff");
