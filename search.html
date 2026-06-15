@@ -164,6 +164,7 @@ const siteSearch=document.getElementById("siteSearch"), results=document.getElem
 function renderSearch(){const q=siteSearch.value.trim().toLowerCase();const words=q.split(/\s+/).filter(Boolean);const matches=PAGES.map(page=>{const titleHay=page.title.toLowerCase(), typeHay=page.type.toLowerCase(), textHay=page.text.toLowerCase();const score=words.reduce((sum,word)=>sum+(titleHay.includes(word)?3:0)+(typeHay.includes(word)?2:0)+(textHay.includes(word)?1:0),0);return {...page,score};}).filter(page=>!words.length||page.score>0).sort((a,b)=>b.score-a.score||a.title.localeCompare(b.title));resultCount.textContent=q?"Showing "+matches.length+" matching topics":"Showing all "+PAGES.length+" topics";results.innerHTML=matches.map(page=>"<a class='card' href='"+page.url+"' style='text-decoration:none;color:var(--text)'><span class='pill'>"+page.type+"</span><h2 style='margin-top:8px'>"+page.title+"</h2><p>"+page.text+"</p></a>").join("")||"<div class='callout'>No match. Try a broader term like rules, safety, weather, knots, docking, or gear.</div>";}
 const initial=new URLSearchParams(location.search).get("q");if(initial)siteSearch.value=initial;renderSearch();
 </script>
+<script defer src="/site-nav.js"></script>
 <!-- Offline support -->
 <script>
 if ("serviceWorker" in navigator) {

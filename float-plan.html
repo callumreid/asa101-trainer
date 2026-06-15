@@ -296,6 +296,7 @@ function savePlanBriefToLogbook(){try{const filled=IDS.filter(id=>document.getEl
 function clearPlan(){if(!confirm("Clear saved float plan, checklist, route-risk runs, and planning drill history from this browser?"))return;try{localStorage.removeItem(KEY);}catch(err){}store={};IDS.forEach(id=>document.getElementById(id).value="");renderTripChecklist();renderPlan();renderRouteIdle();document.getElementById("planLabStage").innerHTML="<div class='callout'><strong>Start a planning drill.</strong> It tests route, weather, current, safety gear, crew limits, communications, and shore-contact decisions before a beginner practice sail.</div>"}
 loadPlan();
 </script>
+<script defer src="/site-nav.js"></script>
 <!-- Offline support -->
 <script>
 if ("serviceWorker" in navigator) {

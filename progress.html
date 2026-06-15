@@ -171,6 +171,7 @@ function restoreBackup(){let parsed;try{parsed=JSON.parse(document.getElementByI
 function clearTrainerProgress(){if(!confirm("Clear all saved ASA 101 trainer progress in this browser? Export first if you might want it later."))return;PROGRESS_KEYS.forEach(function(item){localStorage.removeItem(item[0])});setStatus("cleared");render()}
 render();
 </script>
+<script defer src="/site-nav.js"></script>
 <!-- Offline support -->
 <script>
 if ("serviceWorker" in navigator) {

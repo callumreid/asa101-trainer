@@ -213,6 +213,7 @@ function saveWeatherBriefToLogbook(){const store=loadWeatherStore(), brief=store
 function restoreWeatherBrief(){const store=loadWeatherStore(), brief=store.brief;if(!brief){renderWeatherBriefStats();return;}const values={wxSource:brief.source||"",wxExcerpt:brief.excerpt||"",wxAdvisory:brief.advisory||"none",wxWind:brief.wind||0,wxGust:brief.gust||0,wxWaves:brief.waves||0,wxVisibility:brief.visibility||"good",wxThunder:brief.thunder||"no",wxCold:brief.cold||"normal",wxCurrent:brief.current||"slack",wxRoute:brief.route||"protected",wxDaylight:brief.daylight||"ample",wxCrew:brief.crew||"rested"};Object.keys(values).forEach(function(id){const el=document.getElementById(id);if(el)el.value=values[id]});setBriefChecks(brief.checked||[]);lastWeatherBrief="Weather brief\\nSource: "+(brief.source||"not recorded")+"\\nForecast note: "+(brief.excerpt||"not recorded")+"\\nWind: "+brief.wind+" kt gusting "+brief.gust+" kt; waves/seas "+brief.waves+" ft\\nHazards: "+((brief.hazards||[]).join(", ")||"none flagged")+"\\nSkipper action: "+brief.action;document.getElementById("weatherBrief").innerHTML="<strong>Saved brief:</strong> "+esc(brief.action||"No action saved")+"<p>Risk cues: "+((brief.hazards||[]).length?esc(brief.hazards.join(", ")):"none flagged")+".</p>";renderWeatherBriefStats()}
 restoreWeatherBrief();
 </script>
+<script defer src="/site-nav.js"></script>
 <!-- Offline support -->
 <script>
 if ("serviceWorker" in navigator) {

@@ -196,6 +196,7 @@ function renderEntries(){document.getElementById("entries").innerHTML=entries.le
 function render(){const reports=skillReports();const totalHours=entries.reduce(function(sum,e){return sum+(Number(e.hours)||0)},0);const seen=new Set(reports.filter(function(report){return report.reps>0}).map(function(report){return report.name}));const conf=entries.length?entries.reduce(function(sum,e){return sum+(Number(e.confidence)||0)},0)/entries.length:0;document.getElementById("entryCount").textContent=entries.length;document.getElementById("hourCount").textContent=fmtHours(totalHours);document.getElementById("skillCount").textContent=seen.size+"/"+skills.length;document.getElementById("confBox").textContent=entries.length?conf.toFixed(1)+"/5":"-";const recs=recommendations(reports);const topGap=recs.find(function(rec){return rec.skill!=="last note"})||recs[0];document.getElementById("gapBox").textContent=topGap?topGap.skill:"-";renderInsights(reports);renderDrills(reports);renderCoverage(reports);renderEntries()}
 renderSkills();render();
 </script>
+<script defer src="/site-nav.js"></script>
 <!-- Offline support -->
 <script>
 if ("serviceWorker" in navigator) {

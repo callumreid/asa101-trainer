@@ -205,8 +205,13 @@ for (const route of sitemapRoutes) {
   if (!sitemap.includes(`<loc>${url}</loc>`)) failures.push(`sitemap missing ${url}`);
 }
 
+const siteNav = await textGet("/site-nav.js");
+for (const marker of ["Skip to content", "Find skill", "site_quick_jump", "Vessel, PFD, and rig check", "/vessel-check#rigDeckCheckoff"]) {
+  if (!siteNav.includes(marker)) failures.push(`site-nav missing ${marker}`);
+}
+
 const serviceWorker = await textGet("/service-worker.js");
-for (const marker of ["pwa194", "/sail-day", "/today", "/start-here", "/go-no-go", "/personal-minimums", "/departure-return", "/simulator", "/checkride", "/standards-audit", "/instructor-packet", "/weak-areas", "/final-sail", "/daily-drill", "/skipper-challenge", "/practical-skills", "/drill-library", "/practice-session", "/crew-roles", "/study-guide", "/cockpit-cards", "/certification-path", "/learning-map", "/mistake-clinic", "/vessel-check", "/practice-tests", "/flashcards", "/points-of-sail", "/right-of-way", "/boat-parts", "/rigging-sail-handling", "/sail-trim", "/reefing-heavy-weather", "/maneuvers", "/knots", "/docking-anchoring", "/auxiliary-power", "/boat-systems", "/safety", "/float-plan", "/crew-briefing", "/helm-commands", "/progress", "/logbook", "/gear", "/community", "/boat-buying", "/chartwork", "/weather", "/weather-trainer", "/tides-currents", "/vhf-radio", "/navigation-aids", "/navigation-lights", "/sound-signals", "/rules-road-game", "/crew-overboard", "/resources", "/sailing-terms"]) {
+for (const marker of ["pwa195", "/site-nav.js", "/sail-day", "/today", "/start-here", "/go-no-go", "/personal-minimums", "/departure-return", "/simulator", "/checkride", "/standards-audit", "/instructor-packet", "/weak-areas", "/final-sail", "/daily-drill", "/skipper-challenge", "/practical-skills", "/drill-library", "/practice-session", "/crew-roles", "/study-guide", "/cockpit-cards", "/certification-path", "/learning-map", "/mistake-clinic", "/vessel-check", "/practice-tests", "/flashcards", "/points-of-sail", "/right-of-way", "/boat-parts", "/rigging-sail-handling", "/sail-trim", "/reefing-heavy-weather", "/maneuvers", "/knots", "/docking-anchoring", "/auxiliary-power", "/boat-systems", "/safety", "/float-plan", "/crew-briefing", "/helm-commands", "/progress", "/logbook", "/gear", "/community", "/boat-buying", "/chartwork", "/weather", "/weather-trainer", "/tides-currents", "/vhf-radio", "/navigation-aids", "/navigation-lights", "/sound-signals", "/rules-road-game", "/crew-overboard", "/resources", "/sailing-terms"]) {
   if (!serviceWorker.includes(marker)) failures.push(`service-worker missing ${marker}`);
 }
 

@@ -155,6 +155,7 @@ function clearWeakSymptoms(){if(!confirm("Clear saved mistake-clinic weak sympto
 function saveLatestToLogbook(){const latest=state.runs[0];if(!latest){$("statusLine").textContent="No saved mistake-clinic run yet.";return}let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}const misses=latest.misses.map(function(id){const item=caseById(id);return item?item.title:id});logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Mistake clinic",location:"Sailing Trainer",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round(latest.pct/20)||1)),skills:["troubleshooting","sail trim","docking","safety","rules"],notes:"Mistake clinic run: "+latest.pct+"% ("+latest.score+"/"+latest.total+"). Misses: "+(misses.join("; ")||"none")+".",next:misses.slice(0,3).join("; ")||"Run a mixed simulator mission"});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));$("statusLine").textContent="Saved latest mistake-clinic run to logbook."}catch(err){$("statusLine").textContent="Could not save to logbook in this browser."}}
 renderSymptomOptions();renderStats();
 </script>
+<script defer src="/site-nav.js"></script>
 <!-- Offline support -->
 <script>
 if ("serviceWorker" in navigator) {

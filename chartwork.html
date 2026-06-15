@@ -473,6 +473,7 @@ function saveChartRunToLogbook(){const run=Array.isArray(chartState.runs)?chartS
 function renderIntro(){document.getElementById("scoreBox").textContent="0/0";document.getElementById("topicBox").textContent="mixed";document.getElementById("questionBox").textContent="-";document.getElementById("quizStage").innerHTML="<div class='callout'><strong>Start with mixed drill.</strong> It covers buoyage, safe water, bearings, distance/speed/time, scope, chart hazards, and current. Use weak review after a saved run.</div>"}
 solveSdt();bearingCalc();scopeCalc();calcCurrent();renderIntro();renderChartStats();renderSymbolLab();renderRouteChallenge();
 </script>
+<script defer src="/site-nav.js"></script>
 <!-- Offline support -->
 <script>
 if ("serviceWorker" in navigator) {

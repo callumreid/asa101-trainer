@@ -202,6 +202,7 @@ function saveToLogbook(){let logs=[];try{const raw=JSON.parse(localStorage.getIt
 function resetProgress(){if(!confirm("Clear practical skills progress and notes?"))return;state={ratings:{},notes:"",mode:"all",currentId:null,updatedAt:null,passports:[]};saveState();render()}
 render();
 </script>
+<script defer src="/site-nav.js"></script>
 <!-- Offline support -->
 <script>
 if ("serviceWorker" in navigator) {

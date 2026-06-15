@@ -314,6 +314,7 @@ function renderStats(){const plans=Array.isArray(store.plans)?store.plans.length
 function hydrate(){const plan=store.latestPlan&&store.latestPlan.state?store.latestPlan.state:null;if(plan){field("duration").value=String(plan.duration||90);field("focus").value=plan.focus||"fundamentals";field("wind").value=plan.wind||"6-12 kt: ideal beginner practice";field("crew").value=plan.crew||"2 students + instructor";field("boat").value=plan.boat||"";field("water").value=plan.water||""}renderGates();renderSession()}
 hydrate();
 </script>
+<script defer src="/site-nav.js"></script>
 <!-- Offline support -->
 <script>
 if ("serviceWorker" in navigator) {

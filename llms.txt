@@ -5,6 +5,7 @@ Free independent ASA 101 / basic keelboat sailing practice site.
 Canonical site: https://sailingtrainer.com/
 Repository: https://github.com/callumreid/asa101-trainer
 Sitemap: https://sailingtrainer.com/sitemap.xml
+Shared navigation: site-nav.js adds the skip link and quick-jump page finder across HTML pages.
 
 ## Primary Learning Pages
 

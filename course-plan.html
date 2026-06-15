@@ -766,6 +766,7 @@ function toggleTask(id,value){if(value)saved[id]=true;else delete saved[id];writ
 function resetPlan(){if(!confirm("Clear saved learning-plan progress?"))return;Object.keys(saved).forEach(k=>delete saved[k]);writeSaved();renderPlan()}
 renderPlan();
 </script>
+<script defer src="/site-nav.js"></script>
 <!-- Offline support -->
 <script>
 if ("serviceWorker" in navigator) {

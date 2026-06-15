@@ -362,6 +362,7 @@ function resetGearPack(){if(!confirm("Clear saved packing list?"))return;gearPac
 gearInputs.forEach((input,i)=>{input.checked=gearPacked.has(i);input.onchange=()=>{if(input.checked)gearPacked.add(i);else gearPacked.delete(i);saveGearPack();updateGearPack();};});
 updateGearPack();
 </script>
+<script defer src="/site-nav.js"></script>
 <!-- Offline support -->
 <script>
 if ("serviceWorker" in navigator) {

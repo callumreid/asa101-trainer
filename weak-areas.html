@@ -545,6 +545,7 @@ function savePlanToLogbook(){
 async function copyPlan(){try{await navigator.clipboard.writeText(planText());alert("Copied repair plan.")}catch(err){alert(planText())}}
 render();
 </script>
+<script defer src="/site-nav.js"></script>
 <!-- Offline support -->
 <script>
 if ("serviceWorker" in navigator) {

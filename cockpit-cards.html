@@ -146,6 +146,7 @@ function renderDrill(){if(!activeCard)nextDrill();if(!activeCard)return;const st
 function saveCardsToLogbook(){const vals=Object.values(store.ratings||{}), memorized=vals.filter(v=>v==="memorized").length, practice=Object.keys(store.ratings||{}).filter(id=>store.ratings[id]==="practice").map(id=>(CARDS.find(card=>card.id===id)||{}).title||id);let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Cockpit quick reference",location:"Browser cockpit cards",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round(memorized/3))),skills:["cockpit cards","skipper commands","safety recall"],notes:"Cockpit cards reviewed: "+vals.length+"/"+CARDS.length+". Memorized: "+memorized+". Needs practice: "+(practice.join("; ")||"none")+".",next:practice.length?"Review: "+practice.slice(0,3).join("; "):"Run a mixed cockpit-card drill before the next practice sail."});localStorage.setItem(LOG_KEY,JSON.stringify(logs));store.runs.unshift({date:new Date().toISOString(),reviewed:vals.length,memorized,practice:practice.length});store.runs=store.runs.slice(0,20);saveStore("cockpit_cards_saved_to_logbook");renderStats();document.getElementById("drillStage").insertAdjacentHTML("beforeend","<p><strong>Saved cockpit-card drill to local logbook.</strong></p>")}
 renderStats();renderCards();nextDrill();
 </script>
+<script defer src="/site-nav.js"></script>
 <!-- Offline support -->
 <script>
 if ("serviceWorker" in navigator) {

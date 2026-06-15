@@ -751,6 +751,7 @@ function renderHistory(){const misses=Object.keys(state.misses).length;$("missBo
 function render(){document.getElementById("bankBox").textContent=PROMPTS.length;document.getElementById("scoreBox").textContent=session&&session.max?pct()+"%":"-";document.getElementById("promptBox").textContent=session?Math.min(session.i+1,session.order.length)+"/"+session.order.length:"-";if(!session){$("stage").innerHTML="<h2 style='margin-top:0'>Ready when you are.</h2><p>Choose a session above. Keep answers short and skipper-like: state the rule, call the risk, say the action, and mention the safety margin.</p><div class='grid'><div class='stat'><span class='mini'>Oral</span><b>Explain clearly</b><p class='mini'>Rules, weather, safety, navigation, knots, and basic boat systems.</p></div><div class='stat'><span class='mini'>Scenario board</span><b>Connect decisions</b><p class='mini'>Work a whole sail from dock brief through traffic, weather, crew safety, close quarters, and closeout.</p></div><div class='stat'><span class='mini'>Practical</span><b>Perform calmly</b><p class='mini'>Briefing, tacks, jibes, reefing, docking, anchoring, recovery, and closeout.</p></div></div>"}else if(session.i>=session.order.length){renderReport()}else{renderPrompt()}renderHistory();renderMockCheckride();renderOralLab();renderOralBoard()}
 render();
 </script>
+<script defer src="/site-nav.js"></script>
 <!-- Offline support -->
 <script>
 if ("serviceWorker" in navigator) {

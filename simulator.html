@@ -1191,6 +1191,7 @@ function paint(){const m=missions[mi], rel=angDiff(S.heading,S.wind), sp=speed()
 loadMission(0);
 document.addEventListener("keydown",function(e){const tag=(e.target&&e.target.tagName||"").toLowerCase();if(["input","select","textarea","button"].includes(tag))return;if(e.key==="ArrowLeft"){e.preventDefault();turn(-10)}else if(e.key==="ArrowRight"){e.preventDefault();turn(10)}else if(e.key==="ArrowUp"){e.preventDefault();trim(-8)}else if(e.key==="ArrowDown"){e.preventDefault();trim(8)}else if(e.key===" "){e.preventDefault();step()}else if(e.key.toLowerCase()==="r"){e.preventDefault();toggleReef()}else if(e.key.toLowerCase()==="h"){e.preventDefault();heaveTo()}else if(e.key.toLowerCase()==="p"){e.preventDefault();toggleAutoSail()}});
 </script>
+<script defer src="/site-nav.js"></script>
 <!-- Offline support -->
 <script>
 if ("serviceWorker" in navigator) {

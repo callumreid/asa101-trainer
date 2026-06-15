@@ -478,6 +478,7 @@ function paint(){document.getElementById("modeBox").textContent=G.mode;document.
 function answer(i){if(G.picked)return;G.picked=true;const it=G.order[G.i],ok=i===it.a;if(ok){G.right++;G.streak++}else{G.streak=0;G.missed.push({topic:it.topic,q:it.q,answer:it.o[it.a],why:it.why,link:it.link})}[...document.querySelectorAll(".choice")].forEach((b,j)=>{if(j===it.a)b.classList.add("ok");else if(j===i)b.classList.add("no");b.disabled=true});const fb=document.createElement("div");fb.className="callout";fb.innerHTML=(ok?"Correct. ":"Review this. ")+esc(it.why)+" <a href='"+it.link+"'>Review lesson</a>";document.getElementById("stage").appendChild(fb);const next=document.createElement("button");next.className="btn";next.textContent=G.i+1>=G.order.length?"Finish run":"Next scenario";next.onclick=()=>{G.i++;G.picked=false;paint()};document.getElementById("stage").appendChild(next);document.getElementById("scoreBox").textContent=G.right+"/"+(G.i+1);document.getElementById("streakBox").textContent=G.streak}
 paint();renderWatchLab();renderBearingLab();renderSpeedLab();
 </script>
+<script defer src="/site-nav.js"></script>
 <!-- Offline support -->
 <script>
 if ("serviceWorker" in navigator) {

@@ -341,6 +341,7 @@ function renderCram(){const ts=testStats(), dd=dailyDrillStats(), sc=skipperChal
 function saveCramToLogbook(){renderCram();let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}const top=currentPriorities.slice(0,4);logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Exam cram",location:"Browser final review",hours:0,weather:"",confidence:top.some(function(p){return p.level>=3})?3:4,skills:["final review","ASA 101 knowledge","test preparation"],notes:"Final review priorities: "+(top.map(function(p){return p.title}).join("; ")||"no major saved gaps")+".",next:top[0]?top[0].action:"Run one full-bank test and one simulator mission."});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("cramStatus").insertAdjacentHTML("beforeend","<p><strong>Saved final review note to local logbook.</strong></p>");if(window.va)window.va("event","exam_cram_saved_to_logbook",{priorities:top.length});}catch(err){document.getElementById("cramStatus").insertAdjacentHTML("beforeend","<p><strong>Could not save to logbook in this browser.</strong></p>")}}
 renderCram();
 </script>
+<script defer src="/site-nav.js"></script>
 <!-- Offline support -->
 <script>
 if ("serviceWorker" in navigator) {

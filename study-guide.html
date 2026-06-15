@@ -152,6 +152,7 @@ function copyPlan(){const text=planText();if(navigator.clipboard)navigator.clipb
 function savePlanToLogbook(){const text=planText();let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}const next=nextChapters()[0];logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"ASA 101 lesson book",location:"Browser study",hours:0,weather:"",confidence:Math.max(1,Math.min(5,completeCount()>=8?4:3)),skills:["lesson plan","ASA 101 study","chapter recall","proof tasks"],notes:text,next:next?"Answer recall check and complete proof task: "+next.prove:"Run final review and readiness dashboard."});localStorage.setItem(LOG_KEY,JSON.stringify(logs));lessonStore.lastPlan=text;lessonStore.plans=(Number(lessonStore.plans)||0)+1;saveLessonStore("lesson_plan_saved_to_logbook");renderLessonBook()}
 renderLessonBook();
 </script>
+<script defer src="/site-nav.js"></script>
 <!-- Offline support -->
 <script>
 if ("serviceWorker" in navigator) {

@@ -38,6 +38,7 @@ for (const file of files) {
     ["og image", /<meta property="og:image" content="https:\/\/sailingtrainer\.com\/og\.png"/],
     ["twitter card", /<meta name="twitter:card" content="summary_large_image"/],
     ["web app manifest", /<link rel="manifest" href="\/site\.webmanifest"/],
+    ["quick jump", /<script defer src="\/site-nav\.js"><\/script>/],
     ["service worker", /navigator\.serviceWorker\.register\("\/service-worker\.js"\)/],
     ["analytics", /\/_vercel\/insights\/script\.js/],
     ["speed insights", /\/_vercel\/speed-insights\/script\.js/],

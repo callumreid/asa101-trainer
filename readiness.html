@@ -392,6 +392,7 @@ if(!actions.length)actions.push(["Do final rehearsal","Run one checkride session
 document.getElementById("actions").innerHTML=actions.slice(0,4).map(a=>"<div class='card'><h3>"+a[0]+"</h3><p>"+a[1]+"</p><a class='btn secondary' href='"+a[2]+"'>Open</a></div>").join("")}
 renderGates();render();
 </script>
+<script defer src="/site-nav.js"></script>
 <!-- Offline support -->
 <script>
 if ("serviceWorker" in navigator) {

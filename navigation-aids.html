@@ -298,6 +298,7 @@ function renderAidStats(){const runs=Array.isArray(aidState.runs)?aidState.runs:
 function saveAidRunToLogbook(){const run=Array.isArray(aidState.runs)?aidState.runs[0]:null;let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Navigation aids trainer",location:"Browser buoyage lab",hours:0,weather:"",confidence:run?Math.max(1,Math.min(5,Math.round(run.pct/20))):3,skills:["aids to navigation","red right returning","buoyage","navigation rules"],notes:run?"Aids-to-navigation run "+run.pct+"% ("+run.correct+"/"+run.total+").":"Aids-to-navigation study session saved before a scored run.",next:run&&run.misses.length?"Repeat weak marks, then practice lights and sound signals.":"Review chart symbols and practice navigation lights next."});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("aidFeedback").insertAdjacentHTML("beforeend","<p class='callout'><strong>Saved navigation-aids practice to local logbook.</strong></p>");if(window.va)window.va("event","navigation_aids_saved_to_logbook",{pct:run?run.pct:null});}catch(err){document.getElementById("aidFeedback").insertAdjacentHTML("beforeend","<p class='callout'><strong>Could not save to logbook in this browser.</strong></p>")}}
 renderAidIntro();renderAidStats();renderHarborAid();renderPilotageCheckoff();
 </script>
+<script defer src="/site-nav.js"></script>
 <!-- Offline support -->
 <script>
 if ("serviceWorker" in navigator) {

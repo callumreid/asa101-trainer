@@ -401,6 +401,7 @@ function setStatus(text){document.getElementById("statusBox").textContent=text}
 function hydrate(){if(store.latestPlan&&Array.isArray(store.latestPlan.crew)){document.getElementById("crewNames").value=store.latestPlan.crew.join("\n");document.getElementById("focus").value=store.latestPlan.focus||"balanced";document.getElementById("interval").value=store.latestPlan.interval||"drill"}render()}
 hydrate();
 </script>
+<script defer src="/site-nav.js"></script>
 <!-- Offline support -->
 <script>
 if ("serviceWorker" in navigator) {
