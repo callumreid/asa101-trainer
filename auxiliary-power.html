@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Auxiliary Power Trainer - Engine Diagnostics, Fueling, Prop Safety, and Docking</title>
-<meta name="description" content="Saved beginner auxiliary power trainer for sailboats: engine-start checklist, fueling sequence checkoff, prop and engine cut-off safety checkoff, visual engine diagnostic simulator, neutral/shift habits, cooling-water checks, spring-line departures, go-arounds, weak review, and logbook export.">
+<title>Auxiliary Power Trainer - Engine Diagnostics, Fueling, Prop Safety, and Power Approach Checkoff</title>
+<meta name="description" content="Saved beginner auxiliary power trainer for sailboats: engine-start checklist, fueling sequence checkoff, prop and engine cut-off safety checkoff, power approach checkoff, visual engine diagnostic simulator, neutral/shift habits, cooling-water checks, spring-line departures, go-arounds, weak review, and logbook export.">
 <link rel="canonical" href="https://sailingtrainer.com/auxiliary-power">
 <meta property="og:title" content="Auxiliary Power Trainer">
-<meta property="og:description" content="Practice sailboat engine starts, refueling sequence order, prop and engine cut-off safety, fuel-vapor no-start calls, cooling-water diagnosis, shift/throttle habits, spring-line departures, go-arounds, and docking under power.">
+<meta property="og:description" content="Practice sailboat engine starts, refueling sequence order, prop and engine cut-off safety, power approach checkoffs, fuel-vapor no-start calls, cooling-water diagnosis, shift/throttle habits, spring-line departures, go-arounds, and docking under power.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Auxiliary Power Trainer">
-<meta name="twitter:description" content="Saved engine diagnostics, fueling sequence checkoffs, prop safety checkoffs, shift/throttle, spring-line, and docking-under-power practice for beginner keelboat sailors.">
+<meta name="twitter:description" content="Saved engine diagnostics, fueling sequence checkoffs, prop safety checkoffs, power approach checkoffs, shift/throttle, spring-line, and docking-under-power practice for beginner keelboat sailors.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -41,7 +41,7 @@
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/auxiliary-power#learning-resource","url":"https://sailingtrainer.com/auxiliary-power","name":"Auxiliary Power Trainer - Engine Diagnostics, Fueling, Prop Safety, and Docking","headline":"Auxiliary Power Trainer - Engine Diagnostics, Fueling, Prop Safety, and Docking","description":"Saved beginner auxiliary power trainer for sailboats: engine-start checklist, fueling sequence checkoff, prop and engine cut-off safety checkoff, visual engine diagnostic simulator, neutral/shift habits, cooling-water checks, spring-line departures, go-arounds, weak review, and logbook export.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Practice activity","Simulation","Checklist"],"about":[{"@type":"Thing","name":"sailboat auxiliary power"},{"@type":"Thing","name":"boat fueling safety"},{"@type":"Thing","name":"engine cut-off switch"},{"@type":"Thing","name":"propeller safety"},{"@type":"Thing","name":"engine diagnostics"},{"@type":"Thing","name":"cooling water"},{"@type":"Thing","name":"docking under power"},{"@type":"Thing","name":"spring lines"}],"teaches":["engine-start checklist","fuel-vapor no-start decisions","fueling sequence checkoff","propeller safety checkoff","engine cut-off switch habits","engine diagnostic triage","neutral and shift habits","cooling-water checks","spring-line departures","go-around decisions"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/auxiliary-power#learning-resource","url":"https://sailingtrainer.com/auxiliary-power","name":"Auxiliary Power Trainer - Engine Diagnostics, Fueling, Prop Safety, and Power Approach Checkoff","headline":"Auxiliary Power Trainer - Engine Diagnostics, Fueling, Prop Safety, and Power Approach Checkoff","description":"Saved beginner auxiliary power trainer for sailboats: engine-start checklist, fueling sequence checkoff, prop and engine cut-off safety checkoff, power approach checkoff, visual engine diagnostic simulator, neutral/shift habits, cooling-water checks, spring-line departures, go-arounds, weak review, and logbook export.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Practice activity","Simulation","Checklist","Practical activity"],"about":[{"@type":"Thing","name":"sailboat auxiliary power"},{"@type":"Thing","name":"boat fueling safety"},{"@type":"Thing","name":"engine cut-off switch"},{"@type":"Thing","name":"propeller safety"},{"@type":"Thing","name":"engine diagnostics"},{"@type":"Thing","name":"cooling water"},{"@type":"Thing","name":"docking under power"},{"@type":"Thing","name":"power approach checkoff"},{"@type":"Thing","name":"spring lines"}],"teaches":["engine-start checklist","fuel-vapor no-start decisions","fueling sequence checkoff","propeller safety checkoff","engine cut-off switch habits","engine diagnostic triage","neutral and shift habits","cooling-water checks","spring-line departures","power approach checkoff","go-around decisions"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -73,6 +73,7 @@
   <div class="stat"><span class="mini">Best diag</span><b id="auxDiagBestBox">0%</b></div>
   <div class="stat"><span class="mini">Fueling runs</span><b id="auxFuelingBox">0</b></div>
   <div class="stat"><span class="mini">Prop runs</span><b id="auxPropBox">0</b></div>
+  <div class="stat"><span class="mini">Power approaches</span><b id="auxPowerApproachBox">0</b></div>
 </div>
 
 <section class="card">
@@ -160,6 +161,25 @@
   <div id="shiftStage"></div>
 </section>
 
+<h2>Power approach checkoff</h2>
+<section class="card" id="powerApproachCheckoff">
+  <p class="mini">Use this after the shift lab to prove the full low-speed habit: crew brief, fenders, prop clearance, neutral pause, small corrections, go-around trigger, first line, and engine-safe closeout. Power approach checkoffs save under <code>asa101.auxPower.v1.powerApproachRuns</code>.</p>
+  <div class="split">
+    <div>
+      <label class="mini" for="powerApproachScenario">Approach scenario</label>
+      <select id="powerApproachScenario" onchange="renderPowerApproachCheckoff()" style="width:100%;padding:9px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit;margin:6px 0 12px"></select>
+      <div class="statbar">
+        <div class="stat"><span class="mini">Best power approach</span><b id="powerApproachBestBox">0%</b></div>
+        <div class="stat"><span class="mini">Latest approach</span><b id="powerApproachLatestBox">-</b></div>
+        <div class="stat"><span class="mini">Weak approach gates</span><b id="powerApproachWeakBox">0</b></div>
+      </div>
+    </div>
+    <div class="callout" id="powerApproachBrief"></div>
+  </div>
+  <div id="powerApproachStage" class="fueling-grid"></div>
+  <p><button class="btn" onclick="finishPowerApproachCheckoff()">Save power approach checkoff</button><button class="btn secondary" onclick="markPowerApproachClean()">Mark clean approach</button><button class="btn secondary" onclick="queuePowerApproachWeak()">Queue weak approaches</button><button class="btn secondary" onclick="saveAuxToLogbook()">Save latest to logbook</button></p>
+</section>
+
 <h2>Beginner power habits</h2>
 <div class="grid">
   <div class="card"><h3>Neutral is your friend</h3><p>Shift only at idle, pause through neutral, and let the boat coast while you think. Do not solve uncertainty with throttle.</p></div>
@@ -194,19 +214,24 @@
 <script>
 const AUX_KEY="asa101.auxPower.v1";
 const LOG_KEY="asa101.logbook.v1";
-let auxState=loadJson(AUX_KEY,{checked:{},runs:[],misses:{},shiftRuns:[],diagnosticRuns:[],fuelingRuns:[],propRuns:[]});
+const DRILL_KEY="asa101.drillLibrary.v1";
+let auxState=loadJson(AUX_KEY,{checked:{},runs:[],misses:{},shiftRuns:[],diagnosticRuns:[],fuelingRuns:[],propRuns:[],powerApproachRuns:[],powerApproachWeak:{}});
 let auxSession={mode:"mixed",order:[],index:0,score:0,answers:[],answered:false,done:false};
 let shiftSession=null;
 let diagnosticSession=null;
 function loadJson(key,fallback){try{const raw=JSON.parse(localStorage.getItem(key)||"null");return raw==null?fallback:raw}catch(err){return fallback}}
 function saveAuxState(){try{localStorage.setItem(AUX_KEY,JSON.stringify(auxState))}catch(err){}}
 function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function slug(value){return String(value||"repair").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,70)||"repair"}
 function shuf(arr){return arr.map(function(v){return[Math.random(),v]}).sort(function(a,b){return a[0]-b[0]}).map(function(v){return v[1]})}
 function bestPct(runs){return(Array.isArray(runs)?runs:[]).reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0)}
 function fuelingRuns(){return Array.isArray(auxState.fuelingRuns)?auxState.fuelingRuns:[]}
 function fuelingBest(){return bestPct(fuelingRuns())}
 function propRuns(){return Array.isArray(auxState.propRuns)?auxState.propRuns:[]}
 function propBest(){return bestPct(propRuns())}
+function powerApproachRuns(){return Array.isArray(auxState.powerApproachRuns)?auxState.powerApproachRuns:[]}
+function powerApproachBest(){return bestPct(powerApproachRuns())}
+function powerApproachWeak(){return auxState.powerApproachWeak&&typeof auxState.powerApproachWeak==="object"?auxState.powerApproachWeak:{}}
 
 const AUX_CHECKS=[
   ["fuel","Fuel level checked; portable tank vent open only as directed."],
@@ -327,6 +352,38 @@ const SHIFT_SCENARIOS=[
     {prompt:"Second pass is controlled and the bow line is ready.",actions:["idleF","neutral","burst"],best:"neutral",scores:{neutral:3,idleF:2,burst:0},why:{neutral:"Near contact, shift to neutral and let lines finish the job.",idleF:"A touch of idle may be needed on some boats, but neutral is the safest beginner default at the dock.",burst:"Bursts near people and docks are poor margin."},pos:[580,150,2]}
   ]}
 ];
+const POWER_APPROACH_SCENARIOS=[
+  {id:"fuel-dock-current",title:"Fuel dock approach with current astern",brief:"Current keeps the boat moving after throttle comes off. The test is whether the approach is slow enough to stop with neutral, lines, and an early go-around instead of using crew or dock as brakes.",checks:[
+    {id:"brief",phase:"Outside fairway",text:"Crew roles, fenders, bow/stern/spring lines, and the no-jump/no-fend rule are briefed before entering tight water.",critical:true},
+    {id:"prop",phase:"Before gear",text:"Prop area, stern line, swimmers, debris, and crew balance are checked before shifting.",critical:true},
+    {id:"plan",phase:"Setup",text:"Wind/current, target berth, first line, and go-around lane are named aloud.",critical:true},
+    {id:"idle",phase:"Approach",text:"Use idle gear only, with short corrections and a planned neutral coast.",critical:true},
+    {id:"neutral",phase:"Approach",text:"Shift to neutral early enough that current and carry can be judged before contact.",critical:true},
+    {id:"abort",phase:"Decision",text:"Go around if line handlers are late, angle is wrong, or closing speed rises.",critical:true},
+    {id:"first-line",phase:"Arrival",text:"First line is passed or placed without jumping, pushing, or putting limbs outside the boat.",critical:true},
+    {id:"secure",phase:"Closeout",text:"Engine remains neutral or stopped while lines, fenders, and closeout are made safe.",critical:true}
+  ]},
+  {id:"spring-departure",title:"Spring-line departure under power",brief:"A spring line can control the pivot, but only if the crew, line load, fenders, and neutral pause happen before the engine moves the boat.",checks:[
+    {id:"brief",phase:"Before thrust",text:"Crew know the spring-line job, release call, hand-clear rule, and abort signal.",critical:true},
+    {id:"fenders",phase:"Before thrust",text:"Fenders protect the loaded side and the spring lead is checked for chafe, fair lead, and safe load.",critical:true},
+    {id:"prop",phase:"Before gear",text:"Prop, stern, and water are clear of lines, pendants, people, and debris before shifting.",critical:true},
+    {id:"idle",phase:"Pivot",text:"Only idle thrust is used against the spring; no large burst is needed.",critical:true},
+    {id:"neutral",phase:"Release",text:"Shift to neutral before the spring is eased, cast off, or brought aboard.",critical:true},
+    {id:"line-clear",phase:"Release",text:"The spring is confirmed aboard and clear of the prop before reverse or forward is used.",critical:true},
+    {id:"lookout",phase:"Departure",text:"Lookout confirms fairway traffic and the skipper leaves at bare-steerage speed.",critical:false},
+    {id:"reset",phase:"Abort",text:"If the pivot stalls or the line loads wrong, neutral and reset instead of forcing the turn.",critical:true}
+  ]},
+  {id:"blown-off-return",title:"Blown-off return with light crosswind",brief:"The risk is arriving too shallow, chasing the dock with throttle, or asking crew to jump. The proof is a calm setup and a no-drama reset when the line cannot be passed safely.",checks:[
+    {id:"brief",phase:"Outside fairway",text:"Crew roles, line order, fender side, and safe movement limits are briefed before final.",critical:true},
+    {id:"angle",phase:"Setup",text:"Approach angle accounts for wind drift without building excess speed.",critical:true},
+    {id:"prop",phase:"Before gear",text:"Prop area and lines are clear before each forward or reverse correction.",critical:true},
+    {id:"neutral",phase:"Approach",text:"Neutral pause is used to read drift and speed before the boat reaches the dock.",critical:true},
+    {id:"no-jump",phase:"Arrival",text:"Nobody jumps, reaches with feet, or uses hands as fenders to save the approach.",critical:true},
+    {id:"abort",phase:"Decision",text:"If the first line cannot be passed safely, the boat goes around while there is water.",critical:true},
+    {id:"first-line",phase:"Arrival",text:"The first line chosen actually controls the wind problem and can be followed by spring control.",critical:true},
+    {id:"engine-safe",phase:"Closeout",text:"Engine is neutral or stopped before closeout puts crew near lines, dock, or stern.",critical:true}
+  ]}
+];
 const DIAG_ACTIONS={
   noStart:"Do not start; ventilate, sniff, and investigate",
   blowerSniff:"Run required blower/ventilation and repeat the sniff test",
@@ -383,16 +440,18 @@ function renderStats(){
   const diagnosticRuns=Array.isArray(auxState.diagnosticRuns)?auxState.diagnosticRuns:[];
   const fueling=fuelingRuns();
   const prop=propRuns();
-  const weak=auxState.misses&&typeof auxState.misses==="object"?Object.keys(auxState.misses).length:0;
+  const power=powerApproachRuns();
+  const weak=(auxState.misses&&typeof auxState.misses==="object"?Object.keys(auxState.misses).length:0)+Object.keys(powerApproachWeak()).length;
   document.getElementById("auxCheckBox").textContent=checked+"/"+AUX_CHECKS.length;
   document.getElementById("auxRunBox").textContent=runs.length;
-  document.getElementById("auxBestBox").textContent=Math.max(bestPct(runs),bestPct(shiftRuns),bestPct(diagnosticRuns),bestPct(fueling),bestPct(prop))+"%";
+  document.getElementById("auxBestBox").textContent=Math.max(bestPct(runs),bestPct(shiftRuns),bestPct(diagnosticRuns),bestPct(fueling),bestPct(prop),bestPct(power))+"%";
   document.getElementById("auxWeakBox").textContent=weak;
   document.getElementById("auxShiftBox").textContent=bestPct(shiftRuns)+"%";
   document.getElementById("auxDiagBox").textContent=diagnosticRuns.length;
   document.getElementById("auxDiagBestBox").textContent=bestPct(diagnosticRuns)+"%";
   document.getElementById("auxFuelingBox").textContent=fueling.length;
   document.getElementById("auxPropBox").textContent=prop.length;
+  document.getElementById("auxPowerApproachBox").textContent=power.length;
 }
 function startAuxDrill(mode){
   const weakIds=auxState.misses&&typeof auxState.misses==="object"?Object.keys(auxState.misses):[];
@@ -638,15 +697,60 @@ function finishShiftLab(){
   renderStats();
   if(window.va)window.va("event","aux_shift_lab_saved",{id:run.id,pct:pct});
 }
+function renderPowerApproachSelect(){document.getElementById("powerApproachScenario").innerHTML=POWER_APPROACH_SCENARIOS.map(function(s){return"<option value='"+s.id+"'>"+esc(s.title)+"</option>"}).join("")}
+function powerApproachById(id){return POWER_APPROACH_SCENARIOS.find(function(s){return s.id===id})||POWER_APPROACH_SCENARIOS[0]}
+function currentPowerApproach(){return powerApproachById(document.getElementById("powerApproachScenario").value)}
+function renderPowerApproachCheckoff(result){
+  const scenario=currentPowerApproach(), latest=powerApproachRuns()[0]||null, weak=Object.keys(powerApproachWeak()).length;
+  document.getElementById("powerApproachBestBox").textContent=powerApproachBest()+"%";
+  document.getElementById("powerApproachLatestBox").textContent=latest?latest.pct+"%":"-";
+  document.getElementById("powerApproachWeakBox").textContent=weak;
+  document.getElementById("powerApproachBrief").innerHTML="<strong>"+esc(scenario.title)+"</strong><br>"+esc(scenario.brief);
+  document.getElementById("powerApproachStage").innerHTML=scenario.checks.map(function(check){
+    const hit=result?result.clean.includes(check.id):false;
+    const miss=result?result.misses.includes(check.id):false;
+    return "<label class='"+(result?(hit?"ok":miss?"no":""):"")+"'><input id='power_"+check.id+"' type='checkbox' "+(hit?"checked":"")+" "+(result?"disabled":"")+"> <span class='pill'>"+esc(check.phase)+(check.critical?" critical":"")+"</span><br>"+esc(check.text)+"</label>";
+  }).join("");
+  if(result){
+    const critical=result.criticalMisses.map(function(id){const item=scenario.checks.find(function(c){return c.id===id});return item?item.text:id});
+    document.getElementById("powerApproachStage").insertAdjacentHTML("beforeend","<label class='"+(result.pct>=80&&!critical.length?"ok":"no")+"'><strong>"+(result.pct>=80&&!critical.length?"Power approach checkoff passed.":"Power approach checkoff "+result.pct+"%.")+"</strong> "+(critical.length?"Critical misses: "+esc(critical.join("; "))+".":"No critical misses.")+"</label>");
+  }
+}
+function markPowerApproachClean(){currentPowerApproach().checks.forEach(function(check){const box=document.getElementById("power_"+check.id);if(box)box.checked=true})}
+function finishPowerApproachCheckoff(){
+  const scenario=currentPowerApproach(), clean=scenario.checks.filter(function(check){const box=document.getElementById("power_"+check.id);return box&&box.checked}).map(function(check){return check.id});
+  const misses=scenario.checks.filter(function(check){return !clean.includes(check.id)}).map(function(check){return check.id});
+  const criticalMisses=scenario.checks.filter(function(check){return check.critical&&!clean.includes(check.id)}).map(function(check){return check.id});
+  const pct=Math.round(clean.length/scenario.checks.length*100), now=new Date().toISOString(), weak={};
+  scenario.checks.forEach(function(check){if(clean.includes(check.id))return;weak["power-"+scenario.id+"-"+check.id]={id:check.id,title:"Power approach checkoff - "+check.text,gate:check.text,scenario:scenario.title,critical:!!check.critical,count:1,last:now,link:"/auxiliary-power#powerApproachCheckoff"}});
+  const run={date:now,mode:"power-approach-checkoff",kind:"power-approach-checkoff",id:scenario.id,title:scenario.title,pct:pct,score:clean.length,total:scenario.checks.length,clean:clean,misses:misses,criticalMisses:criticalMisses,weakGates:Object.keys(weak),topics:["Power approach checkoff","Auxiliary power","Docking under power"],notes:scenario.title+": "+pct+"% ("+clean.length+"/"+scenario.checks.length+"). Misses: "+(misses.join(", ")||"none")};
+  auxState.powerApproachRuns=[run].concat(powerApproachRuns()).slice(0,12);
+  auxState.powerApproachWeak=weak;
+  auxState.latest={type:"powerApproach",run:run};
+  saveAuxState();
+  renderStats();
+  renderPowerApproachCheckoff({clean:clean,misses:misses,criticalMisses:criticalMisses,pct:pct});
+  if(window.va)window.va("event","aux_power_approach_checkoff_saved",{id:scenario.id,pct:pct,criticalMisses:criticalMisses.length});
+}
+function queuePowerApproachWeak(){
+  const weak=Object.keys(powerApproachWeak()).map(function(key){return powerApproachWeak()[key]});
+  if(!weak.length){document.getElementById("powerApproachStage").insertAdjacentHTML("beforeend","<p class='callout'>No weak power-approach gates to queue.</p>");return}
+  const drillState=loadJson(DRILL_KEY,{queue:[],practiced:{}});
+  const existing=Array.isArray(drillState.queue)?drillState.queue:[];
+  const additions=weak.slice(0,6).map(function(row){return{id:"aux-power-approach-"+slug(row.scenario)+"-"+slug(row.id),area:"close quarters",areaLabel:"Auxiliary power",level:row.critical?"must-fix":"targeted",water:"dockside briefing or protected fairway",minutes:15,title:"Power approach repair: "+row.gate,brief:"Close the power-approach gate: "+row.gate+".",setup:"Open /auxiliary-power#powerApproachCheckoff and rehearse the gate before the next engine-assisted docking drill.",reps:"Name the gate, the risk it controls, the neutral or stop action, and the go-around trigger.",proof:"Save a power approach checkoff above 80% with no critical gates open.",link:"/auxiliary-power#powerApproachCheckoff",reason:"Generated by auxiliary-power approach checkoff."}});
+  const seen={};
+  drillState.queue=additions.concat(existing).filter(function(item){if(!item||seen[item.id])return false;seen[item.id]=true;return true}).slice(0,80);
+  try{localStorage.setItem(DRILL_KEY,JSON.stringify(drillState));document.getElementById("powerApproachStage").insertAdjacentHTML("beforeend","<p class='callout'><strong>Queued "+additions.length+" power-approach repair drill"+(additions.length===1?"":"s")+".</strong></p>");if(window.va)window.va("event","aux_power_approach_weak_queued",{count:additions.length});}catch(err){document.getElementById("powerApproachStage").insertAdjacentHTML("beforeend","<p class='callout'>Could not queue power-approach repairs in this browser.</p>")}
+}
 function saveAuxToLogbook(){
   const latest=auxState.latest&&auxState.latest.run?auxState.latest:null;
-  const target=latest||(propRuns()[0]?{type:"prop",run:propRuns()[0]}:fuelingRuns()[0]?{type:"fueling",run:fuelingRuns()[0]}:Array.isArray(auxState.diagnosticRuns)&&auxState.diagnosticRuns[0]?{type:"diagnostic",run:auxState.diagnosticRuns[0]}:Array.isArray(auxState.runs)&&auxState.runs[0]?{type:"decision",run:auxState.runs[0]}:Array.isArray(auxState.shiftRuns)&&auxState.shiftRuns[0]?{type:"shift",run:auxState.shiftRuns[0]}:null);
+  const target=latest||(powerApproachRuns()[0]?{type:"powerApproach",run:powerApproachRuns()[0]}:propRuns()[0]?{type:"prop",run:propRuns()[0]}:fuelingRuns()[0]?{type:"fueling",run:fuelingRuns()[0]}:Array.isArray(auxState.diagnosticRuns)&&auxState.diagnosticRuns[0]?{type:"diagnostic",run:auxState.diagnosticRuns[0]}:Array.isArray(auxState.runs)&&auxState.runs[0]?{type:"decision",run:auxState.runs[0]}:Array.isArray(auxState.shiftRuns)&&auxState.shiftRuns[0]?{type:"shift",run:auxState.shiftRuns[0]}:null);
   if(!target){document.getElementById("auxFeedback").insertAdjacentHTML("beforeend","<p class='callout'>Finish a decision drill or shift sequence first.</p>");return}
   let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}
   const run=target.run;
-  const label=target.type==="prop"?"Prop and cut-off safety checkoff":target.type==="fueling"?"Fueling sequence checkoff":target.type==="shift"?"Shift sequence":target.type==="diagnostic"?"Engine diagnostic simulator":"Auxiliary-power decision drill";
-  logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Auxiliary power trainer",location:"Browser engine and docking-under-power practice",hours:0,weather:"",confidence:run.pct>=85?4:run.pct>=70?3:2,skills:["auxiliary power","engine start","fueling safety","fueling sequence checkoff","propeller safety","engine cut-off switch","engine diagnostics","shift and throttle","spring lines"],notes:label+": "+run.pct+"%."+(run.misses&&run.misses.length?" Misses: "+run.misses.join(", ")+".":""),next:run.pct>=85?"Practice the checklist aloud on a real boat with an instructor.":"Repeat the weak engine, fueling, prop-safety, diagnostic, or shift/throttle checkpoints."});
-  try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));const host=target.type==="prop"?document.getElementById("propStage"):target.type==="fueling"?document.getElementById("fuelingStage"):target.type==="shift"?document.getElementById("shiftStage"):target.type==="diagnostic"?document.getElementById("diagnosticStage"):document.getElementById("auxFeedback");host.insertAdjacentHTML("beforeend","<p class='callout'><strong>Saved auxiliary-power practice to local logbook.</strong></p>");if(window.va)window.va("event","aux_power_saved_to_logbook",{type:target.type,pct:run.pct});}catch(err){document.getElementById("auxFeedback").insertAdjacentHTML("beforeend","<p class='callout'>Could not save to logbook in this browser.</p>")}
+  const label=target.type==="powerApproach"?"Power approach checkoff":target.type==="prop"?"Prop and cut-off safety checkoff":target.type==="fueling"?"Fueling sequence checkoff":target.type==="shift"?"Shift sequence":target.type==="diagnostic"?"Engine diagnostic simulator":"Auxiliary-power decision drill";
+  logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:target.type==="powerApproach"?"Power approach checkoff":"Auxiliary power trainer",location:"Browser engine and docking-under-power practice",hours:0,weather:"",confidence:run.pct>=85?4:run.pct>=70?3:2,skills:["auxiliary power","engine start","fueling safety","fueling sequence checkoff","propeller safety","engine cut-off switch","engine diagnostics","shift and throttle","spring lines","power approach","go-around"],notes:label+": "+run.pct+"%."+(run.misses&&run.misses.length?" Misses: "+run.misses.join(", ")+".":""),next:run.pct>=85?"Practice the checklist aloud on a real boat with an instructor.":"Repeat the weak engine, fueling, prop-safety, diagnostic, shift/throttle, or power-approach checkpoints."});
+  try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));const host=target.type==="powerApproach"?document.getElementById("powerApproachStage"):target.type==="prop"?document.getElementById("propStage"):target.type==="fueling"?document.getElementById("fuelingStage"):target.type==="shift"?document.getElementById("shiftStage"):target.type==="diagnostic"?document.getElementById("diagnosticStage"):document.getElementById("auxFeedback");host.insertAdjacentHTML("beforeend","<p class='callout'><strong>Saved auxiliary-power practice to local logbook.</strong></p>");if(window.va)window.va("event","aux_power_saved_to_logbook",{type:target.type,pct:run.pct});}catch(err){document.getElementById("auxFeedback").insertAdjacentHTML("beforeend","<p class='callout'>Could not save to logbook in this browser.</p>")}
 }
 
 renderChecklist();
@@ -660,6 +764,8 @@ renderDiagnosticSelect();
 startDiagnosticSim();
 renderShiftSelect();
 startShiftLab();
+renderPowerApproachSelect();
+renderPowerApproachCheckoff();
 </script>
 <!-- Offline support -->
 <script>
