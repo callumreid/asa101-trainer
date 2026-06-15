@@ -71,7 +71,7 @@
 </header>
 <main>
 <h1>ASA 101 learning plan</h1>
-  <p class="lead">A practical route through the full beginner map: Sail Day run sheet, Today plan, vocabulary, wind sense, sail handling, cockpit line-handling lab, dockline and fender setup, departure and return sequence practice, winch safety, rules, navigation aids, personal operating limits, vessel safety checks, go/no-go skipper calls, safety, knots, weather, docking, anchoring, auxiliary power, radio, daily review, and final practice tests.</p>
+  <p class="lead">A practical route through the full beginner map: Sail Day run sheet, Sail Day scenario simulator, Today plan, vocabulary, wind sense, sail handling, cockpit line-handling lab, dockline and fender setup, departure and return sequence practice, winch safety, rules, navigation aids, personal operating limits, vessel safety checks, go/no-go skipper calls, safety, knots, weather, docking, anchoring, auxiliary power, radio, daily review, and final practice tests.</p>
 
 <div class="callout">The fastest way to improve is not another random quiz. Work through the modules in order, then use the simulator and full practice tests to expose weak spots.</div>
 
@@ -282,6 +282,9 @@ function savedRouteSnapshot(){
 	  const sailDaySaved=!!(latestSailDay&&latestSailDay.date===todayKey());
 	  const sailDayDoneMap=latestSailDay&&latestSailDay.done&&typeof latestSailDay.done==="object"?latestSailDay.done:{};
 	  const sailDayCritical=sailDaySteps.filter(function(row){return row&&row.critical&&!sailDayDoneMap[row.id]}).length;
+	  const sailDaySim=readJson("asa101.sailDaySim.v1",{});
+	  const sailDaySimRuns=Array.isArray(sailDaySim.runs)?sailDaySim.runs:[];
+	  const latestSailDaySim=sailDaySim.latest||sailDaySimRuns[0]||null;
 	  const goNoGo=readJson("asa101.goNoGo.v1",{});
 	  const goNoGoRuns=Array.isArray(goNoGo.runs)?goNoGo.runs:[];
 	  const latestGoNoGo=goNoGoRuns[0]||goNoGo.latest||null;
@@ -316,6 +319,11 @@ function savedRouteSnapshot(){
 	    sailDayOpen:Math.max(0,sailDaySteps.length-sailDayDone),
 	    sailDayCritical:sailDayCritical,
 	    sailDayHistory:Array.isArray(sailDay.history)?sailDay.history.length:0,
+	    sailDaySimRuns:sailDaySimRuns.length,
+	    sailDaySimBest:bestPct(sailDaySimRuns),
+	    sailDaySimLatest:latestSailDaySim?Number(latestSailDaySim.pct)||0:0,
+	    sailDaySimWeak:countObject(sailDaySim.weak),
+	    sailDaySimQueueSaves:Number(sailDaySim.queueSaves)||0,
 	    goNoGoRuns:goNoGoRuns.length,
 	    goNoGoBest:bestPct(goNoGoRuns),
 	    goNoGoLatest:latestGoNoGo?Number(latestGoNoGo.pct)||0:0,
@@ -565,6 +573,8 @@ function adaptiveRoute(){
 		  else if(p.todayOpen>0)route.push({title:"Continue today's training plan",why:"Today plan is "+p.todayDone+"/"+p.todayTasks+" complete with "+p.todayOpen+" open task"+(p.todayOpen===1?"":"s")+" in "+p.todayFocus+" focus. Finish the short loop before widening the route.",links:[["Today plan","/today"],["Drill library","/drill-library"],["Logbook","/logbook"]]});
 		  if(!p.sailDaySaved&&(p.todaySaved||p.practiceSessionPlans>0||p.drillQueued>0))route.push({title:"Build a Sail Day run sheet",why:"Turn saved progress into a dock-to-dock checklist for weather, go/no-go, vessel, crew, drills, return, and debrief.",links:[["Sail Day","/sail-day"],["Vessel check","/vessel-check"],["Weather brief","/weather"]]});
 		  else if(p.sailDayCritical>0)route.push({title:"Close Sail Day critical items",why:"Sail Day sheet has "+p.sailDayCritical+" critical open item"+(p.sailDayCritical===1?"":"s")+" before departure. Finish the weather, go/no-go, vessel, float-plan, briefing, or return gate first.",links:[["Sail Day","/sail-day"],["Go/no-go","/go-no-go"],["Vessel check","/vessel-check"]]});
+		  if(p.sailDaySimWeak>0||p.sailDaySimRuns>0&&p.sailDaySimLatest<85)route.push({title:"Repair Sail Day scenario calls",why:"Sail Day scenario latest is "+(p.sailDaySimRuns?p.sailDaySimLatest+"%":"not started")+" with "+p.sailDaySimWeak+" weak skipper call"+(p.sailDaySimWeak===1?"":"s")+". Rerun the dock-to-dock scenario and queue repairs for weather, vessel, crew, lookout, incidents, traffic, return margin, or fatigue decisions.",links:[["Sail Day simulator","/sail-day-simulator"],["Weak coach","/weak-areas"],["Drill library","/drill-library"]]});
+		  else if(!p.sailDaySimRuns&&(p.sailDaySaved||p.goNoGoRuns>0||p.departureRuns>0||p.vesselRuns>0))route.push({title:"Run a Sail Day scenario exam",why:"Planning evidence exists, but no full Sail Day scenario run is saved. Test weather, go/no-go, vessel, departure, lookout, machinery, traffic, return, and debrief calls as one dock-to-dock flow.",links:[["Sail Day simulator","/sail-day-simulator"],["Sail Day run sheet","/sail-day"],["Go/no-go lab","/go-no-go"]]});
 		  if(p.personalWeak>0)route.push({title:"Tighten personal operating limits",why:p.personalWeak+" personal operating-limit gate"+(p.personalWeak===1?" is":"s are")+" weak. Tighten wind, advisory, route, daylight, crew, vessel, or return-trigger limits before treating a Sail Day sheet as ready.",links:[["Personal minimums","/personal-minimums"],["Weather brief","/weather"],["Sail Day","/sail-day"]]});
 		  else if(!p.personalSaved)route.push({title:"Build personal operating limits",why:"No saved personal operating limits card exists yet. Set wind, gust, wave, visibility, advisory, thunder, daylight, vessel, crew, and route limits before go/no-go practice.",links:[["Personal minimums","/personal-minimums"],["Go/no-go lab","/go-no-go"],["Vessel check","/vessel-check"]]});
 		  else if(p.personalRuns<1)route.push({title:"Pressure-test personal operating limits",why:"A limits card is saved, but no pressure-test run is saved yet. Test whether you can apply the card to advisory, thunder, gear, gust, and daylight scenarios.",links:[["Personal minimums","/personal-minimums"],["Go/no-go lab","/go-no-go"],["Readiness","/readiness"]]});
@@ -664,6 +674,8 @@ function dailyReviewItems(){
 	  else if(p.todayOpen>0)items.push({id:"today-plan-continue",title:"Continue today's training plan",why:"Today plan has "+p.todayOpen+" open task"+(p.todayOpen===1?"":"s")+" in "+p.todayFocus+" focus. Finish the short loop before adding another broad module.",href:"/today"});
 	  if(!p.sailDaySaved&&(p.todaySaved||p.drillQueued>0||p.practiceSessionPlans>0))items.push({id:"sail-day-build",title:"Build a Sail Day run sheet",why:"Take today's focus to the dock with one checklist for weather, vessel, crew, drills, return, and debrief.",href:"/sail-day"});
 	  else if(p.sailDayCritical>0)items.push({id:"sail-day-critical",title:"Close Sail Day critical items",why:p.sailDayCritical+" critical sail-day item"+(p.sailDayCritical===1?" is":"s are")+" still open before departure.",href:"/sail-day"});
+	  if(p.sailDaySimWeak>0||p.sailDaySimRuns>0&&p.sailDaySimLatest<85)items.push({id:"sail-day-sim-repair",title:"Repair Sail Day scenario calls",why:"Sail Day scenario latest is "+(p.sailDaySimRuns?p.sailDaySimLatest+"%":"not started")+" with "+p.sailDaySimWeak+" weak skipper call"+(p.sailDaySimWeak===1?"":"s")+". Rerun the scenario and queue the weak dock-to-dock decisions.",href:"/sail-day-simulator"});
+	  else if(!p.sailDaySimRuns&&(p.sailDaySaved||p.goNoGoRuns>0||p.departureRuns>0||p.vesselRuns>0))items.push({id:"sail-day-sim-baseline",title:"Run one Sail Day scenario exam",why:"A full scenario run tests whether planning, safety, traffic, machinery, weather, return, and debrief calls hold together.",href:"/sail-day-simulator"});
 	  if(p.personalWeak>0)items.push({id:"personal-minimums-repair",title:"Tighten personal operating limits",why:p.personalWeak+" weak limit gate"+(p.personalWeak===1?" needs":"s need")+" repair before using Sail Day or go/no-go planning.",href:"/personal-minimums"});
 	  else if(!p.personalSaved)items.push({id:"personal-minimums-build",title:"Build personal operating limits",why:"Set wind, gust, waves, visibility, advisory, thunder, daylight, vessel, crew, route, and return-trigger limits once.",href:"/personal-minimums"});
 	  else if(p.personalRuns<1)items.push({id:"personal-minimums-pressure",title:"Pressure-test personal operating limits",why:"A limits card is saved, but no pressure-test run is saved yet. Apply the card to advisory, thunder, gear, gust, and daylight scenarios.",href:"/personal-minimums"});
@@ -694,7 +706,7 @@ function dailyReviewItems(){
   if(p.practiceSessionGuided>0&&p.practiceSessionTimedBlocks<1)items.push({id:"guided-practice-timer",title:"Run one cockpit-timed guided block",why:"Saved guided practice has no timed reps yet. Start the cockpit timer for one drill block, then save the run to logbook.",href:"/practice-session"});
   if(p.practiceSessionGuided>0&&p.practiceSessionRapidCycles<1)items.push({id:"rapid-practice-cycle",title:"Run one rapid-cycle practice rep",why:"Saved guided practice has no try/fix/prove cycle yet. Use rapid-cycle mode on one block and save the correction.",href:"/practice-session"});
   if(p.weakCoachSprintWeak>0)items.push({id:"weak-coach-sprint-repeat",title:"Repeat weak-area sprint misses",why:"Latest weak-area sprint proved "+p.weakCoachSprintComplete+"/"+p.weakCoachSprintTotal+" topic"+(p.weakCoachSprintTotal===1?"":"s")+" and left "+p.weakCoachSprintWeak+" still weak.",href:"/weak-areas"});
-  else if((p.testMisses>0||p.helmCallWeak>0||p.telltaleWeak>0||p.simWeak>0||p.simInstructorWeak>0||p.simWatchWeak>0||p.simIncidentWeak>0||p.simTransferWeak>0||p.simManeuverWeak>0||p.simCustomWeak>0||p.mistakeWeak>0||p.vesselWeak>0)&&p.weakCoachSprints<1)items.push({id:"weak-coach-sprint-start",title:"Run a weak-area repair sprint",why:"Saved misses exist. Work three to five repairs through learn, rehearse, and prove before another broad review session.",href:"/weak-areas"});
+  else if((p.testMisses>0||p.helmCallWeak>0||p.telltaleWeak>0||p.simWeak>0||p.simInstructorWeak>0||p.simWatchWeak>0||p.simIncidentWeak>0||p.simTransferWeak>0||p.sailDaySimWeak>0||p.simManeuverWeak>0||p.simCustomWeak>0||p.mistakeWeak>0||p.vesselWeak>0)&&p.weakCoachSprints<1)items.push({id:"weak-coach-sprint-start",title:"Run a weak-area repair sprint",why:"Saved misses exist. Work three to five repairs through learn, rehearse, and prove before another broad review session.",href:"/weak-areas"});
   if(!p.checkrideOralBoardWeak&&p.checkrideMockRuns>0&&(p.checkrideOralBoards<1||p.checkrideOralBoardBest<80))items.push({id:"oral-board-baseline",title:"Run one skipper oral board",why:"Mock checkride evidence exists, but no passing scenario oral board is saved. Prove a whole-sail cockpit conversation before final polish.",href:"/checkride#oralBoard"});
   if(p.checkrideMockWeak>0)items.push({id:"mock-checkride-repair",title:"Repair mock checkride weak stations",why:"Latest mock checkride is "+p.checkrideMockLatest+"% with "+p.checkrideMockWeak+" weak station"+(p.checkrideMockWeak===1?"":"s")+". Queue station repairs before the next broad checkride run.",href:"/checkride"});
   else if(p.finalRuns>0&&!p.checkrideMockRuns)items.push({id:"mock-checkride-baseline",title:"Run one balanced mock checkride",why:"Final-assessment evidence exists, but no station-by-station mock checkride is saved. Use it to connect oral answers, practical handling, traffic, emergency, docking, and closeout.",href:"/checkride"});
