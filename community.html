@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sailing Podcasts, Forums, Crew Finder, Reddit, and Sailboats for Sale</title>
-<meta name="description" content="Interactive next-step planner for new sailors: sailing podcasts, Reddit communities, forums, school finders, crew finders, a crew outreach builder, boat marketplaces, and first-boat cautions.">
+<title>Sailing Podcasts, Forums, Crew Finder, School Questions, and Sailboats for Sale</title>
+<meta name="description" content="Interactive next-step planner for new sailors: ASA 101 school call sheet, class questions, podcasts, Reddit communities, forums, crew finders, boat marketplaces, and first-boat cautions.">
 <link rel="canonical" href="https://sailingtrainer.com/community">
-<meta property="og:title" content="Sailing Community and Boat Buying Links">
-<meta property="og:description" content="Pick a sailing goal and get a practical queue of school finders, crew finders, podcasts, forums, Reddit communities, boat marketplaces, and a copyable crew-list note.">
+<meta property="og:title" content="Sailing Community, School Questions, and Boat Buying Links">
+<meta property="og:description" content="Pick a sailing goal, build an ASA 101 school call sheet, and get a practical queue of school finders, crew finders, podcasts, forums, Reddit communities, boat marketplaces, and a copyable crew-list note.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -20,8 +20,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Sailing Community and Boat Buying Links">
-<meta name="twitter:description" content="Pick a sailing goal and get a practical queue of school finders, crew finders, podcasts, forums, Reddit communities, boat marketplaces, and a copyable crew-list note.">
+<meta name="twitter:title" content="Sailing Community, School Questions, and Boat Buying Links">
+<meta name="twitter:description" content="Pick a sailing goal, build an ASA 101 school call sheet, and get a practical queue of school finders, crew finders, podcasts, forums, Reddit communities, boat marketplaces, and a copyable crew-list note.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -32,7 +32,7 @@
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/community#learning-resource","url":"https://sailingtrainer.com/community","name":"Sailing Podcasts, Forums, Crew Finder, Reddit, and Sailboats for Sale","headline":"Sailing Podcasts, Forums, Crew Finder, Reddit, and Sailboats for Sale","description":"Interactive next-step planner for new sailors: sailing podcasts, Reddit communities, forums, school finders, crew finders, a crew outreach builder, boat marketplaces, and first-boat cautions.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Study guide","about":[{"@type":"Thing","name":"sailing podcasts"},{"@type":"Thing","name":"sailing forums"},{"@type":"Thing","name":"crew finder"},{"@type":"Thing","name":"sailboats for sale"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/community#learning-resource","url":"https://sailingtrainer.com/community","name":"Sailing Podcasts, Forums, Crew Finder, School Questions, and Sailboats for Sale","headline":"Sailing Podcasts, Forums, Crew Finder, School Questions, and Sailboats for Sale","description":"Interactive next-step planner for new sailors: ASA 101 school call sheet, class questions, podcasts, Reddit communities, forums, crew finders, boat marketplaces, and first-boat cautions.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Study guide","about":[{"@type":"Thing","name":"ASA 101 school questions"},{"@type":"Thing","name":"sailing podcasts"},{"@type":"Thing","name":"sailing forums"},{"@type":"Thing","name":"crew finder"},{"@type":"Thing","name":"sailboats for sale"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -85,6 +85,37 @@
   </div>
   <div id="communityPlan"></div>
   <p><button class="btn" onclick="saveCommunityPlan()">Save resource queue</button><button class="btn secondary" onclick="copyCommunityPlan()">Copy queue</button><button class="btn secondary" onclick="queueCommunitySteps()">Queue next steps</button><button class="btn secondary" onclick="saveCommunityToLogbook()">Save to logbook</button></p>
+</section>
+
+<h2>ASA 101 school call sheet</h2>
+<section class="card" id="schoolCallSheet">
+  <p class="mini">Call or email before paying. Good beginner programs can explain boat time, safety gear, weather policy, practical signoff, and what happens after the certificate.</p>
+  <div class="tool-grid">
+    <label for="schoolName">School or program
+      <input id="schoolName" type="text" placeholder="ASA or US Sailing school name">
+    </label>
+    <label for="schoolWater">Local water and boats
+      <input id="schoolWater" type="text" placeholder="Protected bay, lake, 22 ft keelboats...">
+    </label>
+    <label for="schoolTimeline">Target class window
+      <input id="schoolTimeline" type="text" placeholder="Next 2-4 weeks, weekend class, weekday evenings...">
+    </label>
+  </div>
+  <div class="grid" aria-label="School questions" id="schoolQuestions">
+    <label class="choice"><input type="checkbox" data-school-question="boat-ratio"> <strong>Boat and class size</strong><br><span class="mini">What boats are used, how many students share each boat, and how much helm and trim time should each student expect?</span></label>
+    <label class="choice"><input type="checkbox" data-school-question="instructor-ratio"> <strong>Instructor ratio</strong><br><span class="mini">Is the instructor aboard for all on-water work, and how many students are they coaching at once?</span></label>
+    <label class="choice"><input type="checkbox" data-school-question="bring-gear"> <strong>What to bring</strong><br><span class="mini">Are PFDs provided, are non-marking shoes required, and should I bring sailing gloves, sun protection, water, or a dry bag?</span></label>
+    <label class="choice"><input type="checkbox" data-school-question="weather-gear"> <strong>Foulies and weather policy</strong><br><span class="mini">What layers or foul-weather gear are expected, and what conditions trigger reefing, shortening, cancellation, or rescheduling?</span></label>
+    <label class="choice"><input type="checkbox" data-school-question="practical-skills"> <strong>On-water skills</strong><br><span class="mini">Which skills are practiced and signed off: tacks, jibes, points of sail, crew overboard, docking, anchoring, VHF, reefing, and crew commands?</span></label>
+    <label class="choice"><input type="checkbox" data-school-question="evaluation"> <strong>Evaluation format</strong><br><span class="mini">What does the written exam cover, what does the practical evaluation require, and what happens if I need more reps?</span></label>
+    <label class="choice"><input type="checkbox" data-school-question="practice-access"> <strong>Practice after class</strong><br><span class="mini">Does the school offer practice sails, club checkout sails, crew lists, rentals, or instructor refreshers after ASA 101?</span></label>
+    <label class="choice"><input type="checkbox" data-school-question="certification-proof"> <strong>Certification proof</strong><br><span class="mini">How do I receive logbook/certification proof, and how should I document the boat, conditions, and skills from the class?</span></label>
+    <label class="choice"><input type="checkbox" data-school-question="next-course"> <strong>Next-course path</strong><br><span class="mini">What is the honest next step after ASA 101: more practice, ASA 103, US Sailing Basic Cruising, local club membership, or crewing?</span></label>
+  </div>
+  <label for="schoolNotes"><strong>Call notes</strong></label>
+  <textarea id="schoolNotes" class="textarea" rows="5" placeholder="Answers, price, schedule, boat type, next action, and any red flags."></textarea>
+  <p><button class="btn" onclick="saveSchoolCallSheet()">Save call sheet</button><button class="btn secondary" onclick="copySchoolCallSheet()">Copy call script</button><button class="btn secondary" onclick="queueSchoolCallDrill()">Queue school call drill</button><button class="btn secondary" onclick="saveSchoolCallToLogbook()">Save call to logbook</button></p>
+  <p class="mini" id="schoolStatus">No school call sheet saved yet.</p>
 </section>
 
 <h2>Crew outreach builder</h2>
@@ -182,6 +213,7 @@ const communityDrillKey="asa101.drillLibrary.v1";
 const communityLogKey="asa101.logbook.v1";
 const communityControls=["communityGoal","communityRegion"];
 const crewControls=["crewExperience","crewStyle","crewWater","crewAvailability","crewOffer"];
+const schoolControls=["schoolName","schoolWater","schoolTimeline","schoolNotes"];
 let communitySummary="";
 const savedCommunity=loadCommunityPlan();
 [...communityControls,...crewControls].forEach(id=>{if(savedCommunity[id]&&document.getElementById(id))document.getElementById(id).value=savedCommunity[id];});
@@ -268,6 +300,97 @@ function copyCommunityPlan(){
   navigator.clipboard&&navigator.clipboard.writeText(communitySummary+(note?"\n\nCrew note:\n"+note:""));
 }
 function communitySlug(value){return String(value).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)}
+function schoolQuestionRows(){
+  return Array.from(document.querySelectorAll("[data-school-question]")).map(function(input){
+    const label=input.closest(".choice"), title=label&&label.querySelector("strong")?label.querySelector("strong").textContent:"School question", prompt=label&&label.querySelector(".mini")?label.querySelector(".mini").textContent:"";
+    return {id:input.dataset.schoolQuestion,title,prompt,checked:input.checked};
+  });
+}
+function schoolAnswerStats(sheet){
+  const questions=sheet&&Array.isArray(sheet.questions)?sheet.questions:schoolQuestionRows();
+  const answered=questions.filter(function(row){return row&&row.checked}).length;
+  return {answered,total:questions.length};
+}
+function schoolCallSheetState(){
+  const questions=schoolQuestionRows();
+  return {schoolName:document.getElementById("schoolName").value.trim(),schoolWater:document.getElementById("schoolWater").value.trim(),schoolTimeline:document.getElementById("schoolTimeline").value.trim(),schoolNotes:document.getElementById("schoolNotes").value.trim(),questions,checked:Object.fromEntries(questions.filter(function(row){return row.checked}).map(function(row){return [row.id,true]})),savedAt:new Date().toISOString()};
+}
+function schoolSheetText(sheet){
+  const stats=schoolAnswerStats(sheet);
+  const header=[
+    "ASA 101 school call sheet",
+    "School: "+(sheet.schoolName||"TBD"),
+    "Water/boats: "+(sheet.schoolWater||"Ask what boats and local conditions the class uses."),
+    "Target class window: "+(sheet.schoolTimeline||"Ask for upcoming class dates and weather backup dates."),
+    "Answered questions: "+stats.answered+"/"+stats.total
+  ];
+  const rows=(Array.isArray(sheet.questions)?sheet.questions:schoolQuestionRows()).map(function(row){return (row.checked?"[x] ":"[ ] ")+row.title+" - "+row.prompt});
+  return header.concat(["","Questions:"],rows,["","Notes:",sheet.schoolNotes||""]).join("\n");
+}
+function hydrateSchoolCallSheet(){
+  const sheet=savedCommunity.schoolCallSheet&&typeof savedCommunity.schoolCallSheet==="object"?savedCommunity.schoolCallSheet:{};
+  schoolControls.forEach(function(id){const el=document.getElementById(id); if(el&&sheet[id])el.value=sheet[id];});
+  const checked={...(sheet.checked&&typeof sheet.checked==="object"?sheet.checked:{})};
+  if(Array.isArray(sheet.questions))sheet.questions.forEach(function(row){if(row&&row.checked)checked[row.id]=true;});
+  document.querySelectorAll("[data-school-question]").forEach(function(input){input.checked=!!checked[input.dataset.schoolQuestion];});
+  if(sheet.savedAt){
+    const stats=schoolAnswerStats(sheet);
+    document.getElementById("schoolStatus").textContent="Saved school call sheet with "+stats.answered+"/"+stats.total+" questions answered.";
+  }
+}
+function saveSchoolCallSheet(){
+  const sheet=schoolCallSheetState(), stats=schoolAnswerStats(sheet), saved={...loadCommunityPlan(),...communityState(),...crewState()};
+  saved.schoolCallSheet=sheet;
+  saved.rows=communityRows(saved).map(function(row){return{title:row[0],action:row[1],url:row[2]}});
+  saved.crewMessage=document.getElementById("crewMessage").value;
+  saved.savedAt=saved.savedAt||sheet.savedAt;
+  saved.lastSchoolCallAt=sheet.savedAt;
+  if(writeCommunityJson(communityKey,saved)){
+    document.getElementById("schoolStatus").textContent="Saved school call sheet with "+stats.answered+"/"+stats.total+" questions answered.";
+    if(window.va)window.va("event","school_call_sheet_saved",{answered:stats.answered,total:stats.total});
+  }else document.getElementById("schoolStatus").textContent="Could not save the school call sheet in this browser.";
+  return sheet;
+}
+function copySchoolCallSheet(){
+  const sheet=schoolCallSheetState(), text=schoolSheetText(sheet);
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(text);
+    document.getElementById("schoolStatus").textContent="School call script copied. Tailor it to the school before sending.";
+    if(window.va)window.va("event","school_call_sheet_copied",{answered:schoolAnswerStats(sheet).answered,total:schoolAnswerStats(sheet).total});
+  }else{
+    document.getElementById("schoolNotes").select();
+    document.getElementById("schoolStatus").textContent="Clipboard unavailable. Copy the call notes manually.";
+  }
+}
+function queueSchoolCallDrill(){
+  const sheet=saveSchoolCallSheet(), stats=schoolAnswerStats(sheet), store=readCommunityJson(communityDrillKey,{}), queue=Array.isArray(store.queue)?store.queue.slice():[], today=new Date().toISOString();
+  const item={id:"community-school-call-sheet",source:"community",queuedAt:today,title:"Call one ASA 101 school with real questions",area:"assessment",areaLabel:"Assessment mix",level:"dockside",water:"dock",minutes:20,brief:"Use the school call sheet before paying for class. Confirm boat time, instructor ratio, PFD and foulies policy, weather cancellation, practical signoff, and practice access.",setup:"Have the school page, calendar, gear list, and your saved call sheet open.",reps:"Call or email one school, update the checked questions, and write the next action.",proof:"School call sheet saved with "+stats.answered+"/"+stats.total+" answered questions.",link:"/community#schoolCallSheet"};
+  if(!queue.some(function(existing){return existing&&existing.id===item.id}))queue.unshift(item);
+  store.queue=queue.slice(0,12);
+  store.updatedAt=today;
+  if(writeCommunityJson(communityDrillKey,store)){
+    const saved={...loadCommunityPlan()};
+    saved.schoolQueueSaves=(Number(saved.schoolQueueSaves)||0)+1;
+    saved.queueSaves=(Number(saved.queueSaves)||0)+1;
+    saved.lastSchoolQueuedAt=today;
+    writeCommunityJson(communityKey,saved);
+    document.getElementById("schoolStatus").textContent="Queued the school-call drill in the drill library.";
+    if(window.va)window.va("event","school_call_drill_queued",{answered:stats.answered,total:stats.total});
+  }else document.getElementById("schoolStatus").textContent="Could not queue the school-call drill in this browser.";
+}
+function saveSchoolCallToLogbook(){
+  const sheet=saveSchoolCallSheet(), stats=schoolAnswerStats(sheet), logs=readCommunityJson(communityLogKey,[]), today=new Date().toISOString();
+  logs.unshift({id:Date.now(),date:today.slice(0,10),boat:"School call sheet",location:"ASA 101 school selection",hours:0,weather:"",confidence:3,skills:["crew briefing","float plan","weather call"],notes:schoolSheetText(sheet).slice(0,1200),next:stats.answered<stats.total?"Finish unanswered school questions before booking.":"Pick the best-fit class or schedule a practice sail follow-up."});
+  if(writeCommunityJson(communityLogKey,logs)){
+    const saved={...loadCommunityPlan()};
+    saved.schoolLogbookSaves=(Number(saved.schoolLogbookSaves)||0)+1;
+    saved.logbookSaves=(Number(saved.logbookSaves)||0)+1;
+    saved.lastSchoolLogbookAt=today;
+    writeCommunityJson(communityKey,saved);
+    document.getElementById("schoolStatus").textContent="Saved school call sheet to local logbook.";
+    if(window.va)window.va("event","school_call_logbook_saved",{answered:stats.answered,total:stats.total});
+  }else document.getElementById("schoolStatus").textContent="Could not save the school call sheet to logbook in this browser.";
+}
 function communityDrillItems(){
   const state={...communityState(),...crewState()};
   const rows=communityRows(state);
@@ -326,6 +449,7 @@ function copyCrewMessage(){
   }
 }
 renderCommunityPlan();
+hydrateSchoolCallSheet();
 if(!document.getElementById("crewMessage").value.trim())buildCrewMessage();
 </script>
 <!-- Offline support -->

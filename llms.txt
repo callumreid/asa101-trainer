@@ -90,7 +90,7 @@ Sitemap: https://sailingtrainer.com/sitemap.xml
 - https://sailingtrainer.com/resources - saved resource quest plus interactive resource finder for official standards, safety sources, marine weather, gear, school and crew finders, podcasts, forums, Reddit communities, boat marketplaces, and authoritative sources used by the site.
 - https://sailingtrainer.com/certification-path - certification next-step planner for ASA and US Sailing course selection after ASA 101.
 - https://sailingtrainer.com/gear - beginner gear guide with class-kit finder, recommended glove and foulies chooser, saved buy/borrow decision drill, packing checklist, kit-readiness drill-library handoff, logbook export, gloves, foulies, PFDs, and retailer links.
-- https://sailingtrainer.com/community - next-step planner with a crew outreach builder, copyable crew-list note, drill-library handoff, logbook export, podcasts, forums, Reddit communities, school finders, crew finders, and boat marketplaces.
+- https://sailingtrainer.com/community - next-step planner with an ASA 101 school call sheet, school-vetting questions, crew outreach builder, copyable crew-list note, drill-library handoff, logbook export, podcasts, forums, Reddit communities, school finders, crew finders, and boat marketplaces.
 - https://sailingtrainer.com/boat-buying - first sailboat buying checklist with saved listing compare board, listing triage game, red-flag practice, and first-year budget worksheet.
 - https://sailingtrainer.com/search - topic search across the site.
 - https://sailingtrainer.com/faq - ASA 101 study questions and answers.
