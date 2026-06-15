@@ -216,6 +216,7 @@ function savedRouteSnapshot(){
 	  const mistake=readJson("asa101.mistakeClinic.v1",{});
 	  const vessel=readJson("asa101.vesselCheck.v1",{});
 		  const simMissions=simulator.missions&&typeof simulator.missions==="object"?Object.values(simulator.missions):[];
+		  const simReplayRuns=Array.isArray(simulator.replayRuns)?simulator.replayRuns:[];
 		  const simManeuverRuns=Array.isArray(simulator.maneuverRuns)?simulator.maneuverRuns:[];
 			  const simCustomRuns=Array.isArray(simulator.customRuns)?simulator.customRuns:[];
 			  const simInstructorRuns=Array.isArray(simulator.instructorRuns)?simulator.instructorRuns:[];
@@ -448,6 +449,9 @@ function savedRouteSnapshot(){
 	    simRuns:simMissions.reduce(function(sum,m){return sum+(Number(m.attempts)||0)},0),
 	    simBest:simMissions.reduce(function(max,m){return Math.max(max,Number(m.best)||0)},0),
 	    simWeak:countObject(simulator.decisionWeak),
+	    simReplayRuns:simReplayRuns.length,
+	    simReplayBest:bestPct(simReplayRuns),
+	    simReplayWeak:countObject(simulator.replayWeak),
 	    simInstructorRuns:simInstructorRuns.length,
 	    simInstructorBest:bestPct(simInstructorRuns),
 	    simInstructorWeak:countObject(simulator.instructorWeak),
@@ -529,6 +533,7 @@ function adaptiveRoute(){
 			  const needsAnchorCheckoff=p.dockingAnchorCheckoffWeak>0||p.dockingAnchorCheckoffRuns<1||p.dockingAnchorCheckoffBest<80;
 			  const needsReefCheckoff=p.reefCheckoffWeak>0||p.reefCheckoffRuns<1||p.reefCheckoffBest<80;
 			  const needsCobCheckoff=p.cobCheckoffWeak>0||p.cobCheckoffRuns<1||p.cobCheckoffBest<80;
+	  if(p.simReplayWeak>0)route.push({title:"Repair simulator replay habits",why:p.simReplayWeak+" replay habit"+(p.simReplayWeak===1?" is":"s are")+" weak. Queue the replay repairs, then rerun the same mission to prove helm, trim, reef, gate, traffic, and briefing habits.",links:[["Run replay coach","/simulator"],["Drill library","/drill-library"],["Weak coach","/weak-areas"]]});
 	  if(p.simInstructorWeak>0)route.push({title:"Repair simulator instructor gates",why:p.simInstructorWeak+" instructor gate topic"+(p.simInstructorWeak===1?" is":"s are")+" weak. Queue the gate repairs, then rerun instructor mode on the same course-gate mission.",links:[["Instructor mode","/simulator"],["Drill library","/drill-library"],["Weak coach","/weak-areas"]]});
 		  if(p.simWatchWeak>0)route.push({title:"Repair simulator traffic watch",why:p.simWatchWeak+" weak traffic-watch call"+(p.simWatchWeak===1?" is":"s are")+" saved. Rerun traffic watch and call bearing, CPA, rule context, and early action before closest approach.",links:[["Traffic watch lab","/simulator"],["Rules game","/rules-road-game"],["Weak coach","/weak-areas"]]});
 		  if(p.simTransferWeak>0)route.push({title:"Repair simulator transfer checks",why:p.simTransferWeak+" mission transfer topic"+(p.simTransferWeak===1?" is":"s are")+" weak. Save a cleaner risk, action, margin, and next-drill explanation before another broad simulator run.",links:[["Mission transfer check","/simulator"],["Drill library","/drill-library"],["Weak coach","/weak-areas"]]});
@@ -591,6 +596,7 @@ function adaptiveRoute(){
   else if(p.telltaleRuns<1||p.telltaleBest<80)route.push({title:"Save a telltale diagnosis checkoff",why:"Telltale diagnosis checkoffs "+p.telltaleRuns+" at "+(p.telltaleRuns?p.telltaleBest+"% best":"not started")+". Prove jib telltale lift/stall, main leech twist, puff depower, and early reef calls before broad wind/trim review.",links:[["Telltale diagnosis checkoff","/sail-trim#telltaleCheckoff"],["Points of sail","/points-of-sail#courseCheckoff"],["Simulator","/simulator"]]});
   if(p.windRuns<5||p.windBest<80)route.push({title:"Make wind and trim automatic",why:"Wind/trim best "+(p.windRuns?p.windBest+"%":"not started")+", telltale checkoffs "+p.telltaleRuns+" at "+(p.telltaleRuns?p.telltaleBest+"% best":"not started")+".",links:[["Points of sail","/points-of-sail#courseCheckoff"],["Telltale checkoff","/sail-trim#telltaleCheckoff"],["Simulator","/simulator"]]});
   if(p.simWeak>0)route.push({title:"Review simulator decision misses",why:p.simWeak+" skipper decision topic"+(p.simWeak===1?" is":"s are")+" saved from simulator missions.",links:[["Weak decision review","/simulator"],["Rules game","/rules-road-game"],["Final sail","/final-sail"]]});
+  if(!p.simReplayWeak&&p.simRuns>0&&p.simReplayRuns<1)route.push({title:"Review simulator replay coach",why:"Simulator missions exist, but no replay coach run is saved. Complete one current mission so helm, trim, reef, gate, traffic, and briefing habits are scored from the timeline.",links:[["Run replay coach","/simulator"],["Readiness","/readiness"],["Weak coach","/weak-areas"]]});
   if(!p.simInstructorWeak&&p.simRuns>0&&p.simInstructorRuns<1)route.push({title:"Run simulator instructor mode",why:"Simulator missions exist, but no gate exam is saved. Add instructor mode so rules, trim, safety, or current answers are tested while sailing the course.",links:[["Instructor mode","/simulator"],["Readiness","/readiness"],["Weak coach","/weak-areas"]]});
 	  if(!p.simWatchWeak&&p.simRuns>0&&p.simWatchRuns<1)route.push({title:"Add a traffic-watch baseline",why:"Simulator missions exist, but no traffic watch lab is saved. Add lookout proof so CPA, bearing trend, stand-on/give-way context, and early action are measured directly.",links:[["Traffic watch lab","/simulator"],["Rules game","/rules-road-game"],["Readiness","/readiness"]]});
 	  if(!p.simManeuverWeak&&p.simRuns>0&&p.simManeuverRuns<1)route.push({title:"Add a simulator maneuver baseline",why:"Simulator missions exist, but no graded short maneuver rep is saved. Add one tack, trim, reef, traffic, or close-quarters rep so handling evidence is not hidden inside a full mission score.",links:[["Simulator","/simulator"],["Maneuvers","/maneuvers"],["Readiness","/readiness"]]});
@@ -626,6 +632,7 @@ function renderAdaptiveRoute(){
 function briefSavedToday(){return Array.isArray(dailyState.briefs)&&dailyState.briefs.some(function(brief){return brief&&brief.date===todayKey()})}
 function dailyReviewItems(){
 				  const p=savedRouteSnapshot(), items=[], needsJibeSafety=p.maneuverJibeSafetyWeak>0||p.maneuverJibeSafetyRuns<1||p.maneuverJibeSafetyBest<80, needsAnchorCheckoff=p.dockingAnchorCheckoffWeak>0||p.dockingAnchorCheckoffRuns<1||p.dockingAnchorCheckoffBest<80, needsReefCheckoff=p.reefCheckoffWeak>0||p.reefCheckoffRuns<1||p.reefCheckoffBest<80;
+		  if(p.simReplayWeak>0)items.push({id:"simulator-replay-repair",title:"Repair simulator replay habits",why:p.simReplayWeak+" replay habit"+(p.simReplayWeak===1?" needs":"s need")+" a drill-library repair and another mission timeline pass.",href:"/simulator"});
 		  if(p.simInstructorWeak>0)items.push({id:"simulator-instructor-repair",title:"Repair a simulator instructor gate",why:p.simInstructorWeak+" instructor gate topic"+(p.simInstructorWeak===1?" needs":"s need")+" a drill-library repair and another gate exam while sailing.",href:"/simulator"});
 		  if(p.simTransferWeak>0)items.push({id:"simulator-transfer-repair",title:"Repair a simulator transfer check",why:p.simTransferWeak+" transfer topic"+(p.simTransferWeak===1?" needs":"s need")+" a cleaner risk, action, margin, and next-drill explanation.",href:"/simulator"});
 	  if(p.helmCallWeak>0)items.push({id:"helm-cadence-repair",title:"Repair helm command cadence",why:p.helmCallWeak+" cadence call"+(p.helmCallWeak===1?" needs":"s need")+" a clean transcript pass before practical command work.",href:"/helm-commands#callLab"});
@@ -693,6 +700,7 @@ function dailyReviewItems(){
   if(p.riggingWinchSafetyWeak>0)items.push({id:"winch-safety-repair",title:"Repair winch safety gates",why:p.riggingWinchSafetyWeak+" loaded-line or winch gate"+(p.riggingWinchSafetyWeak===1?" is":"s are")+" weak. Repeat the checkoff and queue the repairs before adding real load.",href:"/rigging-sail-handling#winchSafetyCheckoff"});
   else if(p.riggingWinchSafetyRuns<1||p.riggingWinchSafetyBest<80)items.push({id:"winch-safety-checkoff",title:"Save one winch safety checkoff",why:"Winch safety proof is "+(p.riggingWinchSafetyRuns?p.riggingWinchSafetyBest+"% best":"not started")+". Prove fingers clear, clean wraps, controlled unload, and secure-tail habits.",href:"/rigging-sail-handling#winchSafetyCheckoff"});
 	  if(p.simWeak>0)items.push({id:"simulator-decision-review",title:"Review weak simulator skipper calls",why:p.simWeak+" simulator decision topic"+(p.simWeak===1?" is":"s are")+" waiting in the weak-decision review deck.",href:"/simulator"});
+  else if(!p.simReplayWeak&&p.simRuns>0&&p.simReplayRuns<1)items.push({id:"simulator-replay-baseline",title:"Review one simulator replay",why:"Simulator missions are underway. Finish one current mission so the replay coach scores helm, trim, reef, gate, traffic, and briefing habits.",href:"/simulator"});
   else if(!p.simInstructorWeak&&p.simRuns>0&&p.simInstructorRuns<1)items.push({id:"simulator-instructor-baseline",title:"Run one simulator instructor gate exam",why:"Simulator missions are underway. Add instructor mode so gate-by-gate rules, trim, safety, or current calls are tested while sailing.",href:"/simulator"});
   else if(!p.simWatchWeak&&p.simRuns>0&&p.simWatchRuns<1)items.push({id:"simulator-watch-baseline",title:"Save one traffic-watch lab",why:"Simulator missions are underway. Add a traffic-watch baseline so lookout, CPA trend, rule context, and early action are measured directly.",href:"/simulator"});
   else if(!p.simManeuverWeak&&p.simRuns>0&&p.simManeuverRuns<1)items.push({id:"simulator-maneuver-baseline",title:"Save one simulator maneuver rep",why:"Simulator missions are underway. Add one short graded tack, trim, reef, traffic, or close-quarters rep so boat-handling evidence is specific.",href:"/simulator"});
