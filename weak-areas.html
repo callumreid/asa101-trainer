@@ -250,6 +250,7 @@ function collectSimulatorWeak(map){
   collectWeakObject(map,saved.debriefWeak||{},"Simulator debrief checks","assessment","/simulator","simulator-debrief");
 	  collectWeakObject(map,saved.replayWeak||{},"Simulator replay habits","handling","/simulator","simulator-replay");
 	  collectWeakObject(map,saved.windCoachWeak||{},"Simulator wind rose cues","wind","/simulator","simulator-wind-coach");
+	  collectWeakObject(map,saved.tackLadderWeak||{},"Simulator tack ladder routes","handling","/simulator","simulator-tack-ladder");
 	  collectWeakObject(map,saved.instructorWeak||{},"Simulator instructor gates","assessment","/simulator","simulator-instructor");
 	  collectWeakObject(map,saved.watchWeak||{},"Simulator traffic watch calls","rules","/simulator","simulator-watch");
 	  collectWeakObject(map,saved.incidentWeak||{},"Simulator incident injects","safety","/simulator","simulator-incident");
@@ -289,6 +290,7 @@ function collectSimulatorRuns(map){
   collectRunArray(map,"simulator-missions",saved.simRuns,"Simulator missions","assessment","/simulator");
   collectRunArray(map,"simulator-replay",saved.replayRuns,"Simulator replay coach","handling","/simulator");
 	  collectRunArray(map,"simulator-wind-coach",saved.windCoachRuns,"Simulator wind rose helm coach","wind","/simulator");
+	  collectRunArray(map,"simulator-tack-ladder",saved.tackLadderRuns,"Simulator tack ladder route game","handling","/simulator");
 	  collectRunArray(map,"simulator-instructor",saved.instructorRuns,"Simulator instructor gate exams","assessment","/simulator");
 	  collectRunArray(map,"simulator-watch",saved.watchRuns,"Simulator traffic watch labs","rules","/simulator");
 	  collectRunArray(map,"simulator-incident",saved.incidentRuns,"Simulator incident injects","safety","/simulator");
