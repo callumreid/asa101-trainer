@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sailing Podcasts, Forums, Crew Finder, School Questions, and Sailboats for Sale</title>
-<meta name="description" content="Interactive next-step planner for new sailors: ASA 101 school call sheet, class questions, podcasts, Reddit communities, forums, crew finders, boat marketplaces, and first-boat cautions.">
+<title>Sailing Podcasts, Forums, Crew Finder, Advice Triage, and Sailboats for Sale</title>
+<meta name="description" content="Interactive next-step planner for new sailors: ASA 101 school call sheet, advice-triage drill, class questions, podcasts, Reddit communities, forums, crew finders, boat marketplaces, and first-boat cautions.">
 <link rel="canonical" href="https://sailingtrainer.com/community">
 <meta property="og:title" content="Sailing Community, School Questions, and Boat Buying Links">
 <meta property="og:description" content="Pick a sailing goal, build an ASA 101 school call sheet, and get a practical queue of school finders, crew finders, podcasts, forums, Reddit communities, boat marketplaces, and a copyable crew-list note.">
@@ -32,7 +32,7 @@
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/community#learning-resource","url":"https://sailingtrainer.com/community","name":"Sailing Podcasts, Forums, Crew Finder, School Questions, and Sailboats for Sale","headline":"Sailing Podcasts, Forums, Crew Finder, School Questions, and Sailboats for Sale","description":"Interactive next-step planner for new sailors: ASA 101 school call sheet, class questions, podcasts, Reddit communities, forums, crew finders, boat marketplaces, and first-boat cautions.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Study guide","about":[{"@type":"Thing","name":"ASA 101 school questions"},{"@type":"Thing","name":"sailing podcasts"},{"@type":"Thing","name":"sailing forums"},{"@type":"Thing","name":"crew finder"},{"@type":"Thing","name":"sailboats for sale"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/community#learning-resource","url":"https://sailingtrainer.com/community","name":"Sailing Podcasts, Forums, Crew Finder, Advice Triage, and Sailboats for Sale","headline":"Sailing Podcasts, Forums, Crew Finder, Advice Triage, and Sailboats for Sale","description":"Interactive next-step planner for new sailors: ASA 101 school call sheet, advice-triage drill, class questions, podcasts, Reddit communities, forums, crew finders, boat marketplaces, and first-boat cautions.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Study guide","Interactive simulation"],"about":[{"@type":"Thing","name":"ASA 101 school questions"},{"@type":"Thing","name":"sailing advice triage"},{"@type":"Thing","name":"sailing podcasts"},{"@type":"Thing","name":"sailing forums"},{"@type":"Thing","name":"crew finder"},{"@type":"Thing","name":"sailboats for sale"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -156,6 +156,23 @@
   <p><button class="btn" onclick="buildCrewMessage()">Build crew note</button><button class="btn secondary" onclick="copyCrewMessage()">Copy crew note</button><button class="btn secondary" onclick="saveCommunityPlan()">Save note</button><button class="btn secondary" onclick="queueCommunitySteps()">Queue outreach drill</button></p>
   <textarea id="crewMessage" class="textarea" rows="7" placeholder="Build a crew note, then edit it for the specific crew list or forum."></textarea>
   <p class="mini" id="crewStatus">Use names, dates, and local details before posting. Avoid overselling experience.</p>
+</section>
+
+<h2>Advice triage drill</h2>
+<section class="card" id="adviceTriage">
+  <p class="mini">Practice deciding what to trust, verify, ask an instructor, or walk away from when the advice comes from forums, Reddit, podcasts, crew-list replies, schools, or boat listings.</p>
+  <div class="statbar">
+    <div class="stat"><span class="mini">Scenario</span><b id="adviceStep">1/8</b></div>
+    <div class="stat"><span class="mini">Score</span><b id="adviceScore">0/8</b></div>
+    <div class="stat"><span class="mini">Best saved</span><b id="adviceBest">0%</b></div>
+    <div class="stat"><span class="mini">Weak cues</span><b id="adviceWeak">0</b></div>
+  </div>
+  <div id="adviceCard" class="plan-card"></div>
+  <div id="adviceChoices"></div>
+  <div id="adviceFeedback"></div>
+  <p><button class="btn secondary" onclick="restartAdviceTriage()">Restart triage</button><button class="btn secondary" onclick="queueAdviceRepairs()">Queue weak advice checks</button><button class="btn secondary" onclick="saveAdviceRunToLogbook()">Save advice run to logbook</button></p>
+  <p class="mini" id="adviceStatus">No saved advice-triage run yet.</p>
+  <div id="adviceHistory" class="grid"></div>
 </section>
 
 <h2>Podcasts worth queueing</h2>
@@ -448,9 +465,131 @@ function copyCrewMessage(){
     document.getElementById("crewStatus").textContent="Select and copy the highlighted crew note.";
   }
 }
+const adviceChoices=["Good lead: act with normal checks","Verify with official source or instructor","Ask a narrower follow-up","Walk away for now"];
+const adviceCards=[
+  {id:"official-school-lead",source:"School finder",cue:"A school appears in an official school finder. Its page names the boat type, says PFDs are provided, lists a weather-reschedule policy, and invites questions about practice sails.",answer:0,weak:"official school lead follow-through",why:"Official listings and clear class details are a useful lead. The next move is not blind trust; it is opening the call sheet and confirming boat time, instructor ratio, gear, weather, and practice access.",repair:"Call or email with the ASA 101 school call sheet before paying.",link:"/community#schoolCallSheet"},
+  {id:"skip-survey-advice",source:"Forum reply",cue:"A forum reply says a cheap 27-footer is not worth surveying because the survey will cost almost as much as the boat.",answer:1,weak:"survey shortcut advice",why:"Low purchase price does not remove hull, deck, rigging, engine, title, storage, and insurance risk. Use buyer checklists, surveyor advice, and a trusted mentor before treating the boat as cheap.",repair:"Use the first-boat worksheet and price survey, haulout, rig, engine, storage, and exit costs.",link:"/boat-buying"},
+  {id:"thin-crew-invite",source:"Crew-list reply",cue:"A skipper replies, 'Beginner crew welcome tomorrow. Wear anything. I need someone forward for docking and foredeck work.' There is no weather plan, safety brief, PFD note, or experience match.",answer:2,weak:"crew invite safety screening",why:"The reply may be harmless, but it lacks the details a new sailor needs. Ask about conditions, PFDs, your role, skipper expectations, return time, and whether you can stay in low-risk jobs.",repair:"Reply with a narrower crew-safety question before accepting.",link:"/community"},
+  {id:"deposit-pressure-listing",source:"Boat listing",cue:"A clean-looking boat is far away. The seller says there are many buyers, wants a refundable deposit before a video walkthrough, and avoids title and survey questions.",answer:3,weak:"listing pressure and verification",why:"Pressure plus refusal to verify is a stop sign. Distance, deposit pressure, title uncertainty, and no live viewing create risk before a beginner can inspect anything useful.",repair:"Walk away unless normal identity, title, viewing, survey, and payment safeguards are available.",link:"/boat-buying"},
+  {id:"reef-early-podcast",source:"Podcast seamanship tip",cue:"A respected podcast guest says they reef early, keep a weather margin, and write down the trigger that would make them shorten sail or turn back.",answer:1,weak:"podcast advice transfer",why:"This is good seamanship, but a podcast is not your local forecast, boat, or instructor. Turn the idea into personal limits and verify the actual wind, gusts, crew, and route before departure.",repair:"Convert the tip into a personal operating-limit trigger and a weather decision drill.",link:"/personal-minimums"},
+  {id:"pfd-optional-thread",source:"Reddit comment",cue:"A commenter says PFDs are optional on calm protected water if everyone can swim and the boat is close to shore.",answer:1,weak:"PFD and safety source checking",why:"Swimming ability is not a substitute for PFD policy, legal requirements, cold-water risk, traffic, or unexpected crew-overboard time. Check official requirements and use conservative class habits.",repair:"Check safety requirements and rehearse the pre-departure safety brief.",link:"/safety"},
+  {id:"motorsailing-rule-claim",source:"Forum rules claim",cue:"A thread says a boat with sails up always has sailboat right-of-way, even if the engine is running.",answer:1,weak:"navigation-rule source checking",why:"Navigation-rule shortcuts are dangerous. A vessel using propulsion is treated as power-driven for many right-of-way calls. Verify with the rules trainer or official rules before repeating it.",repair:"Run the right-of-way and rules-game scenarios for motorsailing, overtaking, and crossing situations.",link:"/right-of-way"},
+  {id:"beginner-race-seat",source:"Club crew list",cue:"A club race skipper says they need rail and line-handling help, provides report time, wind range, PFD expectations, non-marking shoes, gloves, return time, and says beginners will get a safety brief.",answer:0,weak:"good crew lead follow-through",why:"This is a stronger beginner lead because it names conditions, role, gear, timing, and safety. Confirm your experience honestly and bring the right kit.",repair:"Send the crew note, confirm expectations, and log what you learn after the sail.",link:"/community"}
+];
+let adviceRun={index:0,score:0,answers:[],done:false};
+function communityEsc(value){return String(value).replace(/[&<>"']/g,function(char){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]})}
+function adviceRuns(){const saved=loadCommunityPlan();return Array.isArray(saved.adviceRuns)?saved.adviceRuns:[]}
+function adviceWeakRows(){
+  const saved=loadCommunityPlan(), weak=saved.adviceWeak&&typeof saved.adviceWeak==="object"?saved.adviceWeak:{};
+  return Object.keys(weak).map(function(id){return Object.assign({id:id},weak[id])}).sort(function(a,b){return(Number(b.count)||0)-(Number(a.count)||0)||String(a.weak||a.id).localeCompare(String(b.weak||b.id))});
+}
+function renderAdviceStats(){
+  const runs=adviceRuns(), best=runs.reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0), weak=adviceWeakRows(), latest=runs[0]||null;
+  document.getElementById("adviceBest").textContent=best+"%";
+  document.getElementById("adviceWeak").textContent=weak.length;
+  document.getElementById("adviceStatus").textContent=latest?"Latest advice-triage run: "+latest.score+"/"+latest.total+" ("+latest.pct+"%). "+(latest.misses&&latest.misses.length?latest.misses.length+" weak cue"+(latest.misses.length===1?"":"s")+" saved.":"No weak cues saved."):"No saved advice-triage run yet.";
+  document.getElementById("adviceHistory").innerHTML=runs.length?runs.slice(0,3).map(function(run){return"<div class='card'><h3 style='margin-top:0'>"+communityEsc(run.date)+" advice triage</h3><p>"+run.score+"/"+run.total+" ("+run.pct+"%). "+(run.misses&&run.misses.length?"Review: "+communityEsc(run.misses.join(", ")):"Clean run.")+"</p></div>"}).join(""):"";
+}
+function renderAdviceTriage(){
+  renderAdviceStats();
+  if(adviceRun.done){
+    const pct=Math.round(adviceRun.score/adviceCards.length*100);
+    document.getElementById("adviceStep").textContent=adviceCards.length+"/"+adviceCards.length;
+    document.getElementById("adviceScore").textContent=adviceRun.score+"/"+adviceCards.length;
+    document.getElementById("adviceCard").innerHTML="<h3>Run complete</h3><p>You scored "+pct+"%. Weak cues are saved so you can queue the checks before acting on real advice.</p>";
+    document.getElementById("adviceChoices").innerHTML="";
+    document.getElementById("adviceFeedback").innerHTML="<div class='callout'><strong>Next habit:</strong> before acting on advice, name the source, the claim, the missing evidence, and the conservative next check.</div>";
+    return;
+  }
+  const item=adviceCards[adviceRun.index];
+  document.getElementById("adviceStep").textContent=(adviceRun.index+1)+"/"+adviceCards.length;
+  document.getElementById("adviceScore").textContent=adviceRun.score+"/"+adviceCards.length;
+  document.getElementById("adviceCard").innerHTML="<span class='pill'>"+communityEsc(item.source)+"</span><h3>"+communityEsc(item.weak)+"</h3><p>"+communityEsc(item.cue)+"</p>";
+  document.getElementById("adviceChoices").innerHTML=adviceChoices.map(function(choice,index){return"<button class='choice' onclick='answerAdvice("+index+")'>"+communityEsc(choice)+"</button>"}).join("");
+  document.getElementById("adviceFeedback").innerHTML="";
+}
+function restartAdviceTriage(){
+  adviceRun={index:0,score:0,answers:[],done:false};
+  renderAdviceTriage();
+  if(window.va)window.va("event","community_advice_triage_started",{scenarios:adviceCards.length});
+}
+function startAdviceTriage(){restartAdviceTriage()}
+function answerAdvice(choice){
+  if(adviceRun.done)return;
+  const item=adviceCards[adviceRun.index], correct=choice===item.answer;
+  if(correct)adviceRun.score++;
+  adviceRun.answers.push({id:item.id,title:item.weak,source:item.source,choice:adviceChoices[choice],answer:adviceChoices[item.answer],correct,repair:item.repair,link:item.link});
+  Array.from(document.querySelectorAll("#adviceChoices .choice")).forEach(function(button,index){if(index===item.answer)button.classList.add("ok");else if(index===choice)button.classList.add("no");button.disabled=true});
+  document.getElementById("adviceFeedback").innerHTML="<div class='callout'><strong>"+(correct?"Good triage.":"Better move: "+communityEsc(adviceChoices[item.answer])+".")+"</strong><p>"+communityEsc(item.why)+"</p><p><strong>Repair:</strong> "+communityEsc(item.repair)+"</p><p><button class='btn' onclick='nextAdviceScenario()'>"+(adviceRun.index+1>=adviceCards.length?"Save report":"Next scenario")+"</button></p></div>";
+}
+function nextAdviceScenario(){
+  adviceRun.index++;
+  if(adviceRun.index>=adviceCards.length)finishAdviceTriage();
+  else renderAdviceTriage();
+}
+function finishAdviceTriage(){
+  adviceRun.done=true;
+  const today=new Date().toISOString(), pct=Math.round(adviceRun.score/adviceCards.length*100), misses=adviceRun.answers.filter(function(answer){return !answer.correct});
+  const run={date:today.slice(0,10),at:today,score:adviceRun.score,total:adviceCards.length,pct,misses:misses.map(function(answer){return answer.title}),missDetails:misses.map(function(answer){return{title:answer.title,source:answer.source,choice:answer.choice,answer:answer.answer,repair:answer.repair,link:answer.link}})};
+  const saved={...loadCommunityPlan(),...communityState(),...crewState()};
+  saved.rows=communityRows(saved).map(function(row){return{title:row[0],action:row[1],url:row[2]}});
+  saved.crewMessage=document.getElementById("crewMessage").value;
+  saved.adviceRuns=[run].concat(adviceRuns()).slice(0,10);
+  saved.latestAdviceRun=run;
+  saved.adviceWeak=saved.adviceWeak&&typeof saved.adviceWeak==="object"?saved.adviceWeak:{};
+  adviceRun.answers.forEach(function(answer){
+    if(answer.correct){
+      if(saved.adviceWeak[answer.id])delete saved.adviceWeak[answer.id];
+    }else{
+      const existing=saved.adviceWeak[answer.id]||{};
+      saved.adviceWeak[answer.id]={weak:answer.title,source:answer.source,repair:answer.repair,link:answer.link,count:(Number(existing.count)||0)+1,lastMiss:today};
+    }
+  });
+  saved.savedAt=saved.savedAt||today;
+  saved.lastAdviceRunAt=today;
+  writeCommunityJson(communityKey,saved);
+  if(window.va)window.va("event","community_advice_triage_completed",{pct:pct,misses:misses.length});
+  renderAdviceTriage();
+}
+function queueAdviceRepairs(){
+  const weak=adviceWeakRows().slice(0,6);
+  if(!weak.length){document.getElementById("adviceStatus").textContent="No weak advice cues to queue. Miss a cue or rerun the triage if you want repair drills.";return}
+  const store=readCommunityJson(communityDrillKey,{}), queue=Array.isArray(store.queue)?store.queue.slice():[], today=new Date().toISOString();
+  weak.forEach(function(row){
+    const item={id:"community-advice-"+communitySlug(row.id),source:"community",queuedAt:today,title:"Verify advice cue: "+row.weak,area:"assessment",areaLabel:"Assessment mix",level:"dockside",water:"dock",minutes:12,brief:"Before acting on this source, identify the claim, missing evidence, official/instructor check, and conservative next step.",setup:"Open the original source or linked trainer page. Keep the school call sheet, safety page, or boat-buying worksheet nearby.",reps:row.repair,proof:"Write the verified source, the corrected rule or buying/safety check, and one action you will take before posting, crewing, booking, or buying.",link:row.link||"/community#adviceTriage"};
+    if(!queue.some(function(existing){return existing&&existing.id===item.id}))queue.unshift(item);
+  });
+  store.queue=queue.slice(0,12);
+  store.updatedAt=today;
+  if(writeCommunityJson(communityDrillKey,store)){
+    const saved={...loadCommunityPlan()};
+    saved.adviceQueueSaves=(Number(saved.adviceQueueSaves)||0)+1;
+    saved.queueSaves=(Number(saved.queueSaves)||0)+1;
+    saved.lastAdviceQueuedAt=today;
+    writeCommunityJson(communityKey,saved);
+    document.getElementById("adviceStatus").textContent="Queued "+weak.length+" advice verification drill"+(weak.length===1?"":"s")+" in the drill library.";
+    if(window.va)window.va("event","community_advice_repairs_queued",{count:weak.length});
+  }else document.getElementById("adviceStatus").textContent="Could not queue advice repairs in this browser.";
+}
+function saveAdviceRunToLogbook(){
+  const saved=loadCommunityPlan(), run=saved.latestAdviceRun||adviceRuns()[0]||null;
+  if(!run){document.getElementById("adviceStatus").textContent="Run the advice-triage drill before saving it to the logbook.";return}
+  const logs=readCommunityJson(communityLogKey,[]), weak=(run.missDetails||[]).map(function(row){return row.title+": "+row.repair});
+  logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Advice triage",location:"Community sources and first-boat research",hours:0,weather:"",confidence:run.pct>=85?4:run.pct>=70?3:2,skills:["crew briefing","safety judgment","rules verification","boat buying"],notes:"Community advice-triage run: "+run.score+"/"+run.total+" ("+run.pct+"%). "+(weak.length?"Weak cues: "+weak.join("; "):"No weak advice cues saved."),next:weak.length?"Queue weak advice checks and verify the source before acting.":"Use the same source-quality check on the next forum, crew-list, school, podcast, or listing lead."});
+  if(writeCommunityJson(communityLogKey,logs)){
+    const next={...saved};
+    next.adviceLogbookSaves=(Number(next.adviceLogbookSaves)||0)+1;
+    next.logbookSaves=(Number(next.logbookSaves)||0)+1;
+    next.lastAdviceLogbookAt=new Date().toISOString();
+    writeCommunityJson(communityKey,next);
+    document.getElementById("adviceStatus").textContent="Saved latest advice-triage run to local logbook.";
+    if(window.va)window.va("event","community_advice_logbook_saved",{pct:run.pct});
+  }else document.getElementById("adviceStatus").textContent="Could not save advice triage to the logbook in this browser.";
+}
 renderCommunityPlan();
 hydrateSchoolCallSheet();
 if(!document.getElementById("crewMessage").value.trim())buildCrewMessage();
+renderAdviceTriage();
 </script>
 <script defer src="/site-nav.js"></script>
 <!-- Offline support -->
