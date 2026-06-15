@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ASA 101 Resources and Sources - Official Standards, Certification Paths, Weather</title>
-<meta name="description" content="Interactive ASA 101 resource quest, resource finder, and authoritative sources: ASA standards, US Sailing paths, USCG navigation rules, vessel safety checks, NWS marine weather, gear, schools, crew finders, podcasts, forums, and boat marketplaces.">
+<meta name="description" content="Interactive ASA 101 resource quest, source-quality challenge, resource finder, and authoritative sources: ASA standards, US Sailing paths, USCG navigation rules, vessel safety checks, NWS marine weather, gear, schools, crew finders, podcasts, forums, and boat marketplaces.">
 <link rel="canonical" href="https://sailingtrainer.com/resources">
 <meta property="og:title" content="ASA 101 Resources and Sources">
-<meta property="og:description" content="Build a saved sailing resource quest from official standards, safety checks, weather, gear, schools, crew finders, podcasts, forums, and boat marketplaces.">
+<meta property="og:description" content="Build a saved sailing resource quest and source-quality challenge from official standards, safety checks, weather, gear, schools, crew finders, podcasts, forums, and boat marketplaces.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ASA 101 Resources and Sources">
-<meta name="twitter:description" content="Build a saved sailing resource quest from official standards, safety checks, weather, gear, schools, crew finders, and buying links.">
+<meta name="twitter:description" content="Build a saved sailing resource quest and source-quality challenge from official standards, safety checks, weather, gear, schools, crew finders, and buying links.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -32,7 +32,7 @@
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/resources#learning-resource","url":"https://sailingtrainer.com/resources","name":"ASA 101 Resources and Sources - Official Standards, Certification Paths, Weather","headline":"ASA 101 Resources and Sources - Official Standards, Certification Paths, Weather","description":"Interactive ASA 101 resource quest, resource finder, and authoritative sources behind Sailing Trainer: ASA standards, ASA 103, ASA 104, ASA 105, ASA 114, US Sailing paths, USCG navigation rules, federal recreational boat requirements, vessel safety checks, NWS marine weather, boat systems, auxiliary power, fueling safety, gear, schools, crew finders, podcasts, forums, boat marketplaces, and aids to navigation.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Study guide","Learning activity"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"ASA 103"},{"@type":"Thing","name":"ASA 104"},{"@type":"Thing","name":"vessel safety check"},{"@type":"Thing","name":"sailing gear"},{"@type":"Thing","name":"crew finder"},{"@type":"Thing","name":"sailboats for sale"},{"@type":"Thing","name":"basic keelboat sailing"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/resources#learning-resource","url":"https://sailingtrainer.com/resources","name":"ASA 101 Resources and Sources - Official Standards, Certification Paths, Weather","headline":"ASA 101 Resources and Sources - Official Standards, Certification Paths, Weather","description":"Interactive ASA 101 resource quest, source-quality challenge, resource finder, and authoritative sources behind Sailing Trainer: ASA standards, ASA 103, ASA 104, ASA 105, ASA 114, US Sailing paths, USCG navigation rules, federal recreational boat requirements, vessel safety checks, NWS marine weather, boat systems, auxiliary power, fueling safety, gear, schools, crew finders, podcasts, forums, boat marketplaces, and aids to navigation.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Study guide","Learning activity","Game"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"source quality"},{"@type":"Thing","name":"ASA 103"},{"@type":"Thing","name":"ASA 104"},{"@type":"Thing","name":"vessel safety check"},{"@type":"Thing","name":"sailing gear"},{"@type":"Thing","name":"crew finder"},{"@type":"Thing","name":"sailboats for sale"},{"@type":"Thing","name":"basic keelboat sailing"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -121,6 +121,27 @@
   <div id="questBoard" class="grid"></div>
   <p><button class="btn" onclick="saveResourceQuest()">Save quest</button><button class="btn secondary" onclick="copyResourceQuest()">Copy quest</button><button class="btn secondary" onclick="saveQuestToLogbook()">Save to logbook</button><button class="btn secondary" onclick="resetResourceQuest()">Reset checks</button></p>
   <p class="mini" id="questStatus">No saved resource quest yet.</p>
+</section>
+
+<section class="card" id="sourceChallenge">
+  <h2 style="margin-top:0">Source-quality challenge</h2>
+  <p class="mini">Practice the judgment layer: when to treat a source as official, when to use it as context, when to verify locally, and when to ignore a claim.</p>
+  <div class="statbar">
+    <div class="stat"><span class="mini">Source runs</span><b id="sourceRunBox">0</b></div>
+    <div class="stat"><span class="mini">Best score</span><b id="sourceBestBox">0%</b></div>
+    <div class="stat"><span class="mini">Weak cues</span><b id="sourceWeakBox">0</b></div>
+    <div class="stat"><span class="mini">Repair saves</span><b id="sourceQueueBox">0</b></div>
+  </div>
+  <p class="toolbar">
+    <button class="btn" onclick="startSourceChallenge('mixed')">Start source challenge</button>
+    <button class="btn secondary" onclick="startSourceChallenge('weak')">Weak cue review</button>
+    <button class="btn secondary" onclick="queueSourceRepairs()">Queue source repairs</button>
+    <button class="btn secondary" onclick="saveSourceToLogbook()">Save source run to logbook</button>
+  </p>
+  <div id="sourceStage" class="plan-card"></div>
+  <div id="sourceChoices"></div>
+  <div id="sourceFeedback" class="mini"></div>
+  <div id="sourceHistory"></div>
 </section>
 
 <h2>Official ASA material</h2>
@@ -419,7 +440,112 @@ function resetResourceQuest(){
   writeResourceQuest({checked:{}});
   renderResourceQuest();
 }
+const SOURCE_SCENARIOS=[
+  {cue:"official-standard",title:"Official standard vs summary post",prompt:"You are checking what ASA 101 actually expects before class. A blog summary lists topics, but the ASA course page and public standards PDF are available.",choices:["Use the blog summary as the standard because it is shorter.","Treat the ASA source as authoritative, use the blog only as study context, and write instructor questions from the official scope.","Ask Reddit to vote on which topics matter.","Ignore standards and only run practice tests."],correct:1,why:"Official standards define the training target. Summaries can help explain, but they should not outrank the course source.",links:[["ASA 101 course","https://americansailing.com/learn-to-sail/certifications/asa-101-keelboat-sailing-1/"],["Standards audit","/standards-audit"]]},
+  {cue:"weather-authority",title:"Forecast app vs marine forecast",prompt:"A phone weather app shows light wind at your house. The NWS marine zone forecast mentions building afternoon gusts and a Small Craft Advisory nearby.",choices:["Use the house forecast because it is simpler.","Check the marine forecast, warnings, local observations, and return window before making the skipper call.","Assume advisories are for powerboats only.","Ask a forum whether gusts are scary."],correct:1,why:"Marine decisions need marine forecasts and local observations. A land app is context, not the go/no-go source.",links:[["NWS marine weather","https://www.weather.gov/marine/"],["Weather trainer","/weather-trainer"]]},
+  {cue:"gear-affiliate",title:"Affiliate gear list",prompt:"A gear list says beginners should buy offshore foul-weather gear, a knife, boots, and premium gloves before their first ASA 101 class.",choices:["Buy the full list immediately.","Ask the school what they provide, buy high-value essentials first, and borrow or delay expensive foulies until local conditions justify them.","Skip gloves because gear sites always oversell.","Buy only what has the highest discount."],correct:1,why:"Gear advice is useful when matched to local boats, weather, school policy, and next-week reality. Fit and function matter more than a shopping list.",links:[["Gear guide","/gear"],["American Sailing gear","https://americansailing.com/articles/asa-essential-sailing-gear/"]]},
+  {cue:"forum-absolutes",title:"Forum absolute rule",prompt:"A forum answer says: 'Never reef under 18 knots. Beginners worry too much.' Your class uses a small keelboat with new crew and gusty conditions.",choices:["Apply the forum rule because experienced sailors wrote it.","Treat it as one opinion, then use boat size, crew, gusts, heel, weather helm, school policy, and your personal limits to decide.","Ignore all forums forever.","Wait for the boat to round up before acting."],correct:1,why:"Community advice can surface patterns, but absolute rules must be checked against boat, crew, water, and instructor guidance.",links:[["Personal minimums","/personal-minimums"],["Reefing trainer","/reefing-heavy-weather"]]},
+  {cue:"listing-urgency",title:"First-boat listing urgency",prompt:"A seller says a 30-foot sailboat is 'turnkey' and has multiple buyers. The listing omits rigging age, engine records, sail condition, title, storage, and survey details.",choices:["Send a deposit before asking questions.","Use the listing for vocabulary and price context, then ask missing questions and require inspection, title checks, survey/sea trial gates where appropriate.","Assume brokered listings need no survey.","Ask a podcast host to decide for you."],correct:1,why:"Listings are practice material until facts are verified. Urgency is not evidence of condition, title, or total cost.",links:[["Boat-buying worksheet","/boat-buying"],["Discover Boating checklist","https://www.discoverboating.com/buying/buying-a-used-boat-checklist"]]},
+  {cue:"crew-opportunity",title:"Crew-list reply",prompt:"A skipper replies to your beginner crew note with a casual race-night invite but gives no boat type, safety expectations, meet time, weather policy, or role plan.",choices:["Show up without asking anything because more boat time is always good.","Ask concise safety and logistics questions, be honest about skill level, and bring required personal gear.","Decline every race invite until certified.","Ask if you can steer the whole time."],correct:1,why:"Crew opportunities are valuable when expectations, safety basics, and your beginner status are clear.",links:[["Community planner","/community"],["SpinSheet Crew Finder","https://www.spinsheet.com/crew-finder"]]},
+  {cue:"podcast-transfer",title:"Podcast seamanship story",prompt:"A podcast guest describes an offshore storm tactic that sounded brilliant. You are preparing for protected-water ASA 101 practice.",choices:["Copy the offshore tactic on your next class sail.","Extract one beginner-relevant habit, such as earlier reef/return triggers or clearer crew briefings, and verify technique with an instructor before using it.","Ignore podcasts because they are never practical.","Replace local lessons with podcast notes."],correct:1,why:"Podcasts build judgment patterns, but technique transfer must be scaled to boat, water, crew, and instructor supervision.",links:[["On the Wind podcast","https://archive.59-north.com/podcast"],["Crew briefing","/crew-briefing"]]},
+  {cue:"legal-primary",title:"Required equipment claim",prompt:"Someone says a throwable device is optional because every crew member has a wearable PFD. You are checking a 20-27 ft training keelboat.",choices:["Trust the person if they sound experienced.","Check USCG/BoatUS/USCG Auxiliary required-equipment references and your state/local rules, then make the equipment accessible before departure.","Ask the newest student to decide.","Hide the throwable below because it is only for inspections."],correct:1,why:"Legal/safety equipment claims need primary or official safety references, plus local law and school policy.",links:[["USCG federal requirements","https://www.uscgboating.org/assets/1/AssetManager/Boaters-Guide-to-Federal-Requirements-for-Receational-Boats-20231108.pdf"],["Vessel check","/vessel-check"]]}
+];
+let sourceSession=null;
+function resourceShuffle(items){return items.map(function(item){return[Math.random(),item]}).sort(function(a,b){return a[0]-b[0]}).map(function(row){return row[1]})}
+function sourceRuns(){return Array.isArray(resourceQuestState.sourceRuns)?resourceQuestState.sourceRuns:[]}
+function sourceWeak(){return resourceQuestState.sourceWeak&&typeof resourceQuestState.sourceWeak==="object"?resourceQuestState.sourceWeak:{}}
+function sourceBest(){return sourceRuns().reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0)}
+function renderSourceStats(){
+  document.getElementById("sourceRunBox").textContent=sourceRuns().length;
+  document.getElementById("sourceBestBox").textContent=sourceBest()+"%";
+  document.getElementById("sourceWeakBox").textContent=Object.keys(sourceWeak()).length;
+  document.getElementById("sourceQueueBox").textContent=Number(resourceQuestState.sourceQueueSaves)||0;
+}
+function sourcePool(mode){
+  const weak=sourceWeak();
+  if(mode==="weak"){const rows=SOURCE_SCENARIOS.filter(function(card){return weak[card.cue]});return rows.length?rows:SOURCE_SCENARIOS}
+  return SOURCE_SCENARIOS;
+}
+function startSourceChallenge(mode){
+  const cards=resourceShuffle(sourcePool(mode)).slice(0,6);
+  sourceSession={id:"source-"+Date.now(),date:new Date().toISOString().slice(0,10),mode:mode,cards:cards,index:0,score:0,answers:[],answered:false,done:false};
+  renderSourceChallenge();
+  if(window.va)window.va("event","resource_source_challenge_started",{mode:mode,cards:cards.length});
+}
+function rememberSourceWeak(card){
+  const weak=Object.assign({},sourceWeak()), row=weak[card.cue]||{cue:card.cue,title:card.title,misses:0};
+  row.misses+=1;row.title=card.title;row.updatedAt=new Date().toISOString();weak[card.cue]=row;writeResourceQuest({sourceWeak:weak});
+}
+function clearSourceWeak(cue){const weak=Object.assign({},sourceWeak());delete weak[cue];writeResourceQuest({sourceWeak:weak})}
+function answerSource(choice){
+  if(!sourceSession||sourceSession.answered||sourceSession.done)return;
+  const card=sourceSession.cards[sourceSession.index], ok=choice===card.correct;
+  sourceSession.answers.push({cue:card.cue,title:card.title,choice:choice,correct:ok});
+  if(ok){sourceSession.score+=1;clearSourceWeak(card.cue)}else rememberSourceWeak(card);
+  sourceSession.answered=true;
+  renderSourceChallenge();
+  if(window.va)window.va("event","resource_source_answered",{cue:card.cue,correct:ok});
+}
+function nextSourceCard(){
+  if(!sourceSession||sourceSession.done)return;
+  if(sourceSession.index<sourceSession.cards.length-1){sourceSession.index+=1;sourceSession.answered=false;renderSourceChallenge();return}
+  finishSourceChallenge();
+}
+function finishSourceChallenge(){
+  if(!sourceSession)return;
+  sourceSession.done=true;sourceSession.completedAt=new Date().toISOString();sourceSession.pct=Math.round(sourceSession.score/sourceSession.cards.length*100);
+  const runs=[sourceSession].concat(sourceRuns()).slice(0,20);
+  writeResourceQuest({sourceRuns:runs,latestSourceRun:sourceSession,savedAt:resourceQuestState.savedAt||new Date().toISOString()});
+  renderSourceChallenge();
+  if(window.va)window.va("event","resource_source_challenge_completed",{pct:sourceSession.pct,mode:sourceSession.mode});
+}
+function renderSourceChallenge(){
+  renderSourceStats();
+  if(!sourceSession){
+    document.getElementById("sourceStage").innerHTML="<h3 style='margin-top:0'>Start a source challenge</h3><p>Answer six real-world source calls about official standards, weather, gear, forums, crew lists, podcasts, legal requirements, and boat listings.</p>";
+    document.getElementById("sourceChoices").innerHTML="";
+    document.getElementById("sourceFeedback").textContent=sourceRuns().length?"Best saved source run: "+sourceBest()+"%.":"No source challenge run saved yet.";
+    renderSourceHistory();
+    return;
+  }
+  if(sourceSession.done){
+    const misses=sourceSession.answers.filter(function(row){return !row.correct});
+    document.getElementById("sourceStage").innerHTML="<span class='pill'>"+escResource(sourceSession.mode)+"</span><h3>Source run complete</h3><p>Score: "+sourceSession.score+"/"+sourceSession.cards.length+" ("+sourceSession.pct+"%). "+(misses.length?"Missed cues: "+escResource(misses.map(function(row){return row.title}).join(", ")):"No missed source cues.")+"</p>";
+    document.getElementById("sourceChoices").innerHTML="";
+    document.getElementById("sourceFeedback").innerHTML=misses.length?"Queue source repairs or run weak cue review before acting on those sources.":"Use the resource quest to turn trusted sources into action.";
+    renderSourceHistory();
+    return;
+  }
+  const card=sourceSession.cards[sourceSession.index], ans=sourceSession.answers[sourceSession.index], step=sourceSession.index+1;
+  document.getElementById("sourceStage").innerHTML="<span class='pill'>"+escResource(sourceSession.mode)+"</span><h3>"+escResource(card.title)+"</h3><p>"+escResource(card.prompt)+"</p><p class='mini'>Question "+step+" of "+sourceSession.cards.length+"</p>";
+  document.getElementById("sourceChoices").innerHTML=card.choices.map(function(choice,i){const cls=sourceSession.answered?(i===card.correct?" ok":(ans&&ans.choice===i?" no":"")):"";return"<button class='choice"+cls+"' "+(sourceSession.answered?"disabled":"")+" onclick='answerSource("+i+")'>"+escResource(choice)+"</button>"}).join("");
+  const linkHtml=card.links.map(function(link){return"<a href='"+escResource(link[1])+"'>"+escResource(link[0])+"</a>"}).join(" · ");
+  document.getElementById("sourceFeedback").innerHTML=sourceSession.answered?"<strong>"+(ans.correct?"Good source call.":"Missed source call.")+"</strong> "+escResource(card.why)+"<br>"+linkHtml+"<br><button class='btn secondary' onclick='nextSourceCard()'>"+(sourceSession.index<sourceSession.cards.length-1?"Next source":"Finish source run")+"</button>":linkHtml;
+  renderSourceHistory();
+}
+function renderSourceHistory(){
+  const runs=sourceRuns(), weak=Object.values(sourceWeak());
+  document.getElementById("sourceHistory").innerHTML="<p class='mini'>Saved runs: "+runs.length+(runs[0]?", latest "+runs[0].pct+"%":"")+". Weak cues: "+(weak.length?weak.map(function(row){return escResource(row.title)+" ("+row.misses+")"}).join(", "):"none")+".</p>";
+}
+function queueSourceRepairs(){
+  const weak=Object.values(sourceWeak());
+  if(!weak.length){document.getElementById("sourceFeedback").textContent="No weak source cues to queue.";return}
+  let drillState={};try{const raw=JSON.parse(localStorage.getItem("asa101.drillLibrary.v1")||"{}");drillState=raw&&typeof raw==="object"?raw:{}}catch(err){drillState={}}
+  const drills=Array.isArray(drillState.queue)?drillState.queue:[];
+  const incoming=weak.slice(0,6).map(function(row){return{id:"resource-source-"+row.cue.replace(/[^a-z0-9]+/g,"-"),area:"resources",areaLabel:"Resources",level:"dockside",water:"browser",minutes:8,title:"Source check: "+row.title,brief:"Repair a weak source-quality cue before acting on advice, listings, gear claims, weather shortcuts, or legal equipment claims.",setup:"Open /resources#sourceChallenge and run weak cue review.",reps:"Name the source type, decision risk, verification step, and local/instructor follow-up.",proof:"Pass the matching source challenge cue and save a logbook note.",link:"/resources#sourceChallenge",reason:"Generated by Resource source-quality challenge."}});
+  const queue=incoming.concat(drills.filter(function(item){return item&&!incoming.some(function(row){return row.id===item.id})})).slice(0,24);
+  try{localStorage.setItem("asa101.drillLibrary.v1",JSON.stringify(Object.assign({},drillState,{queue:queue,updatedAt:new Date().toISOString()})));writeResourceQuest({sourceQueueSaves:(Number(resourceQuestState.sourceQueueSaves)||0)+1});renderSourceStats();renderSourceHistory();document.getElementById("sourceFeedback").textContent="Queued "+incoming.length+" source repair drill"+(incoming.length===1?"":"s")+".";if(window.va)window.va("event","resource_source_repairs_queued",{count:incoming.length});}catch(err){document.getElementById("sourceFeedback").textContent="Could not queue source repairs in this browser."}
+}
+function saveSourceToLogbook(){
+  const run=resourceQuestState.latestSourceRun||sourceSession;
+  if(!run||!run.done){document.getElementById("sourceFeedback").textContent="Finish a source challenge first.";return}
+  let logs=[];try{const raw=JSON.parse(localStorage.getItem("asa101.logbook.v1")||"[]");if(Array.isArray(raw))logs=raw}catch(err){}
+  const misses=(run.answers||[]).filter(function(row){return !row.correct}).map(function(row){return row.title});
+  logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Resource source challenge",location:"Browser source-quality practice",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round((Number(run.pct)||0)/20))),skills:["source quality","weather call","gear planning","community advice"],notes:"Source challenge: "+run.pct+"%. "+(misses.length?"Missed: "+misses.join(", "):"No missed source cues."),next:misses[0]?"Verify this weak source cue before acting: "+misses[0]:"Use the resource quest to turn trusted sources into action."});
+  try{localStorage.setItem("asa101.logbook.v1",JSON.stringify(logs));writeResourceQuest({sourceLogbookSaves:(Number(resourceQuestState.sourceLogbookSaves)||0)+1});renderSourceStats();renderSourceHistory();document.getElementById("sourceFeedback").textContent="Saved source challenge to local logbook.";if(window.va)window.va("event","resource_source_logbook_saved",{pct:run.pct});}catch(err){document.getElementById("sourceFeedback").textContent="Could not save source challenge to logbook."}
+}
 renderResourceQuest();
+renderSourceChallenge();
 </script>
 <script defer src="/site-nav.js"></script>
 <!-- Offline support -->

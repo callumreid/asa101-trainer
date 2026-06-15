@@ -104,12 +104,14 @@ function genericStatus(key){
   if(saved==null)return status("untouched","empty",0,"No saved progress yet.");
   if(Array.isArray(saved)){return saved.length?status(saved.length>=3?"solid":"started",saved.length>=3?"solid":"started",Math.min(100,saved.length*34),saved.length+" saved items"):status("untouched","empty",0,"No saved items yet.")}
   if(typeof saved!=="object")return status("started","started",30,"Saved value exists.");
-			  const runs=[saved.runs,saved.reviewRuns,saved.sessions,saved.rigCheckRuns,saved.lineRuns,saved.handlingRuns,saved.winchSafetyRuns,saved.decisionRuns,saved.labRuns,saved.telltaleRuns,saved.controlRuns,saved.sequenceRuns,saved.jibeSafetyRuns,saved.timelineRuns,saved.skillRuns,saved.checkoffRuns,saved.simRuns,saved.instructorRuns,saved.maneuverRuns,saved.customRuns,saved.transferRuns,saved.secureRuns,saved.harborRuns,saved.mooringRuns,saved.anchorRuns,saved.anchorCheckoffRuns,saved.reefCheckoffRuns,saved.cobCheckoffRuns,saved.responseRuns,saved.courseRuns,saved.routeRuns,saved.watchRuns,saved.bearingRuns,saved.speedRuns,saved.skyRuns,saved.briefRuns,saved.methodRuns,saved.recoveryRuns,saved.faultRuns,saved.callRuns,saved.hotspotRuns,saved.composeRuns,saved.listenRuns,saved.tacticRuns,saved.exposureRuns,saved.aftercareRuns,saved.emergencyRuns,saved.vdsRuns,saved.shiftRuns,saved.diagnosticRuns,saved.fuelingRuns,saved.propRuns,saved.powerApproachRuns,saved.powerCobRuns].filter(Array.isArray).flat();
+			  const runs=[saved.runs,saved.reviewRuns,saved.sourceRuns,saved.sessions,saved.rigCheckRuns,saved.lineRuns,saved.handlingRuns,saved.winchSafetyRuns,saved.decisionRuns,saved.labRuns,saved.telltaleRuns,saved.controlRuns,saved.sequenceRuns,saved.jibeSafetyRuns,saved.timelineRuns,saved.skillRuns,saved.checkoffRuns,saved.simRuns,saved.instructorRuns,saved.maneuverRuns,saved.customRuns,saved.transferRuns,saved.secureRuns,saved.harborRuns,saved.mooringRuns,saved.anchorRuns,saved.anchorCheckoffRuns,saved.reefCheckoffRuns,saved.cobCheckoffRuns,saved.responseRuns,saved.courseRuns,saved.routeRuns,saved.watchRuns,saved.bearingRuns,saved.speedRuns,saved.skyRuns,saved.briefRuns,saved.methodRuns,saved.recoveryRuns,saved.faultRuns,saved.callRuns,saved.hotspotRuns,saved.composeRuns,saved.listenRuns,saved.tacticRuns,saved.exposureRuns,saved.aftercareRuns,saved.emergencyRuns,saved.vdsRuns,saved.shiftRuns,saved.diagnosticRuns,saved.fuelingRuns,saved.propRuns,saved.powerApproachRuns,saved.powerCobRuns].filter(Array.isArray).flat();
   const best=bestPct(runs);
+  const sourceWeak=countObject(saved.sourceWeak);
   const checked=countObject(saved.checked);
   const fields=Object.keys(saved).length;
-  if(best>=80)return status("solid","solid",best,"Best saved run "+best+"%.");
-  if(runs.length)return status("started","started",Math.max(30,best),runs.length+" saved run"+(runs.length===1?"":"s")+".");
+  if(best>=80&&!sourceWeak)return status("solid","solid",best,"Best saved run "+best+"%.");
+  if(best>=80&&sourceWeak)return status("started","started",best,"Best saved run "+best+"%, "+sourceWeak+" weak source cue"+(sourceWeak===1?"":"s")+".");
+  if(runs.length)return status("started","started",Math.max(30,best),runs.length+" saved run"+(runs.length===1?"":"s")+(sourceWeak?", "+sourceWeak+" weak source cue"+(sourceWeak===1?"":"s"):"")+".");
   if(checked>=8)return status("solid","solid",85,checked+" checklist items saved.");
   if(checked)return status("started","started",Math.min(70,checked*8),checked+" checklist items saved.");
   if(fields>=4)return status("started","started",40,fields+" saved fields.");
@@ -244,7 +246,7 @@ const AREAS=[
     {title:"Practice logbook",href:"/logbook",kind:"logbook",why:"Hours, conditions, skills, confidence, stale gaps, and CSV export."},
     {title:"Gear guide",href:"/gear",key:"asa101.gearProfile.v1",why:"Class kit, buy/borrow decisions, gloves, foulies, PFDs, and packing."},
     {title:"Community planner",href:"/community",key:"asa101.communityPlan.v1",why:"Schools, crew finder, outreach note, podcasts, forums, and Reddit links."},
-    {title:"Resource quest",href:"/resources",key:"asa101.resourceQuest.v1",why:"Saved task queue for official standards, safety sources, gear, weather, schools, crew links, podcasts, forums, and boat marketplaces."},
+    {title:"Resource quest",href:"/resources",key:"asa101.resourceQuest.v1",why:"Saved task queue plus source-quality challenge for official standards, safety sources, gear, weather, schools, crew links, podcasts, forums, and boat marketplaces."},
     {title:"First boat worksheet",href:"/boat-buying",key:"asa101.boatBuying.v1",why:"Saved listing comparison, listing triage, red flags, survey, sea trial, budget, and ownership prep."},
     {title:"Certification path",href:"/certification-path",key:"asa101.pathPlanner.v1",why:"ASA 103/104/105/114 and US Sailing next-step planning."}
   ]}
