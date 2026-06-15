@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rules of the Road Sailing Game - Right of Way, Lights, Sound Signals</title>
-<meta name="description" content="Play saved sailing rules-of-the-road scenarios and a visual collision-risk watch simulator for ASA 101: port/starboard, overtaking, traffic, CPA, lookout, lights, sounds, fog, weak review, and logbook export.">
+<title>Rules of the Road Sailing Game - Right of Way, Safe Speed, Lights, Sound Signals</title>
+<meta name="description" content="Play saved sailing rules-of-the-road scenarios, a visual collision-risk watch simulator, and a safe speed lab for ASA 101: port/starboard, overtaking, traffic density, stopping distance, CPA, lookout, lights, sounds, fog, weak review, and logbook export.">
 <link rel="canonical" href="https://sailingtrainer.com/rules-road-game">
 <meta property="og:title" content="Rules of the Road Sailing Game">
-<meta property="og:description" content="Saved ASA 101 scenarios and a visual collision-risk watch simulator for right of way, CPA, lookout, lights, sound signals, traffic, fog, and weak-topic review.">
+<meta property="og:description" content="Saved ASA 101 scenarios, collision-risk watch, and safe speed lab for right of way, CPA, lookout, traffic density, stopping distance, lights, sound signals, fog, and weak-topic review.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Rules of the Road Sailing Game">
-<meta name="twitter:description" content="Practice port/starboard, overtaking, collision risk, CPA, traffic, lights, sounds, fog, and weak-topic review.">
+<meta name="twitter:description" content="Practice port/starboard, overtaking, collision risk, CPA, safe speed, traffic density, lights, sounds, fog, and weak-topic review.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -32,7 +32,7 @@
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/rules-road-game#learning-resource","url":"https://sailingtrainer.com/rules-road-game","name":"Rules of the Road Sailing Game - Right of Way, Lights, Sound Signals","headline":"Rules of the Road Sailing Game - Right of Way, Lights, Sound Signals","description":"Play saved sailing rules-of-the-road scenarios and a visual collision-risk watch simulator for ASA 101: port/starboard, overtaking, traffic, CPA, lookout, lights, sounds, fog, weak review, and logbook export.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Game","about":[{"@type":"Thing","name":"navigation rules"},{"@type":"Thing","name":"right of way sailing"},{"@type":"Thing","name":"collision avoidance"},{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"navigation lights"},{"@type":"Thing","name":"sound signals"}],"teaches":["stand-on and give-way decisions","proper lookout","safe speed","risk of collision","early collision-avoidance action","navigation lights","sound signals"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/rules-road-game#learning-resource","url":"https://sailingtrainer.com/rules-road-game","name":"Rules of the Road Sailing Game - Right of Way, Safe Speed, Lights, Sound Signals","headline":"Rules of the Road Sailing Game - Right of Way, Safe Speed, Lights, Sound Signals","description":"Play saved sailing rules-of-the-road scenarios, a visual collision-risk watch simulator, and a safe speed lab for ASA 101: port/starboard, overtaking, traffic density, stopping distance, CPA, lookout, lights, sounds, fog, weak review, and logbook export.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Game","about":[{"@type":"Thing","name":"navigation rules"},{"@type":"Thing","name":"right of way sailing"},{"@type":"Thing","name":"collision avoidance"},{"@type":"Thing","name":"safe speed"},{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"navigation lights"},{"@type":"Thing","name":"sound signals"}],"teaches":["stand-on and give-way decisions","proper lookout","safe speed","traffic density decisions","stopping-distance margin","risk of collision","early collision-avoidance action","navigation lights","sound signals"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -68,6 +68,7 @@
   <div class="stat"><span class="mini">Mode</span><b id="modeBox">practice</b></div>
   <div class="stat"><span class="mini">Saved runs</span><b id="runsBox">0</b></div>
   <div class="stat"><span class="mini">Watch runs</span><b id="watchRunBox">0</b></div>
+  <div class="stat"><span class="mini">Speed runs</span><b id="speedRunBox">0</b></div>
   <div class="stat"><span class="mini">Best saved</span><b id="bestBox">-</b></div>
   <div class="stat"><span class="mini">Weak topic</span><b id="weakTopicBox">-</b></div>
 </div>
@@ -79,6 +80,7 @@
   <button class="btn secondary" onclick="startWeak()">Weak review</button>
   <button class="btn secondary" onclick="saveRulesToLogbook()">Save run to logbook</button>
   <button class="btn secondary" onclick="resetRulesProgress()">Reset saved rules</button>
+  <a class="btn secondary" href="#speedLab">Safe speed lab</a>
   <a class="btn secondary" href="/right-of-way">Study rules</a>
   <a class="btn secondary" href="/navigation-lights">Study lights</a>
   <a class="btn secondary" href="/sound-signals">Study signals</a>
@@ -100,6 +102,21 @@
   <p><button class="btn secondary" onclick="nextWatchScenario()">Next watch scene</button><button class="btn secondary" onclick="saveLatestWatchToLogbook()">Save latest watch to logbook</button></p>
 </section>
 
+<section class="card" id="speedLab">
+  <h2 style="margin-top:0">Safe speed lab</h2>
+  <p class="mini">Rule 6 is not just "go slower in fog." Choose the speed plan that leaves enough time to see, hear, decide, signal, turn, or stop before traffic density, visibility, wind/current, background light, or tight water remove your options.</p>
+  <div class="statbar">
+    <div class="stat"><span class="mini">Speed scene</span><b id="speedScenarioBox">1/4</b></div>
+    <div class="stat"><span class="mini">Best speed score</span><b id="speedBestBox">0%</b></div>
+    <div class="stat"><span class="mini">Latest speed</span><b id="speedLatestBox">-</b></div>
+    <div class="stat"><span class="mini">Weak speed calls</span><b id="speedWeakBox">0</b></div>
+  </div>
+  <div id="speedChart"></div>
+  <div id="speedChoices" class="grid"></div>
+  <div id="speedFeedback" class="callout">Choose a speed plan to save a safe-speed lab run.</div>
+  <p><button class="btn secondary" onclick="nextSpeedScenario()">Next speed scene</button><button class="btn secondary" onclick="saveLatestSpeedToLogbook()">Save latest speed to logbook</button></p>
+</section>
+
 <section class="card">
   <h2 style="margin-top:0">Saved rules mastery</h2>
   <div id="rulesReview" class="grid"></div>
@@ -109,6 +126,7 @@
 <h2>Rule habits this game is trying to build</h2>
 <div class="grid">
   <div class="card"><h3>Lookout first</h3><p>Do not treat rules as a quiz you answer after the danger develops. Spot the situation early, communicate with crew, and keep a safe speed.</p></div>
+  <div class="card"><h3>Slow while options exist</h3><p>Safe speed means you can still take effective action and stop within the distance the conditions allow. If visibility, traffic density, current, or background lights shrink the picture, reduce speed before the close call.</p></div>
   <div class="card"><h3>Stand-on is not stubborn</h3><p>Holding course and speed helps the give-way vessel, but every vessel must act to avoid collision when the other boat is not responding.</p></div>
   <div class="card"><h3>Exceptions matter</h3><p>Sail generally has priority over power, but overtaking, narrow channels, constrained traffic, fishing, restricted maneuverability, and not-under-command status can change the answer.</p></div>
   <div class="card"><h3>Signals are language</h3><p>Lights, sounds, VHF, and vessel aspect help you understand what another skipper is doing before you are close enough to shout.</p></div>
@@ -117,6 +135,7 @@
 <h2>Sources</h2>
 <ul class="source-list">
   <li><a href="https://www.navcen.uscg.gov/navigation-rules-amalgamated">USCG NAVCEN Navigation Rules Amalgamated</a> - primary rule source.</li>
+  <li><a href="https://www.ecfr.gov/current/title-33/chapter-I/subchapter-E/part-83/subpart-B/subject-group-ECFRc711a0393c57020/section-83.06">33 CFR 83.06 Safe Speed (Rule 6)</a> - visibility, traffic density, maneuverability, background light, sea, wind, current, and stopping distance factors.</li>
   <li><a href="https://www.ecfr.gov/current/title-33/chapter-I/subchapter-E/part-83">33 CFR Part 83</a> - current U.S. inland navigation rules.</li>
   <li><a href="https://boatus.org/study-guide/navigation-maneuvering/navigation-lights/">BoatUS Foundation Navigation Lights</a> - beginner light recognition.</li>
   <li><a href="https://boatus.org/study-guide/navigation-maneuvering/navigation-sounds/">BoatUS Foundation Navigation Sounds</a> - beginner sound signal explanations.</li>
@@ -177,17 +196,56 @@ const WATCH=[
     {label:"Send crew below so they stay quiet",score:20,detail:"You need sight, hearing, and all available means. Crew can help by watching and reporting clearly."}
   ]}
 ];
+const SPEED=[
+  {id:"fog-harbor-entrance",title:"Fog at a harbor entrance",topic:"visibility and stopping distance",brief:"Visibility has dropped to about 0.3 nm near a harbor entrance. You hear a horn ahead, your crew is still trimming, and the GPS route line is clear but contacts are uncertain.",target:"Steerageway / ready to stop",answer:0,coach:"Restricted visibility raises the whole watch standard. Safe speed, lookout, lights if needed, sound signals, and readiness to stop matter more than preserving boat speed.",factors:[["Visibility",5],["Traffic density",4],["Maneuvering room",3],["Stopping distance",5]],hazards:["fog bank","audible traffic","harbor entrance"],choices:[
+    {label:"Slow to steerageway, sound, and post lookout",speed:"2 kt",score:100,detail:"You create time to hear, see, signal, stop, or turn before an unseen contact appears inside your stopping distance."},
+    {label:"Hold six knots because the route is clear",speed:"6 kt",score:20,detail:"A plotted route does not show every contact. At this speed the unknown traffic picture can outrun your ability to stop."},
+    {label:"Keep speed and make one casual radio call",speed:"5 kt",score:45,detail:"VHF can help, but it is not a substitute for a safe speed, sound signals, and a dedicated lookout."}
+  ]},
+  {id:"crowded-mooring-field",title:"Crowded mooring field with gusts",topic:"traffic density and maneuvering room",brief:"You are under auxiliary power with sail partly depowered, entering a mooring field. There are dinghies, swimmers near boats, a gusty crosswind, and limited room to turn.",target:"Idle / short bursts only",answer:2,coach:"Traffic density and maneuvering room drive the speed decision. The right plan keeps steerage without carrying more momentum than you can control near people and moored boats.",factors:[["Visibility",1],["Traffic density",5],["Maneuvering room",5],["Wind/current",4]],hazards:["dinghies","crosswind","swing room"],choices:[
+    {label:"Carry speed so the rudder feels responsive",speed:"5 kt",score:35,detail:"More flow over the rudder feels good until you need to stop. Momentum is the hazard in tight water."},
+    {label:"Coast in neutral and let the gust decide",speed:"drifting",score:55,detail:"Neutral helps reduce thrust, but drifting without planned bursts can surrender control to wind and current."},
+    {label:"Use idle, short bursts, and a bow lookout",speed:"1-2 kt",score:100,detail:"You keep just enough steerage, keep people and moored boats in sight, and preserve a bailout before the gust or traffic closes room."}
+  ]},
+  {id:"narrow-channel-ferry",title:"Narrow channel ferry traffic",topic:"channel traffic and not impeding",brief:"A ferry is constrained to a dredged channel. You are sailing toward a crossing, current is setting you down-channel, and the ferry's bearing is changing slowly.",target:"Wait / cross astern",answer:1,coach:"Safe speed includes the space and time available to avoid impeding constrained traffic. A slower, delayed crossing is usually the cleanest signal.",factors:[["Visibility",1],["Traffic density",3],["Maneuvering room",4],["Current set",4]],hazards:["ferry track","current set","channel edge"],choices:[
+    {label:"Speed up and cross ahead under sail",speed:"best speed",score:25,detail:"Trying to win the crossing compresses the ferry's options and ignores the current set that can erase your margin."},
+    {label:"Slow outside the lane and cross astern",speed:"controlled",score:100,detail:"You avoid impeding the ferry, make your plan obvious, and give yourself room if the current sets you farther than expected."},
+    {label:"Hold course because sail has priority",speed:"unchanged",score:20,detail:"Sail priority is limited by narrow-channel and collision-avoidance duties. The constrained vessel needs you out of the way."}
+  ]},
+  {id:"night-background-lights",title:"Night traffic against shore lights",topic:"background light and early action",brief:"At night near a marina shoreline, background lights make a vessel's aspect hard to read. You see intermittent red and white, range is closing, and your crew cannot agree on whether it is anchored or crossing.",target:"Slow until identified",answer:0,coach:"Rule 6 names background light as a speed factor. When the traffic picture is uncertain at night, slow early, improve lookout, and avoid making a close crossing until the aspect is clear.",factors:[["Visibility",3],["Traffic density",3],["Background light",5],["Stopping distance",4]],hazards:["shore lights","uncertain aspect","closing range"],choices:[
+    {label:"Slow, assign two lookouts, and avoid crossing ahead",speed:"2-3 kt",score:100,detail:"You buy time to identify lights, bearings, and movement before committing to a crossing."},
+    {label:"Assume it is anchored and pass close",speed:"4 kt",score:30,detail:"Uncertain lights should not be treated as harmless. A close pass can become a collision or wake hazard quickly."},
+    {label:"Turn off deck lights and keep full speed",speed:"full",score:15,detail:"Reducing glare can help lookout, but keeping speed with an uncertain contact removes stopping and decision margin."}
+  ]}
+];
 const RULES_KEY="asa101.rulesGame.v1", LOG_KEY="asa101.logbook.v1";
 const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
 let G={order:[],i:0,right:0,streak:0,missed:[],picked:false,mode:"practice",recorded:false};
-let watchIndex=0, selectedWatch=null;
+let watchIndex=0, selectedWatch=null, speedIndex=0, selectedSpeed=null;
 let rulesStore=loadRules();
 function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
-function loadRules(){try{const saved=JSON.parse(localStorage.getItem(RULES_KEY)||"{}");return saved&&typeof saved==="object"?Object.assign({runs:[],misses:{},latest:null},saved):{runs:[],misses:{},latest:null}}catch(err){return{runs:[],misses:{},latest:null}}}
+function loadRules(){try{const saved=JSON.parse(localStorage.getItem(RULES_KEY)||"{}");return saved&&typeof saved==="object"?Object.assign({runs:[],watchRuns:[],speedRuns:[],speedWeak:{},misses:{},latest:null},saved):{runs:[],watchRuns:[],speedRuns:[],speedWeak:{},misses:{},latest:null}}catch(err){return{runs:[],watchRuns:[],speedRuns:[],speedWeak:{},misses:{},latest:null}}}
 function saveRules(){try{localStorage.setItem(RULES_KEY,JSON.stringify(rulesStore))}catch(err){}}
 function watchRuns(){return Array.isArray(rulesStore.watchRuns)?rulesStore.watchRuns:[]}
 function watchBest(){return watchRuns().reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0)}
 function addWatchMiss(id,title){rulesStore.misses=rulesStore.misses&&typeof rulesStore.misses==="object"?rulesStore.misses:{};rulesStore.misses[id]=Number(rulesStore.misses[id]||0)+1;rulesStore.latestWatchMiss={id,title,date:new Date().toISOString()}}
+function speedRuns(){return Array.isArray(rulesStore.speedRuns)?rulesStore.speedRuns:[]}
+function speedBest(){return speedRuns().reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0)}
+function speedWeakCount(){return rulesStore.speedWeak&&typeof rulesStore.speedWeak==="object"?Object.keys(rulesStore.speedWeak).length:0}
+function addSpeedWeak(topic,scene,choice){
+  rulesStore.misses=rulesStore.misses&&typeof rulesStore.misses==="object"?rulesStore.misses:{};
+  rulesStore.speedWeak=rulesStore.speedWeak&&typeof rulesStore.speedWeak==="object"?rulesStore.speedWeak:{};
+  const key="safe speed - "+topic;
+  const current=rulesStore.speedWeak[key]&&typeof rulesStore.speedWeak[key]==="object"?rulesStore.speedWeak[key]:{count:0,topic:key};
+  current.count=Number(current.count)||0;
+  current.count++;
+  current.title=scene.title;
+  current.lastMissed=new Date().toISOString();
+  current.sample=choice.label;
+  current.why=scene.coach;
+  rulesStore.speedWeak[key]=current;
+  rulesStore.misses[key]=Number(rulesStore.misses[key]||0)+1;
+}
 function watchSvg(scene,selected){
   const choiceColors=["#2f7d57","#ad5b2b","#146a8c"];
   const trackColor={own:"#146a8c",contact:"#ad5b2b"};
@@ -236,11 +294,65 @@ function saveLatestWatchToLogbook(){
   logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Rules watch simulator",location:"Browser collision-risk practice",hours:0,weather:"",confidence:latest.pct>=85?4:latest.pct>=65?3:2,skills:["collision avoidance","navigation rules","proper lookout","safe speed"],notes:"Collision-risk watch: "+latest.title+" - chose "+latest.choice+" for "+latest.pct+"%.",next:latest.ok?"Repeat with a different scene and explain the rule, risk, and action aloud.":"Review lookout, CPA, safe speed, and early substantial action before the next watch run."});
   try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("watchFeedback").innerHTML+="<p><strong>Saved latest watch run to local logbook.</strong></p>";if(window.va)window.va("event","rules_watch_logbook",{pct:latest.pct})}catch(err){document.getElementById("watchFeedback").innerHTML+="<p>Could not save watch run to the logbook in this browser.</p>"}
 }
+function speedSvg(scene,selected){
+  const factorColors=["#2f7d57","#c8a646","#ad5b2b","#9d3f32","#7f2e2e"];
+  const selectedChoice=selected===null?null:scene.choices[selected];
+  const speedLabel=selectedChoice?selectedChoice.speed:scene.target;
+  const score=selectedChoice?selectedChoice.score:0;
+  return '<svg width="100%" viewBox="0 0 680 360" role="img" aria-label="Safe speed lab">'+
+    '<rect x="0" y="0" width="680" height="360" rx="12" fill="#dceff5"></rect>'+
+    '<path d="M0,286 C88,258 150,282 234,246 C320,208 386,244 472,210 C564,176 604,188 680,152 L680,360 L0,360 Z" fill="#d5c28a" stroke="#927e56" stroke-width="2"></path>'+
+    '<path d="M58,78 C152,112 236,136 330,152 C430,170 520,170 624,150" fill="none" stroke="#f7fbff" stroke-width="18" opacity=".65"></path>'+
+    '<path d="M84,240 C160,202 254,190 360,188 C466,186 548,156 606,104" fill="none" stroke="#146a8c" stroke-width="6" stroke-linecap="round"></path>'+
+    '<path d="M84,240 C160,202 254,190 360,188 C466,186 548,156 606,104" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="8 8" opacity=".7"></path>'+
+    '<polygon points="352,176 378,190 350,204" fill="#146a8c"></polygon><text x="384" y="199" fill="#1f2e36" font-size="13">you</text>'+
+    '<polygon points="500,132 524,118 522,146" fill="#ad5b2b"></polygon><polygon points="214,210 236,196 234,224" fill="#ad5b2b" opacity=".72"></polygon>'+
+    '<rect x="24" y="20" width="214" height="92" rx="10" fill="rgba(255,255,255,.86)" stroke="#b8ced7"></rect>'+
+    '<text x="40" y="45" fill="#1f2e36" font-size="13">Target: '+esc(scene.target)+'</text><text x="40" y="68" fill="#1f2e36" font-size="13">Chosen: '+esc(speedLabel)+'</text><text x="40" y="91" fill="#1f2e36" font-size="13">Score: '+score+'%</text>'+
+    scene.hazards.map(function(label,i){return '<rect x="'+(458+i*58)+'" y="'+(34+i*22)+'" width="48" height="18" rx="9" fill="#fff8e0" stroke="#c8a646"></rect><text x="'+(482+i*58)+'" y="'+(48+i*22)+'" text-anchor="middle" fill="#5d4c1a" font-size="10">'+esc(label.split(" ")[0])+'</text>'}).join("")+
+    '<rect x="272" y="222" width="366" height="102" rx="10" fill="rgba(255,255,255,.86)" stroke="#b8ced7"></rect>'+
+    scene.factors.map(function(row,i){const level=Math.max(1,Math.min(5,Number(row[1])||1)), color=factorColors[level-1], y=244+i*19;return '<text x="290" y="'+y+'" fill="#1f2e36" font-size="12">'+esc(row[0])+'</text><rect x="426" y="'+(y-11)+'" width="166" height="9" rx="5" fill="#e8f2f5"></rect><rect x="426" y="'+(y-11)+'" width="'+(level*33)+'" height="9" rx="5" fill="'+color+'"></rect>'}).join("")+
+    scene.choices.map(function(choice,i){const active=selected===i;return '<circle cx="'+(336+i*48)+'" cy="338" r="'+(active?15:12)+'" fill="'+(i===scene.answer?"#2f7d57":"#ad5b2b")+'" opacity="'+(selected===null||active?".95":".25")+'"></circle><text x="'+(336+i*48)+'" y="343" fill="#fff" font-size="12" text-anchor="middle">'+String.fromCharCode(65+i)+'</text>'}).join("")+
+    '<text x="278" y="30" fill="#1f2e36" font-size="13">safe speed = time, space, and stopping distance</text></svg>';
+}
+function renderSpeedLab(){
+  const scene=SPEED[speedIndex%SPEED.length], runs=speedRuns(), latest=runs[0]||null;
+  document.getElementById("speedRunBox").textContent=runs.length;
+  document.getElementById("speedScenarioBox").textContent=(speedIndex%SPEED.length+1)+"/"+SPEED.length;
+  document.getElementById("speedBestBox").textContent=speedBest()+"%";
+  document.getElementById("speedLatestBox").textContent=latest?latest.pct+"%":"-";
+  document.getElementById("speedWeakBox").textContent=speedWeakCount();
+  document.getElementById("speedChart").innerHTML=speedSvg(scene,selectedSpeed);
+  document.getElementById("speedChoices").innerHTML=scene.choices.map(function(choice,i){const klass=selectedSpeed===null?"choice":"choice "+(i===scene.answer?"ok":i===selectedSpeed?"no":"");return "<button class='"+klass+"' onclick='pickSpeed("+i+")'"+(selectedSpeed!==null?" disabled":"")+"><strong>"+String.fromCharCode(65+i)+". "+esc(choice.label)+"</strong><br><span class='mini'>"+esc(choice.detail)+"</span></button>"}).join("");
+  if(selectedSpeed===null)document.getElementById("speedFeedback").innerHTML="<strong>"+esc(scene.title)+"</strong><p>"+esc(scene.brief)+"</p>";
+}
+function pickSpeed(i){
+  const scene=SPEED[speedIndex%SPEED.length], choice=scene.choices[i], ok=i===scene.answer;
+  selectedSpeed=i;
+  const run={date:new Date().toISOString(),scenario:scene.id,title:scene.title,choice:choice.label,speed:choice.speed,pct:choice.score,ok:ok,misses:ok?[]:["safe speed - "+scene.topic],factors:scene.factors.map(function(row){return row[0]+": "+row[1]+"/5"})};
+  rulesStore.speedRuns=[run].concat(speedRuns()).slice(0,12);
+  if(!ok)addSpeedWeak(scene.topic,scene,choice);
+  saveRules();
+  document.getElementById("speedFeedback").innerHTML="<strong>"+choice.score+"% - "+(ok?"Conservative speed call.":"Speed plan needs more margin.")+"</strong><p>"+esc(choice.detail)+"</p><p>"+esc(scene.coach)+"</p>";
+  renderSavedRules();
+  renderSpeedLab();
+  if(window.va)window.va("event","rules_safe_speed_run",{scenario:scene.id,pct:choice.score});
+}
+function nextSpeedScenario(){speedIndex=(speedIndex+1)%SPEED.length;selectedSpeed=null;renderSpeedLab()}
+function saveLatestSpeedToLogbook(){
+  const latest=speedRuns()[0];
+  if(!latest){document.getElementById("speedFeedback").innerHTML="<strong>Run a safe-speed scene first.</strong>";return}
+  let logs=[];
+  try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}
+  logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Rules safe speed lab",location:"Browser Rule 6 practice",hours:0,weather:"",confidence:latest.pct>=85?4:latest.pct>=65?3:2,skills:["safe speed","navigation rules","collision avoidance","lookout"],notes:"Safe speed lab: "+latest.title+" - chose "+latest.choice+" ("+latest.speed+") for "+latest.pct+"%.",next:latest.ok?"Run a different safe-speed scene and explain the limiting factor aloud.":"Review visibility, traffic density, maneuvering room, background light, wind/current, and stopping distance before the next speed scene."});
+  try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("speedFeedback").innerHTML+="<p><strong>Saved latest safe-speed run to local logbook.</strong></p>";if(window.va)window.va("event","rules_safe_speed_logbook",{pct:latest.pct})}catch(err){document.getElementById("speedFeedback").innerHTML+="<p>Could not save safe-speed run to the logbook in this browser.</p>"}
+}
 function topWeak(){return Object.entries(rulesStore.misses||{}).sort((a,b)=>b[1]-a[1]).map(([topic,count])=>({topic,count}))}
 function bestRules(){return (rulesStore.runs||[]).reduce((max,run)=>Math.max(max,Number(run.pct)||0),0)}
-function renderSavedRules(){const runs=Array.isArray(rulesStore.runs)?rulesStore.runs:[], best=bestRules(), weak=topWeak();document.getElementById("runsBox").textContent=runs.length;document.getElementById("bestBox").textContent=runs.length?best+"%":"-";document.getElementById("weakTopicBox").textContent=weak[0]?weak[0].topic:"-";document.getElementById("rulesReview").innerHTML=[
+function renderSavedRules(){const runs=Array.isArray(rulesStore.runs)?rulesStore.runs:[], speed=speedRuns(), best=bestRules(), weak=topWeak();document.getElementById("runsBox").textContent=runs.length;document.getElementById("watchRunBox").textContent=watchRuns().length;document.getElementById("speedRunBox").textContent=speed.length;document.getElementById("bestBox").textContent=runs.length?best+"%":"-";document.getElementById("weakTopicBox").textContent=weak[0]?weak[0].topic:"-";document.getElementById("rulesReview").innerHTML=[
   ["Latest run",runs[0]?runs[0].right+"/"+runs[0].total+" ("+runs[0].pct+"%) "+runs[0].mode:"No saved rules run yet"],
   ["Watch simulator",watchRuns().length?watchRuns().length+" runs, "+watchBest()+"% best":"No watch runs yet"],
+  ["Safe speed lab",speed.length?speed.length+" runs, "+speedBest()+"% best, "+speedWeakCount()+" weak speed calls":"No safe speed runs yet"],
   ["Weak topic",weak[0]?esc(weak[0].topic)+" - "+weak[0].count+" miss"+(weak[0].count===1?"":"es"):"No saved misses yet"],
   ["Best score",runs.length?best+"%":"-"]
 ].map(item=>"<div class='card'><h3 style='margin-top:0'>"+item[0]+"</h3><p>"+item[1]+"</p></div>").join("")}
@@ -250,10 +362,10 @@ function startHard(){const hard=SCENARIOS.filter(s=>s[6]);G={order:shuffle(hard)
 function startWeak(){const weak=topWeak().slice(0,3).map(w=>w.topic), pool=weak.length?SCENARIOS.filter(s=>weak.includes(s[0])):SCENARIOS.filter(s=>s[6]);G={order:shuffle(pool).slice(0,Math.min(12,pool.length)).map(itemFrom),i:0,right:0,streak:0,missed:[],picked:false,mode:"weak review",recorded:false};paint()}
 function recordRun(){if(G.recorded||!G.order.length)return;G.recorded=true;const pct=Math.round(G.right/G.order.length*100), topics={};G.order.forEach(item=>{topics[item.topic]=(topics[item.topic]||0)+1});G.missed.forEach(m=>{rulesStore.misses[m.topic]=(Number(rulesStore.misses[m.topic])||0)+1});const run={date:new Date().toISOString(),mode:G.mode,right:G.right,total:G.order.length,pct,misses:G.missed.length,topics,weak:G.missed.map(m=>m.topic)};rulesStore.runs=[run].concat(Array.isArray(rulesStore.runs)?rulesStore.runs:[]).slice(0,20);rulesStore.latest=run;saveRules();renderSavedRules();if(window.va)window.va("event","rules_game_recorded",{mode:G.mode,pct,misses:G.missed.length})}
 function saveRulesToLogbook(){const latest=rulesStore.latest;if(!latest){document.getElementById("stage").insertAdjacentHTML("beforeend","<div class='callout'>Finish a rules run first, then save it to your logbook.</div>");return;}let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}const weak=topWeak().slice(0,3).map(w=>w.topic);logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Rules game",location:"Browser rules practice",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round(latest.pct/20))),skills:["navigation rules","right of way","navigation lights","sound signals"],notes:"Rules game "+latest.mode+": "+latest.right+"/"+latest.total+" ("+latest.pct+"%). Weak topics: "+(weak.join(", ")||"none saved")+".",next:latest.pct>=80?"Run a hard mix and explain each answer aloud.":"Run weak review and reread the linked lessons for missed topics."});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("stage").insertAdjacentHTML("beforeend","<div class='callout'>Saved latest rules run to local logbook.</div>");if(window.va)window.va("event","rules_saved_to_logbook",{pct:latest.pct});}catch(err){document.getElementById("stage").insertAdjacentHTML("beforeend","<div class='callout'>Could not save to logbook in this browser.</div>")}}
-function resetRulesProgress(){if(!confirm("Clear saved rules-game progress in this browser?"))return;rulesStore={runs:[],watchRuns:[],misses:{},latest:null};saveRules();renderSavedRules();paint();renderWatchLab()}
+function resetRulesProgress(){if(!confirm("Clear saved rules-game progress in this browser?"))return;rulesStore={runs:[],watchRuns:[],speedRuns:[],speedWeak:{},misses:{},latest:null};saveRules();renderSavedRules();paint();renderWatchLab();renderSpeedLab()}
 function paint(){document.getElementById("modeBox").textContent=G.mode;document.getElementById("scoreBox").textContent=G.order.length?G.right+"/"+G.i:"-";document.getElementById("qBox").textContent=G.order.length?Math.min(G.i+1,G.order.length)+"/"+G.order.length:"-";document.getElementById("streakBox").textContent=G.streak;renderSavedRules();if(!G.order.length){document.getElementById("stage").innerHTML="<p>Start a run. Each answer includes the rule habit and a link back to the relevant lesson.</p>";return}if(G.i>=G.order.length){recordRun();const pct=Math.round(G.right/G.order.length*100);document.getElementById("stage").innerHTML="<div class='callout'><strong>Finished: "+G.right+"/"+G.order.length+" ("+pct+"%).</strong> "+(pct>=80?"Good run.":"Retake after reviewing misses.")+"</div>"+(G.missed.length?"<h2>Misses</h2>"+G.missed.map(m=>"<div class='card'><span class='pill'>"+esc(m.topic)+"</span><p><strong>"+esc(m.q)+"</strong></p><p>Answer: "+esc(m.answer)+"</p><p class='mini'>"+esc(m.why)+" <a href='"+m.link+"'>Review lesson</a></p></div>").join(""):"<p>No misses.</p>");return}const it=G.order[G.i];document.getElementById("stage").innerHTML="<span class='pill'>"+esc(it.topic)+"</span><h2 style='margin-top:8px'>"+esc(it.q)+"</h2>"+it.o.map((o,i)=>"<button class='choice' onclick='answer("+i+")'>"+esc(o)+"</button>").join("")}
 function answer(i){if(G.picked)return;G.picked=true;const it=G.order[G.i],ok=i===it.a;if(ok){G.right++;G.streak++}else{G.streak=0;G.missed.push({topic:it.topic,q:it.q,answer:it.o[it.a],why:it.why,link:it.link})}[...document.querySelectorAll(".choice")].forEach((b,j)=>{if(j===it.a)b.classList.add("ok");else if(j===i)b.classList.add("no");b.disabled=true});const fb=document.createElement("div");fb.className="callout";fb.innerHTML=(ok?"Correct. ":"Review this. ")+esc(it.why)+" <a href='"+it.link+"'>Review lesson</a>";document.getElementById("stage").appendChild(fb);const next=document.createElement("button");next.className="btn";next.textContent=G.i+1>=G.order.length?"Finish run":"Next scenario";next.onclick=()=>{G.i++;G.picked=false;paint()};document.getElementById("stage").appendChild(next);document.getElementById("scoreBox").textContent=G.right+"/"+(G.i+1);document.getElementById("streakBox").textContent=G.streak}
-paint();renderWatchLab();
+paint();renderWatchLab();renderSpeedLab();
 </script>
 <!-- Offline support -->
 <script>
