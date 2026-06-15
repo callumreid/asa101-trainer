@@ -246,7 +246,7 @@ function collectSafetyWeak(map){
 }
 function collectRuns(map,key,source,area,href){
   const saved=readJson(key,{});
-  const runs=[saved.runs,saved.sessions,saved.lineRuns,saved.handlingRuns,saved.decisionRuns,saved.labRuns,saved.controlRuns,saved.sequenceRuns,saved.skillRuns,saved.checkoffRuns,saved.simRuns,saved.maneuverRuns,saved.secureRuns,saved.harborRuns,saved.mooringRuns,saved.anchorRuns,saved.routeRuns,saved.symbolRuns,saved.watchRuns,saved.bearingRuns,saved.speedRuns,saved.skyRuns,saved.briefRuns,saved.methodRuns,saved.recoveryRuns,saved.faultRuns,saved.callRuns,saved.hotspotRuns,saved.composeRuns,saved.listenRuns,saved.tacticRuns,saved.legalRuns,saved.emergencyRuns,saved.vdsRuns,saved.shiftRuns,saved.diagnosticRuns,saved.fuelingRuns,saved.propRuns].filter(Array.isArray).flat();
+  const runs=[saved.runs,saved.sessions,saved.lineRuns,saved.handlingRuns,saved.decisionRuns,saved.labRuns,saved.controlRuns,saved.sequenceRuns,saved.timelineRuns,saved.skillRuns,saved.checkoffRuns,saved.simRuns,saved.maneuverRuns,saved.secureRuns,saved.harborRuns,saved.mooringRuns,saved.anchorRuns,saved.routeRuns,saved.symbolRuns,saved.watchRuns,saved.bearingRuns,saved.speedRuns,saved.skyRuns,saved.briefRuns,saved.methodRuns,saved.recoveryRuns,saved.faultRuns,saved.callRuns,saved.hotspotRuns,saved.composeRuns,saved.listenRuns,saved.tacticRuns,saved.legalRuns,saved.emergencyRuns,saved.vdsRuns,saved.shiftRuns,saved.diagnosticRuns,saved.fuelingRuns,saved.propRuns].filter(Array.isArray).flat();
   collectRunArray(map,key,runs,source,area,href);
 }
 function collectRunArray(map,idPrefix,runs,source,area,href){
@@ -296,6 +296,7 @@ function collectAllRepairs(){
   collectWeakMap(map,"asa101.knotLab.v1","Knot trainer","handling","/knots");
   collectWeakMap(map,"asa101.terms.v1","Sailing-term hotspot trainer","handling","/sailing-terms");
   collectWeakMap(map,"asa101.weather.v1","Weather trainer","planning","/weather-trainer");
+  collectWeakObject(map,readJson("asa101.weather.v1",{}).timelineWeak||{},"Weather forecast timeline","planning","/weather-trainer#forecast-timeline","weather-timeline");
   collectWeakMap(map,"asa101.floatplan.v1","Float-plan route planner","planning","/float-plan");
   collectWeakMap(map,"asa101.crewRoles.v1","Crew-role call simulator","planning","/crew-roles");
   collectWeakMap(map,"asa101.tidesCurrents.v1","Tides and currents","planning","/tides-currents");
