@@ -32,7 +32,7 @@
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/course-plan#learning-resource","url":"https://sailingtrainer.com/course-plan","name":"ASA 101 Learning Plan - Step-by-Step Sailing Study Roadmap","headline":"ASA 101 Learning Plan - Step-by-Step Sailing Study Roadmap","description":"A saved ASA 101 learning roadmap for weekend, one-week, or four-week study with cockpit line-handling, dockline and fender setup, winch safety, a Sail Day run sheet, Today plan, Start Here placement, go/no-go skipper decisions, an adaptive daily skipper brief, review queue, drill-library reps, missed tests, mistake-clinic symptoms, vessel safety check, flashcards, safety practice, auxiliary power, simulator instructor gate exams, simulator missions and maneuver reps, and logbook gaps.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Course","about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"ASA 101 sail day checklist"},{"@type":"Thing","name":"ASA 101 daily plan"},{"@type":"Thing","name":"basic keelboat sailing"},{"@type":"Thing","name":"sailing study plan"},{"@type":"Thing","name":"sailing placement"},{"@type":"Thing","name":"cockpit line handling"},{"@type":"Thing","name":"dockline and fender setup"},{"@type":"Thing","name":"spring lines"},{"@type":"Thing","name":"winch safety"},{"@type":"Thing","name":"go/no-go sailing decisions"},{"@type":"Thing","name":"daily skipper brief"},{"@type":"Thing","name":"daily sailing review"},{"@type":"Thing","name":"sailing drill library"},{"@type":"Thing","name":"simulator instructor mode"},{"@type":"Thing","name":"simulator maneuver reps"},{"@type":"Thing","name":"sailing troubleshooting"},{"@type":"Thing","name":"vessel safety check"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/course-plan#learning-resource","url":"https://sailingtrainer.com/course-plan","name":"ASA 101 Learning Plan - Step-by-Step Sailing Study Roadmap","headline":"ASA 101 Learning Plan - Step-by-Step Sailing Study Roadmap","description":"A saved ASA 101 learning roadmap for weekend, one-week, or four-week study with cockpit line-handling, dockline and fender setup, winch safety, a Sail Day run sheet, Today plan, Start Here placement, go/no-go skipper decisions, an adaptive daily skipper brief, review queue, drill-library reps, missed tests, mistake-clinic symptoms, vessel safety check, typed flashcard recall, safety practice, auxiliary power, simulator instructor gate exams, simulator missions and maneuver reps, and logbook gaps.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Course","about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"ASA 101 sail day checklist"},{"@type":"Thing","name":"ASA 101 daily plan"},{"@type":"Thing","name":"basic keelboat sailing"},{"@type":"Thing","name":"sailing study plan"},{"@type":"Thing","name":"sailing placement"},{"@type":"Thing","name":"typed recall practice"},{"@type":"Thing","name":"cockpit line handling"},{"@type":"Thing","name":"dockline and fender setup"},{"@type":"Thing","name":"spring lines"},{"@type":"Thing","name":"winch safety"},{"@type":"Thing","name":"go/no-go sailing decisions"},{"@type":"Thing","name":"daily skipper brief"},{"@type":"Thing","name":"daily sailing review"},{"@type":"Thing","name":"sailing drill library"},{"@type":"Thing","name":"simulator instructor mode"},{"@type":"Thing","name":"simulator maneuver reps"},{"@type":"Thing","name":"sailing troubleshooting"},{"@type":"Thing","name":"vessel safety check"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -103,7 +103,7 @@
 
 <section class="card">
   <h2 style="margin-top:0">Today&apos;s review queue</h2>
-  <p class="mini">A short daily loop from saved progress: written misses, mistake-clinic symptoms, vessel-check misses, due flashcards, weak simulator skipper decisions, safety/emergency practice, handling reps, and logbook reflection. Checkoffs reset each local day.</p>
+  <p class="mini">A short daily loop from saved progress: written misses, mistake-clinic symptoms, vessel-check misses, due flashcards, weak typed recall, weak simulator skipper decisions, safety/emergency practice, handling reps, and logbook reflection. Checkoffs reset each local day.</p>
   <div id="dailyReviewStage"></div>
 </section>
 
@@ -194,7 +194,8 @@ function savedRouteSnapshot(){
   const skipperRuns=Array.isArray(skipperChallenge.runs)?skipperChallenge.runs:[];
   const latestSkipper=skipperChallenge.latestRun||skipperRuns[0]||null;
   const flashcards=readJson("asa101.flashcards.v1",{});
-  const flashRecords=flashcards&&typeof flashcards==="object"?Object.values(flashcards):[];
+  const flashRecords=flashcards&&typeof flashcards==="object"?Object.keys(flashcards).filter(function(key){return !key.startsWith("_")&&flashcards[key]&&typeof flashcards[key]==="object"}).map(function(key){return flashcards[key]}):[];
+  const flashRecall=readJson("asa101.flashRecall.v1",{}), flashRecallRuns=Array.isArray(flashRecall.runs)?flashRecall.runs:[], flashRecallWeak=flashRecall.weak&&typeof flashRecall.weak==="object"?flashRecall.weak:{};
   const points=readJson("asa101.pointsOfSail.v1",{});
   const trim=readJson("asa101.sailTrim.v1",{});
   const rigging=readJson("asa101.rigging.v1",{});
@@ -334,6 +335,9 @@ function savedRouteSnapshot(){
     weakWrittenMisses:weakWritten?weakWritten.missed:0,
     flashStarted:flashRecords.length,
     flashDue:flashRecords.filter(function(card){return Number(card.due||0)<=Date.now()}).length,
+    flashRecallRuns:flashRecallRuns.length,
+    flashRecallBest:bestPct(flashRecallRuns),
+    flashRecallWeak:countObject(flashRecallWeak),
     knotClean:knotRatings.filter(function(v){return v==="clean"}).length,
     knotReps:knotRatings.filter(function(v){return v==="rep"}).length,
     knotRuns:knotRuns.length,
@@ -537,7 +541,9 @@ function dailyReviewItems(){
   else if(p.simRuns<2||p.simBest<80)items.push({id:"simulator-mission",title:"Run one simulator mission",why:"Course-gate missions connect wind, trim, current, reefing, traffic, and rules under light pressure.",href:"/simulator"});
   if(p.skipperRuns>0&&(p.skipperLatest<80||p.skipperLatestMisses>0))items.push({id:"skipper-challenge-repair",title:"Repair skipper challenge misses",why:"Latest mixed challenge is "+p.skipperLatest+"% with "+p.skipperLatestMisses+" missed call"+(p.skipperLatestMisses===1?"":"s")+".",href:"/skipper-challenge"});
   else if(p.skipperRuns<1&&(p.testRuns>0||p.simRuns>0||p.dailyRuns>0))items.push({id:"skipper-challenge-run",title:"Run one mixed skipper challenge",why:"Use a short visual capstone to interleave weather, traffic, trim, docking, safety, VHF, and crew-overboard decisions.",href:"/skipper-challenge"});
-  if(p.flashDue>0)items.push({id:"flashcards-due",title:"Clear due flashcards",why:p.flashDue+" flashcard records are due or overdue for spaced recall.",href:"/flashcards"});
+  if(p.flashRecallWeak>0)items.push({id:"flash-recall-repair",title:"Repair typed flashcard recall",why:p.flashRecallWeak+" typed recall card"+(p.flashRecallWeak===1?" needs":"s need")+" a passing written answer before the deck counts them as settled.",href:"/flashcards#recallSprint"});
+  else if(p.flashDue>0)items.push({id:"flashcards-due",title:"Clear due flashcards",why:p.flashDue+" flashcard records are due or overdue for spaced recall. Follow with a typed sprint in the same category.",href:"/flashcards"});
+  else if(p.flashRecallRuns<1&&(p.flashStarted>=10||p.testRuns>0||p.dailyRuns>0))items.push({id:"flash-recall-sprint",title:"Run a typed flashcard sprint",why:"Spaced cards have started; add a typed answer sprint so terms and rules are produced from memory.",href:"/flashcards#recallSprint"});
   else if(p.flashStarted<20)items.push({id:"flashcards-base",title:"Build flashcard recall",why:"Start the flashcard deck so terms, rules, safety, and knots come back without rereading.",href:"/flashcards"});
   if(p.safetyBest<80||p.vdsRuns<1||p.emergencyRuns<2)items.push({id:"safety-emergency",title:"Run one safety emergency rep",why:"Emergency sequence and visual distress signal practice should be automatic before the boat is busy.",href:"/safety"});
   if(p.auxChecks<8||p.auxRuns<2||p.auxBest<80||p.auxPropRuns<1||p.auxPropBest<80)items.push({id:"aux-power-rep",title:"Run one auxiliary-power rep",why:"Engine, prop-safety, and shift habits should be slow and automatic before the dock is busy.",href:"/auxiliary-power"});

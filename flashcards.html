@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ASA 101 Flashcards - Sailing Terms, Rules, Safety, Weather, Knots</title>
-<meta name="description" content="Free ASA 101 flashcards with spaced review, category mastery, due forecast, hard/good/easy grading, sailing terms, rules, navigation, safety, weather, docking, anchoring, VHF, and knots.">
+<title>ASA 101 Flashcards - Typed Recall Sprint for Sailing Terms and Rules</title>
+<meta name="description" content="Free ASA 101 flashcards with spaced review, typed recall sprint, weak-card tracking, category mastery, due forecast, hard/good/easy grading, sailing terms, rules, navigation, safety, weather, docking, anchoring, VHF, and knots.">
 <link rel="canonical" href="https://sailingtrainer.com/flashcards">
 <meta property="og:title" content="ASA 101 Flashcards">
-<meta property="og:description" content="Spaced-review sailing flashcards with category mastery for ASA 101 terms, rules, aids, safety, weather, docking, anchoring, VHF, and knots.">
+<meta property="og:description" content="Spaced-review sailing flashcards with typed recall sprint, weak-card tracking, and category mastery for ASA 101 terms, rules, aids, safety, weather, docking, anchoring, VHF, and knots.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ASA 101 Flashcards">
-<meta name="twitter:description" content="Spaced-review sailing flashcards with hard/good/easy grading and category mastery.">
+<meta name="twitter:description" content="Spaced-review sailing flashcards with hard/good/easy grading, typed recall sprint, weak-card tracking, and category mastery.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -29,10 +29,17 @@
 <link rel="apple-touch-icon" href="/icon-192.png">
 <meta name="apple-mobile-web-app-title" content="Sailing Trainer">
 <link rel="stylesheet" href="/site.css">
+<style>
+.recall-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.recall-answer{width:100%;box-sizing:border-box;min-height:130px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit}
+.keyword-row{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.keyword-hit{border-color:var(--accent2);color:var(--accent2);background:rgba(47,125,87,.10)}
+.keyword-miss{border-color:var(--border);color:var(--muted)}
+</style>
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/flashcards#learning-resource","url":"https://sailingtrainer.com/flashcards","name":"ASA 101 Flashcards - Sailing Terms, Rules, Safety, Weather, Knots","headline":"ASA 101 Flashcards - Sailing Terms, Rules, Safety, Weather, Knots","description":"Free ASA 101 flashcards with spaced review, category mastery, due forecast, hard/good/easy grading, sailing terms, boat parts, points of sail, right-of-way rules, navigation aids, safety gear, weather, docking, anchoring, VHF, and knots.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Flashcards","about":[{"@type":"Thing","name":"ASA 101 flashcards"},{"@type":"Thing","name":"basic keelboat sailing"},{"@type":"Thing","name":"sailing terminology"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/flashcards#learning-resource","url":"https://sailingtrainer.com/flashcards","name":"ASA 101 Flashcards - Typed Recall Sprint for Sailing Terms and Rules","headline":"ASA 101 Flashcards - Typed Recall Sprint for Sailing Terms and Rules","description":"Free ASA 101 flashcards with spaced review, typed recall sprint, weak-card tracking, category mastery, due forecast, hard/good/easy grading, sailing terms, boat parts, points of sail, right-of-way rules, navigation aids, safety gear, weather, docking, anchoring, VHF, and knots.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Flashcards","Practice activity"],"about":[{"@type":"Thing","name":"ASA 101 flashcards"},{"@type":"Thing","name":"typed recall practice"},{"@type":"Thing","name":"basic keelboat sailing"},{"@type":"Thing","name":"sailing terminology"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -58,7 +65,7 @@
 </header>
 <main>
 <h1>ASA 101 flashcards</h1>
-<p class="lead">Use active recall between practice tests. Cards you miss come back sooner; cards you know move out over longer intervals.</p>
+<p class="lead">Use active recall between practice tests. Cards you miss come back sooner; typed recall sprints make you produce the skipper answer before the deck shows the rubric.</p>
 
 <div class="statbar">
   <div class="stat"><span class="mini">Deck</span><b id="deckCount">0</b></div>
@@ -67,6 +74,9 @@
   <div class="stat"><span class="mini">Mature</span><b id="matureCount">0</b></div>
   <div class="stat"><span class="mini">Due 24h</span><b id="soonCount">0</b></div>
   <div class="stat"><span class="mini">Session</span><b id="sessionCount">0/0</b></div>
+  <div class="stat"><span class="mini">Recall runs</span><b id="recallRunCount">0</b></div>
+  <div class="stat"><span class="mini">Recall best</span><b id="recallBestCount">0%</b></div>
+  <div class="stat"><span class="mini">Weak recall</span><b id="recallWeakCount">0</b></div>
 </div>
 
 <section class="card">
@@ -75,12 +85,19 @@
     <select id="category" class="choice" style="width:auto;min-width:190px;margin:0" onchange="newSession()"></select>
     <button class="btn" onclick="newSession('due')">Due cards</button>
     <button class="btn secondary" onclick="newSession('cram')">Cram all</button>
+    <button class="btn secondary" onclick="startRecallSprint()">Typed recall sprint</button>
     <button class="btn secondary" onclick="resetCards()">Reset card memory</button>
   </div>
-  <p class="mini">Intervals are stored only in your browser. Use flashcards for fast vocabulary, then take the <a href="/practice-tests">practice tests</a> for exam-style recall.</p>
+  <p class="mini">Intervals and recall sprints are stored only in your browser. Use flashcards for fast vocabulary, then take the <a href="/practice-tests">practice tests</a> for exam-style recall.</p>
 </section>
 
 <section id="cardStage" class="card" aria-live="polite"></section>
+
+<section id="recallSprint" class="card" aria-live="polite">
+  <h2 style="margin-top:0">Typed recall sprint</h2>
+  <p class="mini">Type the answer from memory. The sprint scores keyword coverage, updates spaced-review intervals, saves weak recall cards under <code>asa101.flashRecall.v1</code>, and can export the latest sprint to your logbook.</p>
+  <div id="recallStage"></div>
+</section>
 
 <section class="card">
   <h2 style="margin-top:0">Category mastery</h2>
@@ -89,9 +106,9 @@
 
 <h2>How to use this deck</h2>
 <div class="grid">
-  <div class="card"><h3>Before class</h3><p>Cram all categories once, then switch to due cards. Keep going until rules, aids, safety, knots, and weather feel boring.</p></div>
-  <div class="card"><h3>Before the exam</h3><p>Do due cards, then a 50-question practice test. Any miss goes back into flashcards or the weak-area test mode.</p></div>
-  <div class="card"><h3>On the dock</h3><p>Use these prompts as verbal checks with a crewmate: one person asks, the other answers without looking.</p></div>
+  <div class="card"><h3>Before class</h3><p>Cram all categories once, then switch to due cards. Use one typed recall sprint for the fuzzy category before adding more content.</p></div>
+  <div class="card"><h3>Before the exam</h3><p>Do due cards, run a typed sprint, then take a 50-question practice test. Any miss becomes a weak card, written miss, or weak-area repair.</p></div>
+  <div class="card"><h3>On the dock</h3><p>Use typed sprint prompts as verbal checks with a crewmate: one person asks, the other gives the rule, risk, action, and margin.</p></div>
 </div>
 
 <h2>Primary references</h2>
@@ -100,6 +117,7 @@
   <li><a href="https://uscgboating.org/regulations/index.php?m=r">U.S. Coast Guard federal recreational boating requirements</a></li>
   <li><a href="https://www.weather.gov/marine/">NOAA / National Weather Service Marine Weather</a></li>
   <li><a href="https://boatus.org/study-guide/navigation-maneuvering/rules-of-the-road/">BoatUS Foundation rules of the road study guide</a></li>
+  <li><a href="https://ctl.wustl.edu/resources/using-retrieval-practice-to-increase-student-learning/">Washington University Center for Teaching and Learning - Using Retrieval Practice to Increase Student Learning</a></li>
 </ul>
 </main>
 <footer>
@@ -199,13 +217,20 @@ const CARDS=[
 ["Seamanship","Local knowledge","Charts, notices, harbor rules, instructors, and locals help identify hazards the test cannot teach.","Do not guess in unfamiliar water."]
 ];
 const KEY="asa101.flashcards.v1";
+const RECALL_KEY="asa101.flashRecall.v1";
+const LOG_KEY="asa101.logbook.v1";
 const intervals=[5*60*1000,4*60*60*1000,24*60*60*1000,3*24*60*60*1000,7*24*60*60*1000,14*24*60*60*1000,30*24*60*60*1000,60*24*60*60*1000];
-let memory={};
+const STOP_WORDS={aboard:true,about:true,above:true,after:true,again:true,against:true,also:true,answer:true,basic:true,because:true,before:true,being:true,between:true,boat:true,boats:true,brief:true,check:true,common:true,course:true,deck:true,does:true,down:true,each:true,early:true,even:true,feel:true,first:true,from:true,good:true,have:true,into:true,keeps:true,line:true,lines:true,means:true,more:true,most:true,must:true,normal:true,other:true,practice:true,required:true,safe:true,safety:true,sailing:true,should:true,side:true,small:true,that:true,their:true,then:true,there:true,they:true,this:true,through:true,under:true,used:true,usually:true,when:true,where:true,while:true,with:true,your:true};
+let memory={}, recallStore=loadRecallStore();
 let session=[], pos=0, shown=false, mode="due", sessionStats={again:0,hard:0,good:0,easy:0};
+let recallSession=null;
 try{memory=JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch(err){memory={};}
 const idOf=c=>c[0]+"::"+c[1];
 const esc=s=>String(s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]));
 const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+function emptyRecallStore(){return{runs:[],weak:{},latest:null}}
+function loadRecallStore(){try{const saved=JSON.parse(localStorage.getItem(RECALL_KEY)||"{}");if(!saved||typeof saved!=="object")return emptyRecallStore();return{runs:Array.isArray(saved.runs)?saved.runs:[],weak:saved.weak&&typeof saved.weak==="object"?saved.weak:{},latest:saved.latest||null}}catch(err){return emptyRecallStore()}}
+function saveRecallStore(){try{localStorage.setItem(RECALL_KEY,JSON.stringify(recallStore));}catch(err){}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(memory));}catch(err){}}
 function record(card){return memory[idOf(card)]||{stage:0,right:0,wrong:0,due:0,last:0,lastGrade:"new"};}
 function categories(){return ["All"].concat([...new Set(CARDS.map(c=>c[0]))].sort());}
@@ -213,11 +238,29 @@ function setupCategories(){document.getElementById("category").innerHTML=categor
 function filtered(){const cat=document.getElementById("category").value;return cat==="All"?CARDS:CARDS.filter(c=>c[0]===cat);}
 function newSession(nextMode){mode=nextMode||mode;const now=Date.now();let deck=filtered();if(mode==="due")deck=deck.filter(c=>record(c).due<=now);if(!deck.length)deck=filtered();session=shuf(deck);pos=0;shown=false;sessionStats={again:0,hard:0,good:0,easy:0};paint();}
 function score(known){gradeCard(known?"good":"again")}
-function gradeCard(quality){if(!session.length)return;const card=session[pos], id=idOf(card), rec=record(card), now=Date.now();sessionStats[quality]=(sessionStats[quality]||0)+1;if(quality==="again"){rec.stage=0;rec.wrong++;rec.due=now+intervals[0];}else if(quality==="hard"){rec.stage=Math.max(1,Math.min(2,rec.stage));rec.right++;rec.due=now+intervals[1];}else if(quality==="easy"){rec.stage=Math.min(intervals.length-1,rec.stage+3);rec.right++;rec.due=now+intervals[rec.stage];}else{rec.stage=Math.min(intervals.length-1,rec.stage+1);rec.right++;rec.due=now+intervals[rec.stage];}rec.last=now;rec.lastGrade=quality;memory[id]=rec;save();pos++;shown=false;paint()}
-function resetCards(){if(!confirm("Reset flashcard progress stored in this browser?"))return;memory={};save();newSession("cram");}
-function paintStats(){const now=Date.now(), soon=now+24*60*60*1000, deck=filtered();const known=deck.filter(c=>record(c).stage>=3).length;const mature=deck.filter(c=>record(c).stage>=5).length;const due=deck.filter(c=>record(c).due<=now).length;const dueSoon=deck.filter(c=>{const dueAt=record(c).due;return dueAt>now&&dueAt<=soon}).length;document.getElementById("deckCount").textContent=deck.length;document.getElementById("dueCount").textContent=due;document.getElementById("knownCount").textContent=known;document.getElementById("matureCount").textContent=mature;document.getElementById("soonCount").textContent=dueSoon;document.getElementById("sessionCount").textContent=session.length?Math.min(pos+1,session.length)+"/"+session.length:"0/0";}
-function renderCategoryMap(){const now=Date.now();document.getElementById("categoryMap").innerHTML=categories().filter(c=>c!=="All").map(cat=>{const deck=CARDS.filter(c=>c[0]===cat);const known=deck.filter(c=>record(c).stage>=3).length;const mature=deck.filter(c=>record(c).stage>=5).length;const due=deck.filter(c=>record(c).due<=now).length;const pct=Math.round(known/deck.length*100);return"<div class='stat'><span class='mini'>"+esc(cat)+" · "+due+" due</span><b>"+pct+"%</b><div class='meter'><span style='width:"+pct+"%'></span></div><p class='mini'>"+known+"/"+deck.length+" known · "+mature+" mature</p></div>"}).join("");}
-function paint(){paintStats();renderCategoryMap();const stage=document.getElementById("cardStage");if(!session.length){stage.innerHTML="<p>Pick a deck to begin.</p>";return;}if(pos>=session.length){const reviewed=sessionStats.again+sessionStats.hard+sessionStats.good+sessionStats.easy;stage.innerHTML="<div class='callout'><strong>Session complete.</strong> Reviewed "+reviewed+" cards: "+sessionStats.again+" again, "+sessionStats.hard+" hard, "+sessionStats.good+" good, "+sessionStats.easy+" easy. Due cards now wait until their next review interval.</div><p><button class='btn' onclick='newSession(\"due\")'>Review due cards</button><button class='btn secondary' onclick='newSession(\"cram\")'>Cram again</button></p>";paintStats();renderCategoryMap();return;}const card=session[pos], rec=record(card);stage.innerHTML="<p class='mini'>"+esc(card[0])+" · card "+(pos+1)+" of "+session.length+" · level "+rec.stage+" · last "+esc(rec.lastGrade||"new")+"</p><h2 style='margin-top:0'>"+esc(card[1])+"</h2>"+(shown?"<div class='callout'><strong>Answer:</strong> "+esc(card[2])+"</div><p class='mini'>Hint: "+esc(card[3])+"</p><p><button class='btn secondary' onclick='gradeCard(\"again\")'>Again</button><button class='btn secondary' onclick='gradeCard(\"hard\")'>Hard</button><button class='btn' onclick='gradeCard(\"good\")'>Good</button><button class='btn' onclick='gradeCard(\"easy\")'>Easy</button></p>":"<p class='mini'>Try to answer out loud before revealing.</p><p><button class='btn' onclick='shown=true;paint()'>Reveal answer</button><button class='btn secondary' onclick='gradeCard(\"again\")'>I missed it</button></p>");}
+function updateCardMemory(card,quality){const id=idOf(card), rec=record(card), now=Date.now();if(quality==="again"){rec.stage=0;rec.wrong++;rec.due=now+intervals[0];}else if(quality==="hard"){rec.stage=Math.max(1,Math.min(2,rec.stage));rec.right++;rec.due=now+intervals[1];}else if(quality==="easy"){rec.stage=Math.min(intervals.length-1,rec.stage+3);rec.right++;rec.due=now+intervals[rec.stage];}else{rec.stage=Math.min(intervals.length-1,rec.stage+1);rec.right++;rec.due=now+intervals[rec.stage];}rec.last=now;rec.lastGrade=quality;memory[id]=rec;save();return rec}
+function gradeCard(quality){if(!session.length)return;sessionStats[quality]=(sessionStats[quality]||0)+1;updateCardMemory(session[pos],quality);pos++;shown=false;paint()}
+function resetCards(){if(!confirm("Reset flashcard progress and typed recall sprints stored in this browser?"))return;memory={};recallStore=emptyRecallStore();save();saveRecallStore();recallSession=null;newSession("cram");renderRecallSprint();}
+function recallRuns(){return Array.isArray(recallStore.runs)?recallStore.runs:[]}
+function recallWeak(){return recallStore.weak&&typeof recallStore.weak==="object"?recallStore.weak:{}}
+function bestRecall(){return recallRuns().reduce((max,run)=>Math.max(max,Number(run.pct)||0),0)}
+function plain(value){return String(value||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim()}
+function keywordSource(card){return card[2]+" "+card[3]+" "+card[1]}
+function recallKeywords(card){const text=plain(keywordSource(card));const seen={};return (text.match(/[a-z][a-z0-9]{2,}/g)||[]).filter(function(word){if(STOP_WORDS[word]||seen[word])return false;seen[word]=true;return true}).slice(0,10)}
+function keywordHit(keyword,text){const haystack=" "+plain(text)+" ", needle=plain(keyword);return needle&&haystack.indexOf(" "+needle+" ")>-1}
+function scoreRecallAnswer(card,text){const keywords=recallKeywords(card), hits=keywords.filter(keyword=>keywordHit(keyword,text));return{keywords,hits,missed:keywords.filter(keyword=>hits.indexOf(keyword)<0),pct:keywords.length?Math.round(hits.length/keywords.length*100):0}}
+function uniqueCards(cards){const seen={};return cards.filter(function(card){const id=idOf(card);if(seen[id])return false;seen[id]=true;return true})}
+function startRecallSprint(){const now=Date.now(), deck=filtered(), weakIds=Object.keys(recallWeak()), weakCards=deck.filter(card=>weakIds.includes(idOf(card))), dueCards=deck.filter(card=>record(card).due<=now), weakFirst=shuf(weakCards), rest=shuf(uniqueCards(dueCards.concat(deck)).filter(card=>!weakIds.includes(idOf(card)))), pool=uniqueCards(weakFirst.concat(rest));recallSession={cards:pool.slice(0,Math.min(8,pool.length)),i:0,answers:[],startedAt:new Date().toISOString()};renderRecallSprint();if(window.va)window.va("event","flashcard_recall_sprint_started",{count:recallSession.cards.length,category:document.getElementById("category").value})}
+function currentRecallCard(){return recallSession&&recallSession.cards?recallSession.cards[recallSession.i]:null}
+function gradeRecallAnswer(){const card=currentRecallCard(), field=document.getElementById("recallAnswer");if(!card||!field)return;const text=field.value.trim();if(!text){document.getElementById("recallFeedback").innerHTML="<div class='callout'>Type the answer you would say before grading the card.</div>";return}const scored=scoreRecallAnswer(card,text), id=idOf(card), correct=scored.pct>=60, quality=scored.pct>=85?"good":scored.pct>=60?"hard":"again";updateCardMemory(card,quality);recallSession.answers.push({id,title:card[1],cat:card[0],answer:text.slice(0,500),pct:scored.pct,correct,keywords:scored.keywords,hits:scored.hits,missed:scored.missed});if(correct){delete recallWeak()[id]}else{recallWeak()[id]={title:card[1],cat:card[0],count:(Number(recallWeak()[id]&&recallWeak()[id].count)||0)+1,last:new Date().toISOString(),missed:scored.missed.slice(0,8)}}saveRecallStore();recallSession.i++;if(recallSession.i>=recallSession.cards.length)finishRecallSprint();renderRecallSprint();paintStats();renderCategoryMap();}
+function finishRecallSprint(){if(!recallSession)return;const total=recallSession.cards.length, correct=recallSession.answers.filter(answer=>answer.correct).length, pct=Math.round(correct/Math.max(1,total)*100), weak=recallSession.answers.filter(answer=>!answer.correct);const run={date:new Date().toISOString(),total,correct,pct,weak:weak.map(answer=>({id:answer.id,title:answer.title,cat:answer.cat,missed:answer.missed})),category:document.getElementById("category").value};recallStore.runs=[run].concat(recallRuns()).slice(0,20);recallStore.latest=run;saveRecallStore();recallSession=null;if(window.va)window.va("event","flashcard_recall_sprint_completed",{pct,weak:weak.length,total});}
+function saveLatestRecallToLogbook(){const latest=recallStore.latest||recallRuns()[0];if(!latest){document.getElementById("recallFeedback").innerHTML="<div class='callout'>Finish a typed recall sprint before saving to logbook.</div>";return}let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}const weak=Array.isArray(latest.weak)?latest.weak:[];logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Flashcard typed recall sprint",location:"Browser recall practice",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round(Number(latest.pct||0)/20))),skills:["typed recall","ASA 101 vocabulary","flashcards"].concat([...new Set(weak.map(item=>item.cat))]),notes:"Typed recall sprint: "+latest.correct+"/"+latest.total+" ("+latest.pct+"%). Weak cards: "+(weak.map(item=>item.title).join("; ")||"none")+".",next:weak[0]?"Repeat weak card: "+weak[0].title+" and include "+(weak[0].missed||[]).slice(0,5).join(", ")+".":"Run a practice test or a different flashcard category."});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("recallFeedback").innerHTML="<div class='callout'>Saved latest typed recall sprint to the logbook.</div>";if(window.va)window.va("event","flashcard_recall_logbook_saved",{pct:latest.pct});}catch(err){document.getElementById("recallFeedback").innerHTML="<div class='callout'>Could not save typed recall sprint to the logbook in this browser.</div>"}}
+function renderRecallSprint(){const host=document.getElementById("recallStage");if(!host)return;const latest=recallStore.latest||recallRuns()[0], weakCount=Object.keys(recallWeak()).length;if(recallSession&&currentRecallCard()){const card=currentRecallCard(), rec=record(card), scoredPreview=scoreRecallAnswer(card,"");host.innerHTML="<p class='mini'>"+esc(card[0])+" · typed card "+(recallSession.i+1)+" of "+recallSession.cards.length+" · spaced level "+rec.stage+"</p><h3 style='margin-top:0'>"+esc(card[1])+"</h3><p class='mini'>Type the definition, rule, job, or skipper action from memory. Then grade for keyword coverage before seeing the full answer.</p><textarea id='recallAnswer' class='recall-answer' rows='5' placeholder='Write the answer you would say out loud.' oninput='renderRecallKeywordPreview()'></textarea><div id='recallKeywordPreview' class='keyword-row'>"+scoredPreview.keywords.map(keyword=>"<span class='keyword-miss'>"+esc(keyword)+"</span>").join("")+"</div><p><button class='btn' onclick='gradeRecallAnswer()'>Grade typed answer</button><button class='btn secondary' onclick='showRecallRubric()'>Show answer</button></p><div id='recallFeedback'></div>";return}host.innerHTML="<div class='recall-grid'><div class='stat'><span class='mini'>Latest sprint</span><b>"+(latest?latest.pct+"%":"none")+"</b><p class='mini'>"+(latest?latest.correct+"/"+latest.total+" correct · "+(latest.weak?latest.weak.length:0)+" weak cards":"Start with due, weak, and current-category cards.")+"</p></div><div class='stat'><span class='mini'>Weak typed recall</span><b>"+weakCount+"</b><p class='mini'>Weak cards are pulled first in the next sprint and clear after a passing typed answer.</p></div></div><p><button class='btn' onclick='startRecallSprint()'>Start typed recall sprint</button><button class='btn secondary' onclick='saveLatestRecallToLogbook()'>Save latest to logbook</button></p><div id='recallFeedback'></div>"+(latest&&latest.weak&&latest.weak.length?"<h3>Latest weak typed cards</h3><ul>"+latest.weak.slice(0,6).map(item=>"<li>"+esc(item.cat)+" - "+esc(item.title)+"; include "+esc((item.missed||[]).slice(0,5).join(", "))+"</li>").join("")+"</ul>":"")}
+function renderRecallKeywordPreview(){const card=currentRecallCard(), field=document.getElementById("recallAnswer"), box=document.getElementById("recallKeywordPreview");if(!card||!field||!box)return;const score=scoreRecallAnswer(card,field.value);box.innerHTML=score.keywords.map(keyword=>"<span class='"+(score.hits.includes(keyword)?"keyword-hit":"keyword-miss")+"'>"+esc(keyword)+"</span>").join("");}
+function showRecallRubric(){const card=currentRecallCard(), fb=document.getElementById("recallFeedback");if(!card||!fb)return;fb.innerHTML="<div class='callout'><strong>Answer:</strong> "+esc(card[2])+"<p class='mini'>Hint: "+esc(card[3])+"</p></div>"}
+function paintStats(){const now=Date.now(), soon=now+24*60*60*1000, deck=filtered();const known=deck.filter(c=>record(c).stage>=3).length;const mature=deck.filter(c=>record(c).stage>=5).length;const due=deck.filter(c=>record(c).due<=now).length;const dueSoon=deck.filter(c=>{const dueAt=record(c).due;return dueAt>now&&dueAt<=soon}).length;document.getElementById("deckCount").textContent=deck.length;document.getElementById("dueCount").textContent=due;document.getElementById("knownCount").textContent=known;document.getElementById("matureCount").textContent=mature;document.getElementById("soonCount").textContent=dueSoon;document.getElementById("sessionCount").textContent=session.length?Math.min(pos+1,session.length)+"/"+session.length:"0/0";document.getElementById("recallRunCount").textContent=recallRuns().length;document.getElementById("recallBestCount").textContent=bestRecall()+"%";document.getElementById("recallWeakCount").textContent=Object.keys(recallWeak()).length;}
+function renderCategoryMap(){const now=Date.now(), weak=recallWeak();document.getElementById("categoryMap").innerHTML=categories().filter(c=>c!=="All").map(cat=>{const deck=CARDS.filter(c=>c[0]===cat);const known=deck.filter(c=>record(c).stage>=3).length;const mature=deck.filter(c=>record(c).stage>=5).length;const due=deck.filter(c=>record(c).due<=now).length;const weakTyped=Object.values(weak).filter(item=>item&&item.cat===cat).length;const pct=Math.round(known/deck.length*100);return"<div class='stat'><span class='mini'>"+esc(cat)+" · "+due+" due"+(weakTyped?" · "+weakTyped+" typed weak":"")+"</span><b>"+pct+"%</b><div class='meter'><span style='width:"+pct+"%'></span></div><p class='mini'>"+known+"/"+deck.length+" known · "+mature+" mature</p></div>"}).join("");}
+function paint(){paintStats();renderCategoryMap();const stage=document.getElementById("cardStage");if(!session.length){stage.innerHTML="<p>Pick a deck to begin.</p>";renderRecallSprint();return;}if(pos>=session.length){const reviewed=sessionStats.again+sessionStats.hard+sessionStats.good+sessionStats.easy;stage.innerHTML="<div class='callout'><strong>Session complete.</strong> Reviewed "+reviewed+" cards: "+sessionStats.again+" again, "+sessionStats.hard+" hard, "+sessionStats.good+" good, "+sessionStats.easy+" easy. Due cards now wait until their next review interval.</div><p><button class='btn' onclick='newSession(\"due\")'>Review due cards</button><button class='btn secondary' onclick='newSession(\"cram\")'>Cram again</button><button class='btn secondary' onclick='startRecallSprint()'>Typed recall sprint</button></p>";paintStats();renderCategoryMap();renderRecallSprint();return;}const card=session[pos], rec=record(card);stage.innerHTML="<p class='mini'>"+esc(card[0])+" · card "+(pos+1)+" of "+session.length+" · level "+rec.stage+" · last "+esc(rec.lastGrade||"new")+"</p><h2 style='margin-top:0'>"+esc(card[1])+"</h2>"+(shown?"<div class='callout'><strong>Answer:</strong> "+esc(card[2])+"</div><p class='mini'>Hint: "+esc(card[3])+"</p><p><button class='btn secondary' onclick='gradeCard(\"again\")'>Again</button><button class='btn secondary' onclick='gradeCard(\"hard\")'>Hard</button><button class='btn' onclick='gradeCard(\"good\")'>Good</button><button class='btn' onclick='gradeCard(\"easy\")'>Easy</button></p>":"<p class='mini'>Try to answer out loud before revealing, or use the typed recall sprint below for harder retrieval.</p><p><button class='btn' onclick='shown=true;paint()'>Reveal answer</button><button class='btn secondary' onclick='gradeCard(\"again\")'>I missed it</button></p>");renderRecallSprint();}
 setupCategories();
 newSession("due");
 </script>
