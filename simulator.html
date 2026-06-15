@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Interactive Sailing Simulator - Guided ASA 101 Mission Trainer</title>
-<meta name="description" content="A free guided browser sailing simulator for ASA 101 practice: instructor mode gate exams, six pre-brief missions, a custom challenge builder, graded maneuver reps, moving traffic, course gates, telltales, current, sail-forces coaching, skipper decision cards, mission knowledge checks, a skill passport, assessment report, drill queue, and logbook evidence.">
+<meta name="description" content="A free guided browser sailing simulator for ASA 101 practice: instructor mode gate exams, traffic watch lab, six pre-brief missions, a custom challenge builder, graded maneuver reps, moving traffic, course gates, telltales, current, sail-forces coaching, skipper decision cards, mission knowledge checks, a skill passport, assessment report, drill queue, and logbook evidence.">
 <link rel="canonical" href="https://sailingtrainer.com/simulator">
 <meta property="og:title" content="Interactive Sailing Simulator for ASA 101">
-<meta property="og:description" content="Use instructor mode gate exams, pre-brief six ASA 101 simulator missions, generate custom standard-style challenges, run graded maneuver reps, steer course gates, trim by telltales, read sail-forces coaching, pass debrief knowledge checks, review the skill passport, queue drills, and save debriefs.">
+<meta property="og:description" content="Use instructor mode gate exams, a traffic watch lab, pre-brief ASA 101 missions, generate custom standard-style challenges, run graded maneuver reps, steer course gates, trim by telltales, pass knowledge checks, queue drills, and save debriefs.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Interactive Sailing Simulator for ASA 101">
-<meta name="twitter:description" content="Guided ASA 101 simulator missions with instructor mode gate exams, a custom challenge builder, graded maneuver reps, briefings, traffic, course gates, trim, current, sail-forces feedback, debrief knowledge checks, skill passport, weak-decision review, drills, and logbook export.">
+<meta name="twitter:description" content="Guided ASA 101 simulator missions with instructor mode, traffic watch lab, custom challenges, maneuver reps, briefings, moving traffic, CPA calls, trim, current, debrief checks, drills, and logbook export.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -68,11 +68,13 @@
 .builder-grid select{width:100%;padding:9px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit}
 .challenge-summary{display:grid;gap:8px;margin-top:8px}
 .challenge-summary div{border:1px solid var(--border);border-radius:8px;background:var(--midbg);padding:9px}
+.watch-summary{display:grid;gap:8px;margin-top:8px}
+.watch-summary div{border:1px solid var(--border);border-radius:8px;background:var(--midbg);padding:9px}
 </style>
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/simulator#learning-resource","url":"https://sailingtrainer.com/simulator","name":"Interactive Sailing Simulator - Guided ASA 101 Mission Trainer","headline":"Interactive Sailing Simulator - Guided ASA 101 Mission Trainer","description":"A free guided browser sailing simulator for ASA 101 practice: instructor mode gate exams, six pre-brief missions, a custom challenge builder for standard-style closed-course, traffic, reefing, close-quarters, night, and current scenarios, graded maneuver reps for tacking, sail trim, reefing, traffic margin, and close-quarters setup, avoid moving traffic contacts, steer through course gates, trim by telltales, adjust sandbox wind and current, use auto-sail and keyboard controls, track VMG, leeway, closest-point traffic spacing, sail-forces coaching, drive/current/mark vectors, trim-fit and control-margin meters, and route trail, answer skipper decision cards, pass mission-specific debrief knowledge checks, review weak decisions, see a skipper skill passport, queue targeted drills, run a six-mission assessment report, and save debriefs.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Simulation","about":[{"@type":"Thing","name":"sailing simulator"},{"@type":"Thing","name":"ASA 101 simulator"},{"@type":"Thing","name":"simulator instructor mode"},{"@type":"Thing","name":"custom sailing challenge builder"},{"@type":"Thing","name":"simulator maneuver reps"},{"@type":"Thing","name":"tacking practice"},{"@type":"Thing","name":"reefing practice"},{"@type":"Thing","name":"sailing mission briefing"},{"@type":"Thing","name":"mission knowledge check"},{"@type":"Thing","name":"sail forces coach"},{"@type":"Thing","name":"sailing decision practice"},{"@type":"Thing","name":"sailing debrief"},{"@type":"Thing","name":"sailing skill passport"},{"@type":"Thing","name":"points of sail"},{"@type":"Thing","name":"sail trim"},{"@type":"Thing","name":"telltales"},{"@type":"Thing","name":"course gates"},{"@type":"Thing","name":"collision avoidance"},{"@type":"Thing","name":"closest point of approach"},{"@type":"Thing","name":"current set and drift"},{"@type":"Thing","name":"float plan"},{"@type":"Thing","name":"sandbox sailing practice"},{"@type":"Thing","name":"keyboard sailing controls"},{"@type":"Thing","name":"weak decision review"},{"@type":"Thing","name":"on-water sailing drills"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/simulator#learning-resource","url":"https://sailingtrainer.com/simulator","name":"Interactive Sailing Simulator - Guided ASA 101 Mission Trainer","headline":"Interactive Sailing Simulator - Guided ASA 101 Mission Trainer","description":"A free guided browser sailing simulator for ASA 101 practice: instructor mode gate exams, traffic watch lab for proper lookout and CPA calls, six pre-brief missions, a custom challenge builder for standard-style closed-course, traffic, reefing, close-quarters, night, and current scenarios, graded maneuver reps for tacking, sail trim, reefing, traffic margin, and close-quarters setup, avoid moving traffic contacts, steer through course gates, trim by telltales, adjust sandbox wind and current, use auto-sail and keyboard controls, track VMG, leeway, closest-point traffic spacing, sail-forces coaching, drive/current/mark vectors, trim-fit and control-margin meters, and route trail, answer skipper decision cards, pass mission-specific debrief knowledge checks, review weak decisions, see a skipper skill passport, queue targeted drills, run a six-mission assessment report, and save debriefs.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Simulation","about":[{"@type":"Thing","name":"sailing simulator"},{"@type":"Thing","name":"ASA 101 simulator"},{"@type":"Thing","name":"simulator instructor mode"},{"@type":"Thing","name":"traffic watch lab"},{"@type":"Thing","name":"proper lookout"},{"@type":"Thing","name":"custom sailing challenge builder"},{"@type":"Thing","name":"simulator maneuver reps"},{"@type":"Thing","name":"tacking practice"},{"@type":"Thing","name":"reefing practice"},{"@type":"Thing","name":"sailing mission briefing"},{"@type":"Thing","name":"mission knowledge check"},{"@type":"Thing","name":"sail forces coach"},{"@type":"Thing","name":"sailing decision practice"},{"@type":"Thing","name":"sailing debrief"},{"@type":"Thing","name":"sailing skill passport"},{"@type":"Thing","name":"points of sail"},{"@type":"Thing","name":"sail trim"},{"@type":"Thing","name":"telltales"},{"@type":"Thing","name":"course gates"},{"@type":"Thing","name":"collision avoidance"},{"@type":"Thing","name":"closest point of approach"},{"@type":"Thing","name":"current set and drift"},{"@type":"Thing","name":"float plan"},{"@type":"Thing","name":"sandbox sailing practice"},{"@type":"Thing","name":"keyboard sailing controls"},{"@type":"Thing","name":"weak decision review"},{"@type":"Thing","name":"on-water sailing drills"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -98,7 +100,7 @@
 </header>
 <main>
 <h1>Interactive sailing simulator</h1>
-<p class="lead">A learning simulator for skipper decisions. It is not a perfect boat model, but it forces the ASA 101 habits: brief the mission, know the wind, pick a point of sail, trim, tack through a course, use instructor mode gate exams, generate custom standard-style challenges, run short graded maneuver reps, read live sail-force feedback, reef early, crab for current, track moving traffic contacts, keep clear with early course changes, protect the return window, adjust conditions in the sandbox, keep the boat moving with auto-sail, answer rule/safety questions while moving, and turn the debrief into targeted drills.</p>
+<p class="lead">A learning simulator for skipper decisions. It is not a perfect boat model, but it forces the ASA 101 habits: brief the mission, know the wind, pick a point of sail, trim, tack through a course, use instructor mode gate exams, run a traffic watch lab, generate custom standard-style challenges, run short graded maneuver reps, read live sail-force feedback, reef early, crab for current, track moving traffic contacts, keep clear with early course changes, protect the return window, adjust conditions in the sandbox, keep the boat moving with auto-sail, answer rule/safety questions while moving, and turn the debrief into targeted drills.</p>
 
 <div class="split">
 <section>
@@ -193,6 +195,23 @@
 	    <div id="maneuverCoach" class="coach-list"></div>
 	  </div>
   <div class="card">
+    <h2 style="margin-top:0">Traffic watch lab</h2>
+    <p class="mini">Examiner-style lookout practice while the simulator is moving. Call relative bearing, CPA risk, stand-on/give-way context, and the early action before a close pass becomes a penalty.</p>
+    <div class="statbar">
+      <div class="stat"><span class="mini">Watch runs</span><b id="watchRunBox">0</b></div>
+      <div class="stat"><span class="mini">Best watch</span><b id="watchBestBox">0%</b></div>
+      <div class="stat"><span class="mini">Weak calls</span><b id="watchWeakBox">0</b></div>
+    </div>
+    <p class="mini-actions">
+      <button class="btn secondary" onclick="startTrafficWatchLab()">Start traffic watch</button>
+      <button class="btn secondary" onclick="promptTrafficWatch()">Call current traffic</button>
+      <button class="btn secondary" onclick="finishTrafficWatchLab()">Grade watch</button>
+      <button class="btn secondary" onclick="queueTrafficWatchDrill()">Queue lookout drill</button>
+      <button class="btn secondary" onclick="saveTrafficWatchToLogbook()">Save watch</button>
+    </p>
+    <div id="trafficWatchBox" class="watch-summary"></div>
+  </div>
+  <div class="card">
     <h2 style="margin-top:0">Custom challenge builder</h2>
     <p class="mini">Generate a standard-style simulator challenge for a closed course, obstacles, traffic, squall recovery, close quarters, night lookout, or current set. Each completed challenge saves criteria, weak focus, drill handoff, and logbook-ready evidence.</p>
     <div class="statbar">
@@ -257,6 +276,7 @@
 <li><strong>Sim maneuver reps:</strong> run short graded reps for tacking ladders, trim fit, reef-and-recovery control, traffic margin, and close-quarters setup before doing a full mission.</li>
 <li><strong>Course gates:</strong> pass the numbered gates in order to practice tacking ladders, harbor approaches, reefing routes, close-quarters setup, and night-return sequencing.</li>
 <li><strong>Moving traffic:</strong> watch the closest-point readout, open distance early, cross astern when required, and avoid unsafe close passes.</li>
+<li><strong>Traffic watch lab:</strong> turn moving contacts into examiner-style lookout calls: relative bearing, CPA trend, stand-on/give-way context, and early action.</li>
 <li><strong>Rules:</strong> decision cards are part of the mission. Wrong answers cost score, explain the rule, and save the weak topic for review.</li>
 <li><strong>Mission knowledge check:</strong> each completed run unlocks a short debrief quiz so you prove the rule, risk, and next action before moving on.</li>
 <li><strong>Debrief drills:</strong> each run recommends linked practice modules and can queue matching drills into the on-water drill library.</li>
@@ -282,7 +302,7 @@
   <p><a href="/">Trainer</a> · <a href="/simulator">Simulator</a> · <a href="/practice-tests">Practice tests</a> · <a href="/flashcards">Flashcards</a> · <a href="/gear">Gear</a> · <a href="/community">Community</a> · <a href="/checklist">Checklist</a> · <a href="/resources">Resources</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/callumreid/asa101-trainer">GitHub</a></p>
 </footer>
 <script>
-const sea=document.getElementById("simSea"), logBox=document.getElementById("log"), decision=document.getElementById("decision"), simReport=document.getElementById("simReport"), debriefText=document.getElementById("debriefText"), debriefActions=document.getElementById("debriefActions"), knowledgeIntro=document.getElementById("knowledgeIntro"), knowledgeCheck=document.getElementById("knowledgeCheck"), briefingBox=document.getElementById("briefingBox"), coachBox=document.getElementById("coachBox"), performanceCoach=document.getElementById("performanceCoach"), decisionReview=document.getElementById("decisionReview"), skillPassport=document.getElementById("skillPassport"), instructorBox=document.getElementById("instructorBox"), maneuverCoach=document.getElementById("maneuverCoach"), maneuverDrillSel=document.getElementById("maneuverDrillSel"), customChallengeBox=document.getElementById("customChallengeBox"), challengeFocus=document.getElementById("challengeFocus"), challengeLevel=document.getElementById("challengeLevel"), autoSailBtn=document.getElementById("autoSailBtn");
+const sea=document.getElementById("simSea"), logBox=document.getElementById("log"), decision=document.getElementById("decision"), simReport=document.getElementById("simReport"), debriefText=document.getElementById("debriefText"), debriefActions=document.getElementById("debriefActions"), knowledgeIntro=document.getElementById("knowledgeIntro"), knowledgeCheck=document.getElementById("knowledgeCheck"), briefingBox=document.getElementById("briefingBox"), coachBox=document.getElementById("coachBox"), performanceCoach=document.getElementById("performanceCoach"), decisionReview=document.getElementById("decisionReview"), skillPassport=document.getElementById("skillPassport"), instructorBox=document.getElementById("instructorBox"), maneuverCoach=document.getElementById("maneuverCoach"), maneuverDrillSel=document.getElementById("maneuverDrillSel"), trafficWatchBox=document.getElementById("trafficWatchBox"), customChallengeBox=document.getElementById("customChallengeBox"), challengeFocus=document.getElementById("challengeFocus"), challengeLevel=document.getElementById("challengeLevel"), autoSailBtn=document.getElementById("autoSailBtn");
 const SIM_KEY="asa101.simulator.v1", LOG_KEY="asa101.logbook.v1", DRILL_KEY="asa101.drillLibrary.v1";
 const sandboxEls={
   wind:document.getElementById("windSandbox"),
@@ -445,7 +465,7 @@ const CHALLENGE_BLUEPRINTS=[
  {id:"night-lookout",title:"Night lookout return",mission:4,area:"rules",standard:"Maintain lookout, proceed at safe speed, and make conservative choices when lights or bearings are uncertain.",goal:"Return at dusk while treating uncertain light pictures as a reason to slow, verify, and open room.",skills:["navigation lights","lookout","safe speed","uncertainty"],drills:["sound-light-quiz","lookout-rotation","early-action"],cards:[12,13,14],windDelta:-12,gustBase:10,currentSet:250,currentSpeed:.7,traffic:[{id:"challenge-anchor",label:"Dim anchor light",kind:"anchor",x:410,y:255,heading:0,speed:0,hint:"Background lights and swing room make extra room the safe call."}],passText:["No unsafe pass near lit or anchored vessels.","Keep control margin while identifying lights.","Answer the conservative night decision cards."],watch:["Guessing the light picture at speed.","Sailing too close to an anchor light.","Losing trim while looking outside the boat."],extras:{turns:2,trims:1}},
  {id:"current-route",title:"Current and return-window route",mission:5,area:"planning",standard:"Plan a route, account for wind/current, protect a return trigger, and update the float-plan picture.",goal:"Crab across the set, stay off shoal water, respect ferry traffic, and finish before the return window closes.",skills:["set and drift","route planning","return trigger","float plan"],drills:["chart-eta-afloat","float-plan-update","wind-current-talk"],cards:[15,16,17],windDelta:10,gustBase:18,currentSet:130,currentSpeed:1.35,traffic:[{id:"challenge-tender",label:"Tender near shoal edge",kind:"power",x:375,y:145,heading:80,speed:1.1,hint:"Do not let traffic pull you down-current toward shoal water."}],passText:["Pass the current-crab gate before the shoal margin.","Keep current drift and VMG under control.","Use the return-window decision correctly."],watch:["Aiming straight at the finish and correcting late.","Chasing the mark into shoal margin.","Forgetting to update route and ETA when the plan changes."],extras:{turns:2,trims:1,current:true}}
 ];
-function defaultSimStore(){return{missions:{},assessments:[],last:null,decisionWeak:{},debriefWeak:{},debriefChecks:[],briefings:{},drillQueueSaves:0,instructorRuns:[],instructorWeak:{},instructorQueueSaves:0,maneuverRuns:[],maneuverWeak:{},maneuverQueueSaves:0,customRuns:[],customWeak:{},nextChallenge:null,lastCustomChallenge:null,customQueueSaves:0}}
+function defaultSimStore(){return{missions:{},assessments:[],last:null,decisionWeak:{},debriefWeak:{},debriefChecks:[],briefings:{},drillQueueSaves:0,instructorRuns:[],instructorWeak:{},instructorQueueSaves:0,maneuverRuns:[],maneuverWeak:{},maneuverQueueSaves:0,watchRuns:[],watchWeak:{},watchQueueSaves:0,customRuns:[],customWeak:{},nextChallenge:null,lastCustomChallenge:null,customQueueSaves:0}}
 function loadSimStore(){try{const saved=JSON.parse(localStorage.getItem(SIM_KEY)||"{}");return saved&&typeof saved==="object"?Object.assign(defaultSimStore(),saved):defaultSimStore()}catch(err){return defaultSimStore()}}
 let simStore=loadSimStore(), assessment=null, reviewDeck=[], reviewPos=0, debriefQuiz=null;
 function saveSimStore(){try{localStorage.setItem(SIM_KEY,JSON.stringify(simStore))}catch(err){}}
@@ -518,6 +538,149 @@ function criterionText(criteria){return (Array.isArray(criteria)?criteria:[]).ma
 function renderManeuverCoach(){if(!maneuverCoach)return;initManeuverSelect();const runs=maneuverRuns(), latest=runs[0]||null, weakRows=Object.values(simStore.maneuverWeak||{}), active=activeManeuverDrill(), runBox=document.getElementById("maneuverRunBox"), bestBox=document.getElementById("maneuverBestBox"), weakBox=document.getElementById("maneuverWeakBox");if(runBox)runBox.textContent=runs.length;if(bestBox)bestBox.textContent=maneuverBest()+"%";if(weakBox)weakBox.textContent=weakRows.length;if(active&&S){const counts=maneuverActionCounts(S.activeDrill.startTime), perf=performanceAverages()||{trimFit:0,control:0,drive:0,bestVmg:0};maneuverCoach.innerHTML="<div><b>Active: "+esc(active.title)+"</b><span class='mini'>"+esc(active.objective)+"</span></div><div><b>Rep steps</b><span class='mini'>"+esc(active.steps.join(" "))+"</span></div><div><b>Live evidence</b><span class='mini'>"+esc(counts.turns+" turns, "+counts.trims+" trims, "+counts.reefActions+" reef actions, "+S.gatesPassed+"/"+gateTotal()+" gates, "+S.penalties+" penalties, "+S.noGoHits+" no-go hits, trim fit "+perf.trimFit+"%, control "+perf.control+"%.")+"</span></div>";return;}maneuverCoach.innerHTML=(latest?"<div><b>Latest rep: "+esc(latest.title)+" · "+latest.pct+"%</b><span class='mini'>"+esc(criterionText(latest.criteria))+"</span></div>":"<div><b>No maneuver reps saved yet</b><span class='mini'>Start with the upwind tack ladder or trim/VMG rep, then grade it before moving to a full mission.</span></div>")+(weakRows.length?"<div><b>Weak maneuver reps</b><span class='mini'>"+esc(weakRows.map(function(row){return row.title+" ("+row.lastPct+"%, "+row.count+"x)"}).join("; "))+"</span></div>":"<div><b>Repair queue clean</b><span class='mini'>Weak reps will appear here and can be queued into the drill library.</span></div>");}
 function copyGates(gates){return (Array.isArray(gates)?gates:[]).map(function(g){return Object.assign({},g)})}
 function copyTraffic(rows){return (Array.isArray(rows)?rows:[]).map(function(row){return Object.assign({},row)})}
+function watchRuns(){return Array.isArray(simStore.watchRuns)?simStore.watchRuns:[]}
+function watchBest(){return watchRuns().reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0)}
+function watchWeakRows(){return Object.values(simStore.watchWeak||{}).sort(function(a,b){return (b.count||0)-(a.count||0)||String(b.lastMissed||"").localeCompare(String(a.lastMissed||""))})}
+function activeTrafficWatch(){return !!(S&&S.watch&&S.watch.active&&!S.watch.recorded)}
+function relativeBearingLabel(item){
+ if(!item)return"unknown bearing";
+ const brg=bearingTo(S.x,S.y,item.pos.x,item.pos.y), rel=norm(brg-S.heading), side=rel<15||rel>345?"ahead":rel>165&&rel<195?"astern":rel<180?"starboard":"port", degrees=side==="ahead"||side==="astern"?Math.round(Math.min(rel,360-rel)):Math.round(side==="starboard"?rel:360-rel);
+ return degrees+"° "+side;
+}
+function trafficWatchAction(item){
+ const c=item&&item.contact?item.contact:{}, id=String(c.id||""), label=String(c.label||""), kind=String(c.kind||""), name=(id+" "+label).toLowerCase();
+ if(kind==="ship"||/ship|ferry|channel|constrained/.test(name))return{topic:"channel traffic lookout",drill:"early-action",answer:"Call constrained or channel traffic, do not impede, and open a clear astern crossing early.",why:"Large or constrained traffic needs room before the closest-point picture gets tight; sail-over-power is not a free pass in a channel."};
+ if(kind==="anchor"||/anchor/.test(name))return{topic:"anchored vessel lookout",drill:"lookout-rotation",answer:"Call the anchored vessel, allow swing room, and alter early instead of passing close.",why:"An anchor light or anchored boat is not a moving give-way target. Give the vessel and swing circle extra room."};
+ if(kind==="sail"&&/starboard/.test(name))return{topic:"starboard tack lookout",drill:"early-action",answer:"Call starboard-tack traffic; if you are on port or unsure, keep clear early with visible room.",why:"Port keeps clear of starboard, and uncertainty is a reason to create margin rather than wait."};
+ if(item&&item.cpa<75)return{topic:"close CPA lookout",drill:"lookout-rotation",answer:"Call close CPA now, assign a lookout, and make an early obvious course or speed change.",why:"A steady or closing bearing needs early substantial action while there is still room to make it obvious."};
+ return{topic:"traffic scan lookout",drill:"lookout-rotation",answer:"Call bearing, range trend, rule context, and margin; keep scanning until CPA is clearly opening.",why:"Good lookout calls are useful because they name the contact, the risk trend, the rule context, and the next margin-building action."};
+}
+function trafficWatchQuestion(item){
+ const action=trafficWatchAction(item), c=item.contact, cpa=Math.round(item.cpa), when=item.t<.2?"now":"in "+item.t.toFixed(1)+" min";
+ return{contactId:c.id,contactLabel:c.label,topic:action.topic,drill:action.drill,cpa:cpa,t:item.t,bearing:relativeBearingLabel(item),q:c.label+" is "+relativeBearingLabel(item)+" with CPA "+cpa+" px "+when+". What should the skipper call?",o:[action.answer,"Assume your sailboat always has priority and hold course until the other vessel moves.","Stop watching the contact because the simulator will warn you if it matters.","Turn toward the contact to make your intention more obvious."],a:0,why:action.why};
+}
+function startTrafficWatchLab(){if(!S||S.done)loadMission(mi);S.watch={active:true,startedAt:new Date().toISOString(),mission:mi,calls:[],misses:[],prompts:0,recorded:false,pending:null};msg("Traffic watch lab started. Call contacts before CPA gets tight.");renderTrafficWatchBox();paint();if(window.va)window.va("event","simulator_traffic_watch_started",{mission:missions[mi].name});}
+function showTrafficWatchPrompt(item,auto){
+ if(!item)return;
+ if(!activeTrafficWatch())startTrafficWatchLab();
+ if(decisionNeedsAnswer())return;
+ S.closestTraffic=Math.min(Number(S.closestTraffic)||999,item.cpa);
+ const q=trafficWatchQuestion(item);
+ S.watch.pending=q;
+ S.watch.prompts=(Number(S.watch.prompts)||0)+1;
+ item.contact.watchCued=true;
+ stopAutoSail();
+ decision.hidden=false;
+ decision.innerHTML="<h3 style='margin-top:0'>Traffic watch call</h3><p class='mini'>"+esc(topicLabel(q.topic))+" · "+esc(q.contactLabel)+" · "+(auto?"auto cue":"manual call")+"</p><p>"+esc(q.q)+"</p>"+q.o.map(function(option,i){return"<button class='choice' onclick='answerTrafficWatch("+i+")'>"+esc(option)+"</button>"}).join("");
+ renderTrafficWatchBox();
+ if(window.va)window.va("event","simulator_traffic_watch_prompt",{mission:missions[mi].name,topic:q.topic,cpa:q.cpa,auto:!!auto});
+}
+function promptTrafficWatch(){const item=trafficSummary();if(!item){if(debriefText)debriefText.textContent="No traffic contact is active in this mission yet. Start a mission with moving traffic, then call the contact.";return;}showTrafficWatchPrompt(item,false);}
+function watchCallForContact(contactId){const calls=S&&S.watch&&Array.isArray(S.watch.calls)?S.watch.calls:[];return calls.some(function(call){return call.contactId===contactId&&call.correct})}
+function recordTrafficWatchMiss(item,reason){
+ if(!activeTrafficWatch()||!item||!item.contact||item.contact.watchMissed||watchCallForContact(item.contact.id))return;
+ const q=trafficWatchQuestion(item), miss={date:new Date().toISOString(),contactId:q.contactId,contactLabel:q.contactLabel,topic:q.topic,drill:q.drill,q:q.q,correct:false,why:reason||q.why,answer:q.o[q.a],cpa:q.cpa,bearing:q.bearing,missed:true};
+ item.contact.watchMissed=true;
+ S.watch.misses.push(miss);
+ rememberTrafficWatchWeak(miss);
+ msg("Traffic watch miss: "+item.contact.label+" got close before a clear lookout/action call.");
+ renderTrafficWatchBox();
+}
+function answerTrafficWatch(choice){
+ if(!activeTrafficWatch()||!S.watch.pending)return;
+ const q=S.watch.pending, ok=choice===q.a, row={date:new Date().toISOString(),contactId:q.contactId,contactLabel:q.contactLabel,topic:q.topic,drill:q.drill,q:q.q,choice:choice,correct:ok,answer:q.o[q.a],why:q.why,cpa:q.cpa,bearing:q.bearing,early:q.cpa>=75};
+ S.watch.calls.push(row);
+ if(ok){S.score+=5;}
+ else{S.score-=6;S.penalties++;S.watch.misses.push(row);rememberTrafficWatchWeak(row);}
+ S.watch.pending=null;
+ decision.innerHTML="<div class='callout'><strong>"+(ok?"Good lookout call.":"Watch call corrected.")+"</strong> "+esc(q.why)+"</div>";
+ msg((ok?"Traffic watch correct: ":"Traffic watch corrected: ")+q.why);
+ renderTrafficWatchBox();
+ paint();
+ if(window.va)window.va("event","simulator_traffic_watch_answered",{mission:missions[mi].name,topic:q.topic,correct:ok,cpa:q.cpa});
+}
+function maybeTrafficWatchCue(item){
+ if(!activeTrafficWatch()||!item||!item.contact)return;
+ if(item.cpa<112&&!item.contact.watchCued&&!decisionNeedsAnswer())showTrafficWatchPrompt(item,true);
+ if(item.cpa<75)recordTrafficWatchMiss(item,"The contact reached close CPA before a correct lookout/action call was saved.");
+}
+function rememberTrafficWatchWeak(row){
+ if(!row)return;
+ const key=String(row.topic||"traffic watch").toLowerCase(), weak=simStore.watchWeak||{}, item=weak[key]||{topic:key,count:0,sample:"",why:"",drill:row.drill||"lookout-rotation"};
+ item.count=(Number(item.count)||0)+1;
+ item.sample=row.q||row.contactLabel||"Repeat the lookout call.";
+ item.why=row.why||"Make an earlier traffic call.";
+ item.drill=row.drill||item.drill||"lookout-rotation";
+ item.lastMissed=new Date().toISOString();
+ weak[key]=item;
+ simStore.watchWeak=weak;
+ saveSimStore();
+}
+function scoreTrafficWatchRun(status,date){
+ if(!S||!S.watch||S.watch.recorded)return null;
+ const calls=Array.isArray(S.watch.calls)?S.watch.calls.slice():[], misses=Array.isArray(S.watch.misses)?S.watch.misses.slice():[], correct=calls.filter(function(call){return call.correct}).length, closest=Number(S.closestTraffic)||999, criteria=[];
+ addCriterion(criteria,"Two or more lookout calls",calls.length>=2,calls.length+" calls");
+ addCriterion(criteria,"Watch-call accuracy 80%+",calls.length&&Math.round(correct/Math.max(1,calls.length)*100)>=80,correct+"/"+calls.length+" correct");
+ addCriterion(criteria,"No missed close-CPA call",misses.filter(function(row){return row.missed}).length===0,misses.filter(function(row){return row.missed}).length+" missed close calls");
+ addCriterion(criteria,"No unsafe traffic pass",S.trafficPenalties===0,S.trafficPenalties+" unsafe passes");
+ addCriterion(criteria,"Closest CPA 75px+",closest>=75,closest<999?Math.round(closest)+" px closest":"no contact sample");
+ addCriterion(criteria,"At least one early margin call",calls.some(function(call){return call.correct&&call.early}),calls.filter(function(call){return call.correct&&call.early}).length+" early calls");
+ const passed=criteria.filter(function(item){return item.pass}).length, pct=Math.round(passed/Math.max(1,criteria.length)*100), weak=criteria.filter(function(item){return !item.pass}).map(function(item){return item.label});
+ S.watch.recorded=true;
+ return{id:"watch-"+Date.now(),date:date||new Date().toISOString(),mission:mi,missionName:missions[mi].name,status:status||"Traffic watch lab",pct:pct,correct:correct,total:calls.length,criteria:criteria,weak:weak,calls:calls,misses:misses,stats:{time:S.time,closestTraffic:closest,trafficPenalties:S.trafficPenalties||0,nearPasses:S.nearPasses||0,prompts:S.watch.prompts||0,score:Math.max(0,Math.round(S.score))}};
+}
+function rememberTrafficWatchRun(run){
+ if(!run)return;
+ simStore.watchRuns=watchRuns();
+ simStore.watchRuns.unshift(run);
+ simStore.watchRuns=simStore.watchRuns.slice(0,30);
+ simStore.lastWatchRun=run;
+ const failed=(run.misses||[]).concat((run.weak||[]).map(function(label){return{topic:"traffic watch criteria",q:label,why:"Repeat the traffic watch lab until this criterion passes.",drill:"lookout-rotation"}}));
+ if(run.pct>=80&&!failed.length){saveSimStore();return;}
+ failed.forEach(rememberTrafficWatchWeak);
+ saveSimStore();
+}
+function latestTrafficWatchRun(){return watchRuns()[0]||null}
+function finishTrafficWatchLab(){
+ if(!S||!S.watch){if(debriefText)debriefText.textContent="Start traffic watch first, then grade it.";return;}
+ const run=scoreTrafficWatchRun("Traffic watch graded.",new Date().toISOString());
+ if(!run){const latest=latestTrafficWatchRun();if(S.watch)S.watch.active=false;if(debriefText)debriefText.textContent=latest?"Traffic watch already graded at "+latest.pct+"%. Queue or save that latest watch, or start a new traffic watch lab.":"Start a new traffic watch lab, then grade it.";renderTrafficWatchBox();return;}
+ rememberTrafficWatchRun(run);
+ if(S.watch)S.watch.active=false;
+ if(debriefText)debriefText.textContent="Traffic watch saved at "+run.pct+"%. "+(run.weak.length?"Repeat: "+run.weak.join(", ")+".":"Clean watch. Try the harbor, night, or current mission next.");
+ renderSimReport();
+ if(window.va)window.va("event","simulator_traffic_watch_completed",{mission:missions[mi].name,pct:run.pct,weak:run.weak.length});
+}
+function queueTrafficWatchDrill(){
+ const latest=latestTrafficWatchRun();
+ if(!latest){if(debriefText)debriefText.textContent="Grade a traffic watch first, then queue its lookout drill.";return;}
+ const store=readDrillStore(), queue=Array.isArray(store.queue)?store.queue:[], drills=["lookout-rotation","early-action"], incoming=[];
+ drills.forEach(function(id){const drill=drillCopy(id,"Traffic watch repair from "+latest.missionName+".");if(drill){drill.id="sim-watch-"+id;drill.title="Traffic watch repair: "+drill.title;drill.reason=(latest.weak&&latest.weak.length?"Latest weak criteria: "+latest.weak.join(", ")+".":"Maintain traffic watch habit.")+" Saved watch "+latest.pct+"%.";incoming.push(drill);}});
+ const seen={};incoming.concat(queue).forEach(function(item){if(item&&item.id&&!seen[item.id])seen[item.id]=item});
+ store.queue=Object.values(seen).slice(0,12);
+ store.updatedAt=new Date().toISOString();
+ try{localStorage.setItem(DRILL_KEY,JSON.stringify(store));simStore.watchQueueSaves=(Number(simStore.watchQueueSaves)||0)+incoming.length;saveSimStore();renderSimReport();if(debriefText)debriefText.textContent="Queued "+incoming.length+" traffic watch drill"+(incoming.length===1?"":"s")+" in the drill library.";if(window.va)window.va("event","simulator_traffic_watch_queued",{count:incoming.length,pct:latest.pct});}catch(err){if(debriefText)debriefText.textContent="Could not queue traffic watch drills in this browser.";}
+}
+function saveTrafficWatchToLogbook(){
+ const latest=latestTrafficWatchRun();
+ if(!latest){if(debriefText)debriefText.textContent="Grade a traffic watch first, then save it to the logbook.";return;}
+ let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}
+ const calls=Array.isArray(latest.calls)?latest.calls:[], weak=Array.isArray(latest.weak)?latest.weak:[];
+ logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Simulator traffic watch",location:"Browser simulator",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round(latest.pct/20))),skills:["traffic watch","lookout","collision avoidance","CPA"].concat(missionSkills[latest.mission]||[]),notes:"Traffic watch "+latest.missionName+" scored "+latest.pct+"%. Calls: "+(calls.map(function(call){return call.contactLabel+" "+call.cpa+"px "+(call.correct?"correct":"miss")}).join("; ")||"none")+". Criteria: "+criterionText(latest.criteria)+".",next:weak.length?"Repeat traffic watch for: "+weak.join(", ")+".":"Run traffic watch under night, channel, or current pressure."});
+ try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));if(debriefText)debriefText.textContent="Saved latest traffic watch lab to local logbook.";if(window.va)window.va("event","simulator_traffic_watch_saved_to_logbook",{mission:latest.missionName,pct:latest.pct});}catch(err){if(debriefText)debriefText.textContent="Could not save traffic watch to logbook in this browser.";}
+}
+function renderTrafficWatchBox(){
+ if(!trafficWatchBox)return;
+ const runs=watchRuns(), latest=runs[0]||null, weakRows=watchWeakRows(), active=activeTrafficWatch(), item=trafficSummary(), runBox=document.getElementById("watchRunBox"), bestBox=document.getElementById("watchBestBox"), weakBox=document.getElementById("watchWeakBox");
+ if(runBox)runBox.textContent=runs.length;
+ if(bestBox)bestBox.textContent=watchBest()+"%";
+ if(weakBox)weakBox.textContent=weakRows.length;
+ const live=item?"<div><strong>Live contact: "+esc(item.contact.label)+"</strong><span class='mini'>"+esc(relativeBearingLabel(item)+", CPA "+Math.round(item.cpa)+" px "+(item.t<.2?"now":"in "+item.t.toFixed(1)+" min")+". "+item.contact.hint)+"</span></div>":"<div><strong>No active contact</strong><span class='mini'>Choose a mission with traffic, then start the watch lab.</span></div>";
+ const activeText=active?"<div><strong>Active watch</strong><span class='mini'>"+esc((S.watch.calls||[]).length+" calls, "+(S.watch.misses||[]).length+" misses, "+(S.watch.prompts||0)+" prompts. Call traffic before CPA drops under 75 px.")+"</span></div>":"";
+ const latestText=latest?"<div><strong>Latest watch: "+esc(latest.missionName)+" · "+latest.pct+"%</strong><span class='mini'>"+esc(criterionText(latest.criteria))+"</span></div>":"<div><strong>No traffic watch saved yet</strong><span class='mini'>Start traffic watch, answer at least two contact calls, then grade the run.</span></div>";
+ const weakText=weakRows.length?"<div><strong>Weak watch calls</strong><span class='mini'>"+esc(weakRows.slice(0,4).map(function(row){return topicLabel(row.topic)+" ("+row.count+"x)"}).join("; "))+"</span></div>":"<div><strong>Watch repair queue clean</strong><span class='mini'>Late, missed, or wrong lookout calls will appear here.</span></div>";
+ trafficWatchBox.innerHTML=live+activeText+latestText+weakText;
+}
 function challengeRuns(){return Array.isArray(simStore.customRuns)?simStore.customRuns:[]}
 function challengeBest(){return challengeRuns().reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0)}
 function challengeBlueprint(id){return CHALLENGE_BLUEPRINTS.find(function(bp){return bp.id===id})||CHALLENGE_BLUEPRINTS[0]}
@@ -719,7 +882,7 @@ function trafficPosition(contact,t){const minutes=typeof t==="number"?t:S.time, 
 function boatVelocity(){const v=vectorFor(S.heading,speed()*9), c=currentFor();if(c.speed){const drift=vectorFor(c.set,c.speed*4.5);v.x+=drift.x;v.y+=drift.y}return v}
 function trafficSummary(){if(!S||!Array.isArray(S.traffic)||!S.traffic.length)return null;const boatV=boatVelocity();return S.traffic.map(function(contact){const pos=trafficPosition(contact), v=trafficVelocity(contact), px=pos.x-S.x, py=pos.y-S.y, vx=v.x-boatV.x, vy=v.y-boatV.y, denom=vx*vx+vy*vy;let t=denom?-(px*vx+py*vy)/denom:0;t=Math.max(0,Math.min(5,t));const cpa=Math.hypot(px+vx*t,py+vy*t), now=Math.hypot(px,py);return{contact:contact,pos:pos,cpa:cpa,now:now,t:t}}).sort(function(a,b){return a.cpa-b.cpa||a.now-b.now})[0]}
 function trafficLabel(item){if(!item)return"clear";const d=Math.round(item.cpa), t=item.t<.2?"now":"in "+item.t.toFixed(1)+"m";return(item.cpa<42?"unsafe ":item.cpa<75?"close ":"")+d+" px "+t}
-function checkTraffic(){const item=trafficSummary();if(!item)return;S.closestTraffic=Math.min(Number(S.closestTraffic)||999,item.cpa);const contact=item.contact;if(item.cpa<42&&!contact.penalty){contact.penalty=true;S.trafficPenalties++;S.penalties++;S.score-=14;msg("Traffic penalty: unsafe pass near "+contact.label+" (CPA "+Math.round(item.cpa)+" px). "+contact.hint);if(window.va)window.va("event","simulator_traffic_penalty",{mission:missions[mi].name,contact:contact.id,cpa:Math.round(item.cpa)});}else if(item.cpa<75&&!contact.warned){contact.warned=true;S.nearPasses++;S.score-=4;msg("Traffic warning: "+contact.label+" closest point "+Math.round(item.cpa)+" px "+(item.t<.2?"now":"in "+item.t.toFixed(1)+" min")+". "+contact.hint);if(window.va)window.va("event","simulator_traffic_warning",{mission:missions[mi].name,contact:contact.id,cpa:Math.round(item.cpa)});}}
+function checkTraffic(){const item=trafficSummary();if(!item)return;S.closestTraffic=Math.min(Number(S.closestTraffic)||999,item.cpa);maybeTrafficWatchCue(item);const contact=item.contact;if(item.cpa<42&&!contact.penalty){contact.penalty=true;S.trafficPenalties++;S.penalties++;S.score-=14;msg("Traffic penalty: unsafe pass near "+contact.label+" (CPA "+Math.round(item.cpa)+" px). "+contact.hint);if(window.va)window.va("event","simulator_traffic_penalty",{mission:missions[mi].name,contact:contact.id,cpa:Math.round(item.cpa)});}else if(item.cpa<75&&!contact.warned){contact.warned=true;S.nearPasses++;S.score-=4;msg("Traffic warning: "+contact.label+" closest point "+Math.round(item.cpa)+" px "+(item.t<.2?"now":"in "+item.t.toFixed(1)+" min")+". "+contact.hint);if(window.va)window.va("event","simulator_traffic_warning",{mission:missions[mi].name,contact:contact.id,cpa:Math.round(item.cpa)});}}
 function trafficMarkup(){if(!Array.isArray(S.traffic)||!S.traffic.length)return"";const nearest=trafficSummary();return S.traffic.map(function(contact){const pos=trafficPosition(contact), next=trafficPosition(contact,S.time+4), active=nearest&&nearest.contact.id===contact.id, danger=active&&nearest.cpa<75, stroke=danger?"#ffdf58":"rgba(255,255,255,.65)", fill=contact.kind==="ship"?"#d8d0bd":contact.kind==="power"?"#f4f0dc":contact.kind==="anchor"?"#f4f0dc":"#d8f6ff";const ring=active?'<circle cx="'+pos.x.toFixed(1)+'" cy="'+pos.y.toFixed(1)+'" r="'+(danger?38:28)+'" fill="none" stroke="'+stroke+'" stroke-width="'+(danger?3:2)+'" stroke-dasharray="4 4"/>':"";const trail='<line x1="'+pos.x.toFixed(1)+'" y1="'+pos.y.toFixed(1)+'" x2="'+next.x.toFixed(1)+'" y2="'+next.y.toFixed(1)+'" stroke="'+stroke+'" stroke-width="2" stroke-dasharray="5 5" opacity=".75"/>';let shape;if(contact.kind==="ship")shape='<rect x="-25" y="-10" width="50" height="20" rx="3" fill="'+fill+'" stroke="#2b2b2b" stroke-width="2"/><path d="M25,-10 L38,0 L25,10 Z" fill="'+fill+'" stroke="#2b2b2b" stroke-width="2"/>';else if(contact.kind==="anchor")shape='<circle cx="0" cy="0" r="11" fill="'+fill+'" stroke="#2b2b2b" stroke-width="2"/><path d="M-7,0 H7 M0,-8 V8" stroke="#2b2b2b" stroke-width="2"/>';else if(contact.kind==="power")shape='<path d="M-18,-8 L18,0 L-18,8 Z" fill="'+fill+'" stroke="#2b2b2b" stroke-width="2"/>';else shape='<path d="M0,-18 L12,16 L0,8 L-12,16 Z" fill="'+fill+'" stroke="#2b2b2b" stroke-width="2"/>';return'<g>'+trail+ring+'<g transform="translate('+pos.x.toFixed(1)+','+pos.y.toFixed(1)+') rotate('+contact.heading+')">'+shape+'</g><text x="'+pos.x.toFixed(1)+'" y="'+(pos.y+30).toFixed(1)+'" fill="#fff" font-size="11" text-anchor="middle">'+esc(contact.label)+'</text></g>';}).join("")}
 function svgArrow(x1,y1,x2,y2,stroke,label,dash,width){
  const dir=bearingTo(x1,y1,x2,y2), left=vectorFor(dir+150,8), right=vectorFor(dir-150,8), midx=(x1+x2)/2, midy=(y1+y2)/2;
@@ -759,14 +922,15 @@ function missionDebrief(finalScore,status){
 function recordMission(status){
  if(S.recorded)return;
  S.recorded=true;
- const finalScore=Math.max(0,Math.round(S.score)), key=String(mi), briefing={checked:briefDoneCount(),total:briefChecks().length,complete:briefingComplete()}, performance=performanceAverages(), drills=recommendedDrills(), date=new Date().toISOString(), customRun=scoreCustomChallengeRun(finalScore,briefing,performance,date), instructorRun=scoreInstructorRun(status,date);
+ const finalScore=Math.max(0,Math.round(S.score)), key=String(mi), briefing={checked:briefDoneCount(),total:briefChecks().length,complete:briefingComplete()}, performance=performanceAverages(), drills=recommendedDrills(), date=new Date().toISOString(), customRun=scoreCustomChallengeRun(finalScore,briefing,performance,date), instructorRun=scoreInstructorRun(status,date), watchRun=scoreTrafficWatchRun(status,date);
  if(customRun)rememberCustomChallengeRun(customRun);
  if(instructorRun)rememberInstructorRun(instructorRun);
+ if(watchRun)rememberTrafficWatchRun(watchRun);
  const prior=simStore.missions[key]||{attempts:0,best:0,completed:0};
  prior.attempts++;
  prior.best=Math.max(prior.best,finalScore);
  if(status==="Mission complete.")prior.completed++;
- prior.last={score:finalScore,time:S.time,correct:S.correct,cards:S.cardsAnswered,gates:S.gatesPassed,gateTotal:gateTotal(),penalties:S.penalties,trafficPenalties:S.trafficPenalties||0,nearPasses:S.nearPasses||0,closestTraffic:Number(S.closestTraffic)||999,missedDecisions:S.missedDecisions||[],briefing:briefing,performance:performance,instructorRun:instructorRun,drills:drills,date:date};
+ prior.last={score:finalScore,time:S.time,correct:S.correct,cards:S.cardsAnswered,gates:S.gatesPassed,gateTotal:gateTotal(),penalties:S.penalties,trafficPenalties:S.trafficPenalties||0,nearPasses:S.nearPasses||0,closestTraffic:Number(S.closestTraffic)||999,missedDecisions:S.missedDecisions||[],briefing:briefing,performance:performance,instructorRun:instructorRun,watchRun:watchRun,drills:drills,date:date};
  simStore.missions[key]=prior;
  const bstats=(simStore.briefings&&simStore.briefings[key])||{checked:0,total:0,complete:0};
  bstats.checked+=briefing.checked;
@@ -774,9 +938,10 @@ function recordMission(status){
  if(briefing.complete)bstats.complete++;
  simStore.briefings=simStore.briefings||{};
  simStore.briefings[key]=bstats;
- simStore.last={mission:mi,name:missions[mi].name,status,score:finalScore,time:S.time,correct:S.correct,cards:S.cardsAnswered,gates:S.gatesPassed,gateTotal:gateTotal(),penalties:S.penalties,trafficPenalties:S.trafficPenalties||0,nearPasses:S.nearPasses||0,closestTraffic:Number(S.closestTraffic)||999,missedDecisions:S.missedDecisions||[],briefing:briefing,performance:performance,instructorRun:instructorRun,drills:drills,date:date,challengeRun:customRun,summary:missionDebrief(finalScore,status)};
+ simStore.last={mission:mi,name:missions[mi].name,status,score:finalScore,time:S.time,correct:S.correct,cards:S.cardsAnswered,gates:S.gatesPassed,gateTotal:gateTotal(),penalties:S.penalties,trafficPenalties:S.trafficPenalties||0,nearPasses:S.nearPasses||0,closestTraffic:Number(S.closestTraffic)||999,missedDecisions:S.missedDecisions||[],briefing:briefing,performance:performance,instructorRun:instructorRun,watchRun:watchRun,drills:drills,date:date,challengeRun:customRun,summary:missionDebrief(finalScore,status)};
  if(customRun)simStore.last.summary+=" Custom challenge "+customRun.title+" scored "+customRun.pct+"% ("+customRun.correct+"/"+customRun.total+"). "+(customRun.weak.length?"Repeat: "+customRun.weak.join(", ")+".":"Challenge criteria clean.");
  if(instructorRun)simStore.last.summary+=" Instructor mode scored "+instructorRun.pct+"% ("+instructorRun.correct+"/"+instructorRun.total+"). "+(instructorRun.missed.length?"Repeat gates: "+instructorRun.missed.map(function(row){return topicLabel(row.topic)}).join(", ")+".":"Gate calls clean.");
+ if(watchRun)simStore.last.summary+=" Traffic watch scored "+watchRun.pct+"% ("+watchRun.correct+"/"+watchRun.total+" calls). "+(watchRun.weak.length?"Repeat: "+watchRun.weak.join(", ")+".":"Lookout calls clean.");
  if(assessment&&assessment.active){assessment.scores.push(finalScore);}
 	 saveSimStore();
 	 debriefText.textContent=simStore.last.summary;
@@ -797,20 +962,22 @@ function renderSimReport(){
 	 const checkRuns=Array.isArray(simStore.debriefChecks)?simStore.debriefChecks:[], checkBest=checkRuns.reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0), checkWeak=objectCount(simStore.debriefWeak);
 	 const iRuns=instructorRuns(), iBest=instructorBest(), iWeak=objectCount(simStore.instructorWeak), iLatest=iRuns[0]||null;
 	 const mRuns=maneuverRuns(), mBest=maneuverBest(), mWeak=objectCount(simStore.maneuverWeak);
+	 const wRuns=watchRuns(), wBest=watchBest(), wWeak=objectCount(simStore.watchWeak), wLatest=wRuns[0]||null;
 	 const cRuns=challengeRuns(), cBest=challengeBest(), cWeak=objectCount(simStore.customWeak), cLatest=cRuns[0]||null;
-	 const rows=missions.map((m,i)=>{const st=simStore.missions[String(i)], gates=st&&st.last&&typeof st.last.gates==="number"?" · last gates "+st.last.gates+"/"+st.last.gateTotal:"", traffic=st&&st.last&&Number(st.last.closestTraffic)<999?" · closest traffic "+Math.round(st.last.closestTraffic)+" px"+(st.last.trafficPenalties?" · "+st.last.trafficPenalties+" traffic penalty":""):"", brief=st&&st.last&&st.last.briefing?" · briefing "+st.last.briefing.checked+"/"+st.last.briefing.total:"", perf=st&&st.last&&st.last.performance?" · force coach "+performanceText(st.last.performance):"", check=st&&st.last&&st.last.debriefCheck?" · check "+st.last.debriefCheck.pct+"%":"";return"<li>"+m.name+": "+(st?"best "+st.best+" / "+st.attempts+" run"+(st.attempts===1?"":"s")+gates+traffic+brief+perf+check:"not run")+"</li>";}).join("");
+	 const rows=missions.map((m,i)=>{const st=simStore.missions[String(i)], gates=st&&st.last&&typeof st.last.gates==="number"?" · last gates "+st.last.gates+"/"+st.last.gateTotal:"", traffic=st&&st.last&&Number(st.last.closestTraffic)<999?" · closest traffic "+Math.round(st.last.closestTraffic)+" px"+(st.last.trafficPenalties?" · "+st.last.trafficPenalties+" traffic penalty":""):"", watch=st&&st.last&&st.last.watchRun?" · watch "+st.last.watchRun.pct+"%":"", brief=st&&st.last&&st.last.briefing?" · briefing "+st.last.briefing.checked+"/"+st.last.briefing.total:"", perf=st&&st.last&&st.last.performance?" · force coach "+performanceText(st.last.performance):"", check=st&&st.last&&st.last.debriefCheck?" · check "+st.last.debriefCheck.pct+"%":"";return"<li>"+m.name+": "+(st?"best "+st.best+" / "+st.attempts+" run"+(st.attempts===1?"":"s")+gates+traffic+watch+brief+perf+check:"not run")+"</li>";}).join("");
 	 const active=assessment&&assessment.active?"<p><strong>Assessment:</strong> mission "+(assessment.index+1)+"/"+assessment.order.length+", scores "+(assessment.scores.join(", ")||"none yet")+".</p>":"";
 	 const latest=simStore.lastAssessment?"<p><strong>Last assessment:</strong> "+(simStore.lastAssessment.passed?"standard met":"practice needed")+", average "+simStore.lastAssessment.avg+" across "+simStore.lastAssessment.scores.length+" missions"+(simStore.lastAssessment.lowestIndex!=null?" · weakest "+missions[simStore.lastAssessment.lowestIndex].name+" "+simStore.lastAssessment.lowestScore:"")+".</p>":"";
 	 const checks="<p><strong>Mission knowledge checks:</strong> "+checkRuns.length+" saved, "+(checkRuns.length?checkBest+"% best":"no score yet")+", "+checkWeak+" weak debrief topic"+(checkWeak===1?"":"s")+".</p>";
 	 const instructor="<p><strong>Instructor mode:</strong> "+iRuns.length+" saved, "+(iRuns.length?iBest+"% best":"no score yet")+", "+iWeak+" weak gate topic"+(iWeak===1?"":"s")+", "+(Number(simStore.instructorQueueSaves)||0)+" instructor drill queue saves"+(iLatest?" · latest "+iLatest.missionName+" "+iLatest.pct+"%":"")+".</p>";
 	 const maneuvers="<p><strong>Simulator maneuver reps:</strong> "+mRuns.length+" saved, "+(mRuns.length?mBest+"% best":"no score yet")+", "+mWeak+" weak rep"+(mWeak===1?"":"s")+", "+(Number(simStore.maneuverQueueSaves)||0)+" maneuver drill queue saves.</p>";
+	 const watch="<p><strong>Traffic watch lab:</strong> "+wRuns.length+" saved, "+(wRuns.length?wBest+"% best":"no score yet")+", "+wWeak+" weak watch call"+(wWeak===1?"":"s")+", "+(Number(simStore.watchQueueSaves)||0)+" lookout drill queue saves"+(wLatest?" · latest "+wLatest.missionName+" "+wLatest.pct+"%":"")+".</p>";
 	 const custom="<p><strong>Custom challenges:</strong> "+cRuns.length+" saved, "+(cRuns.length?cBest+"% best":"no score yet")+", "+cWeak+" weak focus"+(cWeak===1?"":"es")+", "+(Number(simStore.customQueueSaves)||0)+" challenge drill queue saves"+(cLatest?" · latest "+cLatest.title+" "+cLatest.pct+"%":"")+".</p>";
 	 const handoff="<p><strong>Briefings and handoffs:</strong> "+briefTotals.complete+" complete briefings, "+briefTotals.checked+" briefing checks, "+(Number(simStore.drillQueueSaves)||0)+" debrief drill queue saves.</p>";
-	 simReport.innerHTML=active+latest+checks+instructor+maneuvers+custom+handoff+"<p><strong>Saved mission bests</strong></p><ul>"+rows+"</ul>";
-	 renderDecisionReview();renderSkillPassport();renderInstructorBox();renderManeuverCoach();renderCustomChallenge();renderKnowledgeCheck();
+	 simReport.innerHTML=active+latest+checks+instructor+maneuvers+watch+custom+handoff+"<p><strong>Saved mission bests</strong></p><ul>"+rows+"</ul>";
+	 renderDecisionReview();renderSkillPassport();renderInstructorBox();renderManeuverCoach();renderTrafficWatchBox();renderCustomChallenge();renderKnowledgeCheck();
 	}
-function saveSimToLogbook(){if(!simStore.last){debriefText.textContent="Finish a mission first, then save its debrief.";return;}let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}const last=simStore.last, drillTitles=Array.isArray(last.drills)?last.drills.map(function(drill){return drill.title}).slice(0,4):[], brief=last.briefing?" Briefing "+last.briefing.checked+"/"+last.briefing.total+(last.briefing.complete?" complete.":" checked."):"", perf=last.performance?" Force coach: "+performanceText(last.performance)+".":"", instructor=last.instructorRun?" Instructor gate exam "+last.instructorRun.pct+"% ("+last.instructorRun.correct+"/"+last.instructorRun.total+")."+(last.instructorRun.missed&&last.instructorRun.missed.length?" Gate misses: "+last.instructorRun.missed.map(function(row){return topicLabel(row.topic)}).join(", ")+".":""):"", check=last.debriefCheck?" Debrief knowledge check "+last.debriefCheck.pct+"% ("+last.debriefCheck.correct+"/"+last.debriefCheck.total+")."+(last.debriefCheck.missed&&last.debriefCheck.missed.length?" Misses: "+last.debriefCheck.missed.map(function(row){return topicLabel(row.topic)}).join(", ")+".":""):"";logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Sailing simulator",location:"Browser simulator",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round(last.score/28))),skills:missionSkills[last.mission]||["simulator"],notes:last.summary+brief+perf+instructor+check+(drillTitles.length?" Recommended drills: "+drillTitles.join("; ")+".":""),next:drillTitles.length?"Queue or practice: "+drillTitles.join("; ")+".":(last.penalties>2?"Rerun "+last.name+" and reduce penalties.":"Run a different simulator mission or a full assessment.")});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));debriefText.textContent="Saved simulator debrief to local logbook.";if(window.va)window.va("event","simulator_saved_to_logbook",{mission:last.name,score:last.score,checked:!!last.debriefCheck,instructor:!!last.instructorRun});}catch(err){debriefText.textContent="Could not save to logbook in this browser.";}}
-function loadMission(i,keepAssessment){stopAutoSail();debriefQuiz=null;if(assessment&&assessment.active&&!keepAssessment)assessment=null;mi=i;document.getElementById("missionSel").value=String(i);const m=missions[i];S={x:m.start[0],y:m.start[1],heading:m.heading,trim:m.trim,wind:m.wind,gust:m.gust,current:{set:m.current.set,speed:m.current.speed},reef:false,score:100,time:0,done:false,card:0,cardsAnswered:0,correct:0,gatesPassed:0,penalties:0,trafficPenalties:0,nearPasses:0,closestTraffic:999,recorded:false,noGoHits:0,trimWarnings:0,currentDrift:0,windShifts:0,missedDecisions:[],shiftsApplied:{},performance:{samples:0,speed:0,vmg:0,trimFit:0,control:0,drive:0,noDrive:0,bestVmg:-99},gates:copyGates(m.gates||[]),traffic:(m.traffic||[]).map(function(contact){return Object.assign({},contact)}),track:[[m.start[0],m.start[1]]],sandbox:false,briefing:{},briefingScored:false,briefingLogged:false,actions:[],activeDrill:null,instructor:null,challenge:null,log:[]};document.getElementById("missionText").textContent=m.text+" Current: "+formatCurrent(S.current)+". Pass the numbered course gates, track moving traffic, read the sail-force coach, and open CPA early; alter conditions in the sandbox for extra practice.";decision.hidden=true;debriefText.textContent="Complete or time out a mission to generate a debrief.";if(debriefActions)debriefActions.innerHTML="<div class='mini'>Complete a mission to get linked drill recommendations.</div>";renderKnowledgeCheck();syncSandboxControls();msg("Mission started: "+m.name+".");paint()}
+function saveSimToLogbook(){if(!simStore.last){debriefText.textContent="Finish a mission first, then save its debrief.";return;}let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}const last=simStore.last, drillTitles=Array.isArray(last.drills)?last.drills.map(function(drill){return drill.title}).slice(0,4):[], brief=last.briefing?" Briefing "+last.briefing.checked+"/"+last.briefing.total+(last.briefing.complete?" complete.":" checked."):"", perf=last.performance?" Force coach: "+performanceText(last.performance)+".":"", instructor=last.instructorRun?" Instructor gate exam "+last.instructorRun.pct+"% ("+last.instructorRun.correct+"/"+last.instructorRun.total+")."+(last.instructorRun.missed&&last.instructorRun.missed.length?" Gate misses: "+last.instructorRun.missed.map(function(row){return topicLabel(row.topic)}).join(", ")+".":""):"", watch=last.watchRun?" Traffic watch "+last.watchRun.pct+"% ("+last.watchRun.correct+"/"+last.watchRun.total+" calls)."+(last.watchRun.weak&&last.watchRun.weak.length?" Watch repeats: "+last.watchRun.weak.join(", ")+".":""):"", check=last.debriefCheck?" Debrief knowledge check "+last.debriefCheck.pct+"% ("+last.debriefCheck.correct+"/"+last.debriefCheck.total+")."+(last.debriefCheck.missed&&last.debriefCheck.missed.length?" Misses: "+last.debriefCheck.missed.map(function(row){return topicLabel(row.topic)}).join(", ")+".":""):"";logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Sailing simulator",location:"Browser simulator",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round(last.score/28))),skills:(missionSkills[last.mission]||["simulator"]).concat(last.watchRun?["traffic watch","lookout"]:[]),notes:last.summary+brief+perf+instructor+watch+check+(drillTitles.length?" Recommended drills: "+drillTitles.join("; ")+".":""),next:drillTitles.length?"Queue or practice: "+drillTitles.join("; ")+".":(last.watchRun&&last.watchRun.weak&&last.watchRun.weak.length?"Repeat the traffic watch lab for: "+last.watchRun.weak.join(", ")+".":(last.penalties>2?"Rerun "+last.name+" and reduce penalties.":"Run a different simulator mission or a full assessment."))});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));debriefText.textContent="Saved simulator debrief to local logbook.";if(window.va)window.va("event","simulator_saved_to_logbook",{mission:last.name,score:last.score,checked:!!last.debriefCheck,instructor:!!last.instructorRun,watch:!!last.watchRun});}catch(err){debriefText.textContent="Could not save to logbook in this browser.";}}
+function loadMission(i,keepAssessment){stopAutoSail();debriefQuiz=null;if(assessment&&assessment.active&&!keepAssessment)assessment=null;mi=i;document.getElementById("missionSel").value=String(i);const m=missions[i];S={x:m.start[0],y:m.start[1],heading:m.heading,trim:m.trim,wind:m.wind,gust:m.gust,current:{set:m.current.set,speed:m.current.speed},reef:false,score:100,time:0,done:false,card:0,cardsAnswered:0,correct:0,gatesPassed:0,penalties:0,trafficPenalties:0,nearPasses:0,closestTraffic:999,recorded:false,noGoHits:0,trimWarnings:0,currentDrift:0,windShifts:0,missedDecisions:[],shiftsApplied:{},performance:{samples:0,speed:0,vmg:0,trimFit:0,control:0,drive:0,noDrive:0,bestVmg:-99},gates:copyGates(m.gates||[]),traffic:(m.traffic||[]).map(function(contact){return Object.assign({},contact)}),track:[[m.start[0],m.start[1]]],sandbox:false,briefing:{},briefingScored:false,briefingLogged:false,actions:[],activeDrill:null,instructor:null,watch:null,challenge:null,log:[]};document.getElementById("missionText").textContent=m.text+" Current: "+formatCurrent(S.current)+". Pass the numbered course gates, track moving traffic, read the sail-force coach, and open CPA early; alter conditions in the sandbox for extra practice.";decision.hidden=true;debriefText.textContent="Complete or time out a mission to generate a debrief.";if(debriefActions)debriefActions.innerHTML="<div class='mini'>Complete a mission to get linked drill recommendations.</div>";renderKnowledgeCheck();syncSandboxControls();msg("Mission started: "+m.name+".");paint()}
 function restartMission(){loadMission(mi,!!(assessment&&assessment.active))}
 function startAssessment(){assessment={active:true,order:[0,1,2,3,4,5],index:0,scores:[],startedAt:new Date().toISOString()};loadMission(0,true);msg("Assessment mode: complete all six missions without changing scenarios.");}
 function nextAssessmentMission(){if(!assessment||!assessment.active)return;assessment.index++;if(assessment.index>=assessment.order.length){finishAssessment();return;}loadMission(assessment.order[assessment.index],true)}
