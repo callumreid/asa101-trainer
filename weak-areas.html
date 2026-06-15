@@ -134,9 +134,10 @@ const CAT_META={
   Knots:{area:"handling",href:"/knots",learn:"Name the job of each ASA 101 knot.",rehearse:"Tie each weak knot five times with real line.",prove:"Mark all six clean or run knot-use trainer above 80%."},
   "Timed knot checkoff":{area:"handling",href:"/knots",learn:"Review the six required knot jobs and the common failure for each one.",rehearse:"Tie every missed knot with real line until it is dressed cleanly and explained aloud.",prove:"Run the six-knot checkoff station above 80% with no needs-coach stations."},
   Seamanship:{area:"planning",href:"/float-plan",learn:"Review conservative skipper habits: margins, dockline safety, swing room, debriefs.",rehearse:"Build a float plan and closeout checklist.",prove:"Save a logbook entry with one improved habit and one next drill."},
-  "Dockline and fender setup":{area:"handling",href:"/docking-anchoring",learn:"Review the secure-boat sequence: fenders first, bow line, stern line, spring lines, crew safety, and closeout.",rehearse:"Use the dockline and fender setup lab until you can say why each line or fender belongs.",prove:"Score 80% or better on a secure setup run, then export the run to the logbook."},
-  "Anchor set/watch checkoff":{area:"handling",href:"/docking-anchoring#anchorCheckoff",learn:"Review the full anchoring loop: spot, scope, bow crew, lowering, set proof, watch references, and reset trigger.",rehearse:"Run the anchor set/watch checkoff and say each drag-watch reference before choosing.",prove:"Score 80% or better on an anchor set/watch checkoff with no weak anchor checks."},
-  Weather:{area:"planning",href:"/weather",learn:"Read the marine forecast in order: warnings, wind, gusts, waves, visibility, tide/current, route, and crew limits.",rehearse:"Build a live forecast brief, then make go, reef, shorten, or stay-docked calls for three scenarios.",prove:"Score 80% or better on a live forecast brief or weather trainer run."},
+	  "Dockline and fender setup":{area:"handling",href:"/docking-anchoring",learn:"Review the secure-boat sequence: fenders first, bow line, stern line, spring lines, crew safety, and closeout.",rehearse:"Use the dockline and fender setup lab until you can say why each line or fender belongs.",prove:"Score 80% or better on a secure setup run, then export the run to the logbook."},
+	  "Anchor set/watch checkoff":{area:"handling",href:"/docking-anchoring#anchorCheckoff",learn:"Review the full anchoring loop: spot, scope, bow crew, lowering, set proof, watch references, and reset trigger.",rehearse:"Run the anchor set/watch checkoff and say each drag-watch reference before choosing.",prove:"Score 80% or better on an anchor set/watch checkoff with no weak anchor checks."},
+	  "Reefing/heave-to checkoff":{area:"handling",href:"/reefing-heavy-weather#reefCheckoff",learn:"Review the sail-reduction loop: trigger, crew brief, sea room, line sequence, hove-to balance, proof, and exit.",rehearse:"Run the reefing and heave-to checkoff while saying each safety margin before choosing.",prove:"Score 80% or better on a reefing/heave-to checkoff with no weak reef checks."},
+	  Weather:{area:"planning",href:"/weather",learn:"Read the marine forecast in order: warnings, wind, gusts, waves, visibility, tide/current, route, and crew limits.",rehearse:"Build a live forecast brief, then make go, reef, shorten, or stay-docked calls for three scenarios.",prove:"Score 80% or better on a live forecast brief or weather trainer run."},
   Practical:{area:"assessment",href:"/practical-skills",learn:"Name the boat habit behind the miss.",rehearse:"Run a short dry sequence before an on-water rep.",prove:"Mark the skill done or get instructor feedback."}
 };
 const STANDARD_LABELS={
@@ -255,7 +256,7 @@ function collectSafetyWeak(map){
 }
 function collectRuns(map,key,source,area,href){
   const saved=readJson(key,{});
-  const runs=[saved.runs,saved.sessions,saved.lineRuns,saved.handlingRuns,saved.decisionRuns,saved.labRuns,saved.controlRuns,saved.sequenceRuns,saved.jibeSafetyRuns,saved.closedCourseRuns,saved.pilotageRuns,saved.timelineRuns,saved.skillRuns,saved.checkoffRuns,saved.simRuns,saved.maneuverRuns,saved.secureRuns,saved.harborRuns,saved.mooringRuns,saved.anchorRuns,saved.anchorCheckoffRuns,saved.routeRuns,saved.symbolRuns,saved.watchRuns,saved.bearingRuns,saved.speedRuns,saved.skyRuns,saved.briefRuns,saved.methodRuns,saved.recoveryRuns,saved.faultRuns,saved.callRuns,saved.hotspotRuns,saved.composeRuns,saved.listenRuns,saved.tacticRuns,saved.legalRuns,saved.emergencyRuns,saved.vdsRuns,saved.shiftRuns,saved.diagnosticRuns,saved.fuelingRuns,saved.propRuns].filter(Array.isArray).flat();
+	  const runs=[saved.runs,saved.sessions,saved.lineRuns,saved.handlingRuns,saved.decisionRuns,saved.labRuns,saved.controlRuns,saved.sequenceRuns,saved.jibeSafetyRuns,saved.closedCourseRuns,saved.pilotageRuns,saved.timelineRuns,saved.skillRuns,saved.checkoffRuns,saved.simRuns,saved.maneuverRuns,saved.secureRuns,saved.harborRuns,saved.mooringRuns,saved.anchorRuns,saved.anchorCheckoffRuns,saved.reefCheckoffRuns,saved.routeRuns,saved.symbolRuns,saved.watchRuns,saved.bearingRuns,saved.speedRuns,saved.skyRuns,saved.briefRuns,saved.methodRuns,saved.recoveryRuns,saved.faultRuns,saved.callRuns,saved.hotspotRuns,saved.composeRuns,saved.listenRuns,saved.tacticRuns,saved.legalRuns,saved.emergencyRuns,saved.vdsRuns,saved.shiftRuns,saved.diagnosticRuns,saved.fuelingRuns,saved.propRuns].filter(Array.isArray).flat();
   collectRunArray(map,key,runs,source,area,href);
 }
 function collectRunArray(map,idPrefix,runs,source,area,href){
@@ -311,9 +312,10 @@ function collectAllRepairs(){
   collectWeakMap(map,"asa101.pointsOfSail.v1","Points-of-sail trainer","handling","/points-of-sail");
   collectWeakMap(map,"asa101.maneuvers.v1","Maneuver trainer","handling","/maneuvers");
   collectWeakMap(map,"asa101.dockingAnchoring.v1","Docking and anchoring","handling","/docking-anchoring");
-  collectWeakObject(map,readJson("asa101.dockingAnchoring.v1",{}).anchorCheckoffWeak||{},"Anchor set/watch checkoff","handling","/docking-anchoring#anchorCheckoff","docking-anchor-checkoff");
-  collectWeakMap(map,"asa101.reefingHeavy.v1","Reefing and heavy weather","handling","/reefing-heavy-weather");
-  collectWeakMap(map,"asa101.rigging.v1","Rigging trainer","handling","/rigging-sail-handling");
+	  collectWeakObject(map,readJson("asa101.dockingAnchoring.v1",{}).anchorCheckoffWeak||{},"Anchor set/watch checkoff","handling","/docking-anchoring#anchorCheckoff","docking-anchor-checkoff");
+	  collectWeakMap(map,"asa101.reefingHeavy.v1","Reefing and heavy weather","handling","/reefing-heavy-weather");
+	  collectWeakObject(map,readJson("asa101.reefingHeavy.v1",{}).reefCheckoffWeak||{},"Reefing/heave-to checkoff","handling","/reefing-heavy-weather#reefCheckoff","reef-checkoff");
+	  collectWeakMap(map,"asa101.rigging.v1","Rigging trainer","handling","/rigging-sail-handling");
   collectSafetyWeak(map);
   collectWeakMap(map,"asa101.knotLab.v1","Knot trainer","handling","/knots");
   collectWeakMap(map,"asa101.terms.v1","Sailing-term hotspot trainer","handling","/sailing-terms");
