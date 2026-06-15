@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sail Trim Trainer - ASA 101 Telltales, Control Lab, Weak Review</title>
-<meta name="description" content="Saved ASA 101 sail trim trainer with telltale cards, an interactive heading/sheet/traveler/vang control lab, luffing and overtrim feedback, weak review, and logbook export.">
+<title>Sail Trim Trainer - ASA 101 Telltales, Control Lab, Checkoff</title>
+<meta name="description" content="Saved ASA 101 sail trim trainer with telltale cards, an interactive heading/sheet/traveler/vang lab, scored telltale diagnosis checkoff, weak repair queue, and logbook export.">
 <link rel="canonical" href="https://sailingtrainer.com/sail-trim">
 <meta property="og:title" content="Sail Trim Trainer">
-<meta property="og:description" content="Saved sail trim and telltale practice with an interactive trim-control lab, weak review, reefing decisions, and logbook export.">
+<meta property="og:description" content="Saved sail trim and telltale practice with an interactive trim-control lab, scored telltale diagnosis checkoff, weak review, reefing decisions, and logbook export.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sail Trim Trainer">
-<meta name="twitter:description" content="Practice saved sail trim, telltales, sheet/traveler/vang controls, reefing, weak review, and logbook export.">
+<meta name="twitter:description" content="Practice saved sail trim, telltales, sheet/traveler/vang controls, telltale diagnosis checkoffs, repair drills, reefing, and logbook export.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -43,12 +43,16 @@
 .trim-readout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
 .trim-readout div{border:1px solid var(--border);border-radius:8px;padding:8px;background:var(--bg)}
 .trim-score{font-size:32px;font-weight:800;color:var(--brand)}
+.check-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:12px 0}
+.check-grid label{display:block;border:1px solid var(--border);border-radius:8px;padding:10px;background:var(--bg)}
+.check-grid input{margin-right:8px}
+.critical-chip{display:inline-block;margin-left:6px;padding:2px 6px;border-radius:999px;background:#fff0d4;color:#6a4300;font-size:12px;font-weight:700}
 @media(max-width:760px){.trim-lab{grid-template-columns:1fr}.trim-readout{grid-template-columns:1fr}}
 </style>
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/sail-trim#learning-resource","url":"https://sailingtrainer.com/sail-trim","name":"Sail Trim Trainer - ASA 101 Telltales, Control Lab, Weak Review","headline":"Sail Trim Trainer - ASA 101 Telltales, Control Lab, Weak Review","description":"Saved ASA 101 sail trim trainer with telltale cards, an interactive heading/sheet/traveler/vang control lab, luffing and overtrim feedback, weak review, and logbook export.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Simulation","Practice activity"],"about":[{"@type":"Thing","name":"sail trim"},{"@type":"Thing","name":"telltales"},{"@type":"Thing","name":"traveler"},{"@type":"Thing","name":"boom vang"},{"@type":"Thing","name":"reefing"},{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"basic keelboat sailing"}],"teaches":["sail trim","jib telltales","mainsail telltales","luffing","overtrim","traveler control","vang control","reefing decisions","course-change trim"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/sail-trim#learning-resource","url":"https://sailingtrainer.com/sail-trim","name":"Sail Trim Trainer - ASA 101 Telltales, Control Lab, Checkoff","headline":"Sail Trim Trainer - ASA 101 Telltales, Control Lab, Checkoff","description":"Saved ASA 101 sail trim trainer with telltale cards, an interactive heading/sheet/traveler/vang lab, scored telltale diagnosis checkoff, weak repair queue, and logbook export.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Simulation","Practice activity","Assessment"],"about":[{"@type":"Thing","name":"sail trim"},{"@type":"Thing","name":"telltales"},{"@type":"Thing","name":"traveler"},{"@type":"Thing","name":"boom vang"},{"@type":"Thing","name":"reefing"},{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"basic keelboat sailing"}],"teaches":["sail trim","jib telltales","mainsail telltales","telltale diagnosis","luffing","overtrim","traveler control","vang control","reefing decisions","course-change trim","puff depower"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -85,6 +89,7 @@
   <div class="stat"><span class="mini">Weak scenarios</span><b id="trimWeakBox">0</b></div>
   <div class="stat"><span class="mini">Trim labs</span><b id="trimLabRunBox">0</b></div>
   <div class="stat"><span class="mini">Lab best</span><b id="trimLabBestBox">0%</b></div>
+  <div class="stat"><span class="mini">Telltale checks</span><b id="telltaleRunBox">0</b></div>
   <div class="stat"><span class="mini">Core rule</span><b>ease, then trim</b></div>
 </div>
 
@@ -95,13 +100,37 @@
   <button class="btn secondary" onclick="restart('mixed')">Restart mixed</button>
   <button class="btn secondary" onclick="restart('weak')">Weak review</button>
   <button class="btn secondary" onclick="saveTrimRunToLogbook()">Save latest to logbook</button>
+  <a class="btn secondary" href="#telltaleCheckoff">Telltale checkoff</a>
   <a class="btn secondary" href="/#helm">Helm simulator</a>
 </p>
 
 <section class="card">
   <h2 style="margin-top:0">Saved sail-trim mastery</h2>
-  <p class="mini">Scores and weak scenarios are saved in this browser as <code>asa101.sailTrim.v1</code>. Use weak review after a run to repeat missed telltale, course-change, overpowered, and reefing decisions.</p>
+  <p class="mini">Scores, lab runs, telltale checkoffs, and weak scenarios are saved in this browser as <code>asa101.sailTrim.v1</code>. Use weak review and queued repairs after a run to repeat missed telltale, course-change, overpowered, and reefing decisions.</p>
   <div id="trimHistory" class="grid"></div>
+</section>
+
+<section class="card" id="telltaleCheckoff">
+  <h2 style="margin-top:0">Telltale diagnosis checkoff</h2>
+  <p class="mini">Use this like a dockside oral-practical: select the scenario, check each gate you can explain out loud, then save proof as <code>telltaleRuns</code> and weak gates as <code>telltaleWeak</code>. Misses can be sent to the drill library.</p>
+  <div class="toolbar">
+    <label class="mini" for="telltaleScenario">Scenario <select id="telltaleScenario" onchange="renderTelltaleCheckoff()"></select></label>
+  </div>
+  <div class="statbar">
+    <div class="stat"><span class="mini">Best checkoff</span><b id="telltaleBestBox">0%</b></div>
+    <div class="stat"><span class="mini">Latest</span><b id="telltaleLatestBox">-</b></div>
+    <div class="stat"><span class="mini">Weak gates</span><b id="telltaleWeakBox">0</b></div>
+  </div>
+  <div id="telltaleBrief" class="callout"></div>
+  <div id="telltaleStage" class="check-grid"></div>
+  <p>
+    <button class="btn" onclick="finishTelltaleCheckoff()">Save telltale checkoff</button>
+    <button class="btn secondary" onclick="markTelltaleClean()">Mark clean pass</button>
+    <button class="btn secondary" onclick="queueTelltaleWeak()">Queue telltale repairs</button>
+    <button class="btn secondary" onclick="saveTelltaleToLogbook()">Save telltale to logbook</button>
+  </p>
+  <div id="telltaleFeedback" aria-live="polite"></div>
+  <div id="telltaleHistory" class="grid"></div>
 </section>
 
 <h2>Telltale trim lab</h2>
@@ -156,6 +185,7 @@
   <li><a href="https://www.ussailing.org/news/jib-and-mainsail-trim-how-telltales-work/">US Sailing - Jib and Mainsail Trim: How Telltales Work</a></li>
   <li><a href="https://www.quantumsails.com/en/resources-and-expertise/articles/what-are-your-telltales-trying-to-tell-you">Quantum Sails - What Are Your Telltales Trying to Tell You?</a></li>
   <li><a href="https://americansailing.com/certifications/asa-101-keelboat-sailing-1/">American Sailing ASA 101 Keelboat Sailing 1</a></li>
+  <li><a href="https://americansailing.com/wp-content/uploads/2025/01/Certification-ASA-101-Standards.pdf">American Sailing ASA 101 Certification Standards PDF</a></li>
 </ul>
 </main>
 <footer>
@@ -165,12 +195,14 @@
 <script>
 const TRIM_KEY="asa101.sailTrim.v1";
 const LOG_KEY="asa101.logbook.v1";
+const DRILL_KEY="asa101.drillLibrary.v1";
 let trimState=loadJson(TRIM_KEY,{runs:[],misses:{}});
 let sessionAnswers=[];
 let currentMode="mixed";
 function loadJson(key,fallback){try{const raw=JSON.parse(localStorage.getItem(key)||"null");return raw==null?fallback:raw}catch(err){return fallback}}
 function saveTrimState(){try{localStorage.setItem(TRIM_KEY,JSON.stringify(trimState))}catch(err){}}
 function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function slug(value){return String(value||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"item"}
 const CARDS=[
  {id:"jib-good-hold",state:"good",topic:"Jib telltales",q:"Both jib telltales stream straight aft on a close reach. What should the trimmer do?",best:2,choices:["Trim in hard","Ease until both collapse","Hold trim and keep scanning","Immediately reef"],why:"Streaming telltales mean attached flow. Hold trim until course, wind, or heel changes."},
  {id:"jib-luff-trim",state:"luff",topic:"Jib trim",q:"The windward/inside telltale is lifting and the luff is beginning to flutter. You are trimming, not steering. What is the first adjustment?",best:0,choices:["Trim in slightly","Ease the sheet more","Drop the sail","Move crew forward"],why:"If the sail is too eased for the course, trim in just enough to restore attached flow."},
@@ -200,6 +232,48 @@ const TRIM_CHALLENGES=[
  {id:"puff-control",title:"Puff control",heading:55,gust:24,values:{heading:55,jib:42,main:34,traveler:24,vang:62},goal:"Keep the boat flat enough to steer: ease main, drop traveler, keep speed, and prepare to reef."},
  {id:"broad-reach-balance",title:"Broad reach balance",heading:135,gust:13,values:{heading:135,jib:80,main:78,traveler:52,vang:36},goal:"Sail deep without choking flow; avoid by-the-lee habits and keep the leech open."}
 ];
+const TELLTALE_CHECKOFFS=[
+ {id:"close-hauled-jib-flow",title:"Close-hauled jib flow after a tack",conditions:"New tack, 10-14 kt breeze, the boat feels slow but the jib is filled.",goal:"Settle the boat, then use telltales to decide trim versus steering without strapping the jib.",checks:[
+  {id:"settle-course",text:"Settle on close-hauled before grinding sheet tension.",why:"Course first keeps the trimmer from chasing noise during the tack recovery.",critical:true},
+  {id:"windward-lift",text:"Call windward/inside telltale lifting or luff flutter as undertrim or too high.",why:"If trimming, trim in slightly; if steering, bear away enough to restore flow.",critical:true},
+  {id:"leeward-stall",text:"Call leeward/outside telltale droop as overtrim.",why:"A stalled outside telltale means ease the sheet until flow reattaches.",critical:true},
+  {id:"both-stream",text:"Stop adjusting when both jib telltales stream aft most of the time.",why:"Small boats sail on average flow, not perfect still-frame telltales.",critical:true},
+  {id:"no-overtrim",text:"Avoid centerlining or strapping the jib just to point higher.",why:"Overtrim kills speed and makes the helm work too hard.",critical:true},
+  {id:"speed-first",text:"In light or bumpy air, say speed first, then pointing.",why:"Attached flow and steerage come before pinching.",critical:false},
+  {id:"crew-call",text:"Make a short helm/trimmer call: trim, ease, hold, or steer.",why:"The skipper needs the action, not a long lecture.",critical:false},
+  {id:"scan-after-tack",text:"Recheck telltales after the boat accelerates.",why:"The right trim immediately after a tack may not be right ten seconds later.",critical:false}
+ ]},
+ {id:"beam-reach-overtrim",title:"Beam reach overtrim diagnosis",conditions:"Beam reach, 12-16 kt, the crew is comfortable but the boat feels sticky.",goal:"Recognize that bearing away usually requires easing sheets and watching for stalled flow.",checks:[
+  {id:"point-of-sail",text:"Identify beam reach before touching the sheets.",why:"Point of sail sets the expected sail angle.",critical:true},
+  {id:"bear-away-ease",text:"Say ease as the apparent wind moves aft.",why:"Heading down with close-hauled trim creates a strapped sail.",critical:true},
+  {id:"leeward-stall",text:"Use a drooping leeward jib telltale as the overtrim clue.",why:"The cure is easing, not grinding harder.",critical:true},
+  {id:"main-ease",text:"Ease the main enough that it drives without closing the leech.",why:"The main needs angle and twist on a reach.",critical:true},
+  {id:"boom-zone",text:"Warn crew about boom movement before easing.",why:"Trim changes are also safety events.",critical:true},
+  {id:"speed-check",text:"Check speed and helm load after the ease.",why:"Good trim feels balanced, not just pretty.",critical:false},
+  {id:"one-change",text:"Make one control change at a time.",why:"One change makes cause and effect learnable.",critical:false},
+  {id:"no-pinching",text:"Do not fix a beam-reach trim problem by pinching up.",why:"Steering away from the intended course hides the real trim issue.",critical:false}
+ ]},
+ {id:"puff-depower-trim",title:"Puff depower while keeping flow",conditions:"Close reach in a 20+ kt puff, heel rises and weather helm builds.",goal:"Depower early while keeping enough flow and speed to steer.",checks:[
+  {id:"heel-helm",text:"Name heel and weather helm as the first warning signs.",why:"The boat is asking for balance before perfect telltales.",critical:true},
+  {id:"main-traveler",text:"Ease mainsheet or drop traveler before the boat rounds up.",why:"Main depower is the fastest beginner correction.",critical:true},
+  {id:"feather",text:"Feather briefly only while keeping steerage and flow.",why:"Pinching into a stall is not control.",critical:true},
+  {id:"crew-comfort",text:"Make the comfort and control call before chasing speed.",why:"A safe crew learns faster and trims better.",critical:true},
+  {id:"reef-trigger",text:"Call an early reef if the puff pattern persists.",why:"If repeated easing is not enough, shorten sail while control remains easy.",critical:true},
+  {id:"jib-flow",text:"Keep scanning jib telltales after depowering the main.",why:"The headsail still needs attached flow.",critical:false},
+  {id:"vang-twist",text:"Use vang/leech awareness to keep twist appropriate.",why:"Too much closed leech can reload the boat.",critical:false},
+  {id:"return-trim",text:"Re-trim gradually after the puff passes.",why:"Depower settings are not permanent if the breeze drops.",critical:false}
+ ]},
+ {id:"broad-reach-twist",title:"Broad reach leech and vang check",conditions:"Broad reach, moderate breeze, the boat is stable but the main leech looks hooked.",goal:"Keep off-wind sails eased, safe, and not choked while guarding against jibe risk.",checks:[
+  {id:"ease-for-aft",text:"Ease sheets as the wind moves aft.",why:"Off-wind sails need wider angles than close-hauled sails.",critical:true},
+  {id:"jibe-risk",text:"Call accidental-jibe and by-the-lee risk before focusing on speed.",why:"Downwind trim is inseparable from boom safety.",critical:true},
+  {id:"top-leech",text:"Read the top main leech telltale for twist.",why:"A stalled top telltale often means the leech is too closed.",critical:true},
+  {id:"main-not-strapped",text:"Confirm the main is not strapped near centerline.",why:"A centered main on a broad reach is slow and unsafe.",critical:true},
+  {id:"course-change",text:"Say every course change resets trim.",why:"Bearing away or heading up changes the target sheet angle immediately.",critical:true},
+  {id:"vang-control",text:"Use vang as leech/twist control, not as a random tightener.",why:"Vang controls boom rise and leech shape off the wind.",critical:false},
+  {id:"jib-useful",text:"Check whether the jib is drawing or just blanketed.",why:"A blanketed jib may need a new angle, pole, wing-and-wing plan, or a simpler teaching call.",critical:false},
+  {id:"crew-position",text:"Keep crew clear of the boom arc and loaded mainsheet.",why:"A broad reach can become a jibe quickly.",critical:false}
+ ]}
+];
 function $(id){return document.getElementById(id)}
 function clamp(n,min,max){return Math.max(min,Math.min(max,n))}
 function challengeById(id){return TRIM_CHALLENGES.find(function(item){return item.id===id})||TRIM_CHALLENGES[0]}
@@ -215,10 +289,66 @@ function renderTrimLab(){const report=evaluateTrimLab();$("labHeadingOut").textC
 function trimLabMisses(report){const misses=[];function add(key,topic,prompt){misses.push({key:"trimlab:"+report.challenge.id+":"+key,topic:"Trim lab - "+topic,prompt:prompt})}if(report.noGo||report.headingError>8)add("Course choice","Course choice","Course was "+report.values.heading+"° off the wind; target was "+report.ideal.heading+"° for "+report.challenge.title+".");if(Math.abs(report.jibError)>9)add("Jib sheet","Jib sheet","Jib sheet was "+report.values.jib+"; target was "+report.ideal.jib+" with "+report.jibTell+" jib telltales.");if(Math.abs(report.mainError)>9)add("Mainsheet","Mainsheet","Mainsheet was "+report.values.main+"; target was "+report.ideal.main+" with "+report.mainTell+" main telltales.");if(Math.abs(report.travelerError)>18)add("Traveler","Traveler","Traveler was "+report.values.traveler+"; target was "+report.ideal.traveler+" for balance and heel control.");if(Math.abs(report.vangError)>22)add("Vang","Vang","Vang was "+report.values.vang+"; target was "+report.ideal.vang+" for leech control.");if(report.challenge.gust>=20&&report.score<85)add("Puff depower","Puff depower","A "+report.challenge.gust+" kt puff needs early depower and possible reef setup.");return misses}
 function saveTrimLabRun(){const report=renderTrimLab(), misses=trimLabMisses(report);trimState.misses=trimState.misses&&typeof trimState.misses==="object"?trimState.misses:{};misses.forEach(function(miss){const old=trimState.misses[miss.key]||{};trimState.misses[miss.key]={topic:miss.topic,prompt:miss.prompt,count:(Number(old.count)||0)+1,lastMiss:new Date().toISOString()}});const run={date:new Date().toISOString(),id:report.challenge.id,title:report.challenge.title,pct:report.score,settings:report.values,target:report.ideal,misses:misses.map(function(miss){return miss.key})};trimState.labRuns=Array.isArray(trimState.labRuns)?trimState.labRuns:[];trimState.labRuns.unshift(run);trimState.labRuns=trimState.labRuns.slice(0,12);trimState.latestLab=run;saveTrimState();renderTrimStats();$("trimLabFeedback").insertAdjacentHTML("beforeend","<p><strong>Saved trim lab run.</strong> "+(misses.length?misses.length+" weak control call"+(misses.length===1?" was":"s were")+" saved.":"No weak control calls were saved.")+"</p>");if(window.va)window.va("event","trim_lab_saved",{id:run.id,pct:run.pct,misses:misses.length})}
 function saveTrimLabToLogbook(){const run=trimState.latestLab||(Array.isArray(trimState.labRuns)?trimState.labRuns[0]:null);if(!run){$("trimLabFeedback").insertAdjacentHTML("beforeend","<p>Save a trim lab run first.</p>");return}let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Telltale trim lab",location:"Browser trim-control lab",hours:0,weather:"",confidence:run.pct>=85?4:run.pct>=70?3:2,skills:["sail trim","telltales","sheet control","traveler","vang"],notes:run.title+": "+run.pct+"% trim lab. Misses: "+run.misses.length+".",next:run.pct>=85?"Run a different point of sail and say the telltale correction aloud.":"Repeat the lab and focus on heading, sheet ease, traveler, and vang targets."});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));$("trimLabFeedback").insertAdjacentHTML("beforeend","<p><strong>Saved trim lab run to local logbook.</strong></p>");if(window.va)window.va("event","trim_lab_saved_to_logbook",{pct:run.pct,id:run.id})}catch(err){$("trimLabFeedback").insertAdjacentHTML("beforeend","<p>Could not save to logbook in this browser.</p>")}}
+function telltaleRuns(){return Array.isArray(trimState.telltaleRuns)?trimState.telltaleRuns:[]}
+function telltaleWeak(){return trimState.telltaleWeak&&typeof trimState.telltaleWeak==="object"?trimState.telltaleWeak:{}}
+function telltaleBest(){return telltaleRuns().reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0)}
+function renderTelltaleSelect(){const select=$("telltaleScenario");if(!select)return;select.innerHTML=TELLTALE_CHECKOFFS.map(function(item){return"<option value='"+item.id+"'>"+esc(item.title)+"</option>"}).join("")}
+function telltaleById(id){return TELLTALE_CHECKOFFS.find(function(item){return item.id===id})||TELLTALE_CHECKOFFS[0]}
+function currentTelltale(){const select=$("telltaleScenario");return telltaleById(select?select.value:"")}
+function renderTelltaleHistory(){
+  const host=$("telltaleHistory");if(!host)return;
+  const runs=telltaleRuns(), weak=Object.keys(telltaleWeak()).map(function(key){return telltaleWeak()[key]}).sort(function(a,b){return (Number(b.count)||0)-(Number(a.count)||0)});
+  host.innerHTML="<div class='card'><h3 style='margin-top:0'>Recent telltale checkoffs</h3>"+(runs.length?runs.slice(0,4).map(function(run){return"<p><strong>"+run.pct+"%</strong> "+esc(run.title)+" - "+run.score+"/"+run.total+" on "+esc((run.date||'').slice(0,10))+"</p>"}).join(""):"<p>No telltale diagnosis checkoffs saved yet.</p>")+"</div><div class='card'><h3 style='margin-top:0'>Weak telltale gates</h3>"+(weak.length?weak.slice(0,6).map(function(row){return"<p><strong>"+esc(row.scenario)+"</strong>: "+esc(row.gate)+"</p>"}).join(""):"<p>No weak telltale gates saved.</p>")+"</div>";
+}
+function renderTelltaleBoxes(){
+  const runs=telltaleRuns(), latest=runs[0]||null, weakCount=Object.keys(telltaleWeak()).length;
+  if($("telltaleRunBox"))$("telltaleRunBox").textContent=runs.length;
+  if($("telltaleBestBox"))$("telltaleBestBox").textContent=telltaleBest()+"%";
+  if($("telltaleLatestBox"))$("telltaleLatestBox").textContent=latest?latest.pct+"%":"-";
+  if($("telltaleWeakBox"))$("telltaleWeakBox").textContent=weakCount;
+}
+function renderTelltaleCheckoff(result){
+  const scenario=currentTelltale(), brief=$("telltaleBrief"), stage=$("telltaleStage"), feedback=$("telltaleFeedback");if(!stage||!brief)return;
+  renderTelltaleBoxes();
+  brief.innerHTML="<strong>"+esc(scenario.title)+".</strong> "+esc(scenario.conditions)+" <span class='mini'>Goal: "+esc(scenario.goal)+"</span>";
+  stage.innerHTML=scenario.checks.map(function(check){return"<label><input type='checkbox' id='telltale_"+check.id+"' data-telltale-check='"+check.id+"'><strong>"+esc(check.text)+"</strong>"+(check.critical?" <span class='critical-chip'>critical</span>":"")+"<br><span class='mini'>"+esc(check.why)+"</span></label>"}).join("");
+  if(result&&feedback){feedback.innerHTML="<div class='callout'><strong>"+(result.pct>=80&&!result.criticalMisses.length?"Telltale checkoff passed.":"Telltale checkoff saved: "+result.pct+"%.")+"</strong> "+(result.criticalMisses.length?"Critical misses: "+esc(result.criticalMisses.join("; "))+".":"No critical misses.")+" "+(result.misses.length?result.misses.length+" weak gate"+(result.misses.length===1?" was":"s were")+" saved.":"No weak gates were saved.")+"</div>"}
+  renderTelltaleHistory();
+}
+function markTelltaleClean(){currentTelltale().checks.forEach(function(check){const box=$("telltale_"+check.id);if(box)box.checked=true})}
+function finishTelltaleCheckoff(){
+  const scenario=currentTelltale(), clean=scenario.checks.filter(function(check){const box=$("telltale_"+check.id);return box&&box.checked}).map(function(check){return check.id}), missedChecks=scenario.checks.filter(function(check){return !clean.includes(check.id)}), criticalMisses=missedChecks.filter(function(check){return check.critical}).map(function(check){return check.text}), pct=Math.round(clean.length/scenario.checks.length*100), now=new Date().toISOString();
+  trimState.telltaleWeak=telltaleWeak();
+  scenario.checks.forEach(function(check){const key="telltale-"+scenario.id+"-"+check.id;if(clean.includes(check.id)){delete trimState.telltaleWeak[key];return}const old=trimState.telltaleWeak[key]||{};trimState.telltaleWeak[key]={id:check.id,scenarioId:scenario.id,scenario:scenario.title,gate:check.text,prompt:check.why,critical:!!check.critical,count:(Number(old.count)||0)+1,lastMissed:now,topic:"Telltale diagnosis checkoff",link:"/sail-trim#telltaleCheckoff"}});
+  const misses=missedChecks.map(function(check){return"telltale-"+scenario.id+"-"+check.id}), run={date:now,mode:"telltale-diagnosis-checkoff",kind:"telltale-diagnosis-checkoff",id:scenario.id,title:scenario.title,pct:pct,score:clean.length,total:scenario.checks.length,clean:clean,misses:misses,criticalMisses:criticalMisses,topics:["Telltale diagnosis checkoff","Sail trim","ASA 101 sail controls"],notes:scenario.title+": "+pct+"% ("+clean.length+"/"+scenario.checks.length+"). Misses: "+(misses.join(", ")||"none")};
+  trimState.telltaleRuns=[run].concat(telltaleRuns()).slice(0,12);
+  trimState.latestTelltale=run;
+  saveTrimState();
+  renderTrimStats();
+  renderTelltaleCheckoff({pct:pct,misses:misses,criticalMisses:criticalMisses});
+  if(window.va)window.va("event","telltale_checkoff_saved",{id:scenario.id,pct:pct,misses:misses.length,criticalMisses:criticalMisses.length});
+}
+function queueTelltaleWeak(){
+  const weak=Object.keys(telltaleWeak()).map(function(key){return telltaleWeak()[key]});
+  if(!weak.length){$("telltaleFeedback").innerHTML="<p class='callout'>No weak telltale gates to queue.</p>";return}
+  const drillState=loadJson(DRILL_KEY,{queue:[],practiced:{}}), existing=Array.isArray(drillState.queue)?drillState.queue:[], additions=weak.slice(0,8).map(function(row){return{id:"sail-trim-telltale-"+slug(row.scenario)+"-"+slug(row.id),area:"handling",areaLabel:"Trim and sail controls",level:row.critical?"must-fix":"targeted",water:"dockside sail-shape briefing or protected-water trim pass",minutes:10,title:"Telltale repair: "+row.gate,brief:"Repair the telltale diagnosis gate: "+row.gate+".",setup:"Open /sail-trim#telltaleCheckoff, select "+row.scenario+", and say the telltale clue plus the trim or steering correction before checking the gate.",reps:"Run two telltale diagnosis checkoffs or one real trim pass where the trimmer calls trim, ease, hold, feather, or reef from telltales.",proof:"Save a telltale diagnosis checkoff above 80% with no critical gates open.",link:"/sail-trim#telltaleCheckoff",reason:"Generated by the sail-trim telltale diagnosis checkoff."}});
+  const seen={};
+  drillState.queue=additions.concat(existing).filter(function(item){if(!item||seen[item.id])return false;seen[item.id]=true;return true}).slice(0,80);
+  drillState.updatedAt=new Date().toISOString();
+  try{localStorage.setItem(DRILL_KEY,JSON.stringify(drillState));$("telltaleFeedback").innerHTML="<p class='callout'><strong>Queued "+additions.length+" telltale repair drill"+(additions.length===1?"":"s")+" in the drill library.</strong></p>";if(window.va)window.va("event","telltale_weak_queued",{count:additions.length})}catch(err){$("telltaleFeedback").innerHTML="<p class='callout'>Could not queue telltale repairs in this browser.</p>"}
+}
+function saveTelltaleToLogbook(){
+  const run=trimState.latestTelltale||telltaleRuns()[0]||null;if(!run){$("telltaleFeedback").innerHTML="<p class='callout'>Save a telltale checkoff first.</p>";return}
+  let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}
+  logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Telltale diagnosis checkoff",location:"Browser sail-trim checkoff",hours:0,weather:"",confidence:run.pct>=85?4:run.pct>=70?3:2,skills:["telltales","sail trim","sheet control","traveler","vang","reef trigger"],notes:run.title+": "+run.pct+"% telltale checkoff. Misses: "+run.misses.length+".",next:run.pct>=85?"Call the same telltale diagnosis during the next on-water trim pass.":"Queue telltale repairs, then rerun the same checkoff until no critical gates remain."});
+  try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));$("telltaleFeedback").innerHTML="<p class='callout'><strong>Saved telltale diagnosis checkoff to local logbook.</strong></p>";if(window.va)window.va("event","telltale_saved_to_logbook",{pct:run.pct,id:run.id})}catch(err){$("telltaleFeedback").innerHTML="<p class='callout'>Could not save to logbook in this browser.</p>"}
+}
 function paint(picked){const card=current();document.getElementById("cardBox").textContent=(idx+1)+"/"+order.length;document.getElementById("scoreBox").textContent=score+"/"+sessionAnswers.length;let html="<p class='mini'>"+esc(card.topic)+" - "+esc(currentMode)+"</p>"+scene(card.state)+"<h2 style='margin-top:0'>"+esc(card.q)+"</h2>"+card.choices.map((choice,i)=>{let cls='choice';if(answered){if(i===card.best)cls+=' ok';else if(i===picked)cls+=' no';}return "<button class='"+cls+"' onclick='answer("+i+")'>"+esc(choice)+"</button>";}).join("");if(answered){html+="<div class='callout'><strong>"+(picked===card.best?"Correct.":"Better answer: "+esc(card.choices[card.best])+".")+"</strong> "+esc(card.why)+"</div>";}document.getElementById("stage").innerHTML=html;}
 function finishTrimDrill(){if(finished)return;finished=true;const total=sessionAnswers.length,pct=total?Math.round(score/total*100):0;sessionAnswers.forEach(function(answer){if(answer.ok){if(trimState.misses&&trimState.misses[answer.id])delete trimState.misses[answer.id]}else{trimState.misses=trimState.misses&&typeof trimState.misses==="object"?trimState.misses:{};const existing=trimState.misses[answer.id]||{};trimState.misses[answer.id]={topic:answer.topic,prompt:answer.prompt,count:(Number(existing.count)||0)+1,lastMiss:new Date().toISOString()}}});const run={date:new Date().toISOString(),mode:currentMode,correct:score,total:total,pct:pct,topics:[...new Set(sessionAnswers.map(function(answer){return answer.topic}))],misses:sessionAnswers.filter(function(answer){return !answer.ok}).map(function(answer){return answer.id})};trimState.runs=Array.isArray(trimState.runs)?trimState.runs:[];trimState.runs.unshift(run);trimState.runs=trimState.runs.slice(0,12);saveTrimState();document.getElementById("cardBox").textContent="done";document.getElementById("scoreBox").textContent=score+"/"+total;document.getElementById("stage").innerHTML="<div class='callout'><strong>Trim drill saved: "+pct+"%.</strong> You answered "+score+" of "+total+" correctly. "+(run.misses.length?run.misses.length+" weak scenarios were saved for review.":"No misses were saved.")+"</div><p><button class='btn' onclick='restart(\"mixed\")'>Run another mixed drill</button><button class='btn secondary' onclick='restart(\"weak\")'>Review weak scenarios</button><button class='btn secondary' onclick='saveTrimRunToLogbook()'>Save latest to logbook</button></p>";if(window.va)window.va("event","sail_trim_saved",{mode:currentMode,pct:pct,misses:run.misses.length});renderTrimStats()}
-function renderTrimStats(){const runs=Array.isArray(trimState.runs)?trimState.runs:[], labRuns=Array.isArray(trimState.labRuns)?trimState.labRuns:[];const drillBest=runs.reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0), labBest=labRuns.reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0), best=Math.max(drillBest,labBest);const weak=trimState.misses&&typeof trimState.misses==="object"?Object.values(trimState.misses):[];document.getElementById("trimRunBox").textContent=runs.length;document.getElementById("trimBestBox").textContent=best+"%";document.getElementById("trimWeakBox").textContent=weak.length;document.getElementById("trimLabRunBox").textContent=labRuns.length;document.getElementById("trimLabBestBox").textContent=labBest+"%";document.getElementById("trimHistory").innerHTML="<div class='card'><h3 style='margin-top:0'>Recent trim runs</h3>"+(runs.length?runs.slice(0,4).map(function(run){return"<p><strong>"+run.pct+"%</strong> "+esc(run.mode)+" - "+run.correct+"/"+run.total+" on "+esc((run.date||'').slice(0,10))+"</p>"}).join(""):"<p>No saved trim card runs yet.</p>")+"<p class='mini'>Telltale lab runs: "+labRuns.length+".</p></div><div class='card'><h3 style='margin-top:0'>Latest trim lab</h3>"+(labRuns.length?"<p><strong>"+labRuns[0].pct+"%</strong> "+esc(labRuns[0].title)+" on "+esc((labRuns[0].date||'').slice(0,10))+"</p><p class='mini'>Misses: "+(Array.isArray(labRuns[0].misses)?labRuns[0].misses.length:0)+"; heading "+esc(labRuns[0].settings.heading)+"°, jib "+esc(labRuns[0].settings.jib)+", main "+esc(labRuns[0].settings.main)+".</p>":"<p>No saved trim lab runs yet.</p>")+"</div><div class='card'><h3 style='margin-top:0'>Weak trim scenarios</h3>"+(weak.length?weak.sort(function(a,b){return b.count-a.count}).slice(0,5).map(function(item){return"<p><strong>"+esc(item.topic)+"</strong>: "+esc(item.prompt)+"</p>"}).join(""):"<p>No weak trim scenarios saved.</p>")+"</div>"}
+function renderTrimStats(){const runs=Array.isArray(trimState.runs)?trimState.runs:[], labRuns=Array.isArray(trimState.labRuns)?trimState.labRuns:[], tellRuns=telltaleRuns();const drillBest=runs.reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0), labBest=labRuns.reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0), tellBest=telltaleBest(), best=Math.max(drillBest,labBest,tellBest);const cardWeak=trimState.misses&&typeof trimState.misses==="object"?Object.values(trimState.misses):[], weak=cardWeak.concat(Object.keys(telltaleWeak()).map(function(key){return telltaleWeak()[key]}));document.getElementById("trimRunBox").textContent=runs.length;document.getElementById("trimBestBox").textContent=best+"%";document.getElementById("trimWeakBox").textContent=weak.length;document.getElementById("trimLabRunBox").textContent=labRuns.length;document.getElementById("trimLabBestBox").textContent=labBest+"%";renderTelltaleBoxes();renderTelltaleHistory();document.getElementById("trimHistory").innerHTML="<div class='card'><h3 style='margin-top:0'>Recent trim runs</h3>"+(runs.length?runs.slice(0,4).map(function(run){return"<p><strong>"+run.pct+"%</strong> "+esc(run.mode)+" - "+run.correct+"/"+run.total+" on "+esc((run.date||'').slice(0,10))+"</p>"}).join(""):"<p>No saved trim card runs yet.</p>")+"<p class='mini'>Telltale lab runs: "+labRuns.length+"; telltale checkoffs: "+tellRuns.length+".</p></div><div class='card'><h3 style='margin-top:0'>Latest trim lab</h3>"+(labRuns.length?"<p><strong>"+labRuns[0].pct+"%</strong> "+esc(labRuns[0].title)+" on "+esc((labRuns[0].date||'').slice(0,10))+"</p><p class='mini'>Misses: "+(Array.isArray(labRuns[0].misses)?labRuns[0].misses.length:0)+"; heading "+esc(labRuns[0].settings.heading)+"°, jib "+esc(labRuns[0].settings.jib)+", main "+esc(labRuns[0].settings.main)+".</p>":"<p>No saved trim lab runs yet.</p>")+"</div><div class='card'><h3 style='margin-top:0'>Weak trim scenarios</h3>"+(weak.length?weak.sort(function(a,b){return (Number(b.count)||0)-(Number(a.count)||0)}).slice(0,5).map(function(item){return"<p><strong>"+esc(item.topic||"Telltale diagnosis checkoff")+"</strong>: "+esc(item.prompt||item.gate)+"</p>"}).join(""):"<p>No weak trim scenarios saved.</p>")+"</div>"}
 function saveTrimRunToLogbook(){const run=Array.isArray(trimState.runs)?trimState.runs[0]:null;if(!run){document.getElementById("stage").insertAdjacentHTML("beforeend","<p class='callout'>Finish a trim drill first.</p>");return}let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Sail trim trainer",location:"Browser telltale drill",hours:0,weather:"",confidence:run.pct>=85?4:run.pct>=70?3:2,skills:["sail trim","telltales","reefing","points of sail"],notes:"Sail trim "+run.mode+" drill: "+run.pct+"% ("+run.correct+"/"+run.total+"). Topics: "+run.topics.join(", ")+".",next:run.misses.length?"Review weak trim scenarios and repeat the drill.":"Practice the same trim calls on the helm simulator or on the water."});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("stage").insertAdjacentHTML("beforeend","<p class='callout'><strong>Saved latest sail-trim run to local logbook.</strong></p>");if(window.va)window.va("event","sail_trim_saved_to_logbook",{pct:run.pct});}catch(err){document.getElementById("stage").insertAdjacentHTML("beforeend","<p class='callout'>Could not save to logbook in this browser.</p>")}}
+renderTelltaleSelect();
+renderTelltaleCheckoff();
 renderTrimChallengeButtons();
 setTrimChallenge(activeTrimChallenge);
 restart("mixed");
