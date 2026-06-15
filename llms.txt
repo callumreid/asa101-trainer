@@ -40,7 +40,7 @@ Shared navigation: site-nav.js adds the skip link and quick-jump page finder acr
 
 ## Interactive Practice
 
-- https://sailingtrainer.com/ - main trainer with a progress-aware training cockpit, daily mixed skipper drill route, daily 10-question sail check route, real-world setup lane for gear/resource/community progress, weak written-topic cue, visual curriculum coverage bars, points of sail, helm and trim, right-of-way, parts, aids, safety, knots, and written quiz stations.
+- https://sailingtrainer.com/ - main trainer with a progress-aware training cockpit, seven-domain skill radar, Sail Day simulator weak-replay routing, daily mixed skipper drill route, daily 10-question sail check route, real-world setup lane for gear/resource/community progress, weak written-topic cue, visual curriculum coverage bars, points of sail, helm and trim, right-of-way, parts, aids, safety, knots, and written quiz stations.
 - https://sailingtrainer.com/sail-day - dock-to-dock checklist tool with saved step checkoffs, critical open items, copied run sheet, queued open drills, and logbook debrief for ASA 101 practice days.
 - https://sailingtrainer.com/today - focused daily training loop with generated tasks, task checkoffs, focus timer, queued today-plan drills, saved Today plan history, and logbook export.
 - https://sailingtrainer.com/daily-drill - saved daily mixed skipper drill with ten short-answer retrieval prompts, weak-focus mode, streaks, weak prompt tracking, and logbook export across ASA 101 rules, commands, trim, weather, safety, VHF, docking, anchoring, knots, navigation aids, and dock-to-dock order.
