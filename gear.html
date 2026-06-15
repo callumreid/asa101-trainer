@@ -98,7 +98,8 @@
     </label>
   </div>
   <div id="gearPlan"></div>
-  <p><button class="btn" onclick="saveGearProfile()">Save kit plan</button><button class="btn secondary" onclick="copyGearPlan()">Copy kit list</button></p>
+  <p><button class="btn" onclick="saveGearProfile()">Save kit plan</button><button class="btn secondary" onclick="copyGearPlan()">Copy kit list</button><button class="btn secondary" onclick="queueGearChecks()">Queue kit checks</button><button class="btn secondary" onclick="saveGearToLogbook()">Save to logbook</button></p>
+  <p class="mini" id="gearStatus">Save a kit plan, then queue fit and packing checks before class.</p>
 </section>
 
 <h2>Buy/borrow decision drill</h2>
@@ -197,6 +198,8 @@
 </footer>
 <script>
 const gearProfileKey="asa101.gearProfile.v1";
+const gearDrillKey="asa101.drillLibrary.v1";
+const gearLogKey="asa101.logbook.v1";
 const gearPlanHost=document.getElementById("gearPlan");
 const gearControls=["gearPfd","gearWeather","gearRole","gearBudget"];
 let gearSaved=loadGearProfile();
@@ -204,6 +207,8 @@ gearControls.forEach(id=>{if(gearSaved[id]&&document.getElementById(id))document
 let currentGearSummary="";
 function loadGearProfile(){try{const saved=JSON.parse(localStorage.getItem(gearProfileKey)||"{}");return saved&&typeof saved==="object"?saved:{}}catch(err){return {}}}
 function writeGearProfile(next){gearSaved={...loadGearProfile(),...next};try{localStorage.setItem(gearProfileKey,JSON.stringify(gearSaved));}catch(err){}}
+function readGearJson(key,fallback){try{const saved=JSON.parse(localStorage.getItem(key)||JSON.stringify(fallback));return saved==null?fallback:saved}catch(err){return fallback}}
+function writeGearJson(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(err){return false}}
 function list(items){return "<ul>"+items.map(item=>"<li>"+item+"</li>").join("")+"</ul>"}
 function gearState(){return Object.fromEntries(gearControls.map(id=>[id,document.getElementById(id).value]));}
 function gearRecommendations(state){
@@ -246,8 +251,47 @@ function saveGearProfile(){
   writeGearProfile(state);
   if(window.va)window.va("event","gear_profile_saved",{weather:state.gearWeather,role:state.gearRole,budget:state.gearBudget});
   renderGearAdvisor();
+  document.getElementById("gearStatus").textContent="Saved kit plan in this browser.";
 }
 function copyGearPlan(){navigator.clipboard&&navigator.clipboard.writeText(currentGearSummary);}
+function gearDrillItems(){
+  const state=gearState(), rec=gearRecommendations(state), choices=gearChoices(state), today=new Date().toISOString();
+  const items=[
+    {id:"gear-fit-check",title:"Fit-check gloves, PFD, and shoes",area:"safety",areaLabel:"Safety and COB",level:"dockside",water:"dock",minutes:10,brief:"Try the recommended glove, PFD, and shoe choices in sailing positions before class.",setup:"Wear the kit, sit at helm height, mime trimming a loaded sheet, bend, step, and reach without loose straps or blocked movement.",reps:"Tie a bowline, work a shackle or clip, pull a short line, and lift the PFD shoulders to check ride-up.",proof:"Gloves protect without bunching, PFD stays down and fits, and shoes are closed-toe, grippy, and non-marking.",link:"/gear"},
+    {id:"gear-pack-final-check",title:"Pack ASA 101 day bag",area:"safety",areaLabel:"Safety and COB",level:"dockside",water:"dock",minutes:8,brief:"Pack the class-day essentials before the morning of the sail.",setup:"Use the saved kit plan and school instructions.",reps:"Pack gloves, shoes, water, sun protection, notebook, dry bag, and weather layer; confirm school PFD policy.",proof:"Every personal item needed for comfort, grip, hydration, notes, and dry storage is in one bag.",link:"/gear"},
+    {id:"gear-school-question-check",title:"Ask school gear questions",area:"assessment",areaLabel:"Assessment mix",level:"dockside",water:"dock",minutes:6,brief:"Confirm what the school provides and what local conditions require.",setup:"Email or call the school before class.",reps:"Ask about PFDs, foul-weather expectations, shoes, water, cancellation policy, and whether a notebook or short practice line is useful.",proof:"School-provided gear and personal gear gaps are known before class day.",link:"/community"}
+  ];
+  if(state.gearWeather==="wet"||state.gearWeather==="cold"||state.gearRole==="cruise"){
+    items.push({id:"gear-foulies-layer-check",title:"Layer and foulies movement check",area:"safety",areaLabel:"Weather",level:"dockside",water:"dock",minutes:8,brief:"Confirm wet/cold-weather layers still let you steer, trim, and move safely.",setup:"Wear the planned shell, bibs or pants, base layer, and gloves.",reps:"Crouch, sit, reach overhead, coil a line, and turn your head as if checking traffic.",proof:"Layers stay warm, visible, non-cotton, and mobile enough for helm, trim, lookout, and docking roles.",link:"/gear"});
+  }
+  items[0].brief+=" Recommended gloves: "+choices.glove.title+". Recommended foulies: "+choices.foulies.title+".";
+  items[1].setup+=" Buy/bring now: "+rec.buy.slice(0,4).join("; ")+".";
+  return items.map(function(item){return Object.assign({source:"gear",queuedAt:today},item)});
+}
+function queueGearChecks(){
+  const store=readGearJson(gearDrillKey,{});
+  const queue=Array.isArray(store.queue)?store.queue.slice():[];
+  gearDrillItems().forEach(function(item){
+    if(!queue.some(function(existing){return existing&&existing.id===item.id}))queue.push(item);
+  });
+  store.queue=queue.slice(0,12);
+  store.updatedAt=new Date().toISOString();
+  if(writeGearJson(gearDrillKey,store)){
+    writeGearProfile({queueSaves:(Number(loadGearProfile().queueSaves)||0)+1,lastQueuedAt:store.updatedAt});
+    document.getElementById("gearStatus").textContent="Queued "+gearDrillItems().length+" kit-readiness checks in the drill library.";
+    if(window.va)window.va("event","gear_kit_drills_queued",{count:gearDrillItems().length,weather:gearState().gearWeather});
+  }else document.getElementById("gearStatus").textContent="Could not queue kit checks in this browser.";
+}
+function saveGearToLogbook(){
+  const logs=readGearJson(gearLogKey,[]);
+  const state=gearState(), rec=gearRecommendations(state), choices=gearChoices(state);
+  logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Class kit plan",location:"Gear planning",hours:0,weather:state.gearWeather,confidence:state.gearBudget==="build"?4:3,skills:["crew briefing","float plan","weather call"],notes:"Gear plan saved. Gloves: "+choices.glove.title+". Foulies: "+choices.foulies.title+". Buy/bring now: "+rec.buy.slice(0,5).join("; ")+".",next:"Pack the ASA 101 day bag and fit-check gloves, PFD, shoes, and weather layers before class."});
+  if(writeGearJson(gearLogKey,logs)){
+    writeGearProfile({logbookSaves:(Number(loadGearProfile().logbookSaves)||0)+1,lastLogbookAt:new Date().toISOString()});
+    document.getElementById("gearStatus").textContent="Saved kit plan to local logbook.";
+    if(window.va)window.va("event","gear_kit_logbook_saved",{weather:state.gearWeather,role:state.gearRole});
+  }else document.getElementById("gearStatus").textContent="Could not save kit plan to logbook in this browser.";
+}
 renderGearAdvisor();
 const GEAR_DRILL=[
   {title:"School provides PFDs",scenario:"Your ASA school says PFDs and required safety gear are provided. You have a mild-weather class next week and a small budget.",answer:0,choices:["Buy gloves and use the school PFD","Buy an offshore inflatable PFD first","Skip gloves and buy a handheld GPS"],why:"Gloves protect your hands immediately, while the school PFD covers the safety requirement for class. Try personal PFDs later when you know what fit you like."},

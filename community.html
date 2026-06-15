@@ -84,7 +84,7 @@
     </label>
   </div>
   <div id="communityPlan"></div>
-  <p><button class="btn" onclick="saveCommunityPlan()">Save resource queue</button><button class="btn secondary" onclick="copyCommunityPlan()">Copy queue</button></p>
+  <p><button class="btn" onclick="saveCommunityPlan()">Save resource queue</button><button class="btn secondary" onclick="copyCommunityPlan()">Copy queue</button><button class="btn secondary" onclick="queueCommunitySteps()">Queue next steps</button><button class="btn secondary" onclick="saveCommunityToLogbook()">Save to logbook</button></p>
 </section>
 
 <h2>Crew outreach builder</h2>
@@ -122,7 +122,7 @@
       </select>
     </label>
   </div>
-  <p><button class="btn" onclick="buildCrewMessage()">Build crew note</button><button class="btn secondary" onclick="copyCrewMessage()">Copy crew note</button><button class="btn secondary" onclick="saveCommunityPlan()">Save note</button></p>
+  <p><button class="btn" onclick="buildCrewMessage()">Build crew note</button><button class="btn secondary" onclick="copyCrewMessage()">Copy crew note</button><button class="btn secondary" onclick="saveCommunityPlan()">Save note</button><button class="btn secondary" onclick="queueCommunitySteps()">Queue outreach drill</button></p>
   <textarea id="crewMessage" class="textarea" rows="7" placeholder="Build a crew note, then edit it for the specific crew list or forum."></textarea>
   <p class="mini" id="crewStatus">Use names, dates, and local details before posting. Avoid overselling experience.</p>
 </section>
@@ -178,6 +178,8 @@
 </footer>
 <script>
 const communityKey="asa101.communityPlan.v1";
+const communityDrillKey="asa101.drillLibrary.v1";
+const communityLogKey="asa101.logbook.v1";
 const communityControls=["communityGoal","communityRegion"];
 const crewControls=["crewExperience","crewStyle","crewWater","crewAvailability","crewOffer"];
 let communitySummary="";
@@ -185,6 +187,8 @@ const savedCommunity=loadCommunityPlan();
 [...communityControls,...crewControls].forEach(id=>{if(savedCommunity[id]&&document.getElementById(id))document.getElementById(id).value=savedCommunity[id];});
 if(savedCommunity.crewMessage&&document.getElementById("crewMessage"))document.getElementById("crewMessage").value=savedCommunity.crewMessage;
 function loadCommunityPlan(){try{const saved=JSON.parse(localStorage.getItem(communityKey)||"{}");return saved&&typeof saved==="object"?saved:{}}catch(err){return {}}}
+function readCommunityJson(key,fallback){try{const saved=JSON.parse(localStorage.getItem(key)||JSON.stringify(fallback));return saved==null?fallback:saved}catch(err){return fallback}}
+function writeCommunityJson(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(err){return false}}
 function communityState(){return Object.fromEntries(communityControls.map(id=>[id,document.getElementById(id).value]));}
 function crewState(){return Object.fromEntries(crewControls.map(id=>[id,document.getElementById(id).value]));}
 function communityRows(state){
@@ -251,7 +255,8 @@ function buildCrewMessage(){
 }
 function saveCommunityPlan(){
   if(!document.getElementById("crewMessage").value.trim())buildCrewMessage();
-  const state={...communityState(),...crewState(),crewMessage:document.getElementById("crewMessage").value};
+  const state={...loadCommunityPlan(),...communityState(),...crewState(),crewMessage:document.getElementById("crewMessage").value};
+  state.rows=communityRows(state).map(function(row){return{title:row[0],action:row[1],url:row[2]}});
   state.savedAt=new Date().toISOString();
   try{localStorage.setItem(communityKey,JSON.stringify(state));}catch(err){}
   if(window.va)window.va("event","community_plan_saved",{goal:state.communityGoal,region:state.communityRegion,crewStyle:state.crewStyle});
@@ -261,6 +266,53 @@ function saveCommunityPlan(){
 function copyCommunityPlan(){
   const note=document.getElementById("crewMessage").value.trim();
   navigator.clipboard&&navigator.clipboard.writeText(communitySummary+(note?"\n\nCrew note:\n"+note:""));
+}
+function communitySlug(value){return String(value).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)}
+function communityDrillItems(){
+  const state={...communityState(),...crewState()};
+  const rows=communityRows(state);
+  const today=new Date().toISOString();
+  const crewMessage=(document.getElementById("crewMessage").value.trim()||buildCrewMessage()).slice(0,260);
+  return rows.map(function(row,index){
+    return {id:"community-"+state.communityGoal+"-"+communitySlug(row[0]),source:"community",queuedAt:today,title:row[0],area:"assessment",areaLabel:"Assessment mix",level:"dockside",water:"dock",minutes:index===0?18:12,brief:row[1],setup:"Open the linked source, keep the ASA 101 goal honest, and avoid buying or posting until the next concrete question is written.",reps:"Complete the next step once, then write one follow-up question for a school, club, skipper, forum, or instructor.",proof:"Saved or sent one concrete outreach/resource action. Crew note draft: "+crewMessage,link:row[2]};
+  });
+}
+function queueCommunitySteps(){
+  if(!document.getElementById("crewMessage").value.trim())buildCrewMessage();
+  const store=readCommunityJson(communityDrillKey,{});
+  const queue=Array.isArray(store.queue)?store.queue.slice():[];
+  const items=communityDrillItems();
+  items.forEach(function(item){if(!queue.some(function(existing){return existing&&existing.id===item.id}))queue.push(item);});
+  store.queue=queue.slice(0,12);
+  store.updatedAt=new Date().toISOString();
+  if(writeCommunityJson(communityDrillKey,store)){
+    const saved={...loadCommunityPlan(),...communityState(),...crewState()};
+    saved.queueSaves=(Number(saved.queueSaves)||0)+1;
+    saved.lastQueuedAt=store.updatedAt;
+    saved.rows=communityRows(communityState()).map(function(row){return{title:row[0],action:row[1],url:row[2]}});
+    saved.crewMessage=document.getElementById("crewMessage").value;
+    saved.savedAt=saved.savedAt||store.updatedAt;
+    writeCommunityJson(communityKey,saved);
+    document.getElementById("crewStatus").textContent="Queued "+items.length+" community follow-up steps in the drill library.";
+    if(window.va)window.va("event","community_steps_queued",{goal:communityState().communityGoal,region:communityState().communityRegion,count:items.length});
+  }else document.getElementById("crewStatus").textContent="Could not queue community steps in this browser.";
+}
+function saveCommunityToLogbook(){
+  if(!document.getElementById("crewMessage").value.trim())buildCrewMessage();
+  const rows=communityRows(communityState()), logs=readCommunityJson(communityLogKey,[]);
+  const next=rows[0]||["Next sailing connection","Contact one local sailing source and ask a specific question.","/community"];
+  logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Community plan",location:"Crew outreach and resource follow-through",hours:0,weather:"",confidence:3,skills:["crew briefing","float plan","lookout"],notes:"Community plan: "+rows.map(function(row){return row[0]+": "+row[1]}).join(" "),next:"Next outreach action: "+next[0]+" - "+next[1]});
+  if(writeCommunityJson(communityLogKey,logs)){
+    const saved={...loadCommunityPlan(),...communityState(),...crewState()};
+    saved.logbookSaves=(Number(saved.logbookSaves)||0)+1;
+    saved.lastLogbookAt=new Date().toISOString();
+    saved.rows=rows.map(function(row){return{title:row[0],action:row[1],url:row[2]}});
+    saved.crewMessage=document.getElementById("crewMessage").value;
+    saved.savedAt=saved.savedAt||saved.lastLogbookAt;
+    writeCommunityJson(communityKey,saved);
+    document.getElementById("crewStatus").textContent="Saved community plan to local logbook.";
+    if(window.va)window.va("event","community_plan_logbook_saved",{goal:communityState().communityGoal,region:communityState().communityRegion});
+  }else document.getElementById("crewStatus").textContent="Could not save community plan to logbook in this browser.";
 }
 function copyCrewMessage(){
   const message=document.getElementById("crewMessage").value.trim()||buildCrewMessage();
