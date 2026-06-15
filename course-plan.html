@@ -188,6 +188,8 @@ function savedRouteSnapshot(){
   const testRuns=Array.isArray(tests.sessions)?tests.sessions:[];
   const certRuns=Array.isArray(tests.certRuns)?tests.certRuns:[];
   const teachbacks=Array.isArray(tests.teachbacks)?tests.teachbacks:[];
+  const calibration=tests.calibration&&typeof tests.calibration==="object"?tests.calibration:{};
+  const overconfident=Array.isArray(calibration.overconfident)?calibration.overconfident:[];
   const latestCert=certRuns[0]||null;
   const daily=dailyTestSnapshot(tests);
   const weakWritten=weakestWrittenCategory(tests);
@@ -323,6 +325,7 @@ function savedRouteSnapshot(){
     certPassed:certRuns.some(function(run){return Number(run.pct)>=80&&!run.timeExpired}),
     testMisses:countObject(tests.misses),
     teachbacks:teachbacks.length,
+    overconfident:overconfident.length,
     dailyDone:daily.doneToday,
     dailyPct:daily.todayPct,
     dailyStreak:daily.streak,
@@ -451,6 +454,7 @@ function adaptiveRoute(){
   if(p.checkrideMockWeak>0)route.push({title:"Repair mock checkride weak stations",why:"Latest mock checkride is "+p.checkrideMockLatest+"% with "+p.checkrideMockWeak+" weak station"+(p.checkrideMockWeak===1?"":"s")+". Queue the weak stations to drills and rerun weak-evidence mode.",links:[["Checkride","/checkride"],["Drill library","/drill-library"],["Exam cram","/exam-cram"]]});
   if(p.testBest>=80&&!p.certRuns)route.push({title:"Run a 100-question certification rehearsal",why:"Practice-test best is "+p.testBest+"%, but no balanced 100-question certification rehearsal is saved. Prove written endurance and category coverage before final review.",links:[["Practice tests","/practice-tests"],["Exam cram","/exam-cram"],["Readiness","/readiness"]]});
   else if(p.certRuns&&!p.certPassed)route.push({title:"Repair certification rehearsal misses",why:"Latest 100-question certification rehearsal is "+p.certLatest+"%. Review the debrief and weak written topics, then rerun until it clears 80% without timing out.",links:[["Practice tests","/practice-tests"],["Weak-area coach","/weak-areas"],["Exam cram","/exam-cram"]]});
+  if(p.overconfident>0)route.push({title:"Repair overconfident written misses",why:p.overconfident+" high-confidence written miss"+(p.overconfident===1?" is":"es are")+" saved. Retest those first because they are the questions most likely to surprise you on the ASA 101 written exam.",links:[["Practice tests","/practice-tests"],["Weak-area coach","/weak-areas"],["Exam cram","/exam-cram"]]});
   if(p.legalRuns<1||p.legalBest<80)route.push({title:"Practice legal safety calls",why:"Legal readiness reps "+p.legalRuns+" at "+(p.legalRuns?p.legalBest+"% best":"not started")+". ASA 101 asks accident-reporting triggers and BAC rules directly, so prove those calls before final safety review.",links:[["Safety legal lab","/safety"],["Standards audit","/standards-audit"],["Exam cram","/exam-cram"]]});
   if(p.vdsRuns<1||p.vdsBest<80)route.push({title:"Run the visual distress signal checkoff",why:"VDS checkoffs "+p.vdsRuns+" at "+(p.vdsRuns?p.vdsBest+"% best":"not started")+". Prove day/night signal choice, expiration/serviceability, accessibility, and crew signaling roles before final safety review.",links:[["VDS checkoff","/safety"],["Vessel check","/vessel-check"],["Instructor packet","/instructor-packet"]]});
   if(p.vhfCheckoffRuns<1||p.vhfCheckoffBest<80)route.push({title:"Run the VHF full-call checkoff",why:"VHF full-call checkoffs "+p.vhfCheckoffRuns+" at "+(p.vhfCheckoffRuns?p.vhfCheckoffBest+"% best":"not started")+". Prove Mayday, Pan-Pan, and Securite order from Channel 16 through vessel, position, problem, assistance, people aboard, and OVER.",links:[["VHF checkoff","/vhf-radio"],["Safety","/safety"],["Instructor packet","/instructor-packet"]]});
@@ -496,6 +500,7 @@ function dailyReviewItems(){
 	  const p=savedRouteSnapshot(), items=[];
 	  if(p.simInstructorWeak>0)items.push({id:"simulator-instructor-repair",title:"Repair a simulator instructor gate",why:p.simInstructorWeak+" instructor gate topic"+(p.simInstructorWeak===1?" needs":"s need")+" a drill-library repair and another gate exam while sailing.",href:"/simulator"});
   if(p.helmCallWeak>0)items.push({id:"helm-cadence-repair",title:"Repair helm command cadence",why:p.helmCallWeak+" cadence call"+(p.helmCallWeak===1?" needs":"s need")+" a clean transcript pass before practical command work.",href:"/helm-commands#callLab"});
+  if(p.overconfident>0)items.push({id:"written-overconfidence",title:"Retest overconfident written misses",why:p.overconfident+" high-confidence written miss"+(p.overconfident===1?" needs":"es need")+" calibration repair before another broad run.",href:"/practice-tests"});
   if(p.testMisses>0&&p.teachbacks<Math.min(3,p.testMisses))items.push({id:"written-teachbacks",title:"Write teach-back repairs",why:p.teachbacks+" teach-back repair"+(p.teachbacks===1?" is":"s are")+" saved for "+p.testMisses+" written miss"+(p.testMisses===1?"":"es")+". Explain the rule, risk, action, and margin before another broad run.",href:"/practice-tests"});
 	  if(!p.startSaved)items.push({id:"start-here-placement",title:"Save Start Here placement",why:"Pick goal, timeline, water access, and weak domains once so the whole trainer can route your first session.",href:"/start-here"});
 	  else if(p.startWeak>0)items.push({id:"start-here-first-proof",title:"Prove one Start Here weak domain",why:"Start Here saved "+p.startWeak+" weak domain"+(p.startWeak===1?"":"s")+". Use the first route item as today's proof before widening practice.",href:"/start-here"});
