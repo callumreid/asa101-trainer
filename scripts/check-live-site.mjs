@@ -30,7 +30,14 @@ const pageChecks = [
   ["/points-of-sail", ["Saved wind-angle lab", "Wind shift and layline game", "Course-holding checkoff", "courseRunBox", "courseRuns", "courseWeak", "Queue weak course drills", "asa101.pointsOfSail.v1", "Save shift run to logbook", "Save course checkoff to logbook", "Save latest to logbook"]],
   ["/right-of-way", ["Saved stand-on/give-way trainer", "asa101.rightOfWay.v1", "Save latest to logbook"]],
   ["/boat-parts", ["Saved boat-parts mastery", "asa101.boatParts.v1", "Save latest to logbook"]],
-  ["/rigging-sail-handling", ["Saved rigging and sail-handling trainer", "asa101.rigging.v1", "Winch and line-handling cockpit lab", "handlingRuns", "Start cockpit lab", "rigging_handling_lab_saved", "Sequence builder", "Save latest to logbook"]],
+  ["/rigging-sail-handling", ["Saved rigging and sail-handling trainer", "asa101.rigging.v1", "Winch and line-handling cockpit lab", "handlingRuns", "Start cockpit lab", "rigging_handling_lab_saved", "Sequence builder", "Winch and loaded-line safety checkoff", "WINCH_SAFETY_CHECKOFFS", "winchSafetyRuns", "winchSafetyWeak", "Save winch safety checkoff", "Queue winch repairs", "Save winch checkoff to logbook", "rigging-winch-safety", "Save latest to logbook"]],
+  ["/readiness", ["winch safety checkoffs", "winchSafetyWeak", "Repair winch safety gates"]],
+  ["/exam-cram", ["winch safety checkoffs", "winchSafetyBest", "Drill winch safety checkoff"]],
+  ["/course-plan", ["riggingWinchSafetyRuns", "riggingWinchSafetyWeak", "Repair winch and loaded-line gates", "Save one winch safety checkoff", "winch-safety-checkoff"]],
+  ["/weak-areas", ["Winch and loaded-line safety checkoff", "winchSafetyWeak", "rigging-winch-safety"]],
+  ["/standards-audit", ["winchSafetyRuns", "winch safety checkoff"]],
+  ["/instructor-packet", ["Winch and loaded-line safety checkoff", "winchSafetyRuns"]],
+  ["/learning-map", ["winchSafetyRuns", "winch safety checkoffs"]],
   ["/sail-trim", ["Saved sail-trim mastery", "Telltale trim lab", "Telltale diagnosis checkoff", "TELLTALE_CHECKOFFS", "trimLabRunBox", "telltaleRunBox", "telltaleRuns", "telltaleWeak", "asa101.sailTrim.v1", "Save trim lab run", "Save telltale checkoff", "Queue telltale repairs", "Save telltale to logbook", "Save latest to logbook"]],
   ["/readiness", ["telltale checkoffs", "weak trim/telltale", "Repair telltale checkoff weak gate"]],
   ["/exam-cram", ["telltale checkoff best", "Drill telltale checkoff"]],
@@ -92,6 +99,7 @@ const pageChecks = [
   ["/search?q=reefing%20heave%20to%20checkoff", ["Reefing and heavy weather trainer", "/reefing-heavy-weather"]],
   ["/search?q=telltale%20traveler%20vang%20trim%20lab", ["Sail trim trainer", "/sail-trim"]],
   ["/search?q=telltale%20diagnosis%20checkoff", ["Telltale diagnosis checkoff", "/sail-trim#telltaleCheckoff"]],
+  ["/search?q=winch%20loaded%20line%20safety%20checkoff", ["Winch and loaded-line safety checkoff", "/rigging-sail-handling#winchSafetyCheckoff"]],
   ["/search?q=course%20holding%20points%20of%20sail", ["Points of sail", "/points-of-sail#courseCheckoff"]],
   ["/search?q=route%20risk%20float%20plan", ["Float plan and day-sail planner", "/float-plan"]],
   ["/search?q=sail%20day%20run%20sheet", ["ASA 101 Sail Day run sheet", "/sail-day"]],
@@ -198,7 +206,7 @@ for (const route of sitemapRoutes) {
 }
 
 const serviceWorker = await textGet("/service-worker.js");
-for (const marker of ["pwa192", "/sail-day", "/today", "/start-here", "/go-no-go", "/personal-minimums", "/departure-return", "/simulator", "/checkride", "/standards-audit", "/instructor-packet", "/weak-areas", "/final-sail", "/daily-drill", "/skipper-challenge", "/practical-skills", "/drill-library", "/practice-session", "/crew-roles", "/study-guide", "/cockpit-cards", "/certification-path", "/learning-map", "/mistake-clinic", "/vessel-check", "/practice-tests", "/flashcards", "/points-of-sail", "/right-of-way", "/boat-parts", "/rigging-sail-handling", "/sail-trim", "/reefing-heavy-weather", "/maneuvers", "/knots", "/docking-anchoring", "/auxiliary-power", "/boat-systems", "/safety", "/float-plan", "/crew-briefing", "/helm-commands", "/progress", "/logbook", "/gear", "/community", "/boat-buying", "/chartwork", "/weather", "/weather-trainer", "/tides-currents", "/vhf-radio", "/navigation-aids", "/navigation-lights", "/sound-signals", "/rules-road-game", "/crew-overboard", "/resources", "/sailing-terms"]) {
+for (const marker of ["pwa193", "/sail-day", "/today", "/start-here", "/go-no-go", "/personal-minimums", "/departure-return", "/simulator", "/checkride", "/standards-audit", "/instructor-packet", "/weak-areas", "/final-sail", "/daily-drill", "/skipper-challenge", "/practical-skills", "/drill-library", "/practice-session", "/crew-roles", "/study-guide", "/cockpit-cards", "/certification-path", "/learning-map", "/mistake-clinic", "/vessel-check", "/practice-tests", "/flashcards", "/points-of-sail", "/right-of-way", "/boat-parts", "/rigging-sail-handling", "/sail-trim", "/reefing-heavy-weather", "/maneuvers", "/knots", "/docking-anchoring", "/auxiliary-power", "/boat-systems", "/safety", "/float-plan", "/crew-briefing", "/helm-commands", "/progress", "/logbook", "/gear", "/community", "/boat-buying", "/chartwork", "/weather", "/weather-trainer", "/tides-currents", "/vhf-radio", "/navigation-aids", "/navigation-lights", "/sound-signals", "/rules-road-game", "/crew-overboard", "/resources", "/sailing-terms"]) {
   if (!serviceWorker.includes(marker)) failures.push(`service-worker missing ${marker}`);
 }
 
