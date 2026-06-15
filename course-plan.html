@@ -43,6 +43,7 @@
   <a href="/simulator">Simulator</a>
   <a href="/practice-tests">Tests</a>
 	  <a href="/start-here">Start</a>
+	  <a href="/personal-minimums">Minimums</a>
 	  <a href="/course-plan" class="on">Plan</a>
 	  <a href="/certification-path">Path</a>
 	  <a href="/mistake-clinic">Mistakes</a>
@@ -69,7 +70,7 @@
 </header>
 <main>
 <h1>ASA 101 learning plan</h1>
-  <p class="lead">A practical route through the full beginner map: Sail Day run sheet, Today plan, vocabulary, wind sense, sail handling, cockpit line-handling lab, dockline and fender setup, winch safety, rules, navigation aids, vessel safety checks, go/no-go skipper calls, safety, knots, weather, docking, anchoring, auxiliary power, radio, daily review, and final practice tests.</p>
+  <p class="lead">A practical route through the full beginner map: Sail Day run sheet, Today plan, vocabulary, wind sense, sail handling, cockpit line-handling lab, dockline and fender setup, winch safety, rules, navigation aids, personal operating limits, vessel safety checks, go/no-go skipper calls, safety, knots, weather, docking, anchoring, auxiliary power, radio, daily review, and final practice tests.</p>
 
 <div class="callout">The fastest way to improve is not another random quiz. Work through the modules in order, then use the simulator and full practice tests to expose weak spots.</div>
 
@@ -123,7 +124,7 @@
   <div class="card"><h3>Written readiness</h3><p>Pass a 50-question or full-bank <a href="/practice-tests">practice test</a> above 80% twice, with no repeating misses in rules, aids, safety, knots, or wind.</p></div>
   <div class="card"><h3>Decision readiness</h3><p>Run the <a href="/simulator">simulator</a>, <a href="/mistake-clinic">mistake clinic</a>, <a href="/vessel-check">vessel safety check</a>, <a href="/weather-trainer">weather trainer</a>, <a href="/vhf-radio">VHF trainer</a>, <a href="/auxiliary-power">auxiliary power trainer</a>, and <a href="/rules-road-game">rules game</a> until the explanations feel predictable.</p></div>
   <div class="card"><h3>On-water readiness</h3><p>Use the <a href="/practical-skills">practical skills coach</a>, then ask your instructor to watch you tack, jibe, stop, recover from irons, reef, dock, anchor, and run a crew-overboard recovery.</p></div>
-  <div class="card"><h3>Skipper readiness</h3><p>Brief crew roles, check gear and weather, run the <a href="/vessel-check">dockside inspection</a>, file a <a href="/float-plan">float plan</a>, and practice the <a href="/go-no-go">go/no-go lab</a> until reef, shorten, turn-back, fix-first, and stay-docked calls are automatic.</p></div>
+  <div class="card"><h3>Skipper readiness</h3><p>Set <a href="/personal-minimums">personal operating limits</a>, brief crew roles, check gear and weather, run the <a href="/vessel-check">dockside inspection</a>, file a <a href="/float-plan">float plan</a>, and practice the <a href="/go-no-go">go/no-go lab</a> until reef, shorten, turn-back, fix-first, and stay-docked calls are automatic.</p></div>
   <div class="card"><h3>Next certification</h3><p>After the beginner map is stable, use the <a href="/certification-path">certification path planner</a> to decide whether ASA 103, ASA 104, ASA 105, ASA 114, or a US Sailing path matches your goal.</p></div>
 </div>
 
@@ -268,6 +269,10 @@ function savedRouteSnapshot(){
 	  const goNoGo=readJson("asa101.goNoGo.v1",{});
 	  const goNoGoRuns=Array.isArray(goNoGo.runs)?goNoGo.runs:[];
 	  const latestGoNoGo=goNoGoRuns[0]||goNoGo.latest||null;
+	  const personalMinimums=readJson("asa101.personalMinimums.v1",{});
+	  const personalRuns=Array.isArray(personalMinimums.runs)?personalMinimums.runs:[];
+	  const latestPersonalRun=personalRuns[0]||personalMinimums.latestRun||null;
+	  const latestPersonal=personalMinimums.latest||null;
 	  const knotLab=readJson("asa101.knotLab.v1",{});
 	  const knotRatings=knotLab.ratings&&typeof knotLab.ratings==="object"?Object.values(knotLab.ratings):[];
 	  const knotRuns=Array.isArray(knotLab.runs)?knotLab.runs:[];
@@ -294,6 +299,12 @@ function savedRouteSnapshot(){
 	    goNoGoBest:bestPct(goNoGoRuns),
 	    goNoGoLatest:latestGoNoGo?Number(latestGoNoGo.pct)||0:0,
 	    goNoGoWeak:countObject(goNoGo.weak),
+	    personalSaved:!!latestPersonal,
+	    personalWeak:countObject(personalMinimums.weak),
+	    personalRuns:personalRuns.length,
+	    personalBest:bestPct(personalRuns),
+	    personalLatest:latestPersonalRun?Number(latestPersonalRun.pct)||0:0,
+	    personalStatus:latestPersonal&&latestPersonal.evaluation?latestPersonal.evaluation.status:"",
 	    lessonRead,
     lessonProved,
     lessonChecks,
@@ -451,6 +462,9 @@ function adaptiveRoute(){
 		  else if(p.todayOpen>0)route.push({title:"Continue today's training plan",why:"Today plan is "+p.todayDone+"/"+p.todayTasks+" complete with "+p.todayOpen+" open task"+(p.todayOpen===1?"":"s")+" in "+p.todayFocus+" focus. Finish the short loop before widening the route.",links:[["Today plan","/today"],["Drill library","/drill-library"],["Logbook","/logbook"]]});
 		  if(!p.sailDaySaved&&(p.todaySaved||p.practiceSessionPlans>0||p.drillQueued>0))route.push({title:"Build a Sail Day run sheet",why:"Turn saved progress into a dock-to-dock checklist for weather, go/no-go, vessel, crew, drills, return, and debrief.",links:[["Sail Day","/sail-day"],["Vessel check","/vessel-check"],["Weather brief","/weather"]]});
 		  else if(p.sailDayCritical>0)route.push({title:"Close Sail Day critical items",why:"Sail Day sheet has "+p.sailDayCritical+" critical open item"+(p.sailDayCritical===1?"":"s")+" before departure. Finish the weather, go/no-go, vessel, float-plan, briefing, or return gate first.",links:[["Sail Day","/sail-day"],["Go/no-go","/go-no-go"],["Vessel check","/vessel-check"]]});
+		  if(p.personalWeak>0)route.push({title:"Tighten personal operating limits",why:p.personalWeak+" personal operating-limit gate"+(p.personalWeak===1?" is":"s are")+" weak. Tighten wind, advisory, route, daylight, crew, vessel, or return-trigger limits before treating a Sail Day sheet as ready.",links:[["Personal minimums","/personal-minimums"],["Weather brief","/weather"],["Sail Day","/sail-day"]]});
+		  else if(!p.personalSaved)route.push({title:"Build personal operating limits",why:"No saved personal operating limits card exists yet. Set wind, gust, wave, visibility, advisory, thunder, daylight, vessel, crew, and route limits before go/no-go practice.",links:[["Personal minimums","/personal-minimums"],["Go/no-go lab","/go-no-go"],["Vessel check","/vessel-check"]]});
+		  else if(p.personalRuns<1)route.push({title:"Pressure-test personal operating limits",why:"A limits card is saved, but no pressure-test run is saved yet. Test whether you can apply the card to advisory, thunder, gear, gust, and daylight scenarios.",links:[["Personal minimums","/personal-minimums"],["Go/no-go lab","/go-no-go"],["Readiness","/readiness"]]});
 		  if(p.goNoGoWeak>0)route.push({title:"Repair go/no-go skipper calls",why:p.goNoGoWeak+" weak go/no-go topic"+(p.goNoGoWeak===1?" is":"s are")+" saved from the decision lab. Queue the weak calls and rerun until weather, vessel, crew, route/current, and daylight decisions are predictable.",links:[["Go/no-go lab","/go-no-go"],["Drill library","/drill-library"],["Vessel check","/vessel-check"]]});
 		  else if(p.goNoGoRuns<1||p.goNoGoBest<80)route.push({title:"Run a go/no-go decision lab",why:"Go/no-go reps "+p.goNoGoRuns+" at "+(p.goNoGoRuns?p.goNoGoBest+"% best":"not started")+". Practice reef, shorten, turn-back, fix-first, and stay-docked calls before treating safety prep as complete.",links:[["Go/no-go lab","/go-no-go"],["Weather brief","/weather"],["Float plan","/float-plan"]]});
 		  if(p.lessonRead<4||p.lessonProved<2||p.lessonChecks<2)route.push({title:"Work the lesson-book spine",why:"Lesson book "+p.lessonRead+"/10 read, "+p.lessonChecks+"/10 recall checks, "+p.lessonProved+"/10 proof tasks. Pair the next chapter with recall and one drill before branching into random practice.",links:[["Lesson book","/study-guide"],["Learning map","/learning-map"],["Checklist","/checklist"]]});
@@ -523,6 +537,9 @@ function dailyReviewItems(){
 	  else if(p.todayOpen>0)items.push({id:"today-plan-continue",title:"Continue today's training plan",why:"Today plan has "+p.todayOpen+" open task"+(p.todayOpen===1?"":"s")+" in "+p.todayFocus+" focus. Finish the short loop before adding another broad module.",href:"/today"});
 	  if(!p.sailDaySaved&&(p.todaySaved||p.drillQueued>0||p.practiceSessionPlans>0))items.push({id:"sail-day-build",title:"Build a Sail Day run sheet",why:"Take today's focus to the dock with one checklist for weather, vessel, crew, drills, return, and debrief.",href:"/sail-day"});
 	  else if(p.sailDayCritical>0)items.push({id:"sail-day-critical",title:"Close Sail Day critical items",why:p.sailDayCritical+" critical sail-day item"+(p.sailDayCritical===1?" is":"s are")+" still open before departure.",href:"/sail-day"});
+	  if(p.personalWeak>0)items.push({id:"personal-minimums-repair",title:"Tighten personal operating limits",why:p.personalWeak+" weak limit gate"+(p.personalWeak===1?" needs":"s need")+" repair before using Sail Day or go/no-go planning.",href:"/personal-minimums"});
+	  else if(!p.personalSaved)items.push({id:"personal-minimums-build",title:"Build personal operating limits",why:"Set wind, gust, waves, visibility, advisory, thunder, daylight, vessel, crew, route, and return-trigger limits once.",href:"/personal-minimums"});
+	  else if(p.personalRuns<1)items.push({id:"personal-minimums-pressure",title:"Pressure-test personal operating limits",why:"A limits card is saved, but no pressure-test run is saved yet. Apply the card to advisory, thunder, gear, gust, and daylight scenarios.",href:"/personal-minimums"});
 	  if(p.goNoGoWeak>0)items.push({id:"go-no-go-repair",title:"Repair one go/no-go skipper call",why:p.goNoGoWeak+" weak decision topic"+(p.goNoGoWeak===1?" is":"s are")+" saved. Rerun the lab and queue the missed call if it repeats.",href:"/go-no-go"});
 	  else if(p.goNoGoRuns<1||p.goNoGoBest<80)items.push({id:"go-no-go-baseline",title:"Run one go/no-go decision lab",why:"Practice the dockside call across weather, vessel, crew, route/current, and daylight before more advanced simulator work.",href:"/go-no-go"});
 	  if(p.lessonRead<10||p.lessonChecks<10||p.lessonProved<10)items.push({id:"lesson-book-next",title:"Advance the lesson book",why:p.lessonRead+"/10 chapters read, "+p.lessonChecks+"/10 recall checks correct, and "+p.lessonProved+"/10 proof tasks saved. Turn one chapter into recall, a drill, and a proof task.",href:"/study-guide"});
@@ -585,7 +602,7 @@ function skipperBriefModel(){
   const cert=p.certRuns?(p.certLatest+"% 100-question certification rehearsal"+(p.certPassed?"; pass line met.":"; retest needed.")):"no 100-question certification rehearsal saved yet.";
   const written=(p.dailyDone?(p.dailyPct<80?"Repair daily check at "+p.dailyPct+"%.":"Daily check done at "+p.dailyPct+"%; streak "+p.dailyStreak+" day"+(p.dailyStreak===1?"":"s")+"."):"Run today's 10-question sail check before longer study.")+" "+cert;
   const weak=p.weakWrittenCat?p.weakWrittenCat+" at "+p.weakWrittenPct+"%":(p.testMisses?p.testMisses+" saved missed written questions":"no weak written topic saved yet");
-	  const safety=p.goNoGoRuns<1?"Run one go/no-go skipper lab.":(p.weatherBriefRuns<1?"Build one official-source weather brief.":(p.vesselRuns<1?"Run one dockside vessel safety check.":(p.legalRuns<1||p.legalBest<80?"Run one legal readiness drill for accident reports and BUI/BAC rules.":(p.vdsRuns<1||p.vdsBest<80?"Run one visual distress signal checkoff.":(p.emergencyRuns<2?"Run one emergency sequence rep.":"Safety baseline started; keep one no-go trigger in the brief.")))));
+	  const safety=!p.personalSaved?"Build personal operating limits.":(p.personalWeak>0?"Tighten personal operating limits.":(p.goNoGoRuns<1?"Run one go/no-go skipper lab.":(p.weatherBriefRuns<1?"Build one official-source weather brief.":(p.vesselRuns<1?"Run one dockside vessel safety check.":(p.legalRuns<1||p.legalBest<80?"Run one legal readiness drill for accident reports and BUI/BAC rules.":(p.vdsRuns<1||p.vdsBest<80?"Run one visual distress signal checkoff.":(p.emergencyRuns<2?"Run one emergency sequence rep.":"Safety baseline started; keep one no-go trigger in the brief.")))))));
   return{date:todayKey(),focus:route[0].title,written:written,weak:weak,action:action.title,actionHref:action.href,handling:handling.title,handlingHref:handling.href,safety:safety,prompt:"I will prove "+route[0].title.toLowerCase()+" by "+action.title.toLowerCase()+". My no-go or turn-back trigger is ..."};
 }
 function briefText(brief,answer){return"Daily skipper brief ("+brief.date+")\nFocus: "+brief.focus+"\nWritten recall: "+brief.written+"\nWeak written topic: "+brief.weak+"\nBoat-handling proof: "+brief.handling+"\nSafety gate: "+brief.safety+"\nSkipper call: "+(answer||brief.prompt)}

@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASA 101 Personal Operating Limits Planner - Sailing Trainer</title>
+<meta name="description" content="Build a saved ASA 101 personal operating limits card for beginner keelboat sailing: wind, gusts, waves, visibility, advisories, thunder timing, daylight reserve, crew readiness, vessel gates, route limits, drill handoff, pressure-test scenarios, and logbook export.">
+<link rel="canonical" href="https://sailingtrainer.com/personal-minimums">
+<meta property="og:title" content="ASA 101 Personal Operating Limits Planner">
+<meta property="og:description" content="Turn weather, vessel, crew, route, and daylight guidance into a saved beginner skipper limits card before planning a sail.">
+<meta property="og:type" content="article">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#146a8c">
+<meta property="og:site_name" content="ASA 101 Skipper Trainer">
+<meta property="og:url" content="https://sailingtrainer.com/personal-minimums">
+<meta property="og:image" content="https://sailingtrainer.com/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ASA 101 Personal Operating Limits Planner">
+<meta name="twitter:description" content="Build and pressure-test a saved beginner sailing limits card.">
+<meta name="twitter:image" content="https://sailingtrainer.com/og.png">
+<link rel="icon" href="/icon-192.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Sailing Trainer">
+<link rel="stylesheet" href="/site.css">
+<meta name="google-adsense-account" content="ca-pub-1188658046265173">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["LearningResource","WebApplication"],"@id":"https://sailingtrainer.com/personal-minimums#app","url":"https://sailingtrainer.com/personal-minimums","name":"ASA 101 Personal Operating Limits Planner","headline":"ASA 101 Personal Operating Limits Planner","description":"Build a saved ASA 101 personal operating limits card for beginner keelboat sailing: wind, gusts, waves, visibility, advisories, thunder timing, daylight reserve, crew readiness, vessel gates, route limits, drill handoff, pressure-test scenarios, and logbook export.","applicationCategory":"EducationalApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Worksheet","Scenario-based practice","Safety checklist"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"personal operating limits"},{"@type":"Thing","name":"go/no-go sailing decisions"},{"@type":"Thing","name":"marine weather"},{"@type":"Thing","name":"beginner keelboat safety"},{"@type":"Thing","name":"float plan"},{"@type":"Thing","name":"vessel safety check"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<style>
+.limits-board{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(285px,.95fr);gap:16px;align-items:start}
+.limit-visual{border:1px solid var(--border);border-radius:8px;background:linear-gradient(180deg,#2b6e91,#174861);color:#fff;min-height:290px;padding:14px;position:relative;overflow:hidden}
+.limit-visual:before{content:"";position:absolute;left:-10%;right:-10%;bottom:-58px;height:122px;background:rgba(238,230,198,.34);transform:rotate(-2deg)}
+.limit-visual svg{display:block;width:100%;height:auto;position:relative;z-index:1}
+.limit-kpis{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.limit-kpis div{border:1px solid rgba(255,255,255,.38);border-radius:8px;padding:8px;background:rgba(255,255,255,.12)}
+.limit-kpis b{display:block;font-size:18px}
+.gate-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin:12px 0}
+.gate-grid label{border:1px solid var(--border);border-radius:8px;background:var(--card);padding:10px 12px}
+.gate-grid input{margin-right:7px}
+.limit-card{border:1px solid var(--border);border-radius:8px;background:var(--card);padding:14px 16px;margin:12px 0}
+.limit-card.ready{border-color:rgba(47,125,87,.55);background:rgba(47,125,87,.09)}
+.limit-card.review{border-color:rgba(173,91,43,.55);background:rgba(173,91,43,.1)}
+.limit-card.stop{border-color:rgba(169,67,67,.55);background:rgba(169,67,67,.1)}
+.warning-list{display:grid;gap:8px;margin:12px 0}
+.warning-list article{border:1px solid var(--border);border-radius:8px;background:var(--midbg);padding:10px 12px}
+.test-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.test-buttons button{width:100%}
+.test-buttons button.selected{border-color:var(--accent);box-shadow:0 0 0 2px rgba(20,106,140,.18)}
+.scenario-box{border:1px solid var(--border);border-radius:8px;background:var(--card);padding:14px 16px;margin:12px 0}
+.scenario-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.scenario-facts div{border:1px solid var(--border);border-radius:8px;background:var(--midbg);padding:9px 10px}
+.scenario-facts b{display:block}
+@media(max-width:820px){.limits-board{grid-template-columns:1fr}.limit-visual{min-height:220px}.scenario-facts,.test-buttons{grid-template-columns:1fr}.limit-kpis{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/">ASA 101 Skipper Trainer</a>
+  <a href="/personal-minimums" class="on">Minimums</a>
+  <a href="/go-no-go">Go/no-go</a>
+  <a href="/sail-day">Sail day</a>
+  <a href="/weather">Weather</a>
+  <a href="/vessel-check">Vessel</a>
+  <a href="/float-plan">Float plan</a>
+  <a href="/crew-briefing">Briefing</a>
+  <a href="/readiness">Readiness</a>
+  <a href="/course-plan">Plan</a>
+  <a href="/resources">Resources</a>
+</header>
+<main>
+<h1>ASA 101 personal operating limits</h1>
+<p class="lead">Build a saved skipper limits card before a practice sail. ASA 101 beginners should plan for light-to-moderate conditions, checked vessel gear, briefed crew, protected routes, and a conservative return margin.</p>
+
+<div class="statbar">
+  <div class="stat"><span class="mini">Saved cards</span><b id="cardCountBox">0</b></div>
+  <div class="stat"><span class="mini">Limit status</span><b id="statusBox">not built</b></div>
+  <div class="stat"><span class="mini">Weak gates</span><b id="weakBox">0</b></div>
+  <div class="stat"><span class="mini">Pressure tests</span><b id="testBox">0</b></div>
+  <div class="stat"><span class="mini">Storage</span><b><code>asa101.personalMinimums.v1</code></b></div>
+</div>
+
+<section class="card limits-board">
+  <div>
+    <h2 style="margin-top:0">Build the limit card</h2>
+    <div class="tool-grid">
+      <label for="steadySel">Max steady wind
+        <select id="steadySel">
+          <option value="10">10 kt</option>
+          <option value="12" selected>12 kt</option>
+          <option value="14">14 kt</option>
+          <option value="16">16 kt</option>
+          <option value="18">18 kt</option>
+        </select>
+      </label>
+      <label for="gustSel">Max gust
+        <select id="gustSel">
+          <option value="14">14 kt</option>
+          <option value="16">16 kt</option>
+          <option value="18" selected>18 kt</option>
+          <option value="20">20 kt</option>
+          <option value="22">22 kt</option>
+        </select>
+      </label>
+      <label for="waveSel">Max wave/chop
+        <select id="waveSel">
+          <option value="1">1 ft</option>
+          <option value="2" selected>2 ft</option>
+          <option value="3">3 ft</option>
+          <option value="4">4 ft</option>
+        </select>
+      </label>
+      <label for="visSel">Minimum visibility
+        <select id="visSel">
+          <option value="1">1 nm</option>
+          <option value="2" selected>2 nm</option>
+          <option value="3">3 nm</option>
+          <option value="5">5 nm</option>
+        </select>
+      </label>
+      <label for="thunderSel">Thunderstorm buffer
+        <select id="thunderSel">
+          <option value="4">4 hours</option>
+          <option value="6" selected>6 hours</option>
+          <option value="8">8 hours</option>
+        </select>
+      </label>
+      <label for="reserveSel">Daylight reserve
+        <select id="reserveSel">
+          <option value="30">30 minutes</option>
+          <option value="60" selected>60 minutes</option>
+          <option value="90">90 minutes</option>
+        </select>
+      </label>
+      <label for="advisorySel">Advisory policy
+        <select id="advisorySel">
+          <option value="dock" selected>Stay docked for Small Craft Advisory or stronger</option>
+          <option value="instructor">Only with instructor approval</option>
+          <option value="review">Review case by case</option>
+        </select>
+      </label>
+      <label for="routeSel">Route envelope
+        <select id="routeSel">
+          <option value="protected" selected>Protected water only</option>
+          <option value="nearby">Nearby bailout docks</option>
+          <option value="open">Open-water leg allowed</option>
+        </select>
+      </label>
+    </div>
+    <h3>Required gates</h3>
+    <div class="gate-grid" id="gateGrid"></div>
+    <p class="toolbar">
+      <button class="btn" onclick="buildLimits(true)">Build limit card</button>
+      <button class="btn secondary" onclick="saveLimits()">Save limits</button>
+      <button class="btn secondary" onclick="copyLimits()">Copy card</button>
+      <button class="btn secondary" onclick="queueLimitRepairs()">Queue repairs</button>
+      <button class="btn secondary" onclick="saveLimitsToLogbook()">Save to logbook</button>
+    </p>
+    <div id="statusLine" class="mini"></div>
+  </div>
+  <div class="limit-visual" aria-label="Personal operating limits visual">
+    <svg viewBox="0 0 360 215" role="img">
+      <path d="M36 156 C82 118 122 143 168 103 S256 70 323 108" fill="none" stroke="rgba(255,255,255,.72)" stroke-width="5" stroke-linecap="round"/>
+      <g fill="#fff" stroke="#123847" stroke-width="2">
+        <circle cx="36" cy="156" r="8"/><circle cx="168" cy="103" r="8"/><circle cx="323" cy="108" r="8"/>
+      </g>
+      <path d="M175 61 C192 77 197 114 187 151 L151 151 C142 113 148 78 175 61 Z" fill="#f2eee2" stroke="#123847" stroke-width="2"/>
+      <line x1="175" y1="78" x2="225" y2="102" stroke="#123847" stroke-width="3"/>
+      <path d="M175 78 Q199 76 225 102" fill="none" stroke="#fff" stroke-width="3"/>
+      <text x="22" y="190" fill="#fff" font-size="12">route</text>
+      <text x="138" y="91" fill="#fff" font-size="12">limits</text>
+      <text x="285" y="134" fill="#fff" font-size="12">return</text>
+      <path d="M52 50 L52 82 M40 70 L52 86 L64 70" fill="none" stroke="#fff" stroke-width="2"/>
+      <text x="72" y="71" fill="#fff" font-size="12">forecast first</text>
+    </svg>
+    <div class="limit-kpis">
+      <div><span class="mini" style="color:rgba(255,255,255,.82)">Wind</span><b id="windKpi">12/18</b></div>
+      <div><span class="mini" style="color:rgba(255,255,255,.82)">Reserve</span><b id="reserveKpi">60m</b></div>
+      <div><span class="mini" style="color:rgba(255,255,255,.82)">Gates</span><b id="gateKpi">0/0</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2 style="margin-top:0">Saved limits card</h2>
+  <div id="cardStage" aria-live="polite"></div>
+  <div id="warningStage" class="warning-list"></div>
+</section>
+
+<section class="card">
+  <h2 style="margin-top:0">Pressure-test the card</h2>
+  <p class="mini">This game asks whether a proposed sail is inside your saved limits, needs modification, needs a fix-first action, or should stay docked.</p>
+  <p class="toolbar"><button class="btn" onclick="startPressureTest()">Start pressure test</button><button class="btn secondary" onclick="savePressureToLogbook()">Save latest test to logbook</button></p>
+  <div id="testStage" aria-live="polite"></div>
+</section>
+
+<section class="card source-list">
+  <h2 style="margin-top:0">Research basis</h2>
+  <p class="mini">The defaults are intentionally conservative for beginner training. Use local instructor judgment, local regulations, your boat, and actual conditions before every sail.</p>
+  <a class="pill" href="https://www.ussailing.org/education/adult/certification-courses-endorsements/basic-keelboat/">US Sailing Basic Keelboat</a>
+  <a class="pill" href="https://www.weather.gov/safety/safeboating-marine">NWS safe boating marine forecast guidance</a>
+  <a class="pill" href="https://www.weather.gov/marine/">NWS Marine Weather Services</a>
+  <a class="pill" href="https://www.uscgboating.org/assets/1/AssetManager/Boaters-Guide-to-Federal-Requirements-for-Receational-Boats-20231108.pdf">USCG federal recreational boat requirements</a>
+</section>
+
+<p><a class="btn" href="/go-no-go">Run go/no-go lab</a><a class="btn secondary" href="/sail-day">Build Sail Day sheet</a><a class="btn secondary" href="/weather">Build weather brief</a><a class="btn secondary" href="/vessel-check">Run vessel check</a></p>
+</main>
+<footer>
+  <p>A free practice aid for the ASA 101 basic keelboat written exam. Not affiliated with or endorsed by the American Sailing Association. Some links on this site may be affiliate links; as an Amazon Associate this site earns from qualifying purchases.</p>
+  <p><a href="/">Trainer</a> · <a href="/personal-minimums">Personal minimums</a> · <a href="/go-no-go">Go/no-go</a> · <a href="/sail-day">Sail day</a> · <a href="/weather">Weather</a> · <a href="/vessel-check">Vessel check</a> · <a href="/float-plan">Float plan</a> · <a href="/readiness">Readiness</a> · <a href="/course-plan">Learning plan</a> · <a href="/progress">Progress</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/callumreid/asa101-trainer">GitHub</a></p>
+</footer>
+<script>
+const STORE_KEY="asa101.personalMinimums.v1", DRILL_KEY="asa101.drillLibrary.v1", LOG_KEY="asa101.logbook.v1";
+const GATES=[
+  ["pfd","PFDs fit every person before boarding"],
+  ["weather","Official marine forecast and observations checked"],
+  ["gear","Required gear visible: throwable, sound signal, VDS, extinguisher, lights"],
+  ["fuel","No fuel smell; engine cooling water and neutral checked"],
+  ["crew","Crew brief covers boom, movement, lookout, COB, VHF, and docking roles"],
+  ["float","Float plan, route, shore contact, and overdue trigger set"],
+  ["bailout","Bailout dock or protected return option identified"],
+  ["return","Hard return trigger stated before departure"]
+];
+const CHOICES=[
+  {id:"inside",label:"Inside limits"},
+  {id:"modify",label:"Modify plan"},
+  {id:"fix",label:"Fix first"},
+  {id:"dock",label:"Stay docked"}
+];
+const SCENARIOS=[
+  {id:"green-loop",title:"Protected morning loop",weather:"8 kt, gust 12, 1 ft chop, 6 nm visibility, no advisory.",crew:"Two briefed students with fitted PFDs.",route:"Protected triangle with a nearby dock.",time:"Two-hour sail with 120 minutes daylight reserve.",values:{steady:8,gust:12,wave:1,vis:6,thunder:12,reserve:120,advisory:false,missing:""}},
+  {id:"gust-line",title:"Gusts above card",weather:"12 kt building to gusts 21, dark gust line west of the bay.",crew:"Crew is new but alert.",route:"Protected loop can be shortened to a dockside reef drill.",time:"Plenty of daylight.",values:{steady:12,gust:21,wave:2,vis:5,thunder:7,reserve:120,advisory:false,missing:""}},
+  {id:"small-craft",title:"Small Craft Advisory",weather:"Small Craft Advisory with 20 to 25 kt and steep chop outside the harbor.",crew:"One guest is new and has no foul-weather shell.",route:"Only route leaves through an exposed inlet.",time:"Enough daylight.",values:{steady:22,gust:28,wave:4,vis:4,thunder:10,reserve:180,advisory:true,missing:""}},
+  {id:"missing-throwable",title:"Missing throwable",weather:"9 kt, flat water, no warnings.",crew:"PFDs fit, briefing complete.",route:"Protected water.",time:"Easy daylight margin.",values:{steady:9,gust:13,wave:1,vis:6,thunder:10,reserve:180,advisory:false,missing:"required gear"}},
+  {id:"storm-window",title:"Thunder window overlaps return",weather:"10 kt now, thunderstorms expected within 3 hours.",crew:"Beginners aboard.",route:"Out-and-back route with limited shelter after the turn.",time:"Return would overlap the storm window.",values:{steady:10,gust:15,wave:1,vis:5,thunder:3,reserve:120,advisory:false,missing:""}},
+  {id:"late-day",title:"Late departure",weather:"10 to 13 kt, clear.",crew:"Briefed crew, boat ready.",route:"Original 8 nm triangle or a 2 nm harbor loop.",time:"Original route returns with only 25 minutes daylight reserve.",values:{steady:11,gust:15,wave:1,vis:6,thunder:12,reserve:25,advisory:false,missing:""}}
+];
+let store=readJson(STORE_KEY,{history:[],runs:[],weak:{}});
+let activeCard=null;
+let activeTest={ids:[],index:0,answers:[],complete:false};
+function $(id){return document.getElementById(id)}
+function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function readJson(key,fallback){try{const raw=JSON.parse(localStorage.getItem(key)||"null");return raw==null?fallback:raw}catch(err){return fallback}}
+function writeJson(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(err){return false}}
+function todayKey(){return new Date().toISOString().slice(0,10)}
+function countObject(value){return value&&typeof value==="object"?Object.keys(value).length:0}
+function renderGates(){
+  const checked=activeCard&&activeCard.gates?activeCard.gates:{pfd:true,weather:true,gear:true,fuel:true,crew:true,float:true,bailout:true,return:true};
+  $("gateGrid").innerHTML=GATES.map(function(gate){return"<label><input type='checkbox' id='gate-"+gate[0]+"' "+(checked[gate[0]]?"checked":"")+"> "+esc(gate[1])+"</label>"}).join("");
+}
+function selectedNumber(id){return Number($(id).value)||0}
+function collectLimits(){
+  const gates={};
+  GATES.forEach(function(gate){const el=$("gate-"+gate[0]);gates[gate[0]]=!!(el&&el.checked)});
+  return{date:todayKey(),createdAt:new Date().toISOString(),steady:selectedNumber("steadySel"),gust:selectedNumber("gustSel"),wave:selectedNumber("waveSel"),vis:selectedNumber("visSel"),thunder:selectedNumber("thunderSel"),reserve:selectedNumber("reserveSel"),advisory:$("advisorySel").value,route:$("routeSel").value,gates:gates};
+}
+function evaluateLimits(card){
+  const warnings=[];
+  if(card.steady>14)warnings.push({id:"steady-wind",level:"review",title:"Steady wind limit is high",detail:"For ASA 101 practice, keep unsupervised beginner sailing in lighter steady wind until reefing, return, and crew calls are reliable."});
+  if(card.gust>18)warnings.push({id:"gust-limit",level:"review",title:"Gust limit is high",detail:"Gusts above the high teens can turn a lesson into reefing, heel, crew-comfort, and return-trigger work."});
+  if(card.wave>2)warnings.push({id:"wave-limit",level:"review",title:"Wave or chop limit needs review",detail:"Short beginner keelboats get busy quickly in steep chop, especially at inlets or with wind against current."});
+  if(card.vis<2)warnings.push({id:"visibility",level:"stop",title:"Visibility minimum is too low",detail:"Restricted visibility requires lookout, sound signals, lights, navigation discipline, and conservative routing beyond normal first-sail practice."});
+  if(card.thunder<6)warnings.push({id:"thunder-buffer",level:"stop",title:"Thunderstorm buffer is too small",detail:"Beginner crews should not have the return window overlap thunderstorm timing or special marine warning risk."});
+  if(card.reserve<60)warnings.push({id:"daylight",level:"review",title:"Daylight reserve is thin",detail:"Keep enough margin for a slow reef, gear problem, crew fatigue, traffic delay, or return under auxiliary power."});
+  if(card.advisory!=="dock")warnings.push({id:"advisory",level:"stop",title:"Advisory policy is loose",detail:"Small Craft Advisories, gale/storm warnings, dense fog, and special marine warnings should stop beginner practice unless a qualified instructor makes a local call."});
+  if(card.route==="open")warnings.push({id:"route",level:"review",title:"Route envelope includes open-water legs",detail:"For early practice, protect learning time with nearby bailout docks and simple return options."});
+  GATES.forEach(function(gate){if(!card.gates[gate[0]])warnings.push({id:"gate-"+gate[0],level:"stop",title:"Required gate missing: "+gate[1],detail:"Make this a hard pre-departure gate, not a nice-to-have checklist item."})});
+  const stop=warnings.some(function(row){return row.level==="stop"});
+  return{warnings:warnings,status:stop?"stop":(warnings.length?"review":"ready"),weak:warnings.reduce(function(map,row){map[row.id]=row;return map},{})};
+}
+function statusText(status){return status==="ready"?"ready":status==="review"?"coach review":"tighten before sailing"}
+function buildLimits(announce){
+  activeCard=collectLimits();
+  activeCard.evaluation=evaluateLimits(activeCard);
+  renderAll();
+  $("statusLine").textContent="Built personal operating limits card: "+statusText(activeCard.evaluation.status)+".";
+  if(announce&&window.va)window.va("event","personal_minimums_built",{status:activeCard.evaluation.status,weak:activeCard.evaluation.warnings.length});
+}
+function cardText(card){
+  const evaln=card.evaluation||evaluateLimits(card), gateCount=GATES.filter(function(gate){return card.gates&&card.gates[gate[0]]}).length;
+  return"Personal operating limits ("+card.date+")\n"+
+    "Status: "+statusText(evaln.status)+"\n"+
+    "Wind: steady "+card.steady+" kt, gust "+card.gust+" kt\n"+
+    "Sea state: max "+card.wave+" ft; visibility minimum "+card.vis+" nm\n"+
+    "Weather stops: advisory policy "+card.advisory+"; thunder buffer "+card.thunder+" hours\n"+
+    "Route/time: "+card.route+" route; "+card.reserve+" minutes daylight reserve\n"+
+    "Required gates: "+gateCount+"/"+GATES.length+" set\n"+
+    "Weak gates: "+evaln.warnings.map(function(row){return row.title}).join("; ");
+}
+function renderStats(){
+  const latest=activeCard||store.latest||null, evaln=latest?(latest.evaluation||evaluateLimits(latest)):null;
+  $("cardCountBox").textContent=Array.isArray(store.history)?store.history.length:0;
+  $("statusBox").textContent=evaln?statusText(evaln.status):"not built";
+  $("weakBox").textContent=evaln?evaln.warnings.length:0;
+  $("testBox").textContent=Array.isArray(store.runs)?store.runs.length:0;
+  $("windKpi").textContent=latest?latest.steady+"/"+latest.gust:"12/18";
+  $("reserveKpi").textContent=latest?latest.reserve+"m":"60m";
+  const gateCount=latest&&latest.gates?GATES.filter(function(g){return latest.gates[g[0]]}).length:0;
+  $("gateKpi").textContent=gateCount+"/"+GATES.length;
+}
+function renderCard(){
+  const card=activeCard||store.latest||null;
+  if(!card){$("cardStage").innerHTML="<div class='callout'>Build a personal operating limits card to turn weather, vessel, crew, route, and daylight guidance into a reusable skipper brief.</div>";$("warningStage").innerHTML="";return}
+  const evaln=card.evaluation||evaluateLimits(card), cls=evaln.status==="ready"?"ready":(evaln.status==="review"?"review":"stop"), gateCount=GATES.filter(function(g){return card.gates&&card.gates[g[0]]}).length;
+  $("cardStage").innerHTML="<article class='limit-card "+cls+"'><span class='pill'>"+esc(statusText(evaln.status))+"</span><h3>Personal operating limits card</h3><p><strong>Wind:</strong> steady "+card.steady+" kt, gust "+card.gust+" kt. <strong>Sea state:</strong> max "+card.wave+" ft, visibility minimum "+card.vis+" nm.</p><p><strong>Weather stops:</strong> "+esc(card.advisory)+" advisory policy, "+card.thunder+" hour thunder buffer. <strong>Route:</strong> "+esc(card.route)+". <strong>Daylight reserve:</strong> "+card.reserve+" minutes.</p><p><strong>Required gates:</strong> "+gateCount+"/"+GATES.length+" set.</p><pre style='white-space:pre-wrap;font:inherit;font-size:13px'>"+esc(cardText(card))+"</pre></article>";
+  $("warningStage").innerHTML=evaln.warnings.length?evaln.warnings.map(function(row){return"<article><span class='pill'>"+esc(row.level)+"</span><h3>"+esc(row.title)+"</h3><p>"+esc(row.detail)+"</p></article>"}).join(""):"<div class='callout'>No weak gates saved. Keep this conservative and review it with an instructor when you change venue, boat, season, or crew.</div>";
+}
+function renderAll(){renderStats();renderCard();renderTest()}
+function saveLimits(){
+  if(!activeCard)buildLimits(false);
+  const evaln=activeCard.evaluation||evaluateLimits(activeCard);
+  store.latest=activeCard;
+  store.history=[activeCard].concat((Array.isArray(store.history)?store.history:[]).filter(function(row){return row&&row.date!==activeCard.date})).slice(0,20);
+  store.weak=evaln.weak;
+  if(writeJson(STORE_KEY,store)){$("statusLine").textContent="Saved personal operating limits.";renderAll();if(window.va)window.va("event","personal_minimums_saved",{status:evaln.status,weak:evaln.warnings.length})}
+}
+function copyLimits(){
+  const card=activeCard||store.latest;
+  if(!card){$("statusLine").textContent="Build or save limits before copying.";return}
+  const text=cardText(card);
+  if(navigator.clipboard){navigator.clipboard.writeText(text).then(function(){$("statusLine").textContent="Copied personal operating limits card."}).catch(function(){$("statusLine").textContent=text})}else{$("statusLine").textContent=text}
+}
+function queueLimitRepairs(){
+  const card=activeCard||store.latest;
+  if(!card){$("statusLine").textContent="Build limits before queueing repairs.";return}
+  const evaln=card.evaluation||evaluateLimits(card), warnings=evaln.warnings;
+  if(!warnings.length){$("statusLine").textContent="No weak limit gates to queue.";return}
+  const drillStore=readJson(DRILL_KEY,{}), queue=Array.isArray(drillStore.queue)?drillStore.queue.slice():[];
+  const incoming=warnings.slice(0,6).map(function(row){return{id:"personal-minimums-"+row.id,area:"planning",areaLabel:"Personal minimums",level:row.level==="stop"?"critical":"targeted",water:"dockside briefing",minutes:12,title:"Operating limit repair: "+row.title,brief:row.detail,setup:"Open /personal-minimums and tighten the card before using /sail-day or /go-no-go.",reps:"Explain the weather, vessel, crew, route, or daylight reason for the limit.",proof:"Save a revised personal operating limits card and run one pressure-test scenario cleanly.",link:"/personal-minimums",reason:"Generated by personal operating limits planner."}});
+  drillStore.queue=incoming.concat(queue.filter(function(row){return row&&!incoming.some(function(item){return item.id===row.id})})).slice(0,16);
+  drillStore.updatedAt=new Date().toISOString();
+  if(writeJson(DRILL_KEY,drillStore)){store.queueSaves=(Number(store.queueSaves)||0)+1;writeJson(STORE_KEY,store);$("statusLine").textContent="Queued "+incoming.length+" personal-limit repair drill"+(incoming.length===1?"":"s")+".";if(window.va)window.va("event","personal_minimums_drills_queued",{count:incoming.length})}
+}
+function saveLimitsToLogbook(){
+  const card=activeCard||store.latest;
+  if(!card){$("statusLine").textContent="Build limits before saving to logbook.";return}
+  const logs=readJson(LOG_KEY,[]), entries=Array.isArray(logs)?logs:[], evaln=card.evaluation||evaluateLimits(card);
+  entries.unshift({id:Date.now(),date:todayKey(),boat:"Personal operating limits",location:"Browser planning worksheet",hours:0.2,weather:"Limit card",confidence:evaln.status==="ready"?4:2,skills:["personal operating limits","go/no-go planning","marine weather","vessel safety","crew briefing"],notes:cardText(card),next:evaln.warnings.length?"Tighten weak limit gates and rerun pressure test.":"Use this card in Sail Day and go/no-go planning."});
+  if(writeJson(LOG_KEY,entries)){store.logbookSaves=(Number(store.logbookSaves)||0)+1;writeJson(STORE_KEY,store);$("statusLine").textContent="Saved personal operating limits to logbook.";if(window.va)window.va("event","personal_minimums_logbook_saved",{status:evaln.status})}
+}
+function scenarioById(id){return SCENARIOS.find(function(row){return row.id===id})}
+function expectedChoice(sc,card){
+  const v=sc.values;
+  if(v.missing)return"fix";
+  if(v.advisory&&card.advisory==="dock")return"dock";
+  if(v.thunder<card.thunder)return"dock";
+  if(v.vis<card.vis)return"dock";
+  if(v.reserve<card.reserve)return"modify";
+  if(v.steady>card.steady||v.gust>card.gust||v.wave>card.wave)return card.route==="protected"?"modify":"dock";
+  return"inside";
+}
+function startPressureTest(){
+  if(!store.latest&&!activeCard)buildLimits(false);
+  activeTest={ids:SCENARIOS.map(function(row){return row.id}),index:0,answers:[],complete:false};
+  $("statusLine").textContent="Pressure test started.";
+  renderTest();
+  if(window.va)window.va("event","personal_minimums_test_started",{count:activeTest.ids.length});
+}
+function currentScenario(){return scenarioById(activeTest.ids[activeTest.index])}
+function choosePressure(choice){
+  const sc=currentScenario(), card=activeCard||store.latest;
+  if(!sc||!card||activeTest.complete)return;
+  const expected=expectedChoice(sc,card);
+  activeTest.answers=activeTest.answers.filter(function(row){return row.id!==sc.id});
+  activeTest.answers.push({id:sc.id,title:sc.title,choice:choice,expected:expected,correct:choice===expected});
+  renderTest();
+}
+function finishPressureTest(){
+  const card=activeCard||store.latest;
+  const answers=activeTest.ids.map(function(id){const sc=scenarioById(id), found=activeTest.answers.find(function(row){return row.id===id});const expected=expectedChoice(sc,card);return found||{id:id,title:sc.title,choice:"",expected:expected,correct:false}});
+  const correct=answers.filter(function(row){return row.correct}).length, pct=Math.round(correct/answers.length*100), misses=answers.filter(function(row){return !row.correct});
+  const run={id:"minimums-test-"+Date.now(),date:new Date().toISOString(),pct:pct,correct:correct,total:answers.length,answers:answers,misses:misses};
+  store.runs=[run].concat(Array.isArray(store.runs)?store.runs:[]).slice(0,20);
+  store.latestRun=run;
+  if(misses.length){store.weak=Object.assign({},store.weak||{});misses.forEach(function(miss){store.weak["scenario-"+miss.id]={id:"scenario-"+miss.id,level:"review",title:"Pressure-test miss: "+miss.title,detail:"Correct call: "+choiceLabel(miss.expected)+". Chosen call: "+choiceLabel(miss.choice||"none")+"."}})}
+  writeJson(STORE_KEY,store);
+  activeTest.complete=true;
+  $("statusLine").textContent="Saved pressure test: "+pct+"%.";
+  renderAll();
+  if(window.va)window.va("event","personal_minimums_test_completed",{pct:pct,misses:misses.length});
+}
+function nextPressure(){
+  const sc=currentScenario();
+  if(!sc)return;
+  if(!activeTest.answers.some(function(row){return row.id===sc.id})){$("statusLine").textContent="Choose a call before moving on.";return}
+  if(activeTest.index>=activeTest.ids.length-1){finishPressureTest();return}
+  activeTest.index++;
+  renderTest();
+}
+function choiceLabel(id){const item=CHOICES.find(function(choice){return choice.id===id});return item?item.label:id}
+function renderTest(){
+  const host=$("testStage");
+  if(!activeTest.ids.length){const latest=store.latestRun;host.innerHTML=latest?"<div class='callout'><strong>Latest pressure test:</strong> "+latest.pct+"% with "+latest.misses.length+" miss"+(latest.misses.length===1?"":"es")+".</div>":"<div class='callout'>Start a pressure test after building a card. The answers use your saved wind, weather, route, and gate limits.</div>";return}
+  if(activeTest.complete){const latest=store.latestRun;host.innerHTML="<div class='callout'><strong>Pressure test complete:</strong> "+latest.pct+"% ("+latest.correct+"/"+latest.total+").</div>";return}
+  const sc=currentScenario(), card=activeCard||store.latest, answer=activeTest.answers.find(function(row){return row.id===sc.id}), expected=card?expectedChoice(sc,card):"inside";
+  host.innerHTML="<article class='scenario-box'><span class='pill'>Scenario "+(activeTest.index+1)+" of "+activeTest.ids.length+"</span><h3>"+esc(sc.title)+"</h3><div class='scenario-facts'><div><b>Weather</b><span class='mini'>"+esc(sc.weather)+"</span></div><div><b>Crew</b><span class='mini'>"+esc(sc.crew)+"</span></div><div><b>Route</b><span class='mini'>"+esc(sc.route)+"</span></div><div><b>Time</b><span class='mini'>"+esc(sc.time)+"</span></div></div><div class='test-buttons'>"+CHOICES.map(function(choice){return"<button class='btn secondary "+(answer&&answer.choice===choice.id?"selected":"")+"' onclick='choosePressure(\""+choice.id+"\")'>"+esc(choice.label)+"</button>"}).join("")+"</div>"+(answer?"<div class='callout'><strong>"+(answer.correct?"Good limit call.":"Better call: "+esc(choiceLabel(expected))+".")+"</strong> Use the card before optimism enters the plan.</div>":"")+"<p class='toolbar'><button class='btn' onclick='nextPressure()'>"+(activeTest.index>=activeTest.ids.length-1?"Finish test":"Next scenario")+"</button></p></article>";
+}
+function savePressureToLogbook(){
+  const run=store.latestRun;
+  if(!run){$("statusLine").textContent="Finish a pressure test before saving it.";return}
+  const logs=readJson(LOG_KEY,[]), entries=Array.isArray(logs)?logs:[];
+  entries.unshift({id:Date.now(),date:todayKey(),boat:"Personal minimums pressure test",location:"Browser planning worksheet",hours:0.2,weather:"Scenario practice",confidence:run.pct>=80?4:2,skills:["personal operating limits","skipper judgment","go/no-go decision"],notes:"Personal minimums pressure test: "+run.pct+"% ("+run.correct+"/"+run.total+"). Misses: "+(run.misses.length?run.misses.map(function(miss){return miss.title+" -> "+choiceLabel(miss.expected)}).join("; "):"none")+".",next:run.misses.length?"Review missed limit calls and tighten the card.":"Use the limits card in the next Sail Day sheet."});
+  if(writeJson(LOG_KEY,entries)){$("statusLine").textContent="Saved pressure test to logbook.";if(window.va)window.va("event","personal_minimums_test_logbook_saved",{pct:run.pct})}
+}
+function hydrateLatest(){
+  const latest=store.latest;
+  if(!latest)return;
+  activeCard=latest;
+  ["steady","gust","wave","vis","thunder","reserve"].forEach(function(key){const el=$(key+"Sel");if(el&&latest[key])el.value=String(latest[key])});
+  if($("advisorySel"))$("advisorySel").value=latest.advisory||"dock";
+  if($("routeSel"))$("routeSel").value=latest.route||"protected";
+}
+hydrateLatest();
+renderGates();
+renderAll();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("/service-worker.js").catch(function () {});
+  });
+}
+</script>
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+</body>
+</html>
