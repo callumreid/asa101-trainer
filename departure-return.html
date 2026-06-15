@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ASA 101 Departure and Return Trainer - Sailing Trainer</title>
-<meta name="description" content="Practice the ASA 101 dock-to-dock departure and return sequence with saved cast-off, fairway, mooring, return setup, go-around, first-line, secure-closeout, drill handoff, checkoff, and logbook evidence.">
+<title>ASA 101 Departure, Return, and Secure Checkoff - Sailing Trainer</title>
+<meta name="description" content="Practice the ASA 101 dock-to-dock departure and return sequence with saved cast-off, fairway, mooring, return setup, go-around, first-line, return-and-secure checkoff, weak gate handoff, and logbook evidence.">
 <link rel="canonical" href="https://sailingtrainer.com/departure-return">
-<meta property="og:title" content="ASA 101 Departure and Return Trainer">
-<meta property="og:description" content="Build and test the before-cast-off and coming-home sequence for beginner keelboat sailing.">
+<meta property="og:title" content="ASA 101 Departure, Return, and Secure Checkoff">
+<meta property="og:description" content="Build and test the before-cast-off, return, and secure sequence for beginner keelboat sailing.">
 <meta property="og:type" content="article">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#146a8c">
@@ -19,8 +19,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ASA 101 Departure and Return Trainer">
-<meta name="twitter:description" content="Saved sequence practice for leaving, returning, mooring, aborting, and securing a beginner keelboat.">
+<meta name="twitter:title" content="ASA 101 Departure, Return, and Secure Checkoff">
+<meta name="twitter:description" content="Saved sequence practice and return/secure checkoff for leaving, returning, mooring, aborting, and securing a beginner keelboat.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <link rel="icon" href="/icon-192.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="/site.css">
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["LearningResource","WebApplication"],"@id":"https://sailingtrainer.com/departure-return#app","url":"https://sailingtrainer.com/departure-return","name":"ASA 101 Departure and Return Trainer","headline":"ASA 101 Departure and Return Trainer","description":"Practice the ASA 101 dock-to-dock departure and return sequence with saved cast-off, fairway, mooring, return setup, go-around, first-line, secure-closeout, drill handoff, checkoff, and logbook evidence.","applicationCategory":"EducationalApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Simulation","Scenario-based practice","Checklist"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"leaving the dock"},{"@type":"Thing","name":"returning to dock"},{"@type":"Thing","name":"mooring pickup"},{"@type":"Thing","name":"close-quarters sailing"},{"@type":"Thing","name":"crew coordination"},{"@type":"Thing","name":"pre-departure checklist"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["LearningResource","WebApplication"],"@id":"https://sailingtrainer.com/departure-return#app","url":"https://sailingtrainer.com/departure-return","name":"ASA 101 Departure, Return, and Secure Checkoff","headline":"ASA 101 Departure, Return, and Secure Checkoff","description":"Practice the ASA 101 dock-to-dock departure and return sequence with saved cast-off, fairway, mooring, return setup, go-around, first-line, return-and-secure checkoff, weak gate handoff, and logbook evidence.","applicationCategory":"EducationalApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Simulation","Scenario-based practice","Checklist","Practical activity"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"leaving the dock"},{"@type":"Thing","name":"returning to dock"},{"@type":"Thing","name":"securing a sailboat"},{"@type":"Thing","name":"mooring pickup"},{"@type":"Thing","name":"close-quarters sailing"},{"@type":"Thing","name":"crew coordination"},{"@type":"Thing","name":"pre-departure checklist"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <style>
 .departure-board{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(280px,.92fr);gap:16px;align-items:start}
 .harbor-card{border:1px solid var(--border);border-radius:8px;background:linear-gradient(180deg,#2b6e91,#174861);min-height:310px;color:#fff;padding:14px;position:relative;overflow:hidden}
@@ -75,14 +75,14 @@
   <a href="/resources">Resources</a>
 </header>
 <main>
-<h1>ASA 101 departure and return trainer</h1>
-<p class="lead">Practice the whole dock-to-dock order, not just the final docking move. This trainer connects weather limits, vessel checks, crew roles, cast-off, fairway control, mooring pickup, go-arounds, first-line choice, and secure closeout into a saved sequence drill.</p>
+<h1>ASA 101 departure, return, and secure checkoff</h1>
+<p class="lead">Practice the whole dock-to-dock order, not just the final docking move. This trainer connects weather limits, vessel checks, crew roles, cast-off, fairway control, mooring pickup, go-arounds, first-line choice, and secure closeout into a saved sequence drill and return/secure proof checkoff.</p>
 
 <div class="statbar">
   <div class="stat"><span class="mini">Runs</span><b id="runBox">0</b></div>
   <div class="stat"><span class="mini">Best sequence</span><b id="bestBox">0%</b></div>
-  <div class="stat"><span class="mini">Latest checkoff</span><b id="checkBox">none</b></div>
-  <div class="stat"><span class="mini">Weak steps</span><b id="weakBox">0</b></div>
+  <div class="stat"><span class="mini">Latest return/secure</span><b id="checkBox">none</b></div>
+  <div class="stat"><span class="mini">Weak steps/gates</span><b id="weakBox">0</b></div>
   <div class="stat"><span class="mini">Storage</span><b><code>asa101.departureReturn.v1</code></b></div>
 </div>
 
@@ -143,11 +143,11 @@
   <div id="sequence" class="sequence-row" aria-live="polite"></div>
 </section>
 
-<section class="card">
-  <h2 style="margin-top:0">Before-cast-off and closeout checkoff</h2>
-  <p class="mini">This checkoff is separate from the sequence game. Save it when the required gates are truly ready for a practice sail.</p>
+<section class="card" id="returnSecureCheckoff">
+  <h2 style="margin-top:0">Return and secure checkoff</h2>
+  <p class="mini">This checkoff is separate from the sequence game. Save it when the departure, approach, first-line or pendant, go-around, and secure-closeout gates are truly ready for a practice sail.</p>
   <div id="checkGrid" class="check-grid"></div>
-  <p class="toolbar"><button class="btn" onclick="saveCheckoff()">Save checkoff</button><button class="btn secondary" onclick="resetCheckoff()">Reset checkoff</button></p>
+  <p class="toolbar"><button class="btn" onclick="saveCheckoff()">Save return/secure checkoff</button><button class="btn secondary" onclick="saveCheckoffToLogbook()">Save checkoff to logbook</button><button class="btn secondary" onclick="resetCheckoff()">Reset checkoff</button></p>
   <div id="checkStatus" class="mini"></div>
 </section>
 
@@ -208,7 +208,7 @@ const CHECKS=[
   {id:"secure",label:"Secure-closeout plan includes engine, sails, gear, debrief, and logbook",critical:false,link:"/logbook"},
   {id:"drill",label:"One next drill is chosen for the next practice session",critical:false,link:"/practice-session"}
 ];
-let store=readJson(STORE_KEY,{runs:[],weak:{},checkoffs:[]});
+let store=readJson(STORE_KEY,{runs:[],weak:{},checkoffs:[],checkoffWeak:{}});
 let active={scenario:SCENARIOS[0].id,available:[],selected:[],graded:false,results:[]};
 let checkState=store.checkState&&typeof store.checkState==="object"?store.checkState:{};
 function $(id){return document.getElementById(id)}
@@ -278,13 +278,16 @@ function saveCheckoff(){
   CHECKS.forEach(function(row){checks[row.id]=!!$("check-"+row.id).checked});
   const checked=CHECKS.filter(function(row){return checks[row.id]}), criticalMisses=CHECKS.filter(function(row){return row.critical&&!checks[row.id]});
   const pct=Math.round(checked.length/CHECKS.length*100);
-  const run={id:"departure-return-checkoff-"+Date.now(),date:new Date().toISOString(),pct:pct,checked:checked.length,total:CHECKS.length,criticalMisses:criticalMisses.map(function(row){return row.label}),checks:checks};
+  const weakGates={};
+  CHECKS.forEach(function(row){if(!checks[row.id])weakGates["check-"+row.id]={id:row.id,title:"Return and secure checkoff - "+row.label,gate:row.label,critical:!!row.critical,link:row.link,count:1,last:new Date().toISOString()}});
+  const run={id:"departure-return-checkoff-"+Date.now(),date:new Date().toISOString(),title:"Return and secure checkoff",pct:pct,checked:checked.length,total:CHECKS.length,criticalMisses:criticalMisses.map(function(row){return row.label}),criticalOpen:criticalMisses.length,weakGates:Object.keys(weakGates),checks:checks};
   store.checkoffs=[run].concat(Array.isArray(store.checkoffs)?store.checkoffs:[]).slice(0,20);
   store.latestCheckoff=run;
   store.checkState=checks;
+  store.checkoffWeak=weakGates;
   checkState=checks;
   writeJson(STORE_KEY,store);
-  $("checkStatus").textContent="Saved departure/return checkoff: "+pct+"%"+(criticalMisses.length?", critical open: "+criticalMisses.length:"")+".";
+  $("checkStatus").textContent="Saved return/secure checkoff: "+pct+"%"+(criticalMisses.length?", critical open: "+criticalMisses.length:"")+".";
   renderAll();
   if(window.va)window.va("event","departure_return_checkoff_saved",{pct:pct,critical:criticalMisses.length});
 }
@@ -297,9 +300,12 @@ function resetCheckoff(){
 }
 function queueWeakSteps(){
   const weak=store.weak&&typeof store.weak==="object"?Object.keys(store.weak).map(function(key){return store.weak[key]}):[];
-  if(!weak.length){$("statusLine").textContent="No weak departure/return steps to queue.";return}
+  const checkoffWeak=store.checkoffWeak&&typeof store.checkoffWeak==="object"?Object.keys(store.checkoffWeak).map(function(key){return store.checkoffWeak[key]}):[];
+  if(!weak.length&&!checkoffWeak.length){$("statusLine").textContent="No weak departure/return steps or return/secure gates to queue.";return}
   const drillStore=readJson(DRILL_KEY,{}), queue=Array.isArray(drillStore.queue)?drillStore.queue.slice():[];
-  const incoming=weak.slice(0,6).map(function(row){return{id:"departure-return-"+row.id,area:"close quarters",areaLabel:"Departure and return",level:"targeted",water:"dockside briefing or protected fairway",minutes:15,title:"Departure/return repair: "+row.label,brief:"Repair the sequence step: "+row.label+". Scenario: "+(row.scenario||"departure and return")+".",setup:"Open /departure-return, say the before-cast-off, fairway, return, and secure-closeout order out loud, then run the sequence drill.",reps:"Brief the step, name the risk it controls, then perform or point to the action on the actual boat.",proof:"Score 80%+ in the departure/return sequence drill and save the checkoff when critical gates are closed.",link:"/departure-return",reason:"Generated by departure and return trainer."}});
+  const stepDrills=weak.slice(0,6).map(function(row){return{id:"departure-return-"+row.id,area:"close quarters",areaLabel:"Departure and return",level:"targeted",water:"dockside briefing or protected fairway",minutes:15,title:"Departure/return repair: "+row.label,brief:"Repair the sequence step: "+row.label+". Scenario: "+(row.scenario||"departure and return")+".",setup:"Open /departure-return, say the before-cast-off, fairway, return, and secure-closeout order out loud, then run the sequence drill.",reps:"Brief the step, name the risk it controls, then perform or point to the action on the actual boat.",proof:"Score 80%+ in the departure/return sequence drill and save the return/secure checkoff when critical gates are closed.",link:"/departure-return",reason:"Generated by departure and return trainer."}});
+  const gateDrills=checkoffWeak.slice(0,6).map(function(row){return{id:"departure-return-checkoff-"+row.id,area:"close quarters",areaLabel:"Departure and return",level:row.critical?"must-fix":"targeted",water:"dockside briefing or protected fairway",minutes:15,title:"Return/secure checkoff repair: "+row.gate,brief:"Close the return/secure gate: "+row.gate+".",setup:"Open /departure-return#returnSecureCheckoff and rehearse the related gate before the next Sail Day sheet.",reps:"Name the gate, the risk it controls, who owns the call, and the abort or closeout action.",proof:"Save the return/secure checkoff above 80% with no critical gates open.",link:"/departure-return#returnSecureCheckoff",reason:"Generated by return and secure checkoff."}});
+  const incoming=stepDrills.concat(gateDrills).slice(0,10);
   drillStore.queue=incoming.concat(queue.filter(function(row){return row&&!incoming.some(function(item){return item.id===row.id})})).slice(0,18);
   drillStore.updatedAt=new Date().toISOString();
   if(writeJson(DRILL_KEY,drillStore)){store.queueSaves=(Number(store.queueSaves)||0)+1;writeJson(STORE_KEY,store);$("statusLine").textContent="Queued "+incoming.length+" departure/return repair drill"+(incoming.length===1?"":"s")+".";if(window.va)window.va("event","departure_return_drills_queued",{count:incoming.length})}
@@ -312,12 +318,20 @@ function saveLatestToLogbook(){
   entries.unshift({id:Date.now(),date:todayKey(),boat:"Departure and return sequence",location:"Browser sequence trainer",hours:0.2,weather:"Scenario practice",confidence:run.pct>=80?4:2,skills:["departure sequence","return sequence","crew coordination","close-quarters control","secure closeout"],notes:"Departure/return trainer: "+run.title+" scored "+run.pct+"% ("+run.correct+"/"+run.total+"). Misses: "+(missed.length?missed.map(function(row){return row.expected?stepById(row.expected).label:"extra "+stepById(row.got).label}).join("; "):"none")+".",next:missed.length?"Queue weak sequence steps and rerun the scenario.":"Use the sequence in the next Sail Day sheet or practice session."});
   if(writeJson(LOG_KEY,entries)){store.logbookSaves=(Number(store.logbookSaves)||0)+1;writeJson(STORE_KEY,store);$("statusLine").textContent="Saved departure/return sequence to logbook.";if(window.va)window.va("event","departure_return_logbook_saved",{pct:run.pct})}
 }
+function saveCheckoffToLogbook(){
+  const run=store.latestCheckoff||(Array.isArray(store.checkoffs)?store.checkoffs[0]:null);
+  if(!run){$("checkStatus").textContent="Save a return/secure checkoff before exporting it to logbook.";return}
+  const logs=readJson(LOG_KEY,[]), entries=Array.isArray(logs)?logs:[];
+  const weak=store.checkoffWeak&&typeof store.checkoffWeak==="object"?Object.keys(store.checkoffWeak).map(function(key){return store.checkoffWeak[key]}):[];
+  entries.unshift({id:Date.now(),date:todayKey(),boat:"Return and secure checkoff",location:"Browser departure-return trainer",hours:0.1,weather:"Scenario practice",confidence:run.pct>=85?4:run.pct>=70?3:2,skills:["departure sequence","return approach","mooring pickup","first line","secure closeout"],notes:"Return/secure checkoff: "+run.pct+"% ("+run.checked+"/"+run.total+"). Critical open: "+(run.criticalOpen||0)+". Weak gates: "+(weak.length?weak.map(function(row){return row.gate}).join("; "):"none")+".",next:weak.length?"Close weak return/secure gates, queue repairs, then rerun the checkoff.":"Use the same approach and closeout plan on the next Sail Day sheet."});
+  if(writeJson(LOG_KEY,entries)){store.checkoffLogbookSaves=(Number(store.checkoffLogbookSaves)||0)+1;writeJson(STORE_KEY,store);$("checkStatus").textContent="Saved return/secure checkoff to logbook.";if(window.va)window.va("event","departure_return_checkoff_logbook_saved",{pct:run.pct})}
+}
 function renderStats(){
   const runs=Array.isArray(store.runs)?store.runs:[], latestCheckoff=(Array.isArray(store.checkoffs)?store.checkoffs[0]:null)||store.latestCheckoff||null;
   $("runBox").textContent=runs.length;
   $("bestBox").textContent=bestPct(runs)+"%";
   $("checkBox").textContent=latestCheckoff?latestCheckoff.pct+"%":"none";
-  $("weakBox").textContent=countObject(store.weak);
+  $("weakBox").textContent=countObject(store.weak)+countObject(store.checkoffWeak);
   const counts={before:0,underway:0,return:0};
   (active.correct||[]).forEach(function(id){counts[stepById(id).phase]=(counts[stepById(id).phase]||0)+1});
   $("beforeKpi").textContent=counts.before||0;
@@ -342,9 +356,12 @@ function renderChecks(){
 }
 function renderLatest(){
   const run=store.latestRun||(Array.isArray(store.runs)?store.runs[0]:null);
-  $("latestStage").innerHTML=run?"<article class='run-card "+(run.pct>=80?"good":"review")+"'><span class='pill'>"+esc(run.title)+"</span><h3>Latest sequence: "+run.pct+"%</h3><p>"+run.correct+"/"+run.total+" steps in exact order. "+(run.misses&&run.misses.length?run.misses.length+" missed or extra step"+(run.misses.length===1?"":"s")+" saved for repair.":"No sequence misses saved.")+"</p></article>":"<div class='callout'>Run a departure/return sequence drill to save proof here.</div>";
+  const checkoff=(Array.isArray(store.checkoffs)?store.checkoffs[0]:null)||store.latestCheckoff||null;
+  $("latestStage").innerHTML=(run?"<article class='run-card "+(run.pct>=80?"good":"review")+"'><span class='pill'>"+esc(run.title)+"</span><h3>Latest sequence: "+run.pct+"%</h3><p>"+run.correct+"/"+run.total+" steps in exact order. "+(run.misses&&run.misses.length?run.misses.length+" missed or extra step"+(run.misses.length===1?"":"s")+" saved for repair.":"No sequence misses saved.")+"</p></article>":"<div class='callout'>Run a departure/return sequence drill to save proof here.</div>")+(checkoff?"<article class='run-card "+(checkoff.pct>=85&&!checkoff.criticalOpen?"good":"review")+"'><span class='pill'>Return and secure checkoff</span><h3>Latest checkoff: "+checkoff.pct+"%</h3><p>"+checkoff.checked+"/"+checkoff.total+" gates closed. "+(checkoff.criticalOpen?checkoff.criticalOpen+" critical gate"+(checkoff.criticalOpen===1?" is":"s are")+" still open.":"No critical gates open.")+"</p></article>":"");
   const weak=store.weak&&typeof store.weak==="object"?Object.keys(store.weak).map(function(key){return store.weak[key]}):[];
-  $("weakStage").innerHTML=weak.length?weak.slice(0,8).map(function(row){return"<article><span class='pill'>"+esc(row.scenario||"sequence")+"</span><h3>"+esc(row.label||"Weak step")+"</h3><p class='mini'>"+esc((row.count||1)+" miss"+(Number(row.count)===1?"":"es")+". Last chosen: "+(row.got||"missing")+"." )+"</p></article>"}).join(""):"<div class='callout'>Weak departure and return steps will appear here after a missed sequence.</div>";
+  const checkoffWeak=store.checkoffWeak&&typeof store.checkoffWeak==="object"?Object.keys(store.checkoffWeak).map(function(key){return store.checkoffWeak[key]}):[];
+  const weakCards=weak.slice(0,8).map(function(row){return"<article><span class='pill'>"+esc(row.scenario||"sequence")+"</span><h3>"+esc(row.label||"Weak step")+"</h3><p class='mini'>"+esc((row.count||1)+" miss"+(Number(row.count)===1?"":"es")+". Last chosen: "+(row.got||"missing")+"." )+"</p></article>"}).concat(checkoffWeak.slice(0,8).map(function(row){return"<article><span class='pill'>"+(row.critical?"critical gate":"checkoff gate")+"</span><h3>"+esc(row.gate||"Return/secure gate")+"</h3><p class='mini'>Close this gate before treating the return and secure checkoff as instructor-ready.</p></article>"}));
+  $("weakStage").innerHTML=weakCards.length?weakCards.join(""):"<div class='callout'>Weak departure/return steps and checkoff gates will appear here after a missed sequence or incomplete return/secure checkoff.</div>";
 }
 function renderAll(){renderStats();renderBrief();renderPalette();renderSequence();renderLatest()}
 renderScenarioOptions();

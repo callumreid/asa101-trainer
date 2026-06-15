@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ASA 101 Instructor Packet - Sailing Progress and Checkride Handoff</title>
-<meta name="description" content="Generate a printable ASA 101 instructor packet from saved Sailing Trainer progress: standards audit, practical skill passport, harbor pilotage and closed-course proof, checkride, tests, drill queue, practice-session plan, logbook hours, weak areas, and questions.">
+<meta name="description" content="Generate a printable ASA 101 instructor packet from saved Sailing Trainer progress: standards audit, practical skill passport, departure/return checkoff, harbor pilotage and closed-course proof, checkride, tests, drill queue, practice-session plan, logbook hours, weak areas, and questions.">
 <link rel="canonical" href="https://sailingtrainer.com/instructor-packet">
 <meta property="og:title" content="ASA 101 Instructor Packet">
-<meta property="og:description" content="Create a concise handoff sheet from saved ASA 101 standards, pilotage and closed-course proof, practical passport, tests, drills, practice sail, and logbook progress.">
+<meta property="og:description" content="Create a concise handoff sheet from saved ASA 101 standards, departure/return, pilotage and closed-course proof, practical passport, tests, drills, practice sail, and logbook progress.">
 <meta property="og:type" content="article">
 <!-- SEO enhancements -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ASA 101 Instructor Packet">
-<meta name="twitter:description" content="Printable ASA 101 checkride handoff from saved standards, pilotage and closed-course proof, tests, drills, and logbook progress.">
+<meta name="twitter:description" content="Printable ASA 101 checkride handoff from saved standards, departure/return, pilotage and closed-course proof, tests, drills, and logbook progress.">
 <meta name="twitter:image" content="https://sailingtrainer.com/og.png">
 <!-- /SEO enhancements -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
@@ -205,6 +205,7 @@ function proofRows(){
   addRunProof("asa101.vhf.v1","checkoffRuns","VHF distress call checkoff","/vhf-radio","checkoff","checkoffs");
   addRunProof("asa101.navigationAids.v1","pilotageRuns","Harbor pilotage checkoff","/navigation-aids#pilotageCheckoff","checkoff","checkoffs");
   addRunProof("asa101.pointsOfSail.v1","courseRuns","Points-of-sail course-holding checkoff","/points-of-sail#courseCheckoff","checkoff","checkoffs");
+  addRunProof("asa101.departureReturn.v1","checkoffs","Return and secure checkoff","/departure-return#returnSecureCheckoff","checkoff","checkoffs");
   addRunProof("asa101.safety.v1","vdsRuns","Visual distress signal checkoff","/safety","checkoff","checkoffs");
   addRunProof("asa101.auxPower.v1","fuelingRuns","Fueling safety sequence checkoff","/auxiliary-power","checkoff","checkoffs");
   addRunProof("asa101.auxPower.v1","propRuns","Prop and engine cut-off safety checkoff","/auxiliary-power","checkoff","checkoffs");
