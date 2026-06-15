@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ASA 101 Weak-Area Coach - Targeted Sailing Remediation Plan</title>
-<meta name="description" content="Turn saved ASA 101 weak areas into targeted remediation sprints. Reads missed tests, standards gaps, simulator decisions, traffic watch calls, maneuver reps, checkride misses, weak drills, and logbook evidence, then creates learn, rehearse, prove, and retest steps.">
+<meta name="description" content="Turn saved ASA 101 weak areas into targeted remediation sprints. Reads missed tests, standards gaps, helm command cadence, simulator decisions, traffic watch calls, maneuver reps, checkride misses, weak drills, and logbook evidence, then creates learn, rehearse, prove, and retest steps.">
 <link rel="canonical" href="https://sailingtrainer.com/weak-areas">
 <meta property="og:title" content="ASA 101 Weak-Area Coach">
 <meta property="og:description" content="A saved weak-area remediation coach and repair sprint for ASA 101 written knowledge and on-water sailing skills.">
@@ -46,7 +46,7 @@
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/weak-areas#learning-resource","url":"https://sailingtrainer.com/weak-areas","name":"ASA 101 Weak-Area Coach - Targeted Sailing Remediation Plan","headline":"ASA 101 Weak-Area Coach - Targeted Sailing Remediation Plan","description":"Turn saved ASA 101 weak areas into a targeted remediation sprint. Reads missed tests, standards gaps, simulator decisions, traffic watch calls, maneuver reps, checkride misses, weak drills, and logbook evidence, then creates learn, rehearse, prove, and retest steps.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Assessment","Study guide","Practice activity"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"sailing remediation"},{"@type":"Thing","name":"retrieval practice"},{"@type":"Thing","name":"traffic watch calls"},{"@type":"Thing","name":"basic keelboat sailing"}],"teaches":["ASA 101 weak-area review","targeted sailing practice","retrieval practice","on-water proof tasks","sailing checkride preparation"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/weak-areas#learning-resource","url":"https://sailingtrainer.com/weak-areas","name":"ASA 101 Weak-Area Coach - Targeted Sailing Remediation Plan","headline":"ASA 101 Weak-Area Coach - Targeted Sailing Remediation Plan","description":"Turn saved ASA 101 weak areas into a targeted remediation sprint. Reads missed tests, standards gaps, helm command cadence, simulator decisions, traffic watch calls, maneuver reps, checkride misses, weak drills, and logbook evidence, then creates learn, rehearse, prove, and retest steps.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Assessment","Study guide","Practice activity"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"sailing remediation"},{"@type":"Thing","name":"retrieval practice"},{"@type":"Thing","name":"helm command cadence"},{"@type":"Thing","name":"traffic watch calls"},{"@type":"Thing","name":"basic keelboat sailing"}],"teaches":["ASA 101 weak-area review","targeted sailing practice","retrieval practice","on-water proof tasks","sailing checkride preparation"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
 </head>
 <body>
@@ -298,6 +298,7 @@ function collectAllRepairs(){
   collectWeakMap(map,"asa101.weather.v1","Weather trainer","planning","/weather-trainer");
   collectWeakObject(map,readJson("asa101.weather.v1",{}).timelineWeak||{},"Weather forecast timeline","planning","/weather-trainer#forecast-timeline","weather-timeline");
   collectWeakMap(map,"asa101.floatplan.v1","Float-plan route planner","planning","/float-plan");
+  collectWeakObject(map,readJson("asa101.helmCommands.v1",{}).callWeak||{},"Helm command cadence lab","handling","/helm-commands#callLab","helm-command-cadence");
   collectWeakMap(map,"asa101.crewRoles.v1","Crew-role call simulator","planning","/crew-roles");
   collectWeakMap(map,"asa101.tidesCurrents.v1","Tides and currents","planning","/tides-currents");
   collectWeakMap(map,"asa101.chartwork.v1","Chartwork trainer","planning","/chartwork");
