@@ -206,7 +206,18 @@
     });
   }
 
+  // Delegate so dynamically generated gear and resource links count too.
+  function trackAmazonClick(event) {
+    if (event.defaultPrevented || typeof window.va !== "function") return;
+    if (event.button !== (event.type === "auxclick" ? 1 : 0)) return;
+    const link = event.target.closest?.("a[href]");
+    if (link?.protocol !== "https:" || link.hostname !== "www.amazon.com") return;
+    window.va("event", { name: "amazon_link_click" });
+  }
+
   function init() {
+    document.addEventListener("click", trackAmazonClick);
+    document.addEventListener("auxclick", trackAmazonClick);
     initSkipLink();
     initJumpSearch();
   }
