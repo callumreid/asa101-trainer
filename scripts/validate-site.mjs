@@ -8,6 +8,11 @@ const failures = [];
 for (const file of files) {
   const html = fs.readFileSync(path.join(root, file), "utf8");
 
+  // Include /privacy even though it deliberately stays out of the sitemap.
+  if (/Amazon Associate|earns from qualifying purchases|sailingtraine-20|affiliate search link helps support/i.test(html)) {
+    failures.push(`${file}: retired Amazon affiliate claim or tag`);
+  }
+
   const scripts = [...html.matchAll(/<script(?![^>]*type="application\/ld\+json")[^>]*>([\s\S]*?)<\/script>/g)]
     .map((match) => match[1].trim())
     .filter(Boolean);
