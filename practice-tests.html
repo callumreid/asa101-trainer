@@ -33,6 +33,24 @@
 <!-- Structured data -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/practice-tests#learning-resource","url":"https://sailingtrainer.com/practice-tests","name":"ASA 101 Practice Tests - Adaptive Exam Coach","headline":"ASA 101 Practice Tests - Adaptive Exam Coach","description":"Generate saved ASA 101 practice tests from a 360-question bank with a source-backed category blueprint and standards oral-board mode. Choose daily 10-question challenge, adaptive mastery, 25, 50, 100-question certification rehearsal, timed 50-minute exam, full-bank, weak-area, category, missed-question, weather, or practical-skills review, get answer coaching, save confidence calibration and teach-back repairs, save exam debrief plans, track category mastery, and export results to your logbook.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Practice test","about":[{"@type":"Thing","name":"ASA 101 practice test"},{"@type":"Thing","name":"ASA 101 standards oral board"},{"@type":"Thing","name":"ASA 101 certification rehearsal"},{"@type":"Thing","name":"daily sailing quiz"},{"@type":"Thing","name":"basic keelboat quiz"},{"@type":"Thing","name":"sailing test questions"},{"@type":"Thing","name":"adaptive mastery review"},{"@type":"Thing","name":"timed sailing exam practice"},{"@type":"Thing","name":"missed question review"},{"@type":"Thing","name":"confidence calibration"},{"@type":"Thing","name":"self-explanation practice"},{"@type":"Thing","name":"exam debrief plan"},{"@type":"Thing","name":"test preparation"},{"@type":"Thing","name":"sailing exam category blueprint"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
+<style>
+.calendar-question{margin:1.4rem 0 0;padding:1.1rem 0 0;border-top:1px solid var(--border);overflow-wrap:anywhere}
+.calendar-question h2{margin:.2rem 0}
+.calendar-question p{margin:.45rem 0}
+.calendar-question .calendar-label{color:var(--accent);font-size:.9rem;font-weight:650}
+.calendar-question .calendar-example{margin-top:.9rem;font-size:.92rem}
+.calendar-question ul{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;margin:.25rem 0 1rem;padding:0}
+.calendar-question li{flex:1 1 10rem;background:var(--midbg);padding:.45rem .65rem;border-radius:.4rem;font-size:.94rem}
+.calendar-question strong{color:var(--text);margin-right:.3rem}
+.calendar-question fieldset{min-width:0;margin:0;padding:0;border:0}
+.calendar-question legend{font-size:1.03rem;font-weight:650;line-height:1.45;max-width:100%;padding:0}
+.calendar-question #calendar-note{font-size:.9rem}
+.calendar-question .calendar-actions{display:flex;flex-wrap:wrap;gap:.55rem;margin:.75rem 0}
+.calendar-question .btn{margin:0;flex:0 1 12rem;min-height:44px;max-width:100%;white-space:normal}
+.calendar-question :focus-visible{outline:3px solid var(--text);outline-offset:3px}
+@media(max-width:500px){.calendar-question .btn,.calendar-question li{flex-basis:100%}}
+@media print{.calendar-question{display:none}}
+</style>
 </head>
 <body>
 <header class="nav">
@@ -641,9 +659,115 @@ function renderExamReport(){const latest=testStore.latest, report=latest&&Array.
 function saveExamDebriefPlan(){const latest=testStore.latest;if(!latest){document.getElementById("testStage").insertAdjacentHTML("beforeend","<div class='callout'>Finish a practice test first, then save its debrief plan.</div>");return}const focus=(latest.weakFocus&&latest.weakFocus.length?latest.weakFocus:latest.categoryReport||[]).slice(0,5);const plan={date:new Date().toISOString(),mode:latest.mode,pct:latest.pct,focus,next:focus.length?"Run adaptive mastery, then open "+focus.map(item=>item.cat).slice(0,3).join(", ")+" drills.":"Run one timed exam and one practical-skill drill to maintain readiness."};testStore.debriefs=[plan].concat(Array.isArray(testStore.debriefs)?testStore.debriefs:[]).slice(0,10);testStore.latestDebrief=plan;saveTests();renderSavedTests();document.getElementById("testStage").insertAdjacentHTML("beforeend","<div class='callout'>Saved exam debrief plan to local test history.</div>");if(window.sailingAction)try { window.sailingAction("practice_exam_debrief_saved"); } catch {}}
 function saveTestToLogbook(){const latest=testStore.latest;if(!latest){document.getElementById("testStage").insertAdjacentHTML("beforeend","<div class='callout'>Finish a practice test first, then save it to your logbook.</div>");return;}let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}const weak=topWeakCategory(), timing=latest.timed?" Time: "+formatElapsed(latest.elapsedSec)+(latest.timeExpired?" with time expired.":"."):"", oral=latest.mode==="standards oral board", next=latest.pct>=80&&!latest.timeExpired?(latest.cert?"Pair the written pass-line rehearsal with practical skipper proof and instructor feedback.":(oral?"Repeat missed standards scenarios aloud, then open the standards evidence board.":"Run a 100-question certification rehearsal, then explain misses aloud.")):"Run missed-question review, then weak-area or timed exam review.";logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Practice tests",location:"Browser written prep",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round(latest.pct/20))),skills:["written exam","ASA 101 knowledge","test review"].concat(latest.cert?["certification rehearsal"]:[]).concat(oral?["standards oral board"]:[]),notes:"Practice test "+latest.mode+": "+latest.right+"/"+latest.total+" ("+latest.pct+"%)."+timing+" Weak category: "+(weak?weak.cat:"none saved")+".",next});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("testStage").insertAdjacentHTML("beforeend","<div class='callout'>Saved latest practice test to local logbook.</div>");if(window.sailingAction)try { window.sailingAction("practice_test_saved_to_logbook"); } catch {}}catch(err){document.getElementById("testStage").insertAdjacentHTML("beforeend","<div class='callout'>Could not save to logbook in this browser.</div>")}}
 function timedLabel(){return T.cert?"100-question certification rehearsal":"Timed 50-minute exam"}
-function paint(){const stage=document.getElementById("testStage");document.getElementById("scoreBox").textContent=T.order.length?`${T.right}/${T.i}`:"-";document.getElementById("qBox").textContent=T.order.length?`${Math.min(T.i+1,T.order.length)}/${T.order.length}`:"-";updateTimer();
+// Optional research at the very end of a saved report. No answers or state
+// from the test are needed for the card, the sample week or its two choices.
+function practiceCalendarQuestion(stage, available, record) {
+  const panel = document.createElement("aside");
+  panel.className = "calendar-question";
+  panel.setAttribute("aria-labelledby", "calendar-title");
+  panel.innerHTML = `
+    <p class="calendar-label">Optional question · Not for sale</p>
+    <h2 id="calendar-title">Practice Calendar</h2>
+    <p>Choose your practice days. This proposed download would turn up to 12 weeks of study into a calendar file and a printable checklist.</p>
+    <p class="calendar-example">Example week · 15 minutes at 6:30 pm</p>
+    <ul aria-label="Sample schedule">
+      <li><strong>Mon</strong> Practice tests</li>
+      <li><strong>Wed</strong> Simulator</li>
+      <li><strong>Sat</strong> Flashcards</li>
+    </ul>
+    <fieldset aria-describedby="calendar-note">
+      <legend>Would you consider paying US$4.99 once for this planner?</legend>
+      <p id="calendar-note">Practice stays free. No order or sign-up. Vercel Analytics may count this view and your response. <a href="/privacy#calendar">Privacy</a></p>
+      <div class="calendar-actions">
+        <button type="button" class="btn secondary">Yes, I’d consider it</button>
+        <button type="button" class="btn secondary">No, thanks</button>
+      </div>
+    </fieldset>
+    <p class="calendar-status" role="status" tabindex="-1" hidden></p>`;
+
+  const field = panel.querySelector("fieldset");
+  const price = panel.querySelector("legend");
+  const status = panel.querySelector('[role="status"]');
+  let observer, timer, inView = false, seen = false, done = false;
+  const eligible = () => panel.isConnected && document.visibilityState === "visible" && available();
+
+  function stopWatching() {
+    window.clearTimeout(timer);
+    observer?.disconnect();
+    document.removeEventListener("visibilitychange", watch);
+  }
+  function remove() {
+    done = true;
+    stopWatching();
+    window.removeEventListener("offline", remove);
+    window.removeEventListener("pagehide", remove);
+    panel.remove();
+  }
+  function exposure() {
+    if (done || !eligible()) return false;
+    if (seen) return true;
+    seen = record("calendar_offer_seen");
+    stopWatching();
+    return seen;
+  }
+  function watch() {
+    window.clearTimeout(timer);
+    if (!done && inView && !seen && eligible()) {
+      timer = window.setTimeout(function () {
+        if (inView && eligible() && !exposure()) remove();
+      }, 650);
+    }
+  }
+  function choose(event, name) {
+    if (!event.isTrusted || event.button !== 0 || done) return;
+    // Respect a canceled click. Deliberate activation (including by keyboard)
+    // can establish exposure before the observer's dwell interval has elapsed.
+    queueMicrotask(function () {
+      if (event.defaultPrevented || done || !panel.isConnected) return;
+      const showed = exposure();
+      done = true;
+      stopWatching();
+      const counted = showed && record(name);
+      field.hidden = true;
+      status.hidden = false;
+      status.textContent = counted ? "Thanks for weighing in. Your practice stays free." :
+        "Feedback is unavailable. Your practice stays free.";
+      status.focus({ preventScroll: true });
+    });
+  }
+
+  const [yes, no] = field.querySelectorAll("button");
+  yes.addEventListener("click", event => choose(event, "calendar_interest_499"));
+  no.addEventListener("click", event => choose(event, "calendar_no_499"));
+  try {
+    observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.target !== price) continue;
+        inView = entry.isIntersecting && entry.intersectionRatio >= 0.9 &&
+          entry.intersectionRect.width > 0 && entry.intersectionRect.height > 0;
+      }
+      watch();
+    }, { threshold: [0, 0.9] });
+    stage.appendChild(panel);
+    observer.observe(price);
+    document.addEventListener("visibilitychange", watch);
+    window.addEventListener("offline", remove);
+    window.addEventListener("pagehide", remove);
+  } catch { remove(); }
+  return remove;
+}
+let removeCalendarQuestion;
+
+function paint(){
+ if (removeCalendarQuestion) { removeCalendarQuestion(); removeCalendarQuestion = undefined; }
+ const stage=document.getElementById("testStage");document.getElementById("scoreBox").textContent=T.order.length?`${T.right}/${T.i}`:"-";document.getElementById("qBox").textContent=T.order.length?`${Math.min(T.i+1,T.order.length)}/${T.order.length}`:"-";updateTimer();
  renderSavedTests();if(!T.order.length){stage.innerHTML="<p>Choose a test length, standards oral board, certification rehearsal, timed exam, weak-area review, or category drill to begin. Every run randomizes both questions and answer order.</p>";return}
- if(T.i>=T.order.length){recordTest();const pct=Math.round(T.right/T.order.length*100), timeLine=T.timed?"<p class='mini'>"+esc(timedLabel())+": "+formatElapsed(T.startedAt?Math.round((Date.now()-T.startedAt)/1000):0)+" elapsed"+(T.timeExpired?" · Time expired and unanswered questions were counted as misses.":".")+"</p>":"", passText=T.cert?(pct>=80&&!T.timeExpired?"Certification rehearsal pass line met.":"Certification rehearsal below target or incomplete under time - review misses and retest."):(pct>=80&&!T.timeExpired?"That clears the pass line.":"Below the target or incomplete under time - review misses and retest.");let byCat={};T.missed.forEach(m=>byCat[m.cat]=(byCat[m.cat]||0)+1);stage.innerHTML="<div class='callout'><strong>"+(T.timeExpired?"Time expired: ":"Finished: ")+T.right+"/"+T.order.length+" ("+pct+"%).</strong> "+passText+timeLine+"</div>"+(T.saved?"":"<p role='status'>This result is visible here but could not be saved in this browser.</p>")+"<p><button class='btn' onclick='saveTestToLogbook()'>Save latest to logbook</button><button class='btn secondary' onclick='startAdaptiveMastery()'>Run adaptive mastery</button></p>"+renderExamReport()+"<h2>Missed questions</h2>"+(T.missed.length?T.missed.map(function(m,idx){const raw=typeof m.raw==="number"?m.raw:BANK.findIndex(q=>q[1]===m.q), confidence=m.confidence&&m.confidence!=="unanswered"?" · "+confidenceLabel(m.confidence)+" confidence":"";return"<div class='card'><span class='pill'>"+esc(m.cat)+"</span><p><strong>"+esc(m.q)+"</strong></p><p>Answer: "+esc(m.correct)+"</p><p class='mini'>"+esc(m.why)+confidence+"</p>"+(raw>=0?teachbackEditor(raw,"teachback-report-"+idx):"")+"</div>"}).join(""):"<p>No misses.</p>")+"<h2>Weak categories</h2><p>"+(Object.entries(byCat).map(([k,v])=>esc(k)+': '+v).join(' · ')||"No misses.")+"</p>";return}
+ if(T.i>=T.order.length){recordTest();const pct=Math.round(T.right/T.order.length*100), timeLine=T.timed?"<p class='mini'>"+esc(timedLabel())+": "+formatElapsed(T.startedAt?Math.round((Date.now()-T.startedAt)/1000):0)+" elapsed"+(T.timeExpired?" · Time expired and unanswered questions were counted as misses.":".")+"</p>":"", passText=T.cert?(pct>=80&&!T.timeExpired?"Certification rehearsal pass line met.":"Certification rehearsal below target or incomplete under time - review misses and retest."):(pct>=80&&!T.timeExpired?"That clears the pass line.":"Below the target or incomplete under time - review misses and retest.");let byCat={};T.missed.forEach(m=>byCat[m.cat]=(byCat[m.cat]||0)+1);stage.innerHTML="<div class='callout'><strong>"+(T.timeExpired?"Time expired: ":"Finished: ")+T.right+"/"+T.order.length+" ("+pct+"%).</strong> "+passText+timeLine+"</div>"+(T.saved?"":"<p role='status'>This result is visible here but could not be saved in this browser.</p>")+"<p><button class='btn' onclick='saveTestToLogbook()'>Save latest to logbook</button><button class='btn secondary' onclick='startAdaptiveMastery()'>Run adaptive mastery</button></p>"+renderExamReport()+"<h2>Missed questions</h2>"+(T.missed.length?T.missed.map(function(m,idx){const raw=typeof m.raw==="number"?m.raw:BANK.findIndex(q=>q[1]===m.q), confidence=m.confidence&&m.confidence!=="unanswered"?" · "+confidenceLabel(m.confidence)+" confidence":"";return"<div class='card'><span class='pill'>"+esc(m.cat)+"</span><p><strong>"+esc(m.q)+"</strong></p><p>Answer: "+esc(m.correct)+"</p><p class='mini'>"+esc(m.why)+confidence+"</p>"+(raw>=0?teachbackEditor(raw,"teachback-report-"+idx):"")+"</div>"}).join(""):"<p>No misses.</p>")+"<h2>Weak categories</h2><p>"+(Object.entries(byCat).map(([k,v])=>esc(k)+': '+v).join(' · ')||"No misses.")+"</p>";
+   if (T.saved && !T.timeExpired && window.offerPracticeCalendar) {
+     try { removeCalendarQuestion = window.offerPracticeCalendar(stage); } catch {}
+   }
+   return}
+
  const it=T.order[T.i], modeLine=T.timed?" · "+esc(timedLabel())+" · "+document.getElementById("timerBox").textContent+" left":"";stage.innerHTML="<p class='mini'>"+esc(it.cat)+" · Question "+(T.i+1)+" of "+T.order.length+modeLine+"</p><h2 style='margin-top:0'>"+esc(it.q)+"</h2>"+confidenceControls()+it.o.map((o,i)=>"<button class='choice' onclick='answer("+i+")'>"+esc(o)+"</button>").join("")}
 function answer(i){if(T.picked)return;T.picked=true;const it=T.order[T.i], ok=i===it.a, raw=typeof it.raw==="number"?it.raw:BANK.findIndex(q=>q[1]===it.q), guide=categoryGuide(it.cat), confidence=T.confidence[T.i]||"medium";T.calibration.push({raw,cat:it.cat,q:it.q,correct:it.o[it.a],confidence,ok});if(ok)T.right++;else T.missed.push({cat:it.cat,q:it.q,correct:it.o[it.a],why:it.why,raw,confidence});[...document.querySelectorAll(".choice")].forEach((b,j)=>{if(j===it.a)b.classList.add("ok");else if(j===i)b.classList.add("no");b.disabled=true});document.querySelectorAll(".confidence").forEach(b=>b.disabled=true);if(!ok&&raw>=0){const weak=new Set(weakList());weak.add(raw);localStorage.setItem("asa101.weak.v1",JSON.stringify([...weak].slice(0,80)));}const coach=document.createElement("div");coach.className="callout";coach.innerHTML="<strong>"+(ok?"Correct. Lock in the habit.":"Review this before retesting.")+"</strong><p>Answer: "+esc(it.o[it.a])+"</p><p>"+esc(it.why)+"</p><p class='mini'>Confidence: "+confidenceLabel(confidence)+(ok&&confidence==="low"?" · Good catch: this was right, but not automatic yet.":(!ok&&confidence==="high"?" · Overconfident miss: prioritize this repair.":""))+"</p><p class='mini'>Afloat habit: "+esc(guide.habit)+"</p><p><a class='btn secondary' href='"+guide.href+"'>Review "+esc(it.cat)+" drill</a></p>"+(!ok&&raw>=0?teachbackEditor(raw,"teachback-live-"+raw):"");document.getElementById("testStage").appendChild(coach);const next=document.createElement("button");next.className="btn";next.textContent=T.i+1>=T.order.length?"Finish and review":"Next question";next.onclick=()=>{T.i++;T.picked=false;paint()};document.getElementById("testStage").appendChild(next);document.getElementById("scoreBox").textContent=`${T.right}/${T.i+1}`}
 renderBankBlueprint();

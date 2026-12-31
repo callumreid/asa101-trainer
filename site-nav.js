@@ -49,6 +49,50 @@
       return name === "amazon_link_click" ||
         (MEASURE_LEARNING && (learning.get(page.pathname) || []).includes(name));
     }
+    // Keep the three research names out of the generic action API. They
+    // require a delivered SDK, this exact route and the saved-report UI.
+    const MEASURE_CALENDAR = true;
+    const calendarNames = ["calendar_offer_seen", "calendar_interest_499", "calendar_no_499"];
+    const calendarKey = "sailingtrainer:calendar-499-shown";
+    let insights, sending, seen = false, answered = false;
+    function calendarEligible() {
+      try {
+        return MEASURE_LEARNING && MEASURE_CALENDAR && eligible() && page.pathname === "/practice-tests" &&
+          window.location.href === production + page.pathname && canonical.href === window.location.href &&
+          window.top === window && !document.prerendering && document.visibilityState === "visible" &&
+          !/Headless/i.test(navigator.userAgent) && typeof window.IntersectionObserver === "function" &&
+          typeof insights === "function" && window.va === insights &&
+          (!document.referrer || new URL(document.referrer).origin === production) &&
+          !window.localStorage.getItem("__va_attribution") && !document.querySelector("[data-flag-values]");
+      } catch { return false; }
+    }
+    function recordCalendar(name) {
+      try {
+        if (!calendarNames.includes(name) || !calendarEligible() || answered) return false;
+        if (name === "calendar_offer_seen") {
+          if (seen || window.sessionStorage.getItem(calendarKey)) return false;
+          // One flag for the current tab. Never store which answer was chosen.
+          window.sessionStorage.setItem(calendarKey, "1");
+          seen = true;
+        } else {
+          if (!seen) return false;
+          answered = true;
+        }
+        sending = name;
+        try { insights("event", { name }); } finally { sending = undefined; }
+        return true;
+      } catch { return false; }
+    }
+    function calendarReady() {
+      if (window.va === waiting || typeof window.va !== "function" ||
+          page.pathname !== "/practice-tests" || !MEASURE_LEARNING || !MEASURE_CALENDAR) return;
+      insights = window.va;
+      window.offerPracticeCalendar = function (stage) {
+        if (seen || !calendarEligible() || window.sessionStorage.getItem(calendarKey) ||
+            stage !== document.getElementById("testStage") || typeof window.practiceCalendarQuestion !== "function") return;
+        return window.practiceCalendarQuestion(stage, calendarEligible, recordCalendar);
+      };
+    }
     function beforeSend(event) {
       if (!eligible() || !event || typeof event.url !== "string") return null;
       try {
@@ -58,16 +102,21 @@
         // Current HTML SDK hooks can receive only {type, url}. Names are
         // checked before dispatch, never inferred from a URL or form input.
         if (event.type === "event") {
-          if (event.name === undefined) return { type: "event", url: canonical.href };
-          if (allowed(event.name)) return { type: "event", name: event.name, url: canonical.href };
+          const name = event.name ?? event.payload?.name;
+          if (event.payload && (event.payload.name !== name || event.payload.data !== undefined)) return null;
+          if (name === undefined && !event.payload) return { type: "event", url: canonical.href };
+          if (allowed(name) || (name === sending && calendarNames.includes(name) && calendarEligible())) {
+            return { type: "event", name, url: canonical.href };
+          }
         }
       } catch {}
       return null;
     }
-    function load(src) {
+    function load(src, ready) {
       try {
         const script = document.createElement("script");
         script.async = true;
+        if (ready) script.onload = ready;
         script.src = src;
         document.head.appendChild(script);
       } catch {}
@@ -84,7 +133,8 @@
         if (allowed(name) && eligible()) window.va("event", { name });
       } catch {}
     };
-    load("/_vercel/insights/script.js");
+    const waiting = window.va;
+    load("/_vercel/insights/script.js", calendarReady);
     if (!page.hash && !page.search) {
       load("/_vercel/speed-insights/script.js");
     }

@@ -130,9 +130,13 @@ function fixture(host, query = "", device = {}, enabled = false) {
 // Verify the shipped configuration as well as both simulated states.
 assert.ok(nav.includes("const MEASURE_LEARNING = true;"));
 const worker = fs.readFileSync(path.join(root, "service-worker.js"), "utf8");
-assert.ok(worker.includes("pwa219") && worker.includes('nav.includes("const MEASURE_LEARNING = true;")'));
+assert.ok(worker.includes("pwa220") && worker.includes('nav.includes("const MEASURE_LEARNING = true;")'));
 assert.ok(worker.includes("function sameRestorePreview("));
 assert.ok(fs.readFileSync(path.join(root, "progress.html"), "utf8").includes("function sameRestorePreview("));
+assert.ok(nav.includes("const MEASURE_CALENDAR = true;"));
+assert.ok(worker.includes("function practiceCalendarQuestion("));
+assert.ok(fs.readFileSync(path.join(root, "practice-tests.html"), "utf8").includes("US$4.99 once"));
+assert.ok(fs.readFileSync(path.join(root, "privacy.html"), "utf8").includes('id="calendar"'));
 const site = "https://sailingtrainer.com";
 for (const args of [["https://preview.invalid"], [site, "?qa=1"], [site, "?demo"], [site, "?q=example"],
   [site, "", { webdriver: true }], [site, "", { globalPrivacyControl: true }], [site, "", { onLine: false }]]) {
