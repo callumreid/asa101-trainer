@@ -1,4 +1,4 @@
-const CACHE_VERSION = "sailingtrainer-2026-12-30-pwa218";
+const CACHE_VERSION = "sailingtrainer-2026-12-30-pwa219";
 const PRECACHE_URLS = [
   "/",
   "/site.css",
@@ -112,6 +112,9 @@ async function installBundle() {
     if (!isPage(path)) continue;
     const html = await response.text();
     const canonical = '<link rel="canonical" href="https://sailingtrainer.com' + path + '">';
+    if (path === "/progress" && !html.includes("function sameRestorePreview(")) {
+      throw new Error("Offline progress page is outdated");
+    }
     if (!html.includes(canonical) || !html.includes('<script defer src="/site-nav.js"></script>') ||
         /<script[^>]+src="(?!\/site-nav\.js")|window\.va\b/.test(html) ||
         /Amazon Associate|earns from qualifying purchases|amazon\.com\/s\?[^"'\s<>]*&(?:amp;)?tag=/i.test(html)) {

@@ -277,6 +277,14 @@ function parseBackup(text) {
   return { areas, ignored };
 }
 
+// Consent belongs to the areas and exact saved bytes the learner reviewed.
+// Keep this comparison in memory only. A matching count is not enough.
+let reviewedAreas = null;
+function sameRestorePreview(previous, next) {
+  return previous.length === next.length && previous.every((row, i) =>
+    row.key === next[i].key && row.before === next[i].before && row.after === next[i].after);
+}
+
 function reviewBackup() {
   conflictsBox.hidden = true;
   continueBox.hidden = true;
@@ -297,6 +305,12 @@ function reviewBackup() {
     const planned = imported.areas.map(({key, after}) => ({
       key, after, before: localStorage.getItem(key)
     }));
+    const changed = reviewedAreas && !sameRestorePreview(reviewedAreas, planned);
+    reviewedAreas = planned;
+    if (changed) {
+      replaceExisting.checked = false;
+      restoreButton.textContent = "Restore missing areas";
+    }
     const existing = planned.filter((entry) => entry.before !== null);
     const conflicts = existing.filter((entry) => entry.before !== entry.after);
     const missing = planned.length - existing.length;
@@ -323,6 +337,11 @@ function reviewBackup() {
     }
     if (!changes.length) summary.textContent += ". No changes to restore.";
     restoreButton.disabled = changes.length === 0;
+    if (changed) {
+      setStatus("review again");
+      summary.textContent = "The saved areas or backup changed. Nothing was restored. Review the updated list. " + summary.textContent;
+      return;
+    }
     return { changes, missing, replacing: changes.length - missing };
   } catch {
     summary.textContent = "This browser is blocking saved progress. Nothing was restored.";
@@ -331,7 +350,7 @@ function reviewBackup() {
 
 backupFile.addEventListener("change", () => {
   const file = backupFile.files[0];
-  if (!file) return;
+  reviewedAreas = null;
   const current = ++selection;
   backupText.value = "";
   fileData = null;
@@ -339,6 +358,7 @@ backupFile.addEventListener("change", () => {
   conflictsBox.hidden = true;
   continueBox.hidden = true;
   restoreButton.disabled = true;
+  if (!file) return reviewBackup();
   summary.textContent = "Reading backup…";
   const reader = new FileReader();
   reader.onload = () => {
@@ -357,6 +377,7 @@ backupFile.addEventListener("change", () => {
 });
 
 backupText.addEventListener("input", () => {
+  reviewedAreas = null;
   selection++;
   fileData = null;
   backupFile.value = "";
@@ -405,6 +426,7 @@ function restoreBackup() {
   if (!plan || !plan.changes.length) return;
   if (!confirm("Add " + plan.missing + " and replace " + plan.replacing + " saved areas on this device?")) return;
   if (!applyChanges(plan.changes)) return;
+  reviewedAreas = null;
   selection++;
   fileData = null;
   backupFile.value = "";
@@ -429,6 +451,7 @@ function clearTrainerProgress() {
   }
   if (!saved.length || !confirm("Clear all saved ASA 101 trainer progress in this browser? Export first if you might want it later.")) return;
   if (!applyChanges(saved)) return;
+  reviewedAreas = null;
   setStatus("cleared");
   refreshAreas();
   reviewBackup();
