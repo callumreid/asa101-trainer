@@ -127,6 +127,10 @@ function fixture(host, query = "", device = {}, enabled = false) {
   }
   return { sources, calls };
 }
+// Verify the shipped configuration as well as both simulated states.
+assert.ok(nav.includes("const MEASURE_LEARNING = true;"));
+const worker = fs.readFileSync(path.join(root, "service-worker.js"), "utf8");
+assert.ok(worker.includes("pwa218") && worker.includes('nav.includes("const MEASURE_LEARNING = true;")'));
 const site = "https://sailingtrainer.com";
 for (const args of [["https://preview.invalid"], [site, "?qa=1"], [site, "?demo"], [site, "?q=example"],
   [site, "", { webdriver: true }], [site, "", { globalPrivacyControl: true }], [site, "", { onLine: false }]]) {

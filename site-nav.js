@@ -3,7 +3,7 @@
 
   // Existing vendors only. Loaders and action reporting share the same boundary.
   function initMeasurement() {
-    const MEASURE_LEARNING = false;
+    const MEASURE_LEARNING = true;
     const production = "https://sailingtrainer.com";
     const page = new URL(window.location.href);
     const canonical = document.querySelector('link[rel="canonical"]');

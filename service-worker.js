@@ -1,4 +1,4 @@
-const CACHE_VERSION = "sailingtrainer-2026-12-30-pwa217";
+const CACHE_VERSION = "sailingtrainer-2026-12-30-pwa218";
 const PRECACHE_URLS = [
   "/",
   "/site.css",
@@ -102,7 +102,10 @@ async function installBundle() {
     }
     if (path === "/site-nav.js") {
       const nav = await response.text();
-      if (!nav.includes("function initMeasurement()") || !nav.includes("window.sailingAction")) {
+      // Reject a stale release with a different action policy. The prior
+      // version remains usable until a complete matching bundle is available.
+      if (!nav.includes("function initMeasurement()") || !nav.includes("window.sailingAction") ||
+          !nav.includes("const MEASURE_LEARNING = true;")) {
         throw new Error("Offline navigation is outdated");
       }
     }
