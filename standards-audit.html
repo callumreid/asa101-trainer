@@ -41,7 +41,6 @@
 @media(max-width:560px){.audit-head{display:block}.rating-row{grid-template-columns:1fr 1fr}.rating-row button{font-size:13px;padding:8px 7px}}
 </style>
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/standards-audit#learning-resource","url":"https://sailingtrainer.com/standards-audit","name":"ASA 101 Standards Evidence Audit - Practical Sailing Checkride Rubric","headline":"ASA 101 Standards Evidence Audit - Practical Sailing Checkride Rubric","description":"Audit ASA 101 knowledge and on-water skills against a saved evidence rubric. Rate standards and see proof from practical passports, departure/return checkoffs, harbor pilotage checkoffs, anchor set/watch checkoffs, closed-course checkoffs, knot checkoffs, docking secure runs, crew-overboard recovery checkoffs, simulator gates, drills, and logbook exports.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Assessment","Checklist","Practical activity"],"about":[{"@type":"Thing","name":"ASA 101 standards"},{"@type":"Thing","name":"basic keelboat sailing"},{"@type":"Thing","name":"sailing checkride"},{"@type":"Thing","name":"on-water sailing skills"},{"@type":"Thing","name":"practical skill passport"},{"@type":"Thing","name":"departure and return checkoff"},{"@type":"Thing","name":"harbor pilotage"},{"@type":"Thing","name":"anchor set/watch checkoff"},{"@type":"Thing","name":"crew overboard recovery checkoff"},{"@type":"Thing","name":"closed-course sailing"}],"teaches":["sailboat terminology","sail trim","helm commands","navigation rules","harbor pilotage","anchoring","anchor watch","safety equipment","crew overboard recovery","crew overboard recovery checkoff","departure and return","docking","sailing knots","practical skill evidence"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
@@ -311,7 +310,7 @@ function evidenceKey(key){
   return chips.slice(0,4);
 }
 function itemRating(item){return Number(state.ratings[item.id])||0}
-function rateItem(id,value){state.ratings[id]=Number(value);writeState();if(window.va)window.va("event","standards_audit_rated",{id:id,value:Number(value)});render()}
+function rateItem(id,value){state.ratings[id]=Number(value);writeState();if(window.sailingAction)try { window.sailingAction("standards_audit_rated"); } catch {}render()}
 function domainSummary(){
   return Object.keys(DOMAIN_LABELS).map(function(domain){
     const items=STANDARDS.filter(function(item){return item.domain===domain});
@@ -375,7 +374,7 @@ function sendGapsToDrills(){
   store.queue=queue.slice(0,10);
   store.updatedAt=new Date().toISOString();
   localStorage.setItem(DRILL_KEY,JSON.stringify(store));
-  if(window.va)window.va("event","standards_audit_sent_to_drills",{count:gaps.length});
+  if(window.sailingAction)try { window.sailingAction("standards_audit_sent_to_drills"); } catch {}
   render();
   alert("Sent "+gaps.length+" standards gaps to the drill library queue.");
 }
@@ -399,7 +398,7 @@ function saveAuditToLogbook(){
   if(practical.passports||practical.done)skills.push("practical passport");
   safeLogs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"ASA 101 standards audit",location:"Browser evidence board",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round((ready/STANDARDS.length)*5))),skills:skills,notes:"Standards audit: "+ready+"/"+STANDARDS.length+" ready or signed, "+signed+" instructor verified. Practical passport evidence: "+practicalPassportSummary()+". Top gaps: "+(gaps.map(function(item){return item.n+". "+item.label}).join("; ")||"none")+".",next:gaps[0]?gaps[0].drill:"Keep proof current with a final mixed checkride."});
   localStorage.setItem(LOG_KEY,JSON.stringify(safeLogs));
-  if(window.va)window.va("event","standards_audit_saved_to_logbook",{ready:ready,signed:signed});
+  if(window.sailingAction)try { window.sailingAction("standards_audit_saved_to_logbook"); } catch {}
   alert("Saved standards audit to logbook.");
 }
 function resetAudit(){
@@ -421,12 +420,5 @@ if ("serviceWorker" in navigator) {
 }
 </script>
 <!-- /Offline support -->
-<!-- Vercel Web Analytics -->
-<script>
-  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script defer src="/_vercel/speed-insights/script.js"></script>
-<!-- /Vercel Web Analytics -->
 </body>
 </html>

@@ -45,7 +45,6 @@
 }
 </style>
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/cockpit-cards#learning-resource","url":"https://sailingtrainer.com/cockpit-cards","name":"ASA 101 Cockpit Quick Reference Cards","headline":"ASA 101 Cockpit Quick Reference Cards - Commands, Safety, Rules","description":"Printable and mobile ASA 101 cockpit quick-reference cards with a saved recall drill for helm commands, trim, traffic, crew overboard, reefing, docking, VHF, anchoring, and closeout.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Reference guide","Flashcard","Practice activity"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"cockpit cards"},{"@type":"Thing","name":"sailing commands"},{"@type":"Thing","name":"crew overboard"},{"@type":"Thing","name":"collision avoidance"},{"@type":"Thing","name":"VHF radio"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
@@ -135,7 +134,7 @@ const CARDS=[
 let store=loadStore(), activeCard=null, answerShown=false;
 function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
 function loadStore(){try{const saved=JSON.parse(localStorage.getItem(CARD_KEY)||"{}");return saved&&typeof saved==="object"?Object.assign({ratings:{},runs:[],last:null},saved):{ratings:{},runs:[],last:null}}catch(err){return{ratings:{},runs:[],last:null}}}
-function saveStore(eventName){store.updatedAt=new Date().toISOString();localStorage.setItem(CARD_KEY,JSON.stringify(store));if(window.va&&eventName)window.va("event",eventName,{reviewed:Object.keys(store.ratings||{}).length,memorized:Object.values(store.ratings||{}).filter(v=>v==="memorized").length})}
+function saveStore(eventName){store.updatedAt=new Date().toISOString();localStorage.setItem(CARD_KEY,JSON.stringify(store));if(window.sailingAction&&eventName)try { if (["cockpit_card_rated","cockpit_cards_saved_to_logbook"].includes(eventName)) window.sailingAction(eventName); } catch {}}
 function deckCards(){const filter=document.getElementById("cardFilter").value;return filter==="all"?CARDS:CARDS.filter(card=>card.deck===filter)}
 function rating(id){return store.ratings&&store.ratings[id]?store.ratings[id]:"new"}
 function setRating(id,value){store.ratings=store.ratings||{};store.ratings[id]=value;store.last={id,value,date:new Date().toISOString()};saveStore("cockpit_card_rated");renderCards();renderStats();if(activeCard&&activeCard.id===id)renderDrill()}
@@ -156,12 +155,5 @@ if ("serviceWorker" in navigator) {
 }
 </script>
 <!-- /Offline support -->
-<!-- Vercel Web Analytics -->
-<script>
-  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script defer src="/_vercel/speed-insights/script.js"></script>
-<!-- /Vercel Web Analytics -->
 </body>
 </html>

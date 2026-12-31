@@ -30,7 +30,6 @@
 <meta name="apple-mobile-web-app-title" content="Sailing Trainer">
 <link rel="stylesheet" href="/site.css">
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/study-guide#learning-resource","url":"https://sailingtrainer.com/study-guide","name":"ASA 101 Lesson Book and Study Guide","headline":"ASA 101 Lesson Book and Study Guide - Complete Basic Keelboat Course","description":"Saved ASA 101 lesson book with 10 self-contained Basic Keelboat chapters, linked drills, chapter recall checks, proof tasks, official source links, lesson progress, and logbook export.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Study guide","Lesson","Practice activity"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"Basic Keelboat Sailing"},{"@type":"Thing","name":"learn to sail"},{"@type":"Thing","name":"sailing curriculum"},{"@type":"Thing","name":"retrieval practice"}],"teaches":["basic sailing terminology","boat parts and rigging","points of sail","sail trim","helm commands","navigation rules","aids to navigation","vessel safety checks","weather planning","crew overboard","docking and anchoring","auxiliary power","ASA 101 exam preparation"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
@@ -116,7 +115,7 @@ const CHAPTER_CHECKS={
 let lessonStore=loadLessonStore();
 function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
 function loadLessonStore(){try{const saved=JSON.parse(localStorage.getItem(LESSON_KEY)||"{}");return saved&&typeof saved==="object"?Object.assign({read:{},proved:{},checks:{},plans:0,lastPlan:""},saved):{read:{},proved:{},checks:{},plans:0,lastPlan:""}}catch(err){return{read:{},proved:{},checks:{},plans:0,lastPlan:""}}}
-function saveLessonStore(eventName){lessonStore.updatedAt=new Date().toISOString();localStorage.setItem(LESSON_KEY,JSON.stringify(lessonStore));if(window.va&&eventName)window.va("event",eventName,{read:Object.keys(lessonStore.read||{}).length,proved:Object.keys(lessonStore.proved||{}).length})}
+function saveLessonStore(eventName){lessonStore.updatedAt=new Date().toISOString();localStorage.setItem(LESSON_KEY,JSON.stringify(lessonStore));if(window.sailingAction&&eventName)try { if (["lesson_marked_read","lesson_marked_proved","lesson_recall_answered","lesson_plan_copied","lesson_plan_saved_to_logbook"].includes(eventName)) window.sailingAction(eventName); } catch {}}
 function isRead(id){return !!(lessonStore.read&&lessonStore.read[id])}
 function isProved(id){return !!(lessonStore.proved&&lessonStore.proved[id])}
 function checkRecord(id){return lessonStore.checks&&lessonStore.checks[id]?lessonStore.checks[id]:null}
@@ -162,12 +161,5 @@ if ("serviceWorker" in navigator) {
 }
 </script>
 <!-- /Offline support -->
-<!-- Vercel Web Analytics -->
-<script>
-  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script defer src="/_vercel/speed-insights/script.js"></script>
-<!-- /Vercel Web Analytics -->
 </body>
 </html>

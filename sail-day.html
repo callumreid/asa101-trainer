@@ -28,7 +28,6 @@
 <meta name="apple-mobile-web-app-title" content="Sailing Trainer">
 <link rel="stylesheet" href="/site.css">
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["LearningResource","WebApplication"],"@id":"https://sailingtrainer.com/sail-day#app","url":"https://sailingtrainer.com/sail-day","name":"ASA 101 Sail Day Run Sheet","headline":"ASA 101 Sail Day Run Sheet - Dock-to-Dock Sailing Checklist","description":"Build a saved ASA 101 sail day run sheet from Today plan, departure and return sequence practice, drill queue, vessel check, weather brief, float plan, crew briefing, practice session, and logbook progress.","applicationCategory":"EducationalApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Checklist","Practice activity","Learning path"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"pre-departure checklist"},{"@type":"Thing","name":"ASA 101 departure and return"},{"@type":"Thing","name":"basic keelboat sailing"},{"@type":"Thing","name":"vessel safety check"},{"@type":"Thing","name":"marine weather"},{"@type":"Thing","name":"crew briefing"},{"@type":"Thing","name":"sailing logbook"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <style>
 .sailday-board{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(280px,.96fr);gap:16px;align-items:start}
@@ -240,10 +239,10 @@ function buildModel(){
   return{id:"sailday-"+Date.now(),date:todayKey(),createdAt:new Date().toISOString(),window:c.window,crew:c.crew,conditions:c.conditions,venue:c.venue,steps:steps,done:{},progress:p}
 }
 function savedStore(){return readJson(SAIL_KEY,{history:[]})}
-function buildSheet(announce){activeSheet=buildModel();render();$("statusLine").textContent="Built a "+activeSheet.steps.length+" step sail-day sheet.";if(announce&&window.va)window.va("event","sail_day_sheet_built",{steps:activeSheet.steps.length,venue:activeSheet.venue,conditions:activeSheet.conditions})}
-function saveSheet(){if(!activeSheet)buildSheet(false);const store=savedStore(), history=Array.isArray(store.history)?store.history:[], withoutToday=history.filter(function(row){return row&&row.date!==todayKey()});store.latest=activeSheet;store.history=[activeSheet].concat(withoutToday).slice(0,20);if(writeJson(SAIL_KEY,store)){$("statusLine").textContent="Saved sail-day run sheet.";renderStats();if(window.va)window.va("event","sail_day_sheet_saved",{steps:activeSheet.steps.length})}}
+function buildSheet(announce){activeSheet=buildModel();render();$("statusLine").textContent="Built a "+activeSheet.steps.length+" step sail-day sheet.";if(announce&&window.sailingAction)try { window.sailingAction("sail_day_sheet_built"); } catch {}}
+function saveSheet(){if(!activeSheet)buildSheet(false);const store=savedStore(), history=Array.isArray(store.history)?store.history:[], withoutToday=history.filter(function(row){return row&&row.date!==todayKey()});store.latest=activeSheet;store.history=[activeSheet].concat(withoutToday).slice(0,20);if(writeJson(SAIL_KEY,store)){$("statusLine").textContent="Saved sail-day run sheet.";renderStats();if(window.sailingAction)try { window.sailingAction("sail_day_sheet_saved"); } catch {}}}
 function persistActive(){if(!activeSheet)return;const store=savedStore(), history=Array.isArray(store.history)?store.history:[];store.latest=activeSheet;store.history=[activeSheet].concat(history.filter(function(row){return row&&row.id!==activeSheet.id&&row.date!==activeSheet.date})).slice(0,20);writeJson(SAIL_KEY,store)}
-function toggleStep(id,checked){if(!activeSheet)return;activeSheet.done=activeSheet.done&&typeof activeSheet.done==="object"?activeSheet.done:{};if(checked)activeSheet.done[id]=new Date().toISOString();else delete activeSheet.done[id];persistActive();render();if(window.va)window.va("event","sail_day_step_toggled",{step:id,done:!!checked})}
+function toggleStep(id,checked){if(!activeSheet)return;activeSheet.done=activeSheet.done&&typeof activeSheet.done==="object"?activeSheet.done:{};if(checked)activeSheet.done[id]=new Date().toISOString();else delete activeSheet.done[id];persistActive();render();if(window.sailingAction)try { window.sailingAction("sail_day_step_toggled"); } catch {}}
 function countDone(sheet){return sheet&&sheet.done?Object.keys(sheet.done).length:0}
 function criticalOpen(sheet){return sheet&&Array.isArray(sheet.steps)?sheet.steps.filter(function(row){return row.critical&&!(sheet.done&&sheet.done[row.id])}).length:0}
 function renderStats(){const store=savedStore(), history=Array.isArray(store.history)?store.history:[], p=progressSnapshot(), done=countDone(activeSheet), total=activeSheet&&Array.isArray(activeSheet.steps)?activeSheet.steps.length:0;$("sheetCountBox").textContent=history.length;$("completeBox").textContent=done+"/"+total;$("criticalBox").textContent=criticalOpen(activeSheet);$("drillBox").textContent=p.drillQueue;$("visualWindow").textContent=activeSheet?activeSheet.window+"m":"150m";$("visualSteps").textContent=total;$("visualDone").textContent=done}
@@ -276,18 +275,18 @@ function openSteps(){return activeSheet.steps.filter(function(row){return !(acti
 function queueOpenItems(){if(!activeSheet)buildSheet(false);const drillStore=readJson(DRILL_KEY,{queue:[]}), queue=Array.isArray(drillStore.queue)?drillStore.queue.slice():[];const incoming=openSteps().filter(function(row){return row.phase!=="debrief"}).map(function(row){return{id:"sailday-"+row.id,area:row.phase,areaLabel:"Sail day",level:row.critical?"critical":"practice",water:activeSheet.venue==="boat"?"boat":(activeSheet.venue==="sim"?"simulator":"dockside"),minutes:row.minutes,title:"Sail day: "+row.title,brief:row.body,setup:"Use /sail-day and open "+row.href+" if the step needs detail.",reps:"One deliberate pass, then mark the sail-day item complete.",proof:row.proof,link:row.href,reason:"Generated by ASA 101 Sail Day Run Sheet."}});
   drillStore.queue=incoming.concat(queue.filter(function(row){return row&&!incoming.some(function(item){return item.id===row.id})})).slice(0,16);
   drillStore.updatedAt=new Date().toISOString();
-  if(writeJson(DRILL_KEY,drillStore)){$("statusLine").textContent="Queued "+incoming.length+" open sail-day item"+(incoming.length===1?"":"s")+" in the drill library.";renderStats();if(window.va)window.va("event","sail_day_drills_queued",{count:incoming.length})}
+  if(writeJson(DRILL_KEY,drillStore)){$("statusLine").textContent="Queued "+incoming.length+" open sail-day item"+(incoming.length===1?"":"s")+" in the drill library.";renderStats();if(window.sailingAction)try { window.sailingAction("sail_day_drills_queued"); } catch {}}
 }
 function sheetText(){
   if(!activeSheet)buildSheet(false);
   return"ASA 101 Sail Day Run Sheet ("+activeSheet.date+")\nWindow: "+activeSheet.window+" minutes\nCrew: "+activeSheet.crew+"\nConditions: "+activeSheet.conditions+"\nVenue: "+activeSheet.venue+"\n\n"+activeSheet.steps.map(function(row){return( activeSheet.done&&activeSheet.done[row.id] ? "[x] " : "[ ] ")+row.phase.toUpperCase()+": "+row.title+" - "+row.proof}).join("\n");
 }
-function copySheet(){const text=sheetText();if(navigator.clipboard){navigator.clipboard.writeText(text).then(function(){$("statusLine").textContent="Copied sail-day run sheet."}).catch(function(){$("statusLine").textContent=text})}else{$("statusLine").textContent=text}if(window.va)window.va("event","sail_day_sheet_copied",{steps:activeSheet.steps.length})}
+function copySheet(){const text=sheetText();if(navigator.clipboard){navigator.clipboard.writeText(text).then(function(){$("statusLine").textContent="Copied sail-day run sheet."}).catch(function(){$("statusLine").textContent=text})}else{$("statusLine").textContent=text}if(window.sailingAction)try { window.sailingAction("sail_day_sheet_copied"); } catch {}}
 function saveDebriefToLogbook(){
   if(!activeSheet)buildSheet(false);
   const logs=readJson(LOG_KEY,[]), entries=Array.isArray(logs)?logs:[], done=countDone(activeSheet), critical=criticalOpen(activeSheet);
   entries.unshift({id:Date.now(),date:todayKey(),boat:"ASA 101 Sail Day",location:"Dock-to-dock run sheet",hours:activeSheet.window/60,weather:activeSheet.conditions,confidence:critical?2:(done===activeSheet.steps.length?4:3),skills:["sail day run sheet","pre-departure","crew briefing","ASA 101"],notes:sheetText(),next:openSteps()[0]?openSteps()[0].title:"Build the next Today plan."});
-  if(writeJson(LOG_KEY,entries)){$("statusLine").textContent="Saved sail-day debrief to the logbook.";if(window.va)window.va("event","sail_day_logbook_saved",{done:done,criticalOpen:critical})}
+  if(writeJson(LOG_KEY,entries)){$("statusLine").textContent="Saved sail-day debrief to the logbook.";if(window.sailingAction)try { window.sailingAction("sail_day_logbook_saved"); } catch {}}
 }
 activeSheet=loadInitialSheet();render();
 </script>
@@ -298,11 +297,6 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
-<script>
-  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script defer src="/_vercel/speed-insights/script.js"></script>
 <script defer src="/site-nav.js"></script>
 </body>
 </html>

@@ -43,7 +43,6 @@ input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--border
 textarea{min-height:70px;resize:vertical}
 </style>
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/vhf-radio#learning-resource","url":"https://sailingtrainer.com/vhf-radio","name":"VHF Radio Trainer - Mayday, Pan-Pan, Securite, Channel 16 Checkoff","headline":"VHF Radio Trainer - Mayday, Pan-Pan, Securite, Channel 16 Checkoff","description":"Practice beginner marine VHF radio decisions, typed call challenges, full-call checkoffs, and saved call rehearsals: Mayday, Pan-Pan, Securite, Channel 16, radio checks, hailing, working channels, DSC awareness, and emergency scripts.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Simulation","about":[{"@type":"Thing","name":"marine VHF radio"},{"@type":"Thing","name":"Mayday"},{"@type":"Thing","name":"boating safety"},{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"Channel 16"},{"@type":"Thing","name":"emergency communication"}],"teaches":["Mayday calls","Pan-Pan calls","Securite calls","Channel 16 use","radio checks","marine radio script order","VHF distress call checkoff"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
@@ -258,7 +257,7 @@ function composeRuns(){return Array.isArray(vhfStore.composeRuns)?vhfStore.compo
 function composeBest(){return composeRuns().reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0)}
 function checkoffRuns(){return Array.isArray(vhfStore.checkoffRuns)?vhfStore.checkoffRuns:[]}
 function checkoffBest(){return checkoffRuns().reduce(function(max,run){return Math.max(max,Number(run.pct)||0)},0)}
-function recordVhfRun(mode,points,total,label,notes){const pct=Math.round(points/Math.max(1,total)*100);const run={mode,points,total,pct,label,notes,date:new Date().toISOString()};vhfStore.runs=[run].concat(Array.isArray(vhfStore.runs)?vhfStore.runs:[]).slice(0,20);vhfStore.latest=run;saveVhf();renderSavedVhf();if(window.va)window.va("event","vhf_trainer_recorded",{mode,pct});return run}
+function recordVhfRun(mode,points,total,label,notes){const pct=Math.round(points/Math.max(1,total)*100);const run={mode,points,total,pct,label,notes,date:new Date().toISOString()};vhfStore.runs=[run].concat(Array.isArray(vhfStore.runs)?vhfStore.runs:[]).slice(0,20);vhfStore.latest=run;saveVhf();renderSavedVhf();if(window.sailingAction)try { window.sailingAction("vhf_trainer_recorded"); } catch {}return run}
 function renderSavedVhf(){const runs=Array.isArray(vhfStore.runs)?vhfStore.runs:[];const latest=vhfStore.latest||runs[0]||checkoffRuns()[0]||null;const best=Math.max(runs.reduce((max,run)=>Math.max(max,Number(run.pct)||0),0),checkoffBest());const rehearsal=vhfStore.rehearsal||{attempts:0,totalScore:0,exact:0};document.getElementById("savedBox").textContent=runs.length;document.getElementById("bestBox").textContent=(runs.length||checkoffRuns().length)?best+"%":"-";document.getElementById("composeBox").textContent=composeRuns().length;document.getElementById("checkoffBox").textContent=checkoffRuns().length;document.getElementById("exactBox").textContent=rehearsal.attempts?rehearsal.exact+"/"+rehearsal.attempts:"-";document.getElementById("vhfReview").innerHTML=[
   ["Latest run",latest?esc(latest.label)+" - "+latest.pct+"%":"No saved VHF run yet"],
   ["Typed calls",composeRuns().length?composeRuns().length+" reps, "+composeBest()+"% best":"No typed call reps yet"],
@@ -309,7 +308,7 @@ function scoreCompose(){
   vhfStore.misses=vhfStore.misses&&typeof vhfStore.misses==="object"?vhfStore.misses:{};
   const missKey="typed "+prompt.type.toLowerCase()+" call";
   if(pct<80){const existing=vhfStore.misses[missKey]||{};vhfStore.misses[missKey]={topic:missKey,prompt:prompt.title,count:(Number(existing.count)||0)+1,lastMiss:new Date().toISOString()};}
-  latestCompose=run;saveVhf();renderSavedVhf();renderComposeChallenge({hits,pct});if(window.va)window.va("event","vhf_compose_scored",{type:prompt.type,pct});
+  latestCompose=run;saveVhf();renderSavedVhf();renderComposeChallenge({hits,pct});if(window.sailingAction)try { window.sailingAction("vhf_compose_scored"); } catch {}
 }
 function nextComposePrompt(){composeIndex=(composeIndex+1)%COMPOSE.length;latestCompose=null;document.getElementById("composeAnswer").value="";renderComposeChallenge()}
 function saveLatestComposeToLogbook(){
@@ -318,7 +317,7 @@ function saveLatestComposeToLogbook(){
   let logs=[];
   try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}
   logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"VHF typed call",location:"Browser radio practice",hours:0,weather:"",confidence:latest.pct>=85?4:latest.pct>=65?3:2,skills:["VHF radio","emergency communications","Mayday Pan-Pan Securite"],notes:latest.label+": "+latest.notes,next:latest.pct>=80?"Repeat the call out loud and brief crew where the radio, DSC button, and position source are.":"Rewrite the call with priority word, vessel, position, problem, people aboard, help needed, and over."});
-  try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("composeCoverage").insertAdjacentHTML("beforeend","<label class='ok'>Saved latest typed call to local logbook.</label>");if(window.va)window.va("event","vhf_compose_logbook",{pct:latest.pct})}catch(err){document.getElementById("composeCoverage").insertAdjacentHTML("beforeend","<label class='no'>Could not save typed call to the logbook in this browser.</label>")}
+  try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("composeCoverage").insertAdjacentHTML("beforeend","<label class='ok'>Saved latest typed call to local logbook.</label>");if(window.sailingAction)try { window.sailingAction("vhf_compose_logbook"); } catch {}}catch(err){document.getElementById("composeCoverage").insertAdjacentHTML("beforeend","<label class='no'>Could not save typed call to the logbook in this browser.</label>")}
 }
 function normalizeRadioText(text){return String(text).toLowerCase().replace(/sécurité/g,"securite").replace(/\s+/g," ").trim()}
 function includesAny(text,terms){return (terms||[]).some(function(term){return text.includes(String(term).toLowerCase())})}
@@ -383,7 +382,7 @@ function scoreCheckoff(){
   saveVhf();
   renderSavedVhf();
   renderCheckoff({criteria,pct});
-  if(window.va)window.va("event","vhf_checkoff_scored",{type:scenario.type,pct:pct,criticalMisses:criticalMisses.length});
+  if(window.sailingAction)try { window.sailingAction("vhf_checkoff_scored"); } catch {}
 }
 function fillCheckoffSkeleton(){
   const scenario=currentCheckoff();
@@ -400,13 +399,13 @@ function saveLatestCheckoffToLogbook(){
   let logs=[];
   try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}
   logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"VHF full-call checkoff",location:"Browser radio practice",hours:0,weather:"",confidence:latest.pct>=90?5:latest.pct>=80?4:latest.pct>=65?3:2,skills:["VHF radio","emergency communications","Mayday Pan-Pan Securite","distress call checkoff"],notes:latest.label+": "+latest.pct+"% ("+latest.score+"/"+latest.total+"). Misses: "+(latest.misses&&latest.misses.length?latest.misses.join(", "):"none")+".",next:latest.pct>=80&&!(latest.criticalMisses&&latest.criticalMisses.length)?"Repeat aloud with the actual boat name, call sign or registration, radio location, and position source before sailing.":"Repeat the checkoff until priority word, Channel 16, vessel, position, problem, assistance, people aboard, and OVER are automatic."});
-  try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("checkoffCoverage").insertAdjacentHTML("beforeend","<label class='ok'>Saved latest full-call checkoff to local logbook.</label>");if(window.va)window.va("event","vhf_checkoff_logbook",{pct:latest.pct})}catch(err){document.getElementById("checkoffCoverage").insertAdjacentHTML("beforeend","<label class='no'>Could not save checkoff to the logbook in this browser.</label>")}
+  try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("checkoffCoverage").insertAdjacentHTML("beforeend","<label class='ok'>Saved latest full-call checkoff to local logbook.</label>");if(window.sailingAction)try { window.sailingAction("vhf_checkoff_logbook"); } catch {}}catch(err){document.getElementById("checkoffCoverage").insertAdjacentHTML("beforeend","<label class='no'>Could not save checkoff to the logbook in this browser.</label>")}
 }
 function currentRehearsal(){return REHEARSALS[rehearsalOrder[rehearsalIdx]]}
 function nextRehearsal(){if(!rehearsalOrder.length)rehearsalOrder=shuf(REHEARSALS.map((_,i)=>i));if(rehearsalIdx<rehearsalOrder.length-1)rehearsalIdx++;else{rehearsalOrder=shuf(REHEARSALS.map((_,i)=>i));rehearsalIdx=0;}rehearsalAnswered=false;paintRehearsal();}
 function submitRehearsal(){if(rehearsalAnswered)return;rehearsalAnswered=true;const r=currentRehearsal();const selected=PARTS.filter(p=>document.getElementById("part_"+p.id).checked).map(p=>p.id);const missing=r.expected.filter(id=>!selected.includes(id));const extra=selected.filter(id=>!r.expected.includes(id));const correct=r.expected.filter(id=>selected.includes(id)).length;const pct=Math.max(0,Math.round((correct-extra.length)/Math.max(1,r.expected.length)*100));const exact=missing.length===0&&extra.length===0;vhfStore.rehearsal=vhfStore.rehearsal||{attempts:0,exact:0,totalScore:0};vhfStore.rehearsal.attempts++;vhfStore.rehearsal.totalScore+=pct;if(exact)vhfStore.rehearsal.exact++;recordVhfRun("rehearsal",pct,100,r.name,(exact?"Exact call order. ":"Call-order rehearsal. ")+r.why);paintRehearsal({selected,missing,extra,pct,exact});}
 function paintRehearsal(result){if(!rehearsalOrder.length)rehearsalOrder=shuf(REHEARSALS.map((_,i)=>i));const r=currentRehearsal();const choices=PARTS.map(p=>"<label><input id='part_"+p.id+"' type='checkbox' "+(result&&result.selected.includes(p.id)?"checked":"")+" "+(rehearsalAnswered?"disabled":"")+"> "+p.label+"</label>").join("");let feedback="";if(result){const missing=result.missing.map(id=>PARTS.find(p=>p.id===id).label);const extra=result.extra.map(id=>PARTS.find(p=>p.id===id).label);feedback="<div class='callout'><strong>"+(result.exact?"Exact call order.":"Script score "+result.pct+"%.")+"</strong> "+esc(r.why)+"</div>";if(missing.length||extra.length)feedback+="<p class='mini'>Missed: "+(missing.length?esc(missing.join(", ")):"none")+". Extra: "+(extra.length?esc(extra.join(", ")):"none")+".</p>";}document.getElementById("rehearsalStage").innerHTML="<p class='mini'>"+esc(r.name)+"</p><h3 style='margin-top:0'>"+esc(r.scenario)+"</h3><div class='radio-checklist'>"+choices+"</div><p><button class='btn' onclick='submitRehearsal()' "+(rehearsalAnswered?"disabled":"")+">Check call order</button></p>"+feedback;renderSavedVhf();}
-function saveVhfToLogbook(){const latest=vhfStore.latest;if(!latest){document.getElementById("stage").insertAdjacentHTML("beforeend","<div class='callout'>Finish a VHF drill, call-order rehearsal, or script practice first.</div>");return;}let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"VHF radio trainer",location:"Browser radio practice",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round(latest.pct/20))),skills:["VHF radio","emergency communications","crew safety"],notes:latest.label+": "+latest.notes,next:latest.pct>=80?"Rehearse the call aloud before the next sail and brief crew on Channel 16 use.":"Repeat VHF cards and call-order rehearsal until the sequence is automatic."});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("stage").insertAdjacentHTML("beforeend","<div class='callout'>Saved latest VHF practice to local logbook.</div>");if(window.va)window.va("event","vhf_saved_to_logbook",{pct:latest.pct});}catch(err){document.getElementById("stage").insertAdjacentHTML("beforeend","<div class='callout'>Could not save to logbook in this browser.</div>");}}
+function saveVhfToLogbook(){const latest=vhfStore.latest;if(!latest){document.getElementById("stage").insertAdjacentHTML("beforeend","<div class='callout'>Finish a VHF drill, call-order rehearsal, or script practice first.</div>");return;}let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"VHF radio trainer",location:"Browser radio practice",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round(latest.pct/20))),skills:["VHF radio","emergency communications","crew safety"],notes:latest.label+": "+latest.notes,next:latest.pct>=80?"Rehearse the call aloud before the next sail and brief crew on Channel 16 use.":"Repeat VHF cards and call-order rehearsal until the sequence is automatic."});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("stage").insertAdjacentHTML("beforeend","<div class='callout'>Saved latest VHF practice to local logbook.</div>");if(window.sailingAction)try { window.sailingAction("vhf_saved_to_logbook"); } catch {}}catch(err){document.getElementById("stage").insertAdjacentHTML("beforeend","<div class='callout'>Could not save to logbook in this browser.</div>");}}
 restart();
 renderScript();
 renderComposeChallenge();
@@ -424,12 +423,5 @@ if ("serviceWorker" in navigator) {
 }
 </script>
 <!-- /Offline support -->
-<!-- Vercel Web Analytics -->
-<script>
-  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script defer src="/_vercel/speed-insights/script.js"></script>
-<!-- /Vercel Web Analytics -->
 </body>
 </html>

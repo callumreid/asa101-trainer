@@ -46,7 +46,6 @@
 .board-criteria li{margin:.2rem 0}
 </style>
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/checkride#learning-resource","url":"https://sailingtrainer.com/checkride","name":"ASA 101 Checkride Simulator - Oral and Practical Sailing Prep","headline":"ASA 101 Checkride Simulator - Oral and Practical Sailing Prep","description":"Practice ASA 101 oral and practical checkride prompts with instructor-style rubrics, a saved scenario skipper oral board, timed oral answer lab, progress-aware mock checkride stations, closed-course checkoff evidence, self-grading, weak-station drill handoff, missed-prompt review, and logbook export.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Practice activity","Assessment","Interactive tool"],"about":[{"@type":"Thing","name":"ASA 101 checkride"},{"@type":"Thing","name":"ASA 101 skipper oral board"},{"@type":"Thing","name":"ASA 101 closed-course checkoff"},{"@type":"Thing","name":"sailing oral exam"},{"@type":"Thing","name":"basic keelboat practical skills"},{"@type":"Thing","name":"mock checkride"}],"teaches":["basic keelboat sailing","scenario oral board answers","closed-course boat control","sailing safety","points of sail","sail trim","navigation rules","docking","anchoring","crew overboard recovery","practical sailing checkride preparation"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
@@ -431,7 +430,7 @@ function startMockCheckride(mode){
   state.activeMock={id:Date.now(),mode:mode,startedAt:new Date().toISOString(),stations:stationIds,i:0,score:0,max:stationIds.length*3,answers:[],completed:false};
   saveState();
   render();
-  if(window.va)window.va("event","mock_checkride_started",{mode:mode,count:stationIds.length});
+  if(window.sailingAction)try { window.sailingAction("mock_checkride_started"); } catch {}
 }
 function gradeMockStation(points){
   const mock=state.activeMock, station=currentMockStation();
@@ -456,7 +455,7 @@ function finishMockCheckride(){
   const report={id:mock.id,date:mock.completedAt,mode:mock.mode,stations:mock.stations,answers:mock.answers,score:mock.score,max:mock.max,pct:mock.pct,weakStations:mock.weakStations,savedToLog:false,queuedToDrills:false};
   state.mockRuns=[report].concat(Array.isArray(state.mockRuns)?state.mockRuns:[]).slice(0,10);
   state.activeMock=null;
-  if(window.va)window.va("event","mock_checkride_completed",{mode:report.mode,pct:report.pct,weak:report.weakStations.length});
+  if(window.sailingAction)try { window.sailingAction("mock_checkride_completed"); } catch {}
 }
 function latestMockRun(){return Array.isArray(state.mockRuns)&&state.mockRuns.length?state.mockRuns[0]:null}
 function sendMockWeakToDrills(){
@@ -482,7 +481,7 @@ function sendMockWeakToDrills(){
     saveState();
     renderMockCheckride();
     setMockStatus(added+" weak station drill"+(added===1?"":"s")+" sent to the drill library.");
-    if(window.va)window.va("event","mock_checkride_drills_sent",{count:added});
+    if(window.sailingAction)try { window.sailingAction("mock_checkride_drills_sent"); } catch {}
   }catch(err){setMockStatus("Could not save weak stations to the drill library in this browser.")}
 }
 function saveLatestMockToLogbook(){
@@ -500,7 +499,7 @@ function saveLatestMockToLogbook(){
     saveState();
     renderMockCheckride();
     setMockStatus("Saved latest mock checkride to the logbook.");
-    if(window.va)window.va("event","mock_checkride_logbook_saved",{pct:run.pct});
+    if(window.sailingAction)try { window.sailingAction("mock_checkride_logbook_saved"); } catch {}
   }catch(err){setMockStatus("Could not save latest mock checkride to the logbook in this browser.")}
 }
 function setMockStatus(message){const box=$("mockStage");if(box)box.insertAdjacentHTML("afterbegin","<div class='callout'>"+esc(message)+"</div>")}
@@ -531,7 +530,7 @@ function startOralBoard(id){
   state.activeOralBoard={id:Date.now(),scenarioId:board.id,startedAt:new Date().toISOString(),i:0,score:0,max:board.gates.length*3,answers:[],completed:false};
   saveState();
   render();
-  if(window.va)window.va("event","checkride_oral_board_started",{scenario:board.id,gates:board.gates.length});
+  if(window.sailingAction)try { window.sailingAction("checkride_oral_board_started"); } catch {}
 }
 function startRandomOralBoard(){const board=ORAL_BOARD_SCENARIOS[Math.floor(Math.random()*ORAL_BOARD_SCENARIOS.length)]||ORAL_BOARD_SCENARIOS[0];startOralBoard(board.id)}
 function gradeOralBoardGate(points){
@@ -563,7 +562,7 @@ function finishOralBoard(){
   const report={id:active.id,date:active.completedAt,scenarioId:board.id,title:board.title,context:board.context,answers:active.answers,score:active.score,max:active.max,pct:active.pct,weakTopics:active.weakTopics,savedToLog:false,queuedToDrills:false};
   state.oralBoards=[report].concat(Array.isArray(state.oralBoards)?state.oralBoards:[]).slice(0,10);
   state.activeOralBoard=null;
-  if(window.va)window.va("event","checkride_oral_board_completed",{scenario:board.id,pct:report.pct,weak:report.weakTopics.length});
+  if(window.sailingAction)try { window.sailingAction("checkride_oral_board_completed"); } catch {}
 }
 function latestOralBoardWeakGates(run){
   if(!run||!Array.isArray(run.answers))return[];
@@ -593,7 +592,7 @@ function queueOralBoardWeak(){
     saveState();
     renderOralBoard();
     setOralBoardStatus(added+" oral-board repair"+(added===1?"":"s")+" sent to the drill library.");
-    if(window.va)window.va("event","checkride_oral_board_drills_sent",{count:added});
+    if(window.sailingAction)try { window.sailingAction("checkride_oral_board_drills_sent"); } catch {}
   }catch(err){setOralBoardStatus("Could not save oral-board repairs to the drill library in this browser.")}
 }
 function saveLatestOralBoardToLogbook(){
@@ -611,7 +610,7 @@ function saveLatestOralBoardToLogbook(){
     saveState();
     renderOralBoard();
     setOralBoardStatus("Saved latest scenario oral board to the logbook.");
-    if(window.va)window.va("event","checkride_oral_board_logbook_saved",{pct:run.pct});
+    if(window.sailingAction)try { window.sailingAction("checkride_oral_board_logbook_saved"); } catch {}
   }catch(err){setOralBoardStatus("Could not save latest oral board to the logbook in this browser.")}
 }
 function renderOralBoard(){
@@ -682,7 +681,7 @@ function startOralTimer(){
     renderOralTimer();
     if(!oralRemaining){stopOralTimer();$("oralStatus").textContent="Time. Save the rep or revise once, then compare against the rubric."}
   },1000);
-  if(window.va)window.va("event","checkride_oral_timer_started",{seconds:Number($("oralDuration").value)||60});
+  if(window.sailingAction)try { window.sailingAction("checkride_oral_timer_started"); } catch {}
 }
 function stopOralTimer(){
   if(oralTimer){clearInterval(oralTimer);oralTimer=null}
@@ -722,7 +721,7 @@ function saveOralRep(){
   renderOralLab();
   renderHistory();
   $("oralStatus").textContent="Saved oral rep: "+rep.coverage+"% coverage for "+rep.prompt+".";
-  if(window.va)window.va("event","checkride_oral_rep_saved",{coverage:rep.coverage,cat:rep.cat});
+  if(window.sailingAction)try { window.sailingAction("checkride_oral_rep_saved"); } catch {}
 }
 function saveLatestOralRepToLogbook(){
   const rep=state.oralReps&&state.oralReps[0];
@@ -730,11 +729,11 @@ function saveLatestOralRepToLogbook(){
   let logs=[];
   try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}
   logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Checkride oral answer lab",location:"Browser oral rehearsal",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round(rep.coverage/20))),skills:[rep.skill,"oral checkride"],notes:"Oral answer rep: "+rep.prompt+" Coverage "+rep.coverage+"%. Hit: "+(rep.hits.join(", ")||"none")+".",next:rep.missed.length?"Repeat and include: "+rep.missed.slice(0,6).join(", "):"Repeat with the full checkride rubric."});
-  try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));$("oralStatus").textContent="Saved latest oral rep to the logbook.";if(window.va)window.va("event","checkride_oral_rep_logbook",{coverage:rep.coverage})}catch(err){$("oralStatus").textContent="Could not save latest oral rep to the logbook in this browser."}
+  try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));$("oralStatus").textContent="Saved latest oral rep to the logbook.";if(window.sailingAction)try { window.sailingAction("checkride_oral_rep_logbook"); } catch {}}catch(err){$("oralStatus").textContent="Could not save latest oral rep to the logbook in this browser."}
 }
 function shuffle(list){return list.map(function(item){return[Math.random(),item]}).sort(function(a,b){return a[0]-b[0]}).map(function(pair){return pair[1]})}
 function poolFor(mode){if(mode==="oral")return PROMPTS.filter(function(prompt){return prompt.type!=="practical"});if(mode==="practical")return PROMPTS.filter(function(prompt){return prompt.type!=="oral"});if(mode==="missed")return Object.keys(state.misses).map(function(id){return byId[id]}).filter(Boolean);return PROMPTS}
-function startSession(mode,count){const pool=poolFor(mode);if(!pool.length){$("stage").innerHTML="<div class='callout'>No missed prompts yet. Start an oral, practical, or final mix session first.</div>";return}session={mode:mode,order:shuffle(pool).slice(0,Math.min(count,pool.length)).map(function(prompt){return prompt.id}),i:0,score:0,max:0,missed:[],answers:[],revealed:false,graded:false,completed:false,savedToLog:false,startedAt:new Date().toISOString()};render();if(window.va)window.va("event","checkride_started",{mode:mode,count:session.order.length})}
+function startSession(mode,count){const pool=poolFor(mode);if(!pool.length){$("stage").innerHTML="<div class='callout'>No missed prompts yet. Start an oral, practical, or final mix session first.</div>";return}session={mode:mode,order:shuffle(pool).slice(0,Math.min(count,pool.length)).map(function(prompt){return prompt.id}),i:0,score:0,max:0,missed:[],answers:[],revealed:false,graded:false,completed:false,savedToLog:false,startedAt:new Date().toISOString()};render();if(window.sailingAction)try { window.sailingAction("checkride_started"); } catch {}}
 function startMissed(){startSession("missed",Math.max(6,Object.keys(state.misses).length))}
 function currentPrompt(){return session?byId[session.order[session.i]]:null}
 function pct(){return session&&session.max?Math.round(session.score/session.max*100):0}
@@ -742,8 +741,8 @@ function grade(points){if(!session||session.graded)return;const prompt=currentPr
 function skipPrompt(){grade(0)}
 function revealRubric(){if(!session)return;session.revealed=true;render()}
 function nextPrompt(){if(!session)return;if(!session.graded){skipPrompt();return}session.i++;session.revealed=false;session.graded=false;render()}
-function completeSession(){if(!session||session.completed)return;session.completed=true;const report={date:new Date().toISOString(),mode:session.mode,count:session.order.length,score:session.score,max:session.max,pct:pct(),missed:session.missed.map(function(miss){return miss.id})};state.sessions.unshift(report);state.sessions=state.sessions.slice(0,12);saveState();if(window.va)window.va("event","checkride_completed",{mode:session.mode,pct:report.pct,misses:report.missed.length})}
-function saveToLogbook(){if(!session||!session.completed||session.savedToLog)return;let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}const missed=session.missed.map(function(miss){return byId[miss.id]}).filter(Boolean);const practiced=session.order.map(function(id){return byId[id]}).filter(Boolean);const skills=[...new Set((missed.length?missed:practiced).map(function(prompt){return prompt.skill}))];const first=missed[0]||practiced[0];logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Checkride simulator",location:"Browser oral/practical prep",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round(pct()/20))),skills:skills,notes:"ASA 101 checkride "+session.mode+" session: "+session.score+"/"+session.max+" ("+pct()+"%). Missed: "+(missed.map(function(prompt){return prompt.prompt}).slice(0,4).join("; ")||"none")+".",next:first?first.drill:"Run a final mixed checkride."});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));session.savedToLog=true;render();if(window.va)window.va("event","checkride_saved_to_logbook",{pct:pct()})}catch(err){$("stage").insertAdjacentHTML("afterbegin","<div class='callout'>Could not save to logbook in this browser.</div>")}}
+function completeSession(){if(!session||session.completed)return;session.completed=true;const report={date:new Date().toISOString(),mode:session.mode,count:session.order.length,score:session.score,max:session.max,pct:pct(),missed:session.missed.map(function(miss){return miss.id})};state.sessions.unshift(report);state.sessions=state.sessions.slice(0,12);saveState();if(window.sailingAction)try { window.sailingAction("checkride_completed"); } catch {}}
+function saveToLogbook(){if(!session||!session.completed||session.savedToLog)return;let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}const missed=session.missed.map(function(miss){return byId[miss.id]}).filter(Boolean);const practiced=session.order.map(function(id){return byId[id]}).filter(Boolean);const skills=[...new Set((missed.length?missed:practiced).map(function(prompt){return prompt.skill}))];const first=missed[0]||practiced[0];logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Checkride simulator",location:"Browser oral/practical prep",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round(pct()/20))),skills:skills,notes:"ASA 101 checkride "+session.mode+" session: "+session.score+"/"+session.max+" ("+pct()+"%). Missed: "+(missed.map(function(prompt){return prompt.prompt}).slice(0,4).join("; ")||"none")+".",next:first?first.drill:"Run a final mixed checkride."});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));session.savedToLog=true;render();if(window.sailingAction)try { window.sailingAction("checkride_saved_to_logbook"); } catch {}}catch(err){$("stage").insertAdjacentHTML("afterbegin","<div class='callout'>Could not save to logbook in this browser.</div>")}}
 function resetHistory(){if(!confirm("Clear checkride session history, mock checkrides, scenario oral boards, missed prompt counts, and oral answer reps?"))return;state=emptyCheckrideState();session=null;saveState();render()}
 function renderPrompt(){const prompt=currentPrompt();if(!prompt){$("stage").innerHTML="<div class='callout'>Prompt not found.</div>";return}const rubric=session.revealed||session.graded?"<div class='callout'><strong>Rubric</strong><ul>"+prompt.rubric.map(function(item){return"<li>"+esc(item)+"</li>"}).join("")+"</ul><p><strong>Next drill:</strong> "+esc(prompt.drill)+"</p></div>":"<p class='mini'>Answer first, then reveal the rubric.</p>";const grader=session.graded?"<div class='callout'><strong>Recorded: "+session.answers[session.answers.length-1].points+"/2.</strong> "+(session.i+1>=session.order.length?"Finish to see the report.":"Move to the next prompt when ready.")+"</div><button class='btn' onclick='nextPrompt()'>"+(session.i+1>=session.order.length?"Finish session":"Next prompt")+"</button>":"<div class='toolbar'><button onclick='revealRubric()'>Reveal rubric</button><button onclick='grade(2)'>2 - ready</button><button onclick='grade(1)'>1 - needs coach</button><button onclick='grade(0)'>0 - missed</button><button onclick='skipPrompt()'>Skip</button><a class='btn secondary' href='"+esc(prompt.link)+"'>Open trainer</a></div>";$("stage").innerHTML="<p class='mini'>"+esc(prompt.cat)+" · "+esc(prompt.type)+" · "+esc(prompt.skill)+"</p><h2 style='margin-top:0'>"+esc(prompt.prompt)+"</h2><p>"+esc(prompt.scenario)+"</p><label>Your spoken answer notes<br><textarea id='answerNotes' class='textarea' rows='4' placeholder='Optional: jot what you said before revealing the rubric.'></textarea></label>"+rubric+grader}
 function renderReport(){completeSession();const missed=session.missed.map(function(miss){return byId[miss.id]}).filter(Boolean);$("stage").innerHTML="<div class='callout'><strong>Session complete: "+session.score+"/"+session.max+" ("+pct()+"%).</strong> "+(pct()>=80?"This clears the 80% target for this self-check.":"Below 80%. Review misses and run another short session.")+"</div><p><button class='btn' onclick='saveToLogbook()'>"+(session.savedToLog?"Saved to logbook":"Save to logbook")+"</button><button class='btn secondary' onclick='startMissed()'>Review missed prompts</button><button class='btn secondary' onclick='startSession(\"final\",16)'>New final mix</button></p><h2>Missed prompts</h2>"+(missed.length?missed.map(function(prompt){return"<article class='card'><span class='pill'>"+esc(prompt.cat)+"</span><h3>"+esc(prompt.prompt)+"</h3><p>"+esc(prompt.drill)+"</p><a class='btn secondary' href='"+esc(prompt.link)+"'>Open trainer</a></article>"}).join(""):"<p>No misses recorded.</p>")}
@@ -761,12 +760,5 @@ if ("serviceWorker" in navigator) {
 }
 </script>
 <!-- /Offline support -->
-<!-- Vercel Web Analytics -->
-<script>
-  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script defer src="/_vercel/speed-insights/script.js"></script>
-<!-- /Vercel Web Analytics -->
 </body>
 </html>

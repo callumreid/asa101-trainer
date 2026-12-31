@@ -34,7 +34,6 @@
 .system-choices{display:grid;gap:8px;margin-top:10px}
 </style>
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/boat-systems#learning-resource","url":"https://sailingtrainer.com/boat-systems","name":"Sailboat Systems Trainer - Batteries, Bilge, Seacocks, Fuel, and Head","headline":"Sailboat Systems Trainer - Batteries, Bilge, Seacocks, Fuel, and Head","description":"Saved sailboat systems trainer for ASA 103 and ASA 104 prep: batteries, bilge pumps, seacocks, fuel, cooling water, marine head, freshwater, galley, shore power, visual fault tracing, and troubleshooting practice.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner to intermediate","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Practice activity","Checklist","Quiz","Simulation"],"about":[{"@type":"Thing","name":"sailboat systems"},{"@type":"Thing","name":"ASA 104 boat systems"},{"@type":"Thing","name":"bilge pumps"},{"@type":"Thing","name":"seacocks"},{"@type":"Thing","name":"marine diesel engine"}],"teaches":["battery checks","bilge pump checks","seacock safety","marine head operation","fuel and ventilation safety","freshwater system checks","shore power departure checks","visual systems fault tracing","systems troubleshooting"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
@@ -251,7 +250,7 @@ function startSystemDrill(mode){
   if(mode==="weak"&&weakIds.length){order=SYSTEM_DRILL.map(function(item,i){return weakIds.includes(item.id)?i:null}).filter(function(i){return i!==null})}
   systemSession={mode:mode==="weak"&&weakIds.length?"weak":"mixed",order:shuf(order),index:0,score:0,answers:[],answered:false,done:false};
   renderSystemDrill();
-  if(window.va)window.va("event","boat_systems_drill_started",{mode:systemSession.mode});
+  if(window.sailingAction)try { window.sailingAction("boat_systems_drill_started"); } catch {}
 }
 function renderSystemDrill(){
   document.getElementById("systemModeBox").textContent=systemSession.mode;
@@ -303,7 +302,7 @@ function finishSystemDrill(){
   document.getElementById("systemFeedback").innerHTML="<div class='callout'><strong>Systems rule:</strong> locate, isolate, slow down, preserve safety-critical power, and escalate before the boat loses options.</div>";
   renderStats();
   renderHistory();
-  if(window.va)window.va("event","boat_systems_drill_saved",{pct:pct,misses:run.misses.length});
+  if(window.sailingAction)try { window.sailingAction("boat_systems_drill_saved"); } catch {}
 }
 function renderHistory(){
   const runs=Array.isArray(systemState.runs)?systemState.runs:[], faultRuns=Array.isArray(systemState.faultRuns)?systemState.faultRuns:[];
@@ -341,7 +340,7 @@ function chooseSystemFault(index){
   systemState.latest={type:"fault",text:"Boat systems fault board: "+scene.title+" - "+pct+"%. Chose: "+choice.label+".",run:run};
   latestSystemOutput=systemState.latest;
   saveSystemState();
-  if(window.va)window.va("event","boat_systems_fault_saved",{id:scene.id,pct:pct,correct:ok});
+  if(window.sailingAction)try { window.sailingAction("boat_systems_fault_saved"); } catch {}
   renderSystemFault();
 }
 function nextSystemFault(){faultIndex=(faultIndex+1)%SYSTEM_FAULTS.length;faultPicked=null;renderSystemFault();}
@@ -370,7 +369,7 @@ function saveSystemBrief(){
   systemState.latest={type:"brief",text:text};
   saveSystemState();
   renderStats();
-  if(window.va)window.va("event","boat_systems_brief_saved",{engine:systemState.brief.inputs.engine});
+  if(window.sailingAction)try { window.sailingAction("boat_systems_brief_saved"); } catch {}
 }
 function copySystemBrief(){const text=buildSystemBrief();if(navigator.clipboard)navigator.clipboard.writeText(text)}
 function saveSystemToLogbook(){
@@ -379,7 +378,7 @@ function saveSystemToLogbook(){
   const logs=loadJson(LOG_KEY,[]);
   const next=Array.isArray(logs)?logs:[];
   next.unshift({date:new Date().toISOString(),hours:0,boat:"",location:"Sailing Trainer",wind:"",weather:"",confidence:3,skills:["systems","safety","fault tracing"],notes:output.text,next:"Review the real boat's systems labels, seacocks, bilge pump, fuel shutoff, cooling-water path, and emergency backups."});
-  try{localStorage.setItem(LOG_KEY,JSON.stringify(next.slice(0,200)));alert("Saved to logbook.");if(window.va)window.va("event","boat_systems_logbook_saved",{type:output.type})}catch(err){alert("Could not save to logbook in this browser.")}
+  try{localStorage.setItem(LOG_KEY,JSON.stringify(next.slice(0,200)));alert("Saved to logbook.");if(window.sailingAction)try { window.sailingAction("boat_systems_logbook_saved"); } catch {}}catch(err){alert("Could not save to logbook in this browser.")}
 }
 function restoreBrief(){
   if(!systemState.brief)return;
@@ -407,12 +406,5 @@ if ("serviceWorker" in navigator) {
 }
 </script>
 <!-- /Offline support -->
-<!-- Vercel Web Analytics -->
-<script>
-  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script defer src="/_vercel/speed-insights/script.js"></script>
-<!-- /Vercel Web Analytics -->
 </body>
 </html>

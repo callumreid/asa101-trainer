@@ -30,7 +30,6 @@
 <meta name="apple-mobile-web-app-title" content="Sailing Trainer">
 <link rel="stylesheet" href="/site.css">
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/logbook#learning-resource","url":"https://sailingtrainer.com/logbook","name":"Sailing Practice Logbook - ASA 101 Skills Tracker","headline":"Sailing Practice Logbook - ASA 101 Skills Tracker","description":"Save ASA 101 sailing practice logs in your browser. Track hours, wind, boat, skills practiced, confidence, recency gaps, next drills, and export a CSV summary.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Interactive tool","about":[{"@type":"Thing","name":"sailing practice log"},{"@type":"Thing","name":"ASA 101 skills"},{"@type":"Thing","name":"basic keelboat sailing"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
@@ -157,23 +156,50 @@ const skillAliases={
   "closeout":"boat closeout",
   "securing the boat":"boat closeout"
 };
+let storedLogbook;
 let entries=loadEntries();
 let currentDrills=[];
 function $(id){return document.getElementById(id)}
 function esc(value){return String(value??"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
-function loadEntries(){try{const raw=JSON.parse(localStorage.getItem(logKey)||"[]");return Array.isArray(raw)?raw:[]}catch(err){return[]}}
-function saveEntries(){try{localStorage.setItem(logKey,JSON.stringify(entries))}catch(err){}}
+function loadEntries() {
+  try {
+    const raw = localStorage.getItem(logKey);
+    const rows = raw === null ? [] : JSON.parse(raw);
+    if (Array.isArray(rows)) {
+      storedLogbook = raw;
+      return rows;
+    }
+  } catch {}
+  return [];
+}
+function saveEntries(next) {
+  const status = document.getElementById("saveStatus");
+  try {
+    if (storedLogbook === undefined || localStorage.getItem(logKey) !== storedLogbook) {
+      status.textContent = "The logbook changed or could not be read. Copy your draft before reopening the logbook.";
+      return false;
+    }
+    const raw = JSON.stringify(next);
+    localStorage.setItem(logKey, raw);
+    storedLogbook = raw;
+    entries = next;
+    return true;
+  } catch {
+    status.textContent = "Could not save the logbook. Keep this tab open and copy your draft before retrying.";
+    return false;
+  }
+}
 function today(){return new Date().toISOString().slice(0,10)}
 document.getElementById("dateIn").value=today();
 function canonicalSkill(skill){const raw=String(skill||"").trim();const key=raw.toLowerCase();return skillAliases[key]||skills.find(function(s){return s.toLowerCase()===key})||raw}
 function entrySkills(entry){const list=Array.isArray(entry.skills)?entry.skills:[];const seen={};return list.map(canonicalSkill).filter(function(skill){if(!skill||seen[skill])return false;seen[skill]=true;return true})}
 function renderSkills(){document.getElementById("skillPicker").innerHTML=skillMeta.map(function(s,i){return "<label class='choice' style='cursor:pointer'><input type='checkbox' data-skill='"+i+"'> <strong>"+esc(s.name)+"</strong><br><span class='mini'>"+esc(s.category)+"</span></label>"}).join("")}
 function selectedSkills(){return [...document.querySelectorAll("[data-skill]")].filter(x=>x.checked).map(x=>skills[Number(x.dataset.skill)])}
-function addEntry(){const entry={id:Date.now(),date:document.getElementById("dateIn").value||today(),boat:document.getElementById("boatIn").value.trim(),location:document.getElementById("locIn").value.trim(),hours:parseFloat(document.getElementById("hoursIn").value)||0,weather:document.getElementById("weatherIn").value.trim(),confidence:Number(document.getElementById("confidenceIn").value),skills:selectedSkills(),notes:document.getElementById("notesIn").value.trim(),next:document.getElementById("nextIn").value.trim()};if(!entry.skills.length&&!entry.notes){document.getElementById("saveStatus").textContent="Add at least one skill or note before saving.";return}entries.unshift(entry);saveEntries();resetForm();render();document.getElementById("saveStatus").textContent="Entry saved. Practice analytics updated.";if(window.va)window.va("event","logbook_entry_saved",{skills:entry.skills.length,hours:entry.hours,confidence:entry.confidence})}
+function addEntry(){const entry={id:Date.now(),date:document.getElementById("dateIn").value||today(),boat:document.getElementById("boatIn").value.trim(),location:document.getElementById("locIn").value.trim(),hours:parseFloat(document.getElementById("hoursIn").value)||0,weather:document.getElementById("weatherIn").value.trim(),confidence:Number(document.getElementById("confidenceIn").value),skills:selectedSkills(),notes:document.getElementById("notesIn").value.trim(),next:document.getElementById("nextIn").value.trim()};if(!entry.skills.length&&!entry.notes){document.getElementById("saveStatus").textContent="Add at least one skill or note before saving.";return}if(!saveEntries([entry].concat(entries)))return;resetForm();render();document.getElementById("saveStatus").textContent="Entry saved. Practice analytics updated.";if(window.sailingAction)try { window.sailingAction("logbook_entry_saved"); } catch {}}
 function resetForm(){document.getElementById("dateIn").value=today();["boatIn","locIn","weatherIn","notesIn","nextIn"].forEach(id=>document.getElementById(id).value="");document.getElementById("hoursIn").value="2";document.getElementById("confidenceIn").value="3";document.querySelectorAll("[data-skill]").forEach(x=>x.checked=false)}
-function deleteEntry(id){if(!confirm("Delete this log entry?"))return;entries=entries.filter(e=>e.id!==id);saveEntries();render();if(window.va)window.va("event","logbook_entry_deleted")}
+function deleteEntry(id){if(!confirm("Delete this log entry?"))return;if(!saveEntries(entries.filter(e=>e.id!==id)))return;render();if(window.sailingAction)try { window.sailingAction("logbook_entry_deleted"); } catch {}}
 function csvCell(value){return '"'+String(value??"").replace(/"/g,'""')+'"'}
-function exportCsv(){const rows=[["date","boat","location","hours","weather","confidence","skills","notes","next drill"]].concat(entries.map(function(e){return[e.date,e.boat,e.location,e.hours,e.weather,e.confidence,entrySkills(e).join("; "),e.notes,e.next]}));const csv=rows.map(row=>row.map(csvCell).join(",")).join("\\n");const blob=new Blob([csv],{type:"text/csv"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="sailing-practice-log.csv";a.click();URL.revokeObjectURL(url);if(window.va)window.va("event","logbook_exported",{entries:entries.length})}
+function exportCsv(){const rows=[["date","boat","location","hours","weather","confidence","skills","notes","next drill"]].concat(entries.map(function(e){return[e.date,e.boat,e.location,e.hours,e.weather,e.confidence,entrySkills(e).join("; "),e.notes,e.next]}));const csv=rows.map(row=>row.map(csvCell).join(",")).join("\\n");const blob=new Blob([csv],{type:"text/csv"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="sailing-practice-log.csv";a.click();URL.revokeObjectURL(url);if(window.sailingAction)try { window.sailingAction("logbook_exported"); } catch {}}
 function dateTime(entry){const raw=entry&&entry.date?String(entry.date):"";const time=Date.parse(raw+"T00:00:00");return Number.isFinite(time)?time:Number(entry&&entry.id)||0}
 function daysSince(time){if(!time)return null;return Math.max(0,Math.floor((Date.now()-time)/86400000))}
 function fmtHours(value){const n=Number(value)||0;return n.toFixed(n%1?1:0)}
@@ -190,7 +216,7 @@ function renderInsights(reports){const totalHours=entries.reduce(function(sum,e)
   ["Next weak spots",weak.length?weak.join(", "):"none flagged by confidence",last&&last.next?"Last note: "+last.next:"Add one specific next drill after every sail."]
 ].map(function(card){return"<div class='stat'><span class='mini'>"+esc(card[0])+"</span><b>"+esc(card[1])+"</b><p class='mini'>"+esc(card[2])+"</p></div>"}).join("");return{totalHours:totalHours,open:open,stale:stale}}
 function renderDrills(reports){currentDrills=recommendations(reports);document.getElementById("drillQueue").innerHTML=currentDrills.length?currentDrills.map(function(item,index){return"<div class='card'><span class='pill'>"+esc(item.skill)+"</span><h3 style='margin-top:8px'>"+esc(item.title)+"</h3><p class='mini'>"+esc(item.reason)+"</p><p>"+esc(item.action)+"</p><button class='btn secondary' onclick='useDrill("+index+")'>Use as next drill</button><a class='btn secondary' href='"+esc(item.href)+"'>Open trainer</a></div>"}).join(""):"<div class='callout'>No drill gaps found yet. Add entries with skills and confidence to generate a queue.</div>"}
-function useDrill(index){const item=currentDrills[index];if(!item)return;document.getElementById("nextIn").value=item.action;document.querySelectorAll("[data-skill]").forEach(function(input){input.checked=skills[Number(input.dataset.skill)]===item.skill});document.getElementById("saveStatus").textContent="Loaded a recommended next drill into the form.";document.getElementById("dateIn").scrollIntoView({behavior:"smooth",block:"center"});if(window.va)window.va("event","logbook_drill_loaded",{skill:item.skill})}
+function useDrill(index){const item=currentDrills[index];if(!item)return;document.getElementById("nextIn").value=item.action;document.querySelectorAll("[data-skill]").forEach(function(input){input.checked=skills[Number(input.dataset.skill)]===item.skill});document.getElementById("saveStatus").textContent="Loaded a recommended next drill into the form.";document.getElementById("dateIn").scrollIntoView({behavior:"smooth",block:"center"});if(window.sailingAction)try { window.sailingAction("logbook_drill_loaded"); } catch {}}
 function renderCoverage(reports){document.getElementById("coverage").innerHTML=reports.map(function(report){const status=statusFor(report);const last=report.lastDate?report.lastDate:"never";return"<div class='stat'><span class='mini'>"+esc(report.category)+" · "+esc(status.label)+"</span><b>"+esc(report.name)+"</b><div class='meter' aria-label='"+esc(report.name)+" progress'><span style='width:"+status.pct+"%'></span></div><p class='mini'>"+report.reps+" reps · "+(report.avgConf?report.avgConf.toFixed(1)+"/5":"no confidence")+" · last "+esc(last)+"</p></div>"}).join("");const sorted=reports.slice().sort(function(a,b){return statusFor(a).rank-statusFor(b).rank||b.reps-a.reps||a.name.localeCompare(b.name)});document.getElementById("skillTable").innerHTML="<table><thead><tr><th>Skill</th><th>Status</th><th>Reps</th><th>Confidence</th><th>Last logged</th><th>Trainer</th></tr></thead><tbody>"+sorted.map(function(report){const status=statusFor(report);return"<tr><td>"+esc(report.name)+"</td><td>"+esc(status.label)+"</td><td>"+report.reps+"</td><td>"+(report.avgConf?report.avgConf.toFixed(1)+"/5":"-")+"</td><td>"+esc(report.lastDate||"never")+"</td><td><a href='"+esc(report.href)+"'>open</a></td></tr>"}).join("")+"</tbody></table>"}
 function renderEntries(){document.getElementById("entries").innerHTML=entries.length?entries.map(function(e){const labels=entrySkills(e);return"<article class='card'><span class='pill'>"+esc(e.date)+"</span><span class='pill'>"+esc(sourceType(e))+"</span><h3>"+esc(e.boat||"practice sail")+" - "+esc(e.location||"location not set")+"</h3><p class='mini'>"+esc(e.hours||0)+" hr · confidence "+esc(e.confidence||"-")+"/5 · "+esc(e.weather||"weather not logged")+"</p><p><strong>Skills:</strong> "+(labels.length?labels.map(esc).join(", "):"none selected")+"</p><p>"+esc(e.notes||"No notes.")+"</p><p><strong>Next drill:</strong> "+esc(e.next||"not set")+"</p><button class='btn secondary' onclick='deleteEntry("+Number(e.id)+")'>Delete</button></article>"}).join(""):"<div class='callout'>No practice entries yet. Log your next sail, lesson, simulator session, or dockside drill.</div>"}
 function render(){const reports=skillReports();const totalHours=entries.reduce(function(sum,e){return sum+(Number(e.hours)||0)},0);const seen=new Set(reports.filter(function(report){return report.reps>0}).map(function(report){return report.name}));const conf=entries.length?entries.reduce(function(sum,e){return sum+(Number(e.confidence)||0)},0)/entries.length:0;document.getElementById("entryCount").textContent=entries.length;document.getElementById("hourCount").textContent=fmtHours(totalHours);document.getElementById("skillCount").textContent=seen.size+"/"+skills.length;document.getElementById("confBox").textContent=entries.length?conf.toFixed(1)+"/5":"-";const recs=recommendations(reports);const topGap=recs.find(function(rec){return rec.skill!=="last note"})||recs[0];document.getElementById("gapBox").textContent=topGap?topGap.skill:"-";renderInsights(reports);renderDrills(reports);renderCoverage(reports);renderEntries()}
@@ -206,12 +232,5 @@ if ("serviceWorker" in navigator) {
 }
 </script>
 <!-- /Offline support -->
-<!-- Vercel Web Analytics -->
-<script>
-  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script defer src="/_vercel/speed-insights/script.js"></script>
-<!-- /Vercel Web Analytics -->
 </body>
 </html>

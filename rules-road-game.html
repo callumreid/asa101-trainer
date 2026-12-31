@@ -30,7 +30,6 @@
 <meta name="apple-mobile-web-app-title" content="Sailing Trainer">
 <link rel="stylesheet" href="/site.css">
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/rules-road-game#learning-resource","url":"https://sailingtrainer.com/rules-road-game","name":"Rules of the Road Sailing Game - Right of Way, Bearing Risk, Safe Speed, Lights","headline":"Rules of the Road Sailing Game - Right of Way, Bearing Risk, Safe Speed, Lights","description":"Play saved sailing rules-of-the-road scenarios, a visual collision-risk watch simulator, a bearing drift risk lab, and a safe speed lab for ASA 101: port/starboard, overtaking, steady bearing, early substantial action, traffic density, stopping distance, CPA, lookout, lights, sounds, fog, weak review, and logbook export.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":"Game","about":[{"@type":"Thing","name":"navigation rules"},{"@type":"Thing","name":"right of way sailing"},{"@type":"Thing","name":"collision avoidance"},{"@type":"Thing","name":"risk of collision"},{"@type":"Thing","name":"safe speed"},{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"navigation lights"},{"@type":"Thing","name":"sound signals"}],"teaches":["stand-on and give-way decisions","proper lookout","steady bearing risk of collision","early substantial action","safe speed","traffic density decisions","stopping-distance margin","risk of collision","early collision-avoidance action","navigation lights","sound signals"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
@@ -342,7 +341,7 @@ function pickWatch(i){
   document.getElementById("watchFeedback").innerHTML="<strong>"+choice.score+"% - "+(ok?"Clear collision-avoidance call.":"Review the watch picture.")+"</strong><p>"+esc(choice.detail)+"</p><p>"+esc(scene.coach)+"</p>";
   renderSavedRules();
   renderWatchLab();
-  if(window.va)window.va("event","rules_watch_run",{scenario:scene.id,pct:choice.score});
+  if(window.sailingAction)try { window.sailingAction("rules_watch_run"); } catch {}
 }
 function nextWatchScenario(){watchIndex=(watchIndex+1)%WATCH.length;selectedWatch=null;renderWatchLab()}
 function saveLatestWatchToLogbook(){
@@ -351,7 +350,7 @@ function saveLatestWatchToLogbook(){
   let logs=[];
   try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}
   logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Rules watch simulator",location:"Browser collision-risk practice",hours:0,weather:"",confidence:latest.pct>=85?4:latest.pct>=65?3:2,skills:["collision avoidance","navigation rules","proper lookout","safe speed"],notes:"Collision-risk watch: "+latest.title+" - chose "+latest.choice+" for "+latest.pct+"%.",next:latest.ok?"Repeat with a different scene and explain the rule, risk, and action aloud.":"Review lookout, CPA, safe speed, and early substantial action before the next watch run."});
-  try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("watchFeedback").innerHTML+="<p><strong>Saved latest watch run to local logbook.</strong></p>";if(window.va)window.va("event","rules_watch_logbook",{pct:latest.pct})}catch(err){document.getElementById("watchFeedback").innerHTML+="<p>Could not save watch run to the logbook in this browser.</p>"}
+  try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("watchFeedback").innerHTML+="<p><strong>Saved latest watch run to local logbook.</strong></p>";if(window.sailingAction)try { window.sailingAction("rules_watch_logbook"); } catch {}}catch(err){document.getElementById("watchFeedback").innerHTML+="<p>Could not save watch run to the logbook in this browser.</p>"}
 }
 function bearingSvg(scene,selected){
   const riskColor=scene.risk==="high"?"#9d3f32":scene.risk==="monitor"?"#c8a646":"#2f7d57";
@@ -393,7 +392,7 @@ function pickBearing(i){
   document.getElementById("bearingFeedback").innerHTML="<strong>"+choice.score+"% - "+(ok?"Defensible risk/action call.":"Bearing call needs repair.")+"</strong><p>"+esc(choice.detail)+"</p><p>"+esc(scene.coach)+"</p>";
   renderSavedRules();
   renderBearingLab();
-  if(window.va)window.va("event","rules_bearing_run",{scenario:scene.id,pct:choice.score});
+  if(window.sailingAction)try { window.sailingAction("rules_bearing_run"); } catch {}
 }
 function nextBearingScenario(){bearingIndex=(bearingIndex+1)%BEARING.length;selectedBearing=null;renderBearingLab()}
 function saveLatestBearingToLogbook(){
@@ -402,7 +401,7 @@ function saveLatestBearingToLogbook(){
   let logs=[];
   try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}
   logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Rules bearing drift lab",location:"Browser Rule 7/8 practice",hours:0,weather:"",confidence:latest.pct>=85?4:latest.pct>=65?3:2,skills:["risk of collision","bearing drift","navigation rules","collision avoidance"],notes:"Bearing drift lab: "+latest.title+" - chose "+latest.choice+" for "+latest.pct+"%.",next:latest.ok?"Run another bearing scene and explain bearing, range, risk, action, and verification aloud.":"Review steady bearing, close-range caution, early substantial action, and checking effectiveness."});
-  try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("bearingFeedback").innerHTML+="<p><strong>Saved latest bearing run to local logbook.</strong></p>";if(window.va)window.va("event","rules_bearing_logbook",{pct:latest.pct})}catch(err){document.getElementById("bearingFeedback").innerHTML+="<p>Could not save bearing run to the logbook in this browser.</p>"}
+  try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("bearingFeedback").innerHTML+="<p><strong>Saved latest bearing run to local logbook.</strong></p>";if(window.sailingAction)try { window.sailingAction("rules_bearing_logbook"); } catch {}}catch(err){document.getElementById("bearingFeedback").innerHTML+="<p>Could not save bearing run to the logbook in this browser.</p>"}
 }
 function speedSvg(scene,selected){
   const factorColors=["#2f7d57","#c8a646","#ad5b2b","#9d3f32","#7f2e2e"];
@@ -446,7 +445,7 @@ function pickSpeed(i){
   document.getElementById("speedFeedback").innerHTML="<strong>"+choice.score+"% - "+(ok?"Conservative speed call.":"Speed plan needs more margin.")+"</strong><p>"+esc(choice.detail)+"</p><p>"+esc(scene.coach)+"</p>";
   renderSavedRules();
   renderSpeedLab();
-  if(window.va)window.va("event","rules_safe_speed_run",{scenario:scene.id,pct:choice.score});
+  if(window.sailingAction)try { window.sailingAction("rules_safe_speed_run"); } catch {}
 }
 function nextSpeedScenario(){speedIndex=(speedIndex+1)%SPEED.length;selectedSpeed=null;renderSpeedLab()}
 function saveLatestSpeedToLogbook(){
@@ -455,7 +454,7 @@ function saveLatestSpeedToLogbook(){
   let logs=[];
   try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}
   logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Rules safe speed lab",location:"Browser Rule 6 practice",hours:0,weather:"",confidence:latest.pct>=85?4:latest.pct>=65?3:2,skills:["safe speed","navigation rules","collision avoidance","lookout"],notes:"Safe speed lab: "+latest.title+" - chose "+latest.choice+" ("+latest.speed+") for "+latest.pct+"%.",next:latest.ok?"Run a different safe-speed scene and explain the limiting factor aloud.":"Review visibility, traffic density, maneuvering room, background light, wind/current, and stopping distance before the next speed scene."});
-  try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("speedFeedback").innerHTML+="<p><strong>Saved latest safe-speed run to local logbook.</strong></p>";if(window.va)window.va("event","rules_safe_speed_logbook",{pct:latest.pct})}catch(err){document.getElementById("speedFeedback").innerHTML+="<p>Could not save safe-speed run to the logbook in this browser.</p>"}
+  try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("speedFeedback").innerHTML+="<p><strong>Saved latest safe-speed run to local logbook.</strong></p>";if(window.sailingAction)try { window.sailingAction("rules_safe_speed_logbook"); } catch {}}catch(err){document.getElementById("speedFeedback").innerHTML+="<p>Could not save safe-speed run to the logbook in this browser.</p>"}
 }
 function topWeak(){return Object.entries(rulesStore.misses||{}).sort((a,b)=>b[1]-a[1]).map(([topic,count])=>({topic,count}))}
 function bestRules(){return (rulesStore.runs||[]).reduce((max,run)=>Math.max(max,Number(run.pct)||0),0)}
@@ -471,8 +470,8 @@ function itemFrom(s){const idx=shuffle([0,1,2,3]);return{topic:s[0],q:s[1],o:idx
 function startGame(n,mode){G={order:shuffle(SCENARIOS).slice(0,n).map(itemFrom),i:0,right:0,streak:0,missed:[],picked:false,mode:mode,recorded:false};paint()}
 function startHard(){const hard=SCENARIOS.filter(s=>s[6]);G={order:shuffle(hard).concat(shuffle(SCENARIOS.filter(s=>!s[6])).slice(0,8)).map(itemFrom),i:0,right:0,streak:0,missed:[],picked:false,mode:"hard",recorded:false};paint()}
 function startWeak(){const weak=topWeak().slice(0,3).map(w=>w.topic), pool=weak.length?SCENARIOS.filter(s=>weak.includes(s[0])):SCENARIOS.filter(s=>s[6]);G={order:shuffle(pool).slice(0,Math.min(12,pool.length)).map(itemFrom),i:0,right:0,streak:0,missed:[],picked:false,mode:"weak review",recorded:false};paint()}
-function recordRun(){if(G.recorded||!G.order.length)return;G.recorded=true;const pct=Math.round(G.right/G.order.length*100), topics={};G.order.forEach(item=>{topics[item.topic]=(topics[item.topic]||0)+1});G.missed.forEach(m=>{rulesStore.misses[m.topic]=(Number(rulesStore.misses[m.topic])||0)+1});const run={date:new Date().toISOString(),mode:G.mode,right:G.right,total:G.order.length,pct,misses:G.missed.length,topics,weak:G.missed.map(m=>m.topic)};rulesStore.runs=[run].concat(Array.isArray(rulesStore.runs)?rulesStore.runs:[]).slice(0,20);rulesStore.latest=run;saveRules();renderSavedRules();if(window.va)window.va("event","rules_game_recorded",{mode:G.mode,pct,misses:G.missed.length})}
-function saveRulesToLogbook(){const latest=rulesStore.latest;if(!latest){document.getElementById("stage").insertAdjacentHTML("beforeend","<div class='callout'>Finish a rules run first, then save it to your logbook.</div>");return;}let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}const weak=topWeak().slice(0,3).map(w=>w.topic);logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Rules game",location:"Browser rules practice",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round(latest.pct/20))),skills:["navigation rules","right of way","navigation lights","sound signals"],notes:"Rules game "+latest.mode+": "+latest.right+"/"+latest.total+" ("+latest.pct+"%). Weak topics: "+(weak.join(", ")||"none saved")+".",next:latest.pct>=80?"Run a hard mix and explain each answer aloud.":"Run weak review and reread the linked lessons for missed topics."});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("stage").insertAdjacentHTML("beforeend","<div class='callout'>Saved latest rules run to local logbook.</div>");if(window.va)window.va("event","rules_saved_to_logbook",{pct:latest.pct});}catch(err){document.getElementById("stage").insertAdjacentHTML("beforeend","<div class='callout'>Could not save to logbook in this browser.</div>")}}
+function recordRun(){if(G.recorded||!G.order.length)return;G.recorded=true;const pct=Math.round(G.right/G.order.length*100), topics={};G.order.forEach(item=>{topics[item.topic]=(topics[item.topic]||0)+1});G.missed.forEach(m=>{rulesStore.misses[m.topic]=(Number(rulesStore.misses[m.topic])||0)+1});const run={date:new Date().toISOString(),mode:G.mode,right:G.right,total:G.order.length,pct,misses:G.missed.length,topics,weak:G.missed.map(m=>m.topic)};rulesStore.runs=[run].concat(Array.isArray(rulesStore.runs)?rulesStore.runs:[]).slice(0,20);rulesStore.latest=run;saveRules();renderSavedRules();if(window.sailingAction)try { window.sailingAction("rules_game_recorded"); } catch {}}
+function saveRulesToLogbook(){const latest=rulesStore.latest;if(!latest){document.getElementById("stage").insertAdjacentHTML("beforeend","<div class='callout'>Finish a rules run first, then save it to your logbook.</div>");return;}let logs=[];try{const raw=JSON.parse(localStorage.getItem(LOG_KEY)||"[]");if(Array.isArray(raw))logs=raw}catch(err){}const weak=topWeak().slice(0,3).map(w=>w.topic);logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Rules game",location:"Browser rules practice",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round(latest.pct/20))),skills:["navigation rules","right of way","navigation lights","sound signals"],notes:"Rules game "+latest.mode+": "+latest.right+"/"+latest.total+" ("+latest.pct+"%). Weak topics: "+(weak.join(", ")||"none saved")+".",next:latest.pct>=80?"Run a hard mix and explain each answer aloud.":"Run weak review and reread the linked lessons for missed topics."});try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));document.getElementById("stage").insertAdjacentHTML("beforeend","<div class='callout'>Saved latest rules run to local logbook.</div>");if(window.sailingAction)try { window.sailingAction("rules_saved_to_logbook"); } catch {}}catch(err){document.getElementById("stage").insertAdjacentHTML("beforeend","<div class='callout'>Could not save to logbook in this browser.</div>")}}
 function resetRulesProgress(){if(!confirm("Clear saved rules-game progress in this browser?"))return;rulesStore={runs:[],watchRuns:[],bearingRuns:[],bearingWeak:{},speedRuns:[],speedWeak:{},misses:{},latest:null};saveRules();renderSavedRules();paint();renderWatchLab();renderBearingLab();renderSpeedLab()}
 function paint(){document.getElementById("modeBox").textContent=G.mode;document.getElementById("scoreBox").textContent=G.order.length?G.right+"/"+G.i:"-";document.getElementById("qBox").textContent=G.order.length?Math.min(G.i+1,G.order.length)+"/"+G.order.length:"-";document.getElementById("streakBox").textContent=G.streak;renderSavedRules();if(!G.order.length){document.getElementById("stage").innerHTML="<p>Start a run. Each answer includes the rule habit and a link back to the relevant lesson.</p>";return}if(G.i>=G.order.length){recordRun();const pct=Math.round(G.right/G.order.length*100);document.getElementById("stage").innerHTML="<div class='callout'><strong>Finished: "+G.right+"/"+G.order.length+" ("+pct+"%).</strong> "+(pct>=80?"Good run.":"Retake after reviewing misses.")+"</div>"+(G.missed.length?"<h2>Misses</h2>"+G.missed.map(m=>"<div class='card'><span class='pill'>"+esc(m.topic)+"</span><p><strong>"+esc(m.q)+"</strong></p><p>Answer: "+esc(m.answer)+"</p><p class='mini'>"+esc(m.why)+" <a href='"+m.link+"'>Review lesson</a></p></div>").join(""):"<p>No misses.</p>");return}const it=G.order[G.i];document.getElementById("stage").innerHTML="<span class='pill'>"+esc(it.topic)+"</span><h2 style='margin-top:8px'>"+esc(it.q)+"</h2>"+it.o.map((o,i)=>"<button class='choice' onclick='answer("+i+")'>"+esc(o)+"</button>").join("")}
 function answer(i){if(G.picked)return;G.picked=true;const it=G.order[G.i],ok=i===it.a;if(ok){G.right++;G.streak++}else{G.streak=0;G.missed.push({topic:it.topic,q:it.q,answer:it.o[it.a],why:it.why,link:it.link})}[...document.querySelectorAll(".choice")].forEach((b,j)=>{if(j===it.a)b.classList.add("ok");else if(j===i)b.classList.add("no");b.disabled=true});const fb=document.createElement("div");fb.className="callout";fb.innerHTML=(ok?"Correct. ":"Review this. ")+esc(it.why)+" <a href='"+it.link+"'>Review lesson</a>";document.getElementById("stage").appendChild(fb);const next=document.createElement("button");next.className="btn";next.textContent=G.i+1>=G.order.length?"Finish run":"Next scenario";next.onclick=()=>{G.i++;G.picked=false;paint()};document.getElementById("stage").appendChild(next);document.getElementById("scoreBox").textContent=G.right+"/"+(G.i+1);document.getElementById("streakBox").textContent=G.streak}
@@ -488,12 +487,5 @@ if ("serviceWorker" in navigator) {
 }
 </script>
 <!-- /Offline support -->
-<!-- Vercel Web Analytics -->
-<script>
-  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script defer src="/_vercel/speed-insights/script.js"></script>
-<!-- /Vercel Web Analytics -->
 </body>
 </html>

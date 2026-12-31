@@ -30,7 +30,6 @@
 <meta name="apple-mobile-web-app-title" content="Sailing Trainer">
 <link rel="stylesheet" href="/site.css">
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/certification-path#learning-resource","url":"https://sailingtrainer.com/certification-path","name":"Sailing Certification Path Planner - ASA 101, 103, 104, 105, 114","headline":"Sailing Certification Path Planner - ASA 101, 103, 104, 105, 114","description":"Interactive sailing certification path planner for what comes after ASA 101: compare ASA 103, ASA 104, ASA 105, ASA 114, US Sailing Basic Keelboat, Basic Cruising, Bareboat Cruising, school questions, and next practice drills.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner to intermediate","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Planner","Study guide","Quiz"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"ASA 103"},{"@type":"Thing","name":"ASA 104"},{"@type":"Thing","name":"ASA 105"},{"@type":"Thing","name":"ASA 114"},{"@type":"Thing","name":"US Sailing Basic Keelboat"}],"teaches":["sailing certification path","ASA 101 next steps","ASA 103 coastal cruising preparation","ASA 104 bareboat cruising preparation","school selection questions","practice planning"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
@@ -300,7 +299,7 @@ function savePathPlan(){
   savePathState(state);
   document.getElementById("pathStatus").textContent="saved to "+PATH_KEY;
   renderPathStats();
-  if(window.va)window.va("event","certification_path_saved",{goal:record.preferences.pathGoal,current:record.preferences.pathCurrent});
+  if(window.sailingAction)try { window.sailingAction("certification_path_saved"); } catch {}
 }
 function copyPathQuestions(){
   const plan=(currentPlan&&currentPlan.plan)||buildPlan(pathPrefs());
@@ -342,7 +341,7 @@ function startPathQuiz(mode){
   if(mode==="weak"&&weakIds.length){order=PATH_QUIZ.map(function(item,i){return weakIds.includes(item.id)?i:null}).filter(function(i){return i!==null})}
   pathQuiz={mode:mode==="weak"&&weakIds.length?"weak":"mixed",order:shuf(order),index:0,score:0,answers:[],answered:false,done:false};
   renderPathQuiz();
-  if(window.va)window.va("event","certification_path_quiz_started",{mode:pathQuiz.mode});
+  if(window.sailingAction)try { window.sailingAction("certification_path_quiz_started"); } catch {}
 }
 function renderPathQuiz(){
   document.getElementById("pathQuizMode").textContent=pathQuiz.mode;
@@ -393,7 +392,7 @@ function finishPathQuiz(){
   document.getElementById("pathQuizFeedback").innerHTML="<div class='callout'><strong>Path rule:</strong> pick the next course by the responsibility you want, not by the highest number on the list.</div>";
   renderPathStats();
   renderPathQuizHistory();
-  if(window.va)window.va("event","certification_path_quiz_saved",{pct:pct,misses:run.misses.length});
+  if(window.sailingAction)try { window.sailingAction("certification_path_quiz_saved"); } catch {}
 }
 function renderPathQuizHistory(){
   const state=loadPathState();
@@ -416,12 +415,5 @@ if ("serviceWorker" in navigator) {
 }
 </script>
 <!-- /Offline support -->
-<!-- Vercel Web Analytics -->
-<script>
-  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script defer src="/_vercel/speed-insights/script.js"></script>
-<!-- /Vercel Web Analytics -->
 </body>
 </html>

@@ -1,4 +1,4 @@
-const CACHE_VERSION = "sailingtrainer-2026-12-30-pwa215";
+const CACHE_VERSION = "sailingtrainer-2026-12-30-pwa217";
 const PRECACHE_URLS = [
   "/",
   "/site.css",
@@ -16,6 +16,7 @@ const PRECACHE_URLS = [
   "/departure-return",
   "/readiness",
   "/progress",
+  "/privacy",
   "/learning-map",
   "/mistake-clinic",
   "/vessel-check",
@@ -76,55 +77,101 @@ const PRECACHE_URLS = [
   "/sitemap.xml"
 ];
 
-self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(CACHE_VERSION)
-      .then((cache) => cache.addAll(PRECACHE_URLS))
-      .then(() => self.skipWaiting())
+// Cache only this explicit public bundle. Bump CACHE_VERSION with each release.
+// Never create offline copies of arbitrary navigations or individual searches.
+const PUBLIC_PATHS = new Set(PRECACHE_URLS);
+const OWN_CACHE = /^sailingtrainer-\d{4}-\d{2}-\d{2}-pwa\d+$/;
+
+function isPage(path) {
+  return path === "/" || /^\/[a-z-]+$/.test(path);
+}
+
+async function installBundle() {
+  const cache = await caches.open(CACHE_VERSION);
+  const requests = PRECACHE_URLS.map((path) =>
+    new Request(new URL(path, self.location.origin), { cache: "reload", redirect: "error" })
   );
+  // addAll rejects incomplete batches. Also reject soft errors and stale pages
+  // that still claim commissions, even if the server returned HTTP 200.
+  await cache.addAll(requests);
+  for (const path of PRECACHE_URLS) {
+    const response = await cache.match(path);
+    if (!response || response.status !== 200 || response.redirected ||
+        /\b(?:no-store|private)\b/i.test(response.headers.get("Cache-Control") || "")) {
+      throw new Error("Offline file unavailable: " + path);
+    }
+    if (path === "/site-nav.js") {
+      const nav = await response.text();
+      if (!nav.includes("function initMeasurement()") || !nav.includes("window.sailingAction")) {
+        throw new Error("Offline navigation is outdated");
+      }
+    }
+    if (!isPage(path)) continue;
+    const html = await response.text();
+    const canonical = '<link rel="canonical" href="https://sailingtrainer.com' + path + '">';
+    if (!html.includes(canonical) || !html.includes('<script defer src="/site-nav.js"></script>') ||
+        /<script[^>]+src="(?!\/site-nav\.js")|window\.va\b/.test(html) ||
+        /Amazon Associate|earns from qualifying purchases|amazon\.com\/s\?[^"'\s<>]*&(?:amp;)?tag=/i.test(html)) {
+      throw new Error("Offline page is outdated or unexpected: " + path);
+    }
+  }
+  await self.skipWaiting();
+}
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(installBundle().catch(async (error) => {
+    await caches.delete(CACHE_VERSION);
+    throw error;
+  }));
 });
 
 self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE_VERSION).map((key) => caches.delete(key))))
-      .then(() => self.clients.claim())
-  );
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter((key) => OWN_CACHE.test(key) && key !== CACHE_VERSION)
+      .map((key) => caches.delete(key)));
+    await self.clients.claim();
+  })());
 });
+
+async function cached(path) {
+  try {
+    const cache = await caches.open(CACHE_VERSION);
+    return await cache.match(path);
+  } catch {
+    return undefined;
+  }
+}
+
+async function navigate(request, path) {
+  // Keep the original URL in the browser so /search?q=... still works offline.
+  // Only a clean, versioned route can supply the fallback. Never mask a 4xx.
+  const network = fetch(request, { cache: "no-cache" }).catch(() => undefined);
+  let timer;
+  try {
+    const slow = new Promise((resolve) => {
+      timer = setTimeout(resolve, 3500);
+    });
+    const live = await Promise.race([network, slow]);
+    if (live && live.status < 500) return live;
+    return await cached(path) || live || await network || Response.error();
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 self.addEventListener("fetch", (event) => {
   const { request } = event;
-  if (request.method !== "GET") return;
-
+  if (request.method !== "GET" || request.headers.has("Range")) return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith("/_vercel/")) return;
 
   if (request.mode === "navigate") {
-    event.respondWith(
-      fetch(request)
-        .then((response) => {
-          const copy = response.clone();
-          caches.open(CACHE_VERSION).then((cache) => cache.put(request, copy));
-          return response;
-        })
-        .catch(() => caches.match(request).then((cached) => cached || caches.match("/")))
-    );
+    const path = url.pathname.replace(/\/$/, "").replace(/\.html$/, "") || "/";
+    const route = path === "/index" ? "/" : path;
+    if (isPage(route) && PUBLIC_PATHS.has(route)) event.respondWith(navigate(request, route));
     return;
   }
-
-  event.respondWith(
-    caches.match(request).then((cached) => {
-      const refresh = fetch(request)
-        .then((response) => {
-          if (response && response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_VERSION).then((cache) => cache.put(request, copy));
-          }
-          return response;
-        })
-        .catch(() => cached);
-      return cached || refresh;
-    })
-  );
+  if (url.search || !PUBLIC_PATHS.has(url.pathname) || isPage(url.pathname)) return;
+  event.respondWith(cached(url.pathname).then((copy) => copy || fetch(request)));
 });

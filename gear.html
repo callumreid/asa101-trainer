@@ -30,7 +30,6 @@
 <meta name="apple-mobile-web-app-title" content="Sailing Trainer">
 <link rel="stylesheet" href="/site.css">
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/gear#learning-resource","url":"https://sailingtrainer.com/gear","name":"Beginner Sailing Gear - Gloves, Foulies, PFDs, and ASA 101 Kit","headline":"Beginner Sailing Gear - Gloves, Foulies, PFDs, and ASA 101 Kit","description":"Interactive beginner sailing gear guide with class-kit finder, recommended glove and foulies chooser, buy/borrow decision drill, PFDs, deck shoes, sun protection, dry bags, and what to buy or borrow before ASA 101.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Study guide","Game"],"about":[{"@type":"Thing","name":"sailing gloves"},{"@type":"Thing","name":"foul weather gear"},{"@type":"Thing","name":"beginner sailing gear"},{"@type":"Thing","name":"sailing gear checklist"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
@@ -256,7 +255,7 @@ function saveGearProfile(){
   const state=gearState();
   state.savedAt=new Date().toISOString();
   writeGearProfile(state);
-  if(window.va)window.va("event","gear_profile_saved",{weather:state.gearWeather,role:state.gearRole,budget:state.gearBudget});
+  if(window.sailingAction)try { window.sailingAction("gear_profile_saved"); } catch {}
   renderGearAdvisor();
   document.getElementById("gearStatus").textContent="Saved kit plan in this browser.";
 }
@@ -286,7 +285,7 @@ function queueGearChecks(){
   if(writeGearJson(gearDrillKey,store)){
     writeGearProfile({queueSaves:(Number(loadGearProfile().queueSaves)||0)+1,lastQueuedAt:store.updatedAt});
     document.getElementById("gearStatus").textContent="Queued "+gearDrillItems().length+" kit-readiness checks in the drill library.";
-    if(window.va)window.va("event","gear_kit_drills_queued",{count:gearDrillItems().length,weather:gearState().gearWeather});
+    if(window.sailingAction)try { window.sailingAction("gear_kit_drills_queued"); } catch {}
   }else document.getElementById("gearStatus").textContent="Could not queue kit checks in this browser.";
 }
 function saveGearToLogbook(){
@@ -296,7 +295,7 @@ function saveGearToLogbook(){
   if(writeGearJson(gearLogKey,logs)){
     writeGearProfile({logbookSaves:(Number(loadGearProfile().logbookSaves)||0)+1,lastLogbookAt:new Date().toISOString()});
     document.getElementById("gearStatus").textContent="Saved kit plan to local logbook.";
-    if(window.va)window.va("event","gear_kit_logbook_saved",{weather:state.gearWeather,role:state.gearRole});
+    if(window.sailingAction)try { window.sailingAction("gear_kit_logbook_saved"); } catch {}
   }else document.getElementById("gearStatus").textContent="Could not save kit plan to logbook in this browser.";
 }
 renderGearAdvisor();
@@ -349,7 +348,7 @@ function nextGearDrill(){
     const pct=Math.round(gearDrill.score/GEAR_DRILL.length*100);
     const runs=[{date:new Date().toISOString().slice(0,10),score:gearDrill.score,total:GEAR_DRILL.length,pct:pct,misses:gearDrill.answers.filter(function(a){return !a.correct}).map(function(a){return a.title})}].concat(gearDrillRuns()).slice(0,10);
     writeGearProfile({gearDrillRuns:runs});
-    if(window.va)window.va("event","gear_decision_drill_run",{pct:pct,score:gearDrill.score});
+    if(window.sailingAction)try { window.sailingAction("gear_decision_drill_run"); } catch {}
   }
   renderGearDrill();
 }
@@ -379,12 +378,5 @@ if ("serviceWorker" in navigator) {
 }
 </script>
 <!-- /Offline support -->
-<!-- Vercel Web Analytics -->
-<script>
-  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script defer src="/_vercel/speed-insights/script.js"></script>
-<!-- /Vercel Web Analytics -->
 </body>
 </html>

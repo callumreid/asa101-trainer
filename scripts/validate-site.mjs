@@ -36,6 +36,10 @@ for (const file of files) {
     }
   });
 
+  if (/<script[^>]+src="(?!\/site-nav\.js")|window\.va\b/.test(html)) {
+    failures.push(file + ": bypassed shared production measurement policy");
+  }
+
   const requiredMarkers = [
     ["title", /<title>[^<]+<\/title>/],
     ["description", /<meta name="description" content="[^"]+"/],
@@ -45,8 +49,6 @@ for (const file of files) {
     ["web app manifest", /<link rel="manifest" href="\/site\.webmanifest"/],
     ["quick jump", /<script defer src="\/site-nav\.js"><\/script>/],
     ["service worker", /navigator\.serviceWorker\.register\("\/service-worker\.js"\)/],
-    ["analytics", /\/_vercel\/insights\/script\.js/],
-    ["speed insights", /\/_vercel\/speed-insights\/script\.js/],
   ];
 
   requiredMarkers.forEach(([label, pattern]) => {
@@ -68,6 +70,14 @@ for (const file of files) {
       failures.push(`${file}: local reference missing ${local} -> ${target}`);
     }
   }
+}
+
+const nav = fs.readFileSync(path.join(root, "site-nav.js"), "utf8");
+new Function(nav);
+if (/adsbygoogle|pagead2\.googlesyndication/.test(nav)) failures.push("Unexpected advertising loader");
+for (const marker of ["initMeasurement", "beforeSend", "/_vercel/insights/script.js",
+  "/_vercel/speed-insights/script.js", "amazon_link_click"]) {
+  if (!nav.includes(marker)) failures.push("site-nav.js: missing guarded loader marker " + marker);
 }
 
 const sitemap = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
@@ -92,3 +102,41 @@ if (failures.length) {
 }
 
 console.log(`Validated ${files.length} HTML files: scripts, JSON-LD, SEO markers, analytics loaders, local refs, sitemap, vercel.json.`);
+
+// Exercise the actual shared loader using inert fixtures. No network or browser.
+import assert from "node:assert/strict";
+import vm from "node:vm";
+function fixture(host, query = "", device = {}, enabled = false) {
+  const sources = [], calls = [];
+  const location = new URL(host + "/practice-tests" + query);
+  const window = { location, va: (...args) => calls.push(args) };
+  window.top = window;
+  window.sessionStorage = {
+    getItem(key) { return this[key]; },
+    setItem(key, value) { this[key] = value; }
+  };
+  const document = {
+    readyState: "loading", addEventListener() {}, createElement: () => ({}),
+    head: { appendChild: node => sources.push(node.src) },
+    querySelector: () => ({ href: "https://sailingtrainer.com/practice-tests" })
+  };
+  const code = nav.replace(/const MEASURE_LEARNING = (true|false);/, "const MEASURE_LEARNING = " + enabled + ";");
+  vm.runInNewContext(code, { window, document, navigator: device, URL });
+  for (const name of ["practice_test_started", "standards_audit_rated", "simulator_mission_started"]) {
+    window.sailingAction?.(name);
+  }
+  return { sources, calls };
+}
+const site = "https://sailingtrainer.com";
+for (const args of [["https://preview.invalid"], [site, "?qa=1"], [site, "?demo"], [site, "?q=example"],
+  [site, "", { webdriver: true }], [site, "", { globalPrivacyControl: true }], [site, "", { onLine: false }]]) {
+  assert.deepEqual(fixture(...args), { sources: [], calls: [] });
+}
+for (const enabled of [true, false]) {
+  const { calls, sources } = fixture(site, "", {}, enabled);
+  assert.deepEqual(sources, ["/_vercel/insights/script.js", "/_vercel/speed-insights/script.js"]);
+  assert.equal(calls[0][0], "beforeSend");
+  assert.equal(calls[0][1]({ type: "event", url: site + "/practice-tests#example" }).url, site + "/practice-tests");
+  assert.deepEqual(JSON.parse(JSON.stringify(calls.slice(1))), enabled ? [["event", { name: "practice_test_started" }]] : []);
+}
+console.log("Shared script and event controls passed offline.");

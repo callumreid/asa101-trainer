@@ -39,7 +39,6 @@
 .fueling-grid label.no{border-color:#a94343;background:rgba(169,67,67,.12)}
 </style>
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/auxiliary-power#learning-resource","url":"https://sailingtrainer.com/auxiliary-power","name":"Auxiliary Power Trainer - Fueling, Prop Safety, Power Approach, and COB Pickup","headline":"Auxiliary Power Trainer - Fueling, Prop Safety, Power Approach, and COB Pickup","description":"Saved beginner auxiliary power trainer for sailboats: engine-start checklist, fueling sequence checkoff, prop and engine cut-off safety checkoff, power approach checkoff, power-assisted crew-overboard pickup checkoff, visual engine diagnostic simulator, neutral/shift habits, cooling-water checks, spring-line departures, go-arounds, weak review, and logbook export.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Practice activity","Simulation","Checklist","Practical activity"],"about":[{"@type":"Thing","name":"sailboat auxiliary power"},{"@type":"Thing","name":"boat fueling safety"},{"@type":"Thing","name":"engine cut-off switch"},{"@type":"Thing","name":"propeller safety"},{"@type":"Thing","name":"crew overboard recovery"},{"@type":"Thing","name":"engine diagnostics"},{"@type":"Thing","name":"cooling water"},{"@type":"Thing","name":"docking under power"},{"@type":"Thing","name":"power approach checkoff"},{"@type":"Thing","name":"spring lines"}],"teaches":["engine-start checklist","fuel-vapor no-start decisions","fueling sequence checkoff","propeller safety checkoff","engine cut-off switch habits","power-assisted crew-overboard pickup checkoff","engine diagnostic triage","neutral and shift habits","cooling-water checks","spring-line departures","power approach checkoff","go-around decisions"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
@@ -523,7 +522,7 @@ function startAuxDrill(mode){
   if(mode==="weak"&&weakIds.length){order=AUX_DRILL.map(function(item,i){return weakIds.includes(item.id)?i:null}).filter(function(i){return i!==null})}
   auxSession={mode:mode==="weak"&&weakIds.length?"weak":"mixed",order:shuf(order),index:0,score:0,answers:[],answered:false,done:false};
   renderAuxDrill();
-  if(window.va)window.va("event","aux_power_drill_started",{mode:auxSession.mode});
+  if(window.sailingAction)try { window.sailingAction("aux_power_drill_started"); } catch {}
 }
 function renderAuxDrill(){
   document.getElementById("auxModeBox").textContent=auxSession.mode;
@@ -570,7 +569,7 @@ function finishAuxDrill(){
   document.getElementById("auxChoices").innerHTML="";
   document.getElementById("auxFeedback").innerHTML="<div class='callout'><strong>Auxiliary-power rule:</strong> slow down early, shift at idle, check for fuel and cooling problems, keep crew clear, and use lines as control tools.</div>";
   renderStats();
-  if(window.va)window.va("event","aux_power_drill_saved",{pct:pct,misses:run.misses.length});
+  if(window.sailingAction)try { window.sailingAction("aux_power_drill_saved"); } catch {}
 }
 
 function renderFuelingSelect(){document.getElementById("fuelingScenario").innerHTML=FUELING_SCENARIOS.map(function(s){return"<option value='"+s.id+"'>"+esc(s.title)+"</option>"}).join("")}
@@ -610,7 +609,7 @@ function finishFuelingCheckoff(){
   saveAuxState();
   renderStats();
   renderFuelingCheckoff({clean:clean,misses:misses,criticalMisses:criticalMisses,pct:pct});
-  if(window.va)window.va("event","aux_fueling_checkoff_saved",{id:scenario.id,pct:pct,criticalMisses:criticalMisses.length});
+  if(window.sailingAction)try { window.sailingAction("aux_fueling_checkoff_saved"); } catch {}
 }
 
 function renderPropSelect(){document.getElementById("propScenario").innerHTML=PROP_SCENARIOS.map(function(s){return"<option value='"+s.id+"'>"+esc(s.title)+"</option>"}).join("")}
@@ -650,7 +649,7 @@ function finishPropCheckoff(){
   saveAuxState();
   renderStats();
   renderPropCheckoff({clean:clean,misses:misses,criticalMisses:criticalMisses,pct:pct});
-  if(window.va)window.va("event","aux_prop_checkoff_saved",{id:scenario.id,pct:pct,criticalMisses:criticalMisses.length});
+  if(window.sailingAction)try { window.sailingAction("aux_prop_checkoff_saved"); } catch {}
 }
 
 function renderDiagnosticSelect(){document.getElementById("diagnosticScenario").innerHTML=DIAG_SCENARIOS.map(function(s){return"<option value='"+s.id+"'>"+esc(s.title)+"</option>"}).join("")}
@@ -667,7 +666,7 @@ function startDiagnosticSim(){
   const sim=diagnosticById(document.getElementById("diagnosticScenario").value);
   diagnosticSession={sim:sim,step:0,points:0,max:sim.steps.length*3,answers:[],answered:false,done:false};
   renderDiagnosticSim();
-  if(window.va)window.va("event","aux_diagnostic_started",{id:sim.id});
+  if(window.sailingAction)try { window.sailingAction("aux_diagnostic_started"); } catch {}
 }
 function renderDiagnosticSim(){
   if(!diagnosticSession)return;
@@ -707,7 +706,7 @@ function finishDiagnosticSim(){
   drawDiagnosticBoard(diagnosticSession.sim);
   document.getElementById("diagnosticStage").innerHTML="<div class='callout'><strong>Diagnostic run saved: "+pct+"%.</strong> "+(pct>=85?"Good engine safety triage.":pct>=65?"Repeat once and clean up the weak gate.":"Repeat before relying on this as a cockpit script.")+" "+(misses.length?misses.length+" weak diagnostic gate"+(misses.length===1?" was":"s were")+" saved.":"No diagnostic misses were saved.")+"</div><p><button class='btn' onclick='startDiagnosticSim()'>Run again</button><button class='btn secondary' onclick='saveAuxToLogbook()'>Save to logbook</button></p>";
   renderStats();
-  if(window.va)window.va("event","aux_diagnostic_saved",{id:run.id,pct:pct,misses:misses.length});
+  if(window.sailingAction)try { window.sailingAction("aux_diagnostic_saved"); } catch {}
 }
 
 function arrow(x1,y1,x2,y2,label,color){const ang=Math.atan2(y2-y1,x2-x1),head=12,ax=x2-Math.cos(ang)*head,ay=y2-Math.sin(ang)*head,lx=ax+Math.cos(ang+Math.PI/2)*head*.55,ly=ay+Math.sin(ang+Math.PI/2)*head*.55,rx=ax+Math.cos(ang-Math.PI/2)*head*.55,ry=ay+Math.sin(ang-Math.PI/2)*head*.55;return"<line x1='"+x1+"' y1='"+y1+"' x2='"+x2+"' y2='"+y2+"' stroke='"+color+"' stroke-width='4' stroke-linecap='round'/><path d='M"+x2+" "+y2+" L"+lx+" "+ly+" L"+rx+" "+ry+" Z' fill='"+color+"'/><text x='"+(x2+8)+"' y='"+(y2-8)+"' fill='"+color+"' font-size='14'>"+label+"</text>"}
@@ -722,7 +721,7 @@ function startShiftLab(){
   const sim=shiftById(document.getElementById("shiftScenario").value);
   shiftSession={sim:sim,step:0,points:0,max:sim.steps.length*3,answers:[],answered:false,done:false};
   renderShiftLab();
-  if(window.va)window.va("event","aux_shift_lab_started",{id:sim.id});
+  if(window.sailingAction)try { window.sailingAction("aux_shift_lab_started"); } catch {}
 }
 function renderShiftLab(){
   if(!shiftSession)return;
@@ -759,7 +758,7 @@ function finishShiftLab(){
   drawShiftBoard(shiftSession.sim.steps[shiftSession.sim.steps.length-1].pos);
   document.getElementById("shiftStage").innerHTML="<div class='callout'><strong>Shift sequence saved: "+pct+"%.</strong> "+(pct>=85?"Good slow-power sequence.":pct>=65?"Repeat once and clean up the weak checkpoint.":"Repeat before using this as a mental script near docks.")+"</div><p><button class='btn' onclick='startShiftLab()'>Run again</button><button class='btn secondary' onclick='saveAuxToLogbook()'>Save to logbook</button></p>";
   renderStats();
-  if(window.va)window.va("event","aux_shift_lab_saved",{id:run.id,pct:pct});
+  if(window.sailingAction)try { window.sailingAction("aux_shift_lab_saved"); } catch {}
 }
 function renderPowerApproachSelect(){document.getElementById("powerApproachScenario").innerHTML=POWER_APPROACH_SCENARIOS.map(function(s){return"<option value='"+s.id+"'>"+esc(s.title)+"</option>"}).join("")}
 function powerApproachById(id){return POWER_APPROACH_SCENARIOS.find(function(s){return s.id===id})||POWER_APPROACH_SCENARIOS[0]}
@@ -794,7 +793,7 @@ function finishPowerApproachCheckoff(){
   saveAuxState();
   renderStats();
   renderPowerApproachCheckoff({clean:clean,misses:misses,criticalMisses:criticalMisses,pct:pct});
-  if(window.va)window.va("event","aux_power_approach_checkoff_saved",{id:scenario.id,pct:pct,criticalMisses:criticalMisses.length});
+  if(window.sailingAction)try { window.sailingAction("aux_power_approach_checkoff_saved"); } catch {}
 }
 function queuePowerApproachWeak(){
   const weak=Object.keys(powerApproachWeak()).map(function(key){return powerApproachWeak()[key]});
@@ -804,7 +803,7 @@ function queuePowerApproachWeak(){
   const additions=weak.slice(0,6).map(function(row){return{id:"aux-power-approach-"+slug(row.scenario)+"-"+slug(row.id),area:"close quarters",areaLabel:"Auxiliary power",level:row.critical?"must-fix":"targeted",water:"dockside briefing or protected fairway",minutes:15,title:"Power approach repair: "+row.gate,brief:"Close the power-approach gate: "+row.gate+".",setup:"Open /auxiliary-power#powerApproachCheckoff and rehearse the gate before the next engine-assisted docking drill.",reps:"Name the gate, the risk it controls, the neutral or stop action, and the go-around trigger.",proof:"Save a power approach checkoff above 80% with no critical gates open.",link:"/auxiliary-power#powerApproachCheckoff",reason:"Generated by auxiliary-power approach checkoff."}});
   const seen={};
   drillState.queue=additions.concat(existing).filter(function(item){if(!item||seen[item.id])return false;seen[item.id]=true;return true}).slice(0,80);
-  try{localStorage.setItem(DRILL_KEY,JSON.stringify(drillState));document.getElementById("powerApproachStage").insertAdjacentHTML("beforeend","<p class='callout'><strong>Queued "+additions.length+" power-approach repair drill"+(additions.length===1?"":"s")+".</strong></p>");if(window.va)window.va("event","aux_power_approach_weak_queued",{count:additions.length});}catch(err){document.getElementById("powerApproachStage").insertAdjacentHTML("beforeend","<p class='callout'>Could not queue power-approach repairs in this browser.</p>")}
+  try{localStorage.setItem(DRILL_KEY,JSON.stringify(drillState));document.getElementById("powerApproachStage").insertAdjacentHTML("beforeend","<p class='callout'><strong>Queued "+additions.length+" power-approach repair drill"+(additions.length===1?"":"s")+".</strong></p>");if(window.sailingAction)try { window.sailingAction("aux_power_approach_weak_queued"); } catch {}}catch(err){document.getElementById("powerApproachStage").insertAdjacentHTML("beforeend","<p class='callout'>Could not queue power-approach repairs in this browser.</p>")}
 }
 function renderPowerCobSelect(){document.getElementById("powerCobScenario").innerHTML=POWER_COB_SCENARIOS.map(function(s){return"<option value='"+s.id+"'>"+esc(s.title)+"</option>"}).join("")}
 function powerCobById(id){return POWER_COB_SCENARIOS.find(function(s){return s.id===id})||POWER_COB_SCENARIOS[0]}
@@ -839,7 +838,7 @@ function finishPowerCobCheckoff(){
   saveAuxState();
   renderStats();
   renderPowerCobCheckoff({clean:clean,misses:misses,criticalMisses:criticalMisses,pct:pct});
-  if(window.va)window.va("event","aux_power_cob_checkoff_saved",{id:scenario.id,pct:pct,criticalMisses:criticalMisses.length});
+  if(window.sailingAction)try { window.sailingAction("aux_power_cob_checkoff_saved"); } catch {}
 }
 function queuePowerCobWeak(){
   const weak=Object.keys(powerCobWeak()).map(function(key){return powerCobWeak()[key]});
@@ -849,7 +848,7 @@ function queuePowerCobWeak(){
   const additions=weak.slice(0,8).map(function(row){return{id:"aux-power-cob-"+slug(row.scenario)+"-"+slug(row.id),area:"emergency",areaLabel:"Auxiliary power",level:row.critical?"must-fix":"targeted",water:"dockside briefing, mooring field, or protected fairway",minutes:20,title:"Power COB pickup repair: "+row.gate,brief:"Close the power-assisted COB pickup gate: "+row.gate+".",setup:"Open /auxiliary-power#powerCobCheckoff and rehearse the same scenario before the next crew-overboard or engine-assisted recovery drill.",reps:"Name the person-in-water position, prop hazard, neutral or shutdown call, recovery role, and reset trigger before marking the gate clean.",proof:"Save a power-assisted COB pickup checkoff above 80% with no critical gates open.",link:"/auxiliary-power#powerCobCheckoff",reason:"Generated by auxiliary-power COB pickup checkoff."}});
   const seen={};
   drillState.queue=additions.concat(existing).filter(function(item){if(!item||seen[item.id])return false;seen[item.id]=true;return true}).slice(0,80);
-  try{localStorage.setItem(DRILL_KEY,JSON.stringify(drillState));document.getElementById("powerCobStage").insertAdjacentHTML("beforeend","<p class='callout'><strong>Queued "+additions.length+" power COB pickup repair drill"+(additions.length===1?"":"s")+".</strong></p>");if(window.va)window.va("event","aux_power_cob_weak_queued",{count:additions.length});}catch(err){document.getElementById("powerCobStage").insertAdjacentHTML("beforeend","<p class='callout'>Could not queue power COB pickup repairs in this browser.</p>")}
+  try{localStorage.setItem(DRILL_KEY,JSON.stringify(drillState));document.getElementById("powerCobStage").insertAdjacentHTML("beforeend","<p class='callout'><strong>Queued "+additions.length+" power COB pickup repair drill"+(additions.length===1?"":"s")+".</strong></p>");if(window.sailingAction)try { window.sailingAction("aux_power_cob_weak_queued"); } catch {}}catch(err){document.getElementById("powerCobStage").insertAdjacentHTML("beforeend","<p class='callout'>Could not queue power COB pickup repairs in this browser.</p>")}
 }
 function saveAuxToLogbook(){
   const latest=auxState.latest&&auxState.latest.run?auxState.latest:null;
@@ -859,7 +858,7 @@ function saveAuxToLogbook(){
   const run=target.run;
   const label=target.type==="powerCob"?"Power-assisted COB pickup checkoff":target.type==="powerApproach"?"Power approach checkoff":target.type==="prop"?"Prop and cut-off safety checkoff":target.type==="fueling"?"Fueling sequence checkoff":target.type==="shift"?"Shift sequence":target.type==="diagnostic"?"Engine diagnostic simulator":"Auxiliary-power decision drill";
   logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:target.type==="powerCob"?"Power-assisted COB pickup":target.type==="powerApproach"?"Power approach checkoff":"Auxiliary power trainer",location:"Browser engine and docking-under-power practice",hours:0,weather:"",confidence:run.pct>=85?4:run.pct>=70?3:2,skills:["auxiliary power","engine start","fueling safety","fueling sequence checkoff","propeller safety","engine cut-off switch","engine diagnostics","shift and throttle","spring lines","power approach","power-assisted COB pickup","crew overboard recovery","go-around"],notes:label+": "+run.pct+"%."+(run.misses&&run.misses.length?" Misses: "+run.misses.join(", ")+".":""),next:run.pct>=85?"Practice the checklist aloud on a real boat with an instructor.":"Repeat the weak engine, fueling, prop-safety, diagnostic, shift/throttle, power-approach, or power-assisted COB pickup checkpoints."});
-  try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));const host=target.type==="powerCob"?document.getElementById("powerCobStage"):target.type==="powerApproach"?document.getElementById("powerApproachStage"):target.type==="prop"?document.getElementById("propStage"):target.type==="fueling"?document.getElementById("fuelingStage"):target.type==="shift"?document.getElementById("shiftStage"):target.type==="diagnostic"?document.getElementById("diagnosticStage"):document.getElementById("auxFeedback");host.insertAdjacentHTML("beforeend","<p class='callout'><strong>Saved auxiliary-power practice to local logbook.</strong></p>");if(window.va)window.va("event","aux_power_saved_to_logbook",{type:target.type,pct:run.pct});}catch(err){document.getElementById("auxFeedback").insertAdjacentHTML("beforeend","<p class='callout'>Could not save to logbook in this browser.</p>")}
+  try{localStorage.setItem(LOG_KEY,JSON.stringify(logs));const host=target.type==="powerCob"?document.getElementById("powerCobStage"):target.type==="powerApproach"?document.getElementById("powerApproachStage"):target.type==="prop"?document.getElementById("propStage"):target.type==="fueling"?document.getElementById("fuelingStage"):target.type==="shift"?document.getElementById("shiftStage"):target.type==="diagnostic"?document.getElementById("diagnosticStage"):document.getElementById("auxFeedback");host.insertAdjacentHTML("beforeend","<p class='callout'><strong>Saved auxiliary-power practice to local logbook.</strong></p>");if(window.sailingAction)try { window.sailingAction("aux_power_saved_to_logbook"); } catch {}}catch(err){document.getElementById("auxFeedback").insertAdjacentHTML("beforeend","<p class='callout'>Could not save to logbook in this browser.</p>")}
 }
 
 renderChecklist();
@@ -888,12 +887,5 @@ if ("serviceWorker" in navigator) {
 }
 </script>
 <!-- /Offline support -->
-<!-- Vercel Web Analytics -->
-<script>
-  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script defer src="/_vercel/speed-insights/script.js"></script>
-<!-- /Vercel Web Analytics -->
 </body>
 </html>

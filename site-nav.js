@@ -1,6 +1,97 @@
 (function () {
   "use strict";
 
+  // Existing vendors only. Loaders and action reporting share the same boundary.
+  function initMeasurement() {
+    const MEASURE_LEARNING = false;
+    const production = "https://sailingtrainer.com";
+    const page = new URL(window.location.href);
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (page.origin !== production || !canonical || canonical.href !== page.origin + page.pathname ||
+        window.top !== window || document.prerendering) return;
+
+    // Remember test navigation in this tab without a learner identifier.
+    const exclusion = "sailingtrainer:skip-measurement";
+    const marked = Array.from(page.searchParams.keys()).some(key =>
+      /^(qa|demo|test|preview)$/i.test(key)) || /^#(qa|demo|test|preview)(?:[=&]|$)/i.test(page.hash);
+    if (marked || navigator.webdriver) {
+      window.sessionStorage.setItem(exclusion, "1");
+      return;
+    }
+    function safeQuery(url) {
+      return !url.search || (url.pathname === "/" && url.search === "?source=pwa");
+    }
+    if (document.referrer) {
+      const previous = new URL(document.referrer);
+      if (previous.origin === production && !safeQuery(previous)) return;
+    }
+
+    function eligible() {
+      try {
+        return window.location.origin === production && window.location.pathname === page.pathname &&
+          safeQuery(window.location) && !window.sessionStorage.getItem(exclusion) &&
+          !navigator.webdriver && navigator.onLine !== false && !navigator.globalPrivacyControl &&
+          ![navigator.doNotTrack, window.doNotTrack, navigator.msDoNotTrack]
+            .some(value => /^(1|yes)$/i.test(String(value)));
+      } catch { return false; }
+    }
+    if (!eligible()) return;
+
+    const learning = new Map([
+      ["/practice-tests", ["practice_test_started", "practice_test_recorded", "practice_test_saved_to_logbook"]],
+      ["/simulator", ["simulator_mission_started", "simulator_mission_recorded", "simulator_saved_to_logbook"]],
+      ["/start-here", ["start_here_saved"]],
+      ["/today", ["today_plan_saved"]],
+      ["/logbook", ["logbook_entry_saved"]],
+      ["/progress", ["progress_backup_restored"]]
+    ]);
+    function allowed(name) {
+      return name === "amazon_link_click" ||
+        (MEASURE_LEARNING && (learning.get(page.pathname) || []).includes(name));
+    }
+    function beforeSend(event) {
+      if (!eligible() || !event || typeof event.url !== "string") return null;
+      try {
+        const url = new URL(event.url, page.origin);
+        if (url.origin !== production || url.pathname !== page.pathname) return null;
+        if (event.type === "pageview") return { type: "pageview", url: canonical.href };
+        // Current HTML SDK hooks can receive only {type, url}. Names are
+        // checked before dispatch, never inferred from a URL or form input.
+        if (event.type === "event") {
+          if (event.name === undefined) return { type: "event", url: canonical.href };
+          if (allowed(event.name)) return { type: "event", name: event.name, url: canonical.href };
+        }
+      } catch {}
+      return null;
+    }
+    function load(src) {
+      try {
+        const script = document.createElement("script");
+        script.async = true;
+        script.src = src;
+        document.head.appendChild(script);
+      } catch {}
+    }
+
+    // Keep HTML SDK ordering. A blocked script must never accumulate an unbounded queue.
+    window.va = window.va || function () {
+      const queue = window.vaq = window.vaq || [];
+      if (queue.length < 32) queue.push(arguments);
+    };
+    window.va("beforeSend", beforeSend);
+    window.sailingAction = function (name) {
+      try {
+        if (allowed(name) && eligible()) window.va("event", { name });
+      } catch {}
+    };
+    load("/_vercel/insights/script.js");
+    if (!page.hash && !page.search) {
+      load("/_vercel/speed-insights/script.js");
+    }
+  }
+
+  try { initMeasurement(); } catch {} // Optional measurement cannot block navigation.
+
   const PAGES = [
     ["Start Here placement", "/start-here", "start placement route first session weak domains"],
     ["Today plan", "/today", "daily learn recall simulate plan prove timer"],
@@ -164,7 +255,7 @@
       }
       const first = matches()[0];
       if (first) {
-        if (window.va) window.va("event", "site_quick_jump", { destination: first.url });
+        if (window.sailingAction) try { window.sailingAction("site_quick_jump"); } catch {}
         window.location.href = first.url;
       }
     });
@@ -192,7 +283,7 @@
     });
     results.addEventListener("click", function (event) {
       const link = event.target.closest("a");
-      if (link && window.va) window.va("event", "site_quick_jump", { destination: link.getAttribute("href") });
+      if (link && window.sailingAction) try { window.sailingAction("site_quick_jump"); } catch {}
     });
     input.addEventListener("blur", function () {
       window.setTimeout(function () {
@@ -208,11 +299,11 @@
 
   // Delegate so dynamically generated gear and resource links count too.
   function trackAmazonClick(event) {
-    if (event.defaultPrevented || typeof window.va !== "function") return;
+    if (event.defaultPrevented || typeof window.sailingAction !== "function") return;
     if (event.button !== (event.type === "auxclick" ? 1 : 0)) return;
     const link = event.target.closest?.("a[href]");
-    if (link?.protocol !== "https:" || link.hostname !== "www.amazon.com") return;
-    window.va("event", { name: "amazon_link_click" });
+    if (link?.origin !== "https://www.amazon.com" || link.pathname !== "/s" || !new URL(link.href).searchParams.has("k")) return;
+    window.sailingAction("amazon_link_click");
   }
 
   function init() {

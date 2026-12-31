@@ -28,7 +28,6 @@
 <meta name="apple-mobile-web-app-title" content="Sailing Trainer">
 <link rel="stylesheet" href="/site.css">
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["LearningResource","WebApplication"],"@id":"https://sailingtrainer.com/departure-return#app","url":"https://sailingtrainer.com/departure-return","name":"ASA 101 Departure, Return, and Secure Checkoff","headline":"ASA 101 Departure, Return, and Secure Checkoff","description":"Practice the ASA 101 dock-to-dock departure and return sequence with saved cast-off, fairway, mooring, return setup, go-around, first-line, return-and-secure checkoff, weak gate handoff, and logbook evidence.","applicationCategory":"EducationalApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Simulation","Scenario-based practice","Checklist","Practical activity"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"leaving the dock"},{"@type":"Thing","name":"returning to dock"},{"@type":"Thing","name":"securing a sailboat"},{"@type":"Thing","name":"mooring pickup"},{"@type":"Thing","name":"close-quarters sailing"},{"@type":"Thing","name":"crew coordination"},{"@type":"Thing","name":"pre-departure checklist"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <style>
 .departure-board{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(280px,.92fr);gap:16px;align-items:start}
@@ -232,7 +231,7 @@ function startSequence(announce){
   active={scenario:sc.id,correct:correct,available:shuffle(uniqueIds(correct.concat(sc.distractors||[]))),selected:[],graded:false,results:[]};
   $("statusLine").textContent=announce?"Sequence drill started.":"";
   renderAll();
-  if(announce&&window.va)window.va("event","departure_return_sequence_started",{scenario:sc.id,steps:correct.length});
+  if(announce&&window.sailingAction)try { window.sailingAction("departure_return_sequence_started"); } catch {}
 }
 function pickStep(id){
   if(active.graded)return;
@@ -271,7 +270,7 @@ function gradeSequence(){
   writeJson(STORE_KEY,store);
   $("statusLine").textContent="Saved sequence run: "+pct+"% ("+hits+"/"+correct.length+").";
   renderAll();
-  if(window.va)window.va("event","departure_return_sequence_completed",{scenario:sc.id,pct:pct,misses:misses.length});
+  if(window.sailingAction)try { window.sailingAction("departure_return_sequence_completed"); } catch {}
 }
 function saveCheckoff(){
   const checks={};
@@ -289,7 +288,7 @@ function saveCheckoff(){
   writeJson(STORE_KEY,store);
   $("checkStatus").textContent="Saved return/secure checkoff: "+pct+"%"+(criticalMisses.length?", critical open: "+criticalMisses.length:"")+".";
   renderAll();
-  if(window.va)window.va("event","departure_return_checkoff_saved",{pct:pct,critical:criticalMisses.length});
+  if(window.sailingAction)try { window.sailingAction("departure_return_checkoff_saved"); } catch {}
 }
 function resetCheckoff(){
   checkState={};
@@ -308,7 +307,7 @@ function queueWeakSteps(){
   const incoming=stepDrills.concat(gateDrills).slice(0,10);
   drillStore.queue=incoming.concat(queue.filter(function(row){return row&&!incoming.some(function(item){return item.id===row.id})})).slice(0,18);
   drillStore.updatedAt=new Date().toISOString();
-  if(writeJson(DRILL_KEY,drillStore)){store.queueSaves=(Number(store.queueSaves)||0)+1;writeJson(STORE_KEY,store);$("statusLine").textContent="Queued "+incoming.length+" departure/return repair drill"+(incoming.length===1?"":"s")+".";if(window.va)window.va("event","departure_return_drills_queued",{count:incoming.length})}
+  if(writeJson(DRILL_KEY,drillStore)){store.queueSaves=(Number(store.queueSaves)||0)+1;writeJson(STORE_KEY,store);$("statusLine").textContent="Queued "+incoming.length+" departure/return repair drill"+(incoming.length===1?"":"s")+".";if(window.sailingAction)try { window.sailingAction("departure_return_drills_queued"); } catch {}}
 }
 function saveLatestToLogbook(){
   const run=store.latestRun;
@@ -316,7 +315,7 @@ function saveLatestToLogbook(){
   const logs=readJson(LOG_KEY,[]), entries=Array.isArray(logs)?logs:[];
   const missed=Array.isArray(run.misses)?run.misses:[];
   entries.unshift({id:Date.now(),date:todayKey(),boat:"Departure and return sequence",location:"Browser sequence trainer",hours:0.2,weather:"Scenario practice",confidence:run.pct>=80?4:2,skills:["departure sequence","return sequence","crew coordination","close-quarters control","secure closeout"],notes:"Departure/return trainer: "+run.title+" scored "+run.pct+"% ("+run.correct+"/"+run.total+"). Misses: "+(missed.length?missed.map(function(row){return row.expected?stepById(row.expected).label:"extra "+stepById(row.got).label}).join("; "):"none")+".",next:missed.length?"Queue weak sequence steps and rerun the scenario.":"Use the sequence in the next Sail Day sheet or practice session."});
-  if(writeJson(LOG_KEY,entries)){store.logbookSaves=(Number(store.logbookSaves)||0)+1;writeJson(STORE_KEY,store);$("statusLine").textContent="Saved departure/return sequence to logbook.";if(window.va)window.va("event","departure_return_logbook_saved",{pct:run.pct})}
+  if(writeJson(LOG_KEY,entries)){store.logbookSaves=(Number(store.logbookSaves)||0)+1;writeJson(STORE_KEY,store);$("statusLine").textContent="Saved departure/return sequence to logbook.";if(window.sailingAction)try { window.sailingAction("departure_return_logbook_saved"); } catch {}}
 }
 function saveCheckoffToLogbook(){
   const run=store.latestCheckoff||(Array.isArray(store.checkoffs)?store.checkoffs[0]:null);
@@ -324,7 +323,7 @@ function saveCheckoffToLogbook(){
   const logs=readJson(LOG_KEY,[]), entries=Array.isArray(logs)?logs:[];
   const weak=store.checkoffWeak&&typeof store.checkoffWeak==="object"?Object.keys(store.checkoffWeak).map(function(key){return store.checkoffWeak[key]}):[];
   entries.unshift({id:Date.now(),date:todayKey(),boat:"Return and secure checkoff",location:"Browser departure-return trainer",hours:0.1,weather:"Scenario practice",confidence:run.pct>=85?4:run.pct>=70?3:2,skills:["departure sequence","return approach","mooring pickup","first line","secure closeout"],notes:"Return/secure checkoff: "+run.pct+"% ("+run.checked+"/"+run.total+"). Critical open: "+(run.criticalOpen||0)+". Weak gates: "+(weak.length?weak.map(function(row){return row.gate}).join("; "):"none")+".",next:weak.length?"Close weak return/secure gates, queue repairs, then rerun the checkoff.":"Use the same approach and closeout plan on the next Sail Day sheet."});
-  if(writeJson(LOG_KEY,entries)){store.checkoffLogbookSaves=(Number(store.checkoffLogbookSaves)||0)+1;writeJson(STORE_KEY,store);$("checkStatus").textContent="Saved return/secure checkoff to logbook.";if(window.va)window.va("event","departure_return_checkoff_logbook_saved",{pct:run.pct})}
+  if(writeJson(LOG_KEY,entries)){store.checkoffLogbookSaves=(Number(store.checkoffLogbookSaves)||0)+1;writeJson(STORE_KEY,store);$("checkStatus").textContent="Saved return/secure checkoff to logbook.";if(window.sailingAction)try { window.sailingAction("departure_return_checkoff_logbook_saved"); } catch {}}
 }
 function renderStats(){
   const runs=Array.isArray(store.runs)?store.runs:[], latestCheckoff=(Array.isArray(store.checkoffs)?store.checkoffs[0]:null)||store.latestCheckoff||null;
@@ -376,11 +375,6 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
-<script>
-  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script defer src="/_vercel/speed-insights/script.js"></script>
 <script defer src="/site-nav.js"></script>
 </body>
 </html>

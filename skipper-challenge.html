@@ -47,7 +47,6 @@
 @media(max-width:760px){.challenge-layout{grid-template-columns:1fr}.scenario-top{display:block}}
 </style>
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/skipper-challenge#learning-resource","url":"https://sailingtrainer.com/skipper-challenge","name":"ASA 101 Skipper Challenge - Mixed Sailing Decision Game","headline":"ASA 101 Skipper Challenge - Mixed Sailing Decision Game","description":"Play a mixed ASA 101 skipper challenge with visual sailing scenarios for weather, traffic, sail trim, docking, safety, VHF, navigation aids, and crew-overboard decisions. Saves weak calls, scores, drill handoffs, and logbook notes.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Game","Assessment","Practice activity"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"skipper decision making"},{"@type":"Thing","name":"basic keelboat sailing"},{"@type":"Thing","name":"scenario-based learning"}],"teaches":["ASA 101 skipper judgment","sailing traffic decisions","sail trim decisions","weather and safety decisions","crew overboard first actions"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
@@ -201,7 +200,7 @@ function renderStats(){
 function startChallenge(){
   const mode=$("modeSelect").value, count=Number($("countSelect").value)||10;
   activeRun={mode:mode,index:0,deck:deckFor(mode,count),answers:[],startedAt:new Date().toISOString()};
-  if(window.va)window.va("event","skipper_challenge_started",{mode:mode,count:count});
+  if(window.sailingAction)try { window.sailingAction("skipper_challenge_started"); } catch {}
   renderStats();
   renderQuestion();
 }
@@ -230,7 +229,7 @@ function finishRun(){
   misses.forEach(function(row){saved.misses[row.id]={title:row.title,area:row.area,drill:row.drill,why:row.why,count:((saved.misses[row.id]&&Number(saved.misses[row.id].count))||0)+1,lastMissedAt:run.date}});
   activeRun=null;
   writeStore(saved);
-  if(window.va)window.va("event","skipper_challenge_finished",{pct:pct,total:total,misses:misses.length});
+  if(window.sailingAction)try { window.sailingAction("skipper_challenge_finished"); } catch {}
   renderStats();
   renderQuestion();
 }
@@ -262,7 +261,7 @@ function sendMissesToDrills(){
   store.queue=queue.slice(0,12);
   store.updatedAt=new Date().toISOString();
   localStorage.setItem(DRILL_KEY,JSON.stringify(store));
-  if(window.va)window.va("event","skipper_challenge_misses_to_drills",{count:misses.length});
+  if(window.sailingAction)try { window.sailingAction("skipper_challenge_misses_to_drills"); } catch {}
   alert("Queued missed skipper calls in the drill library.");
 }
 function saveLatestToLogbook(){
@@ -272,7 +271,7 @@ function saveLatestToLogbook(){
   const safeLogs=Array.isArray(logs)?logs:[];
   safeLogs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Skipper challenge",location:"Mixed ASA 101 decision game",hours:0,weather:"",confidence:latest.pct>=80?4:3,skills:["skipper judgment","mixed scenarios","ASA 101 decisions"].concat(Array.from(new Set(latest.misses.map(function(item){return item.area})))),notes:"Skipper challenge "+latest.mode+" run: "+latest.pct+"% ("+latest.correct+"/"+latest.total+"). Misses: "+(latest.misses.map(function(item){return item.title}).join("; ")||"none")+".",next:latest.misses[0]?latest.misses[0].why:"Run one simulator mission or full practice test."});
   localStorage.setItem(LOG_KEY,JSON.stringify(safeLogs));
-  if(window.va)window.va("event","skipper_challenge_logbook_saved",{pct:latest.pct});
+  if(window.sailingAction)try { window.sailingAction("skipper_challenge_logbook_saved"); } catch {}
   alert("Saved skipper challenge run to logbook.");
 }
 renderStats();
@@ -288,12 +287,5 @@ if ("serviceWorker" in navigator) {
 }
 </script>
 <!-- /Offline support -->
-<!-- Vercel Web Analytics -->
-<script>
-  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script defer src="/_vercel/speed-insights/script.js"></script>
-<!-- /Vercel Web Analytics -->
 </body>
 </html>

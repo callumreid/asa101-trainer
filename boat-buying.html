@@ -38,7 +38,6 @@ input,select,textarea{box-sizing:border-box;width:100%;padding:10px 12px;border:
 .total{font-size:28px;font-weight:700}
 </style>
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/boat-buying#learning-resource","url":"https://sailingtrainer.com/boat-buying","name":"First Sailboat Buying Checklist - Used Boat Budget and Listing Triage","headline":"First Sailboat Buying Checklist - Used Boat Budget and Listing Triage","description":"Beginner first-sailboat checklist, saved listing compare board, listing triage game, and budget worksheet: survey, sea trial, haulout, slip fees, insurance, sails, rigging, safety gear, and project-boat risks.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Worksheet","Game"],"about":[{"@type":"Thing","name":"used sailboat buying"},{"@type":"Thing","name":"boat survey"},{"@type":"Thing","name":"first sailboat"},{"@type":"Thing","name":"listing triage"},{"@type":"Thing","name":"sailboats for sale"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
@@ -314,7 +313,7 @@ function saveListing(){
   renderListings();
   renderListingPreview();
   document.getElementById("listingStatus").textContent="Saved "+item.name+".";
-  if(window.va)window.va("event","boat_listing_saved",{risk:listingRisk(item).label,score:listingRisk(item).score});
+  if(window.sailingAction)try { window.sailingAction("boat_listing_saved"); } catch {}
 }
 function clearListingForm(){
   LISTING_IDS.forEach(function(id){
@@ -430,7 +429,7 @@ function nextTriage(){
     const pct=Math.round(triage.score/TRIAGE.length*100);
     boatBuyingState.triageRuns=[{date:new Date().toISOString().slice(0,10),score:triage.score,total:TRIAGE.length,pct:pct,misses:triage.answers.filter(function(a){return !a.correct}).map(function(a){return a.title})}].concat(triageRuns()).slice(0,10);
     saveBoatBuying();
-    if(window.va)window.va("event","boat_buying_triage_run",{pct:pct,score:triage.score});
+    if(window.sailingAction)try { window.sailingAction("boat_buying_triage_run"); } catch {}
   }
   renderTriage();
 }
@@ -454,12 +453,5 @@ if ("serviceWorker" in navigator) {
 }
 </script>
 <!-- /Offline support -->
-<!-- Vercel Web Analytics -->
-<script>
-  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script defer src="/_vercel/speed-insights/script.js"></script>
-<!-- /Vercel Web Analytics -->
 </body>
 </html>

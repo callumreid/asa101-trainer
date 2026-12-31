@@ -35,7 +35,6 @@
 @media print{.nav,.toolbar,footer,.no-print{display:none !important}body{background:#fff;color:#111}main{max-width:none}.card,.packet-preview{border:0;padding:0}.packet-preview{font-size:11px}}
 </style>
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/instructor-packet#learning-resource","url":"https://sailingtrainer.com/instructor-packet","name":"ASA 101 Instructor Packet - Sailing Progress and Checkride Handoff","headline":"ASA 101 Instructor Packet - Sailing Progress and Checkride Handoff","description":"Generate a printable ASA 101 instructor packet from saved Sailing Trainer progress: standards audit, practical skill passport, harbor pilotage and closed-course proof, checkride, tests, drill queue, practice-session plan, logbook hours, weak areas, and questions.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Worksheet","Assessment","Progress report"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"sailing instructor handoff"},{"@type":"Thing","name":"sailing checkride prep"},{"@type":"Thing","name":"basic keelboat sailing"},{"@type":"Thing","name":"practical skill passport"},{"@type":"Thing","name":"harbor pilotage"},{"@type":"Thing","name":"closed-course sailing"}],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
@@ -327,7 +326,7 @@ function savePacket(){
   const packets=Array.isArray(saved.packets)?saved.packets:[];
   packets.unshift({date:new Date().toISOString(),text:packetText()});
   localStorage.setItem(PACKET_KEY,JSON.stringify({packets:packets.slice(0,8),updatedAt:new Date().toISOString()}));
-  if(window.va)window.va("event","instructor_packet_saved",{packets:packets.length,proofTypes:proofRows().length});
+  if(window.sailingAction)try { window.sailingAction("instructor_packet_saved"); } catch {}
   alert("Saved packet snapshot.");
 }
 function savePacketToLogbook(){
@@ -336,7 +335,7 @@ function savePacketToLogbook(){
   const s=standardsStats(), t=testStats(), c=checkrideStats(), p=practicalStats(), proofs=proofRows();
   safeLogs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Instructor packet",location:"ASA 101 prep handoff",hours:0,weather:"",confidence:Math.max(1,Math.min(5,Math.round((s.ready/s.total)*5))),skills:["instructor packet","checkride prep","standards audit","practical passport","practical proof ledger"],notes:`Instructor packet generated: ${s.ready}/${s.total} standards ready, practical passport ${p.passports} saved / ${p.done}/${p.total} done, practical proof types ${proofs.length}${proofs.length?": "+proofs.slice(0,4).map(row=>row.title).join("; "):""}, test best ${t.best||0}%, cert rehearsal ${t.certRuns?t.certLatest+"%":"none"}, checkride best ${c.best||0}%.`,next:s.gaps[0]?s.gaps[0].drill:"Ask instructor for one next on-water correction."});
   localStorage.setItem(LOG_KEY,JSON.stringify(safeLogs));
-  if(window.va)window.va("event","instructor_packet_logbook_saved",{ready:s.ready,proofTypes:proofs.length});
+  if(window.sailingAction)try { window.sailingAction("instructor_packet_logbook_saved"); } catch {}
   alert("Saved packet note to logbook.");
 }
 render();
@@ -351,12 +350,5 @@ if ("serviceWorker" in navigator) {
 }
 </script>
 <!-- /Offline support -->
-<!-- Vercel Web Analytics -->
-<script>
-  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script defer src="/_vercel/speed-insights/script.js"></script>
-<!-- /Vercel Web Analytics -->
 </body>
 </html>

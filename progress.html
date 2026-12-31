@@ -30,7 +30,6 @@
 <meta name="apple-mobile-web-app-title" content="Sailing Trainer">
 <link rel="stylesheet" href="/site.css">
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","@id":"https://sailingtrainer.com/progress#app","url":"https://sailingtrainer.com/progress","name":"Sailing Trainer Progress Backup","description":"Export, import, and review saved Sailing Trainer progress from this browser: Sail Day run sheet, Today plan, study contract, Start Here placement, go/no-go skipper decisions, lesson book, skipper challenge, standards audit, instructor packet, weak-area coach, drill library, logbook, readiness, tests, mistake clinic, vessel check, checkride, simulator, flashcards, typed flashcard recall, gear, resource quest, boat systems, certification path, and course plan.","applicationCategory":"EducationalApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"inLanguage":"en-US","isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
@@ -62,7 +61,7 @@
 <div class="statbar">
   <div class="stat"><span class="mini">Saved areas</span><b id="savedCount">0</b></div>
   <div class="stat"><span class="mini">Backup size</span><b id="sizeBox">0 KB</b></div>
-  <div class="stat"><span class="mini">Last action</span><b id="statusBox">ready</b></div>
+  <div class="stat"><span class="mini">Last action</span><b id="statusBox" role="status">ready</b></div>
 </div>
 
 <section class="card">
@@ -73,13 +72,30 @@
     <button class="btn secondary" onclick="copySummary()">Copy progress summary</button>
     <button class="btn secondary" onclick="clearTrainerProgress()">Clear trainer progress</button>
   </p>
+  <p id="backupWarning" class="mini" role="status"></p>
 </section>
 
 <section class="card">
   <h2 style="margin-top:0">Restore from backup</h2>
-  <p class="mini">Paste a JSON backup exported from this page. Restore overwrites only whitelisted Sailing Trainer progress keys.</p>
-  <textarea id="restoreText" class="textarea" rows="8" placeholder="Paste sailingtrainer-progress.json contents here"></textarea>
-  <p><button class="btn" onclick="restoreBackup()">Restore backup</button></p>
+  <p id="restoreHelp" class="mini">Use your own Sailing Trainer backup. It can contain private logbook and float plan details. Close other trainer tabs first. By default, saved areas on this device stay as they are.</p>
+  <label for="restoreFile">Choose a JSON backup</label>
+  <input id="restoreFile" type="file" accept=".json,application/json" aria-describedby="restoreHelp" style="display:block;max-width:100%;margin:8px 0">
+  <details>
+    <summary>Paste a backup instead</summary>
+    <label class="mini" for="restoreText">Backup JSON</label>
+    <textarea id="restoreText" rows="5" autocomplete="off" spellcheck="false" style="display:block;width:100%;font-size:16px"></textarea>
+  </details>
+  <p><label><input type="checkbox" id="replaceExisting"> Also replace matching saved areas on this device</label></p>
+  <p id="restoreSummary" role="status" aria-live="polite" class="mini">Choose a file or paste a backup to review it.</p>
+  <details id="conflictPreview" hidden>
+    <summary>Review matching areas</summary>
+    <ul id="conflictNames"></ul>
+  </details>
+  <p><button class="btn" id="restoreButton" disabled onclick="restoreBackup()">Restore missing areas</button></p>
+  <div id="continueLinks" hidden>
+    <h3>Continue your practice</h3>
+    <div class="link-list"></div>
+  </div>
 </section>
 
 <section class="card">
@@ -167,11 +183,262 @@ function fmtSize(bytes){return bytes<1024?bytes+" B":(bytes/1024).toFixed(bytes<
 function summarizeValue(value){if(Array.isArray(value))return value.length+" items";if(value&&typeof value==="object")return Object.keys(value).length+" fields";if(value==null)return"not saved";return"saved"}
 function render(){const backup=collectBackup();const text=JSON.stringify(backup,null,2);const present=Object.keys(backup.data).length;document.getElementById("savedCount").textContent=present+"/"+PROGRESS_KEYS.length;document.getElementById("sizeBox").textContent=fmtSize(byteSize(text));document.getElementById("progressGrid").innerHTML=PROGRESS_KEYS.map(function(item){const value=backup.data[item[0]];const saved=value!==undefined;return"<a class='card' href='"+item[2]+"' style='text-decoration:none;color:var(--text)'><span class='pill'>"+(saved?"saved":"empty")+"</span><h3 style='margin-top:8px'>"+esc(item[1])+"</h3><p class='mini'>"+esc(item[0])+"</p><p>"+esc(summarizeValue(value))+"</p></a>"}).join("")}
 function setStatus(text){document.getElementById("statusBox").textContent=text}
-function downloadBackup(){const backup=collectBackup();const text=JSON.stringify(backup,null,2);const blob=new Blob([text],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="sailingtrainer-progress-"+new Date().toISOString().slice(0,10)+".json";a.click();URL.revokeObjectURL(url);setStatus("exported");if(window.va)window.va("event","progress_backup_exported",{keys:Object.keys(backup.data).length})}
-function copySummary(){const backup=collectBackup();const lines=["Sailing Trainer progress backup",backup.exportedAt,""].concat(PROGRESS_KEYS.map(function(item){return item[1]+": "+summarizeValue(backup.data[item[0]])}));if(navigator.clipboard){navigator.clipboard.writeText(lines.join("\n")).then(function(){setStatus("copied")}).catch(function(){setStatus("copy failed")})}else{setStatus("copy unavailable")}}
-function restoreBackup(){let parsed;try{parsed=JSON.parse(document.getElementById("restoreText").value)}catch(err){setStatus("bad JSON");return}if(!parsed||parsed.app!=="sailingtrainer"||!parsed.data||typeof parsed.data!=="object"){setStatus("invalid backup");return}const keys=PROGRESS_KEYS.map(function(item){return item[0]});const incoming=Object.keys(parsed.data).filter(function(key){return keys.includes(key)});if(!incoming.length){setStatus("no known keys");return}if(!confirm("Restore "+incoming.length+" saved progress areas? This overwrites matching trainer progress in this browser."))return;incoming.forEach(function(key){localStorage.setItem(key,JSON.stringify(parsed.data[key]))});setStatus("restored");render();if(window.va)window.va("event","progress_backup_restored",{keys:incoming.length})}
-function clearTrainerProgress(){if(!confirm("Clear all saved ASA 101 trainer progress in this browser? Export first if you might want it later."))return;PROGRESS_KEYS.forEach(function(item){localStorage.removeItem(item[0])});setStatus("cleared");render()}
-render();
+function accessibleBackup(){
+  try { return collectBackup(); }
+  catch { setStatus("storage unavailable"); return null; }
+}
+function downloadBackup() {
+  const backup = accessibleBackup();
+  if (!backup) return;
+  const warning = document.getElementById("backupWarning");
+  warning.textContent = "";
+  try {
+    const text = JSON.stringify(backup, null, 2);
+    try { parseBackup(text); }
+    catch {
+      warning.textContent = "Some saved data is unreadable. Keep this device's progress until you verify a working backup.";
+    }
+    const blob = new Blob([text], {type: "application/json"});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "sailingtrainer-progress-" + new Date().toISOString().slice(0,10) + ".json";
+    document.body.appendChild(link);
+    try { link.click(); }
+    finally {
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+    }
+  } catch {
+    setStatus("download unavailable");
+    return;
+  }
+  setStatus("download requested");
+  if (window.sailingAction) try { window.sailingAction("progress_backup_exported"); } catch {}
+}
+function copySummary(){const backup=accessibleBackup();if(!backup)return;const lines=["Sailing Trainer progress backup",backup.exportedAt,""].concat(PROGRESS_KEYS.map(function(item){return item[1]+": "+summarizeValue(backup.data[item[0]])}));if(navigator.clipboard){navigator.clipboard.writeText(lines.join("\n")).then(function(){setStatus("copied")}).catch(function(){setStatus("copy failed")})}else{setStatus("copy unavailable")}}
+const backupFile = document.getElementById("restoreFile");
+const backupText = document.getElementById("restoreText");
+const replaceExisting = document.getElementById("replaceExisting");
+const summary = document.getElementById("restoreSummary");
+const restoreButton = document.getElementById("restoreButton");
+const conflictsBox = document.getElementById("conflictPreview");
+const continueBox = document.getElementById("continueLinks");
+let fileData = null;
+let selection = 0;
+
+function continuePractice(changes) {
+  const restored = new Set(changes.map((row) => row.key));
+  const links = continueBox.querySelector(".link-list");
+  const seen = new Set();
+  links.replaceChildren();
+  for (const [key, title, href] of PROGRESS_KEYS) {
+    if (!restored.has(key) || seen.has(href)) continue;
+    const link = document.createElement("a");
+    link.href = href;
+    link.textContent = title;
+    links.appendChild(link);
+    seen.add(href);
+    if (seen.size === 4) break;
+  }
+  continueBox.hidden = seen.size === 0;
+}
+
+function isRecord(value) {
+  return !!value && typeof value === "object" && !Array.isArray(value);
+}
+
+function validArea(key, value) {
+  if (key === "asa101.logbook.v1") return Array.isArray(value) && value.every(isRecord);
+  if (["asa101.checklist.v1", "asa101.gearpack.v1", "asa101.weak.v1"].includes(key)) {
+    return Array.isArray(value) && value.every((index) => Number.isSafeInteger(index) && index >= 0);
+  }
+  return isRecord(value);
+}
+
+function parseBackup(text) {
+  const backup = JSON.parse(text, (key, value) => {
+    if (["__proto__", "constructor", "prototype"].includes(key) ||
+        (typeof value === "number" && !Number.isFinite(value))) {
+      throw new Error("Unsupported field");
+    }
+    return value;
+  });
+  if (!isRecord(backup) || backup.app !== "sailingtrainer" || backup.version !== 1 ||
+      !isRecord(backup.data)) throw new Error("Unsupported backup");
+  const known = new Set(PROGRESS_KEYS.map(([key]) => key));
+  const areas = [];
+  let ignored = 0;
+  for (const [key, value] of Object.entries(backup.data)) {
+    if (!known.has(key)) { ignored++; continue; }
+    if (!validArea(key, value)) throw new Error("Invalid progress area");
+    areas.push({ key, after: JSON.stringify(value) });
+  }
+  return { areas, ignored };
+}
+
+function reviewBackup() {
+  conflictsBox.hidden = true;
+  continueBox.hidden = true;
+  restoreButton.disabled = true;
+  restoreButton.textContent = replaceExisting.checked ? "Restore and replace" : "Restore missing areas";
+  if (!fileData && !backupText.value.trim()) {
+    summary.textContent = "Choose a file or paste a backup to review it.";
+    return;
+  }
+  let imported;
+  try {
+    imported = fileData || parseBackup(backupText.value);
+  } catch {
+    summary.textContent = "Could not read this backup. Use a version 1 JSON file exported by Sailing Trainer.";
+    return;
+  }
+  try {
+    const planned = imported.areas.map(({key, after}) => ({
+      key, after, before: localStorage.getItem(key)
+    }));
+    const existing = planned.filter((entry) => entry.before !== null);
+    const conflicts = existing.filter((entry) => entry.before !== entry.after);
+    const missing = planned.length - existing.length;
+    const changes = planned.filter((entry) =>
+      entry.before === null || (replaceExisting.checked && entry.before !== entry.after));
+    if (conflicts.length) {
+      const names = document.getElementById("conflictNames");
+      names.replaceChildren();
+      for (const {key} of conflicts) {
+        const item = document.createElement("li");
+        item.textContent = PROGRESS_KEYS.find(([id]) => id === key)[1];
+        names.appendChild(item);
+      }
+      conflictsBox.hidden = false;
+    }
+    summary.textContent = [
+      missing + " new",
+      conflicts.length + (replaceExisting.checked ? " to replace" : " kept on this device"),
+      (existing.length - conflicts.length) + " unchanged",
+      imported.ignored + " unrecognized"
+    ].join(" · ");
+    if (conflicts.length && replaceExisting.checked) {
+      summary.textContent += ". Download a backup of this device before replacing saved work.";
+    }
+    if (!changes.length) summary.textContent += ". No changes to restore.";
+    restoreButton.disabled = changes.length === 0;
+    return { changes, missing, replacing: changes.length - missing };
+  } catch {
+    summary.textContent = "This browser is blocking saved progress. Nothing was restored.";
+  }
+}
+
+backupFile.addEventListener("change", () => {
+  const file = backupFile.files[0];
+  if (!file) return;
+  const current = ++selection;
+  backupText.value = "";
+  fileData = null;
+  replaceExisting.checked = false;
+  conflictsBox.hidden = true;
+  continueBox.hidden = true;
+  restoreButton.disabled = true;
+  summary.textContent = "Reading backup…";
+  const reader = new FileReader();
+  reader.onload = () => {
+    if (current !== selection) return;
+    try {
+      fileData = parseBackup(reader.result);
+      reviewBackup();
+    } catch {
+      summary.textContent = "Invalid or unsupported file. Choose your original Sailing Trainer JSON backup.";
+    }
+  };
+  reader.onerror = () => {
+    if (current === selection) summary.textContent = "Could not open the file. Try pasting its contents.";
+  };
+  reader.readAsText(file);
+});
+
+backupText.addEventListener("input", () => {
+  selection++;
+  fileData = null;
+  backupFile.value = "";
+  replaceExisting.checked = false;
+  reviewBackup();
+});
+replaceExisting.addEventListener("change", reviewBackup);
+
+// localStorage has no multi-key transaction. Check each original value before
+// touching it and undo our own writes in reverse order on failure.
+function applyChanges(changes) {
+  const done = [];
+  function write(key, value) {
+    if (value === null) localStorage.removeItem(key);
+    else localStorage.setItem(key, value);
+  }
+  try {
+    for (const row of changes) {
+      if (localStorage.getItem(row.key) !== row.before) throw new Error("Concurrent change");
+      write(row.key, row.after);
+      done.push(row);
+    }
+    if (done.some((row) => localStorage.getItem(row.key) !== row.after)) {
+      throw new Error("Write not retained");
+    }
+    return true;
+  } catch {
+    let incomplete = false;
+    for (const row of done.reverse()) {
+      try {
+        if (localStorage.getItem(row.key) === row.after) write(row.key, row.before);
+        if (localStorage.getItem(row.key) !== row.before) incomplete = true;
+      } catch { incomplete = true; }
+    }
+    setStatus(incomplete ? "check saved areas" : "no changes saved");
+    summary.textContent = incomplete
+      ? "Some changes could not be undone. Keep your backup and check the saved areas below."
+      : "Could not save changes. Close other trainer tabs, check available storage and try again.";
+    refreshAreas();
+    return false;
+  }
+}
+
+function restoreBackup() {
+  const plan = reviewBackup();
+  if (!plan || !plan.changes.length) return;
+  if (!confirm("Add " + plan.missing + " and replace " + plan.replacing + " saved areas on this device?")) return;
+  if (!applyChanges(plan.changes)) return;
+  selection++;
+  fileData = null;
+  backupFile.value = "";
+  backupText.value = "";
+  replaceExisting.checked = false;
+  reviewBackup();
+  summary.textContent = "Restored " + plan.changes.length + (plan.changes.length === 1 ? " saved area." : " saved areas.");
+  continuePractice(plan.changes);
+  setStatus("restored");
+  refreshAreas();
+  if (window.sailingAction) try { window.sailingAction("progress_backup_restored"); } catch {}
+}
+
+function clearTrainerProgress() {
+  let saved;
+  try {
+    saved = PROGRESS_KEYS.map(([key]) => ({key, before: localStorage.getItem(key), after: null}))
+      .filter((row) => row.before !== null);
+  } catch {
+    setStatus("storage unavailable");
+    return;
+  }
+  if (!saved.length || !confirm("Clear all saved ASA 101 trainer progress in this browser? Export first if you might want it later.")) return;
+  if (!applyChanges(saved)) return;
+  setStatus("cleared");
+  refreshAreas();
+  reviewBackup();
+}
+
+function refreshAreas() {
+  try { render(); }
+  catch { setStatus("storage unavailable"); }
+}
+refreshAreas();
 </script>
 <script defer src="/site-nav.js"></script>
 <!-- Offline support -->
@@ -183,12 +450,5 @@ if ("serviceWorker" in navigator) {
 }
 </script>
 <!-- /Offline support -->
-<!-- Vercel Web Analytics -->
-<script>
-  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script defer src="/_vercel/speed-insights/script.js"></script>
-<!-- /Vercel Web Analytics -->
 </body>
 </html>

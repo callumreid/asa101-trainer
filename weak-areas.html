@@ -44,7 +44,6 @@
 @media(max-width:680px){.repair-top{display:block}.repair-steps,.sprint-track{grid-template-columns:1fr}}
 </style>
 <meta name="google-adsense-account" content="ca-pub-1188658046265173">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1188658046265173" crossorigin="anonymous"></script>
 <!-- Structured data -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://sailingtrainer.com/weak-areas#learning-resource","url":"https://sailingtrainer.com/weak-areas","name":"ASA 101 Weak-Area Coach - Targeted Sailing Remediation Plan","headline":"ASA 101 Weak-Area Coach - Targeted Sailing Remediation Plan","description":"Turn saved ASA 101 weak areas into a targeted remediation sprint. Reads missed tests, standards gaps, Sail Day scenario simulator calls, helm command cadence, simulator decisions, incident injects, transfer checks, traffic watch calls, practice-session rapid cycles, maneuver reps, closed-course checkoffs, harbor pilotage checkoffs, checkride misses, weak drills, and logbook evidence, then creates learn, rehearse, prove, and retest steps.","isAccessibleForFree":true,"inLanguage":"en-US","educationalLevel":"Beginner","audience":{"@type":"EducationalAudience","educationalRole":"student"},"learningResourceType":["Assessment","Study guide","Practice activity"],"about":[{"@type":"Thing","name":"ASA 101"},{"@type":"Thing","name":"ASA 101 Sail Day scenario simulator"},{"@type":"Thing","name":"ASA 101 closed-course checkoff"},{"@type":"Thing","name":"ASA 101 harbor pilotage checkoff"},{"@type":"Thing","name":"sailing remediation"},{"@type":"Thing","name":"retrieval practice"},{"@type":"Thing","name":"rapid-cycle deliberate practice"},{"@type":"Thing","name":"simulator incident injects"},{"@type":"Thing","name":"mission transfer check"},{"@type":"Thing","name":"helm command cadence"},{"@type":"Thing","name":"traffic watch calls"},{"@type":"Thing","name":"basic keelboat sailing"}],"teaches":["ASA 101 weak-area review","targeted sailing practice","retrieval practice","rapid-cycle deliberate practice","on-water proof tasks","sailing checkride preparation"],"isPartOf":{"@id":"https://sailingtrainer.com/#website"}}</script>
 <!-- /Structured data -->
@@ -438,7 +437,7 @@ function startRepairSprint(){
   if(!repairs.length){alert("No saved weak areas to sprint yet.");return}
   activeSprint={id:Date.now(),date:new Date().toISOString(),filter:activeFilter,index:0,repairs:repairs.map(sprintRepairSnapshot)};
   sprintMessage="";
-  if(window.va)window.va("event","weak_coach_sprint_started",{repairs:repairs.length,filter:activeFilter});
+  if(window.sailingAction)try { window.sailingAction("weak_coach_sprint_started"); } catch {}
   renderSprint();
 }
 function setSprintStep(field){
@@ -471,7 +470,7 @@ function finishRepairSprint(){
   writeCoachStore(saved);
   sprintMessage="Saved repair sprint: "+finished.summary.complete+"/"+finished.summary.total+" topics proved, "+finished.summary.weak+" still weak.";
   activeSprint=null;
-  if(window.va)window.va("event","weak_coach_sprint_finished",{repairs:finished.summary.total,proved:finished.summary.complete,weak:finished.summary.weak});
+  if(window.sailingAction)try { window.sailingAction("weak_coach_sprint_finished"); } catch {}
   render();
 }
 function sprintWeakRepairs(sprint){
@@ -492,7 +491,7 @@ function sendSprintWeakToDrills(){
   store.queue=queue.slice(0,12);
   store.updatedAt=new Date().toISOString();
   localStorage.setItem(DRILL_KEY,JSON.stringify(store));
-  if(window.va)window.va("event","weak_coach_sprint_sent_to_drills",{count:repairs.length});
+  if(window.sailingAction)try { window.sailingAction("weak_coach_sprint_sent_to_drills"); } catch {}
   alert("Sent still-weak sprint repairs to the drill library.");
 }
 function saveSprintToLogbook(){
@@ -504,7 +503,7 @@ function saveSprintToLogbook(){
   const notes=(sprint.repairs||[]).filter(function(item){return item.note}).map(function(item){return item.title+": "+item.note}).join(" ");
   safeLogs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Weak-area repair sprint",location:"ASA 101 targeted review",hours:0,weather:"",confidence:summary.weak?3:4,skills:["weak-area sprint","retrieval practice","targeted proof"].concat(Array.from(new Set((sprint.repairs||[]).map(function(item){return item.area})))),notes:"Repair sprint: "+summary.complete+"/"+summary.total+" topics proved; still weak: "+(weak.map(function(item){return item.title}).join("; ")||"none")+". "+notes,next:weak[0]?weak[0].prove:"Retest with a mixed practice test or simulator mission."});
   localStorage.setItem(LOG_KEY,JSON.stringify(safeLogs));
-  if(window.va)window.va("event","weak_coach_sprint_logbook_saved",{weak:summary.weak});
+  if(window.sailingAction)try { window.sailingAction("weak_coach_sprint_logbook_saved"); } catch {}
   alert("Saved repair sprint to logbook.");
 }
 function renderSprint(){
@@ -532,7 +531,7 @@ function savePlan(){
   saved.plans.unshift({date:new Date().toISOString(),repairs:topRepairs(),text:planText()});
   saved.plans=saved.plans.slice(0,10);
   writeCoachStore(saved);
-  if(window.va)window.va("event","weak_coach_plan_saved",{repairs:topRepairs().length});
+  if(window.sailingAction)try { window.sailingAction("weak_coach_plan_saved"); } catch {}
   render();
   alert("Saved weak-area repair plan.");
 }
@@ -549,7 +548,7 @@ function sendRepairsToDrills(){
   store.queue=queue.slice(0,12);
   store.updatedAt=new Date().toISOString();
   localStorage.setItem(DRILL_KEY,JSON.stringify(store));
-  if(window.va)window.va("event","weak_coach_sent_to_drills",{count:repairs.length});
+  if(window.sailingAction)try { window.sailingAction("weak_coach_sent_to_drills"); } catch {}
   alert("Sent top repairs to the drill library.");
 }
 function savePlanToLogbook(){
@@ -559,7 +558,7 @@ function savePlanToLogbook(){
   const safeLogs=Array.isArray(logs)?logs:[];
   safeLogs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),boat:"Weak-area coach",location:"ASA 101 repair plan",hours:0,weather:"",confidence:2,skills:["weak-area repair","retrieval practice","targeted drills"].concat(Array.from(new Set(repairs.map(function(item){return item.area})))),notes:"Weak-area repair plan: "+repairs.map(function(item){return item.title}).join("; ")+".",next:repairs[0]?repairs[0].prove:"Run a practice test and simulator mission."});
   localStorage.setItem(LOG_KEY,JSON.stringify(safeLogs));
-  if(window.va)window.va("event","weak_coach_logbook_saved",{repairs:repairs.length});
+  if(window.sailingAction)try { window.sailingAction("weak_coach_logbook_saved"); } catch {}
   alert("Saved weak-area plan to logbook.");
 }
 async function copyPlan(){try{await navigator.clipboard.writeText(planText());alert("Copied repair plan.")}catch(err){alert(planText())}}
@@ -575,12 +574,5 @@ if ("serviceWorker" in navigator) {
 }
 </script>
 <!-- /Offline support -->
-<!-- Vercel Web Analytics -->
-<script>
-  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script defer src="/_vercel/speed-insights/script.js"></script>
-<!-- /Vercel Web Analytics -->
 </body>
 </html>
