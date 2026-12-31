@@ -429,7 +429,30 @@ const MODES=[
  {id:"safety",icon:"🛟",label:"Safety & knots"},
  {id:"quiz",icon:"📝",label:"Written quiz"}];
 let cur="home";
-function setMode(id){cur=id;$("tabs").innerHTML=MODES.map(m=>'<button class="tabbtn'+(m.id===cur?" active":"")+'" onclick="setMode(\''+m.id+'\')">'+m.icon+' '+m.label+'</button>').join("");
+function linkedStation(hash=location.hash){
+  return MODES.find(m=>m.id!=="home" && hash==="#"+m.id)?.id;
+}
+function revealStation(){
+  const stage=$("stage");
+  stage.tabIndex=-1;
+  stage.setAttribute("role","region");
+  stage.setAttribute("aria-label",MODES.find(m=>m.id===cur).label);
+  stage.focus({preventScroll:true});
+  stage.scrollIntoView?.({block:"start"});
+}
+function setMode(id){
+  renderStation(id);
+  // One bookmarkable station per page, without extra Back steps or lost query flags.
+  if(!location.hash || linkedStation() || location.hash==="#maincontent"){
+    try{
+      const link=new URL(location.href);
+      link.hash=id==="home"?"":id;
+      if(link.href!==location.href) history.replaceState(history.state,"",link);
+    }catch{} // A restricted history API must not stop a drill.
+  }
+  revealStation();
+}
+function renderStation(id){cur=id;$("tabs").innerHTML=MODES.map(m=>'<button class="tabbtn'+(m.id===cur?" active":"")+'" onclick="setMode(\''+m.id+'\')">'+m.icon+' '+m.label+'</button>').join("");
  if(id==="home")renderHome();else if(id==="pos")renderPos();else if(id==="helm")renderHelm();else if(id==="row")renderRow();else if(id==="parts")renderParts();else if(id==="nav")renderNav();else if(id==="safety")renderSafety();else renderQuiz();}
 function filterStationCards(){const input=$("stationFilter"), count=$("stationCount"), grid=$("stationGrid");if(!input||!count||!grid)return;const q=input.value.trim().toLowerCase(), cards=[...grid.children];let shown=0;cards.forEach(card=>{const match=!q||card.textContent.toLowerCase().includes(q);card.hidden=!match;if(match)shown++;});count.textContent=shown+"/"+cards.length+" stations"}
 function renderHome(){$("stage").innerHTML='<div class="homeFilter"><input id="stationFilter" type="search" aria-label="Filter training stations" placeholder="Filter stations by topic, e.g. reef, VHF, docking, weather" oninput="filterStationCards()"><span id="stationCount" class="muted"></span></div><div class="home" id="stationGrid">'+
@@ -731,7 +754,17 @@ function ansQ(i){if(Q.picked>=0)return;Q.picked=i;const it=Q.order[Q.i];const ok
 function nextQuiz(){Q.i++;Q.picked=-1;paintQuiz();}
 function restartQuiz(){Q={order:buildQuizOrder(),i:0,picked:-1,right:0,missed:[]};paintQuiz();}
 paintHeader();
-setMode({"#pos":"pos","#helm":"helm","#row":"row","#parts":"parts","#nav":"nav","#safety":"safety","#quiz":"quiz"}[location.hash]||"home");
+renderStation(linkedStation()||"home");
+if(linkedStation()) requestAnimationFrame(()=>{
+  if(linkedStation()===cur && document.activeElement===document.body) revealStation();
+});
+window.addEventListener("hashchange",event=>{
+  const station=linkedStation();
+  // Leave skip links, QA and native anchors alone, including the trip back.
+  if(!station && (location.hash || !event.oldURL || !linkedStation(new URL(event.oldURL).hash))) return;
+  if((station||"home")!==cur) renderStation(station||"home");
+  revealStation();
+});
 </script>
 <script defer src="/site-nav.js"></script>
 <!-- Offline support -->

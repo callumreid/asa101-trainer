@@ -1,4 +1,4 @@
-const CACHE_VERSION = "sailingtrainer-2026-12-31-pwa221";
+const CACHE_VERSION = "sailingtrainer-2026-12-31-pwa222";
 const PRECACHE_URLS = [
   "/",
   "/site.css",
@@ -118,6 +118,9 @@ async function installBundle() {
          !html.includes("US$4.99 once") || !html.includes("calendar_no_499"))) ||
         (path === "/privacy" && (!html.includes('id="calendar"') || !html.includes("US$4.99 planner")))) {
       throw new Error("Offline Practice Calendar disclosure is outdated");
+    }
+    if (path === "/" && !html.includes("function linkedStation(")) {
+      throw new Error("Offline station links are outdated");
     }
     if (path === "/progress" && !html.includes("function sameRestorePreview(")) {
       throw new Error("Offline progress page is outdated");

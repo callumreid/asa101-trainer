@@ -130,7 +130,9 @@ function fixture(host, query = "", device = {}, enabled = false) {
 // Verify the shipped configuration as well as both simulated states.
 assert.ok(nav.includes("const MEASURE_LEARNING = true;"));
 const worker = fs.readFileSync(path.join(root, "service-worker.js"), "utf8");
-assert.ok(worker.includes("pwa221") && worker.includes('nav.includes("const MEASURE_LEARNING = true;")'));
+assert.ok(worker.includes("pwa222") && worker.includes('nav.includes("const MEASURE_LEARNING = true;")'));
+assert.ok(worker.includes("function linkedStation("));
+assert.ok(fs.readFileSync(path.join(root, "index.html"), "utf8").includes("function linkedStation("));
 assert.ok(worker.includes("function sameRestorePreview("));
 assert.ok(fs.readFileSync(path.join(root, "progress.html"), "utf8").includes("function sameRestorePreview("));
 assert.ok(nav.includes("const MEASURE_CALENDAR = true;"));
