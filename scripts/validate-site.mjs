@@ -109,7 +109,7 @@ import vm from "node:vm";
 function fixture(host, query = "", device = {}, enabled = false) {
   const sources = [], calls = [];
   const location = new URL(host + "/practice-tests" + query);
-  const window = { location, va: (...args) => calls.push(args) };
+  const window = { location, localStorage: {}, va: (...args) => calls.push(args) };
   window.top = window;
   window.sessionStorage = {
     getItem(key) { return this[key]; },
@@ -130,10 +130,11 @@ function fixture(host, query = "", device = {}, enabled = false) {
 // Verify the shipped configuration as well as both simulated states.
 assert.ok(nav.includes("const MEASURE_LEARNING = true;"));
 const worker = fs.readFileSync(path.join(root, "service-worker.js"), "utf8");
-assert.ok(worker.includes("pwa220") && worker.includes('nav.includes("const MEASURE_LEARNING = true;")'));
+assert.ok(worker.includes("pwa221") && worker.includes('nav.includes("const MEASURE_LEARNING = true;")'));
 assert.ok(worker.includes("function sameRestorePreview("));
 assert.ok(fs.readFileSync(path.join(root, "progress.html"), "utf8").includes("function sameRestorePreview("));
 assert.ok(nav.includes("const MEASURE_CALENDAR = true;"));
+assert.ok(nav.includes('"__va_attribution" in window.localStorage'));
 assert.ok(worker.includes("function practiceCalendarQuestion("));
 assert.ok(fs.readFileSync(path.join(root, "practice-tests.html"), "utf8").includes("US$4.99 once"));
 assert.ok(fs.readFileSync(path.join(root, "privacy.html"), "utf8").includes('id="calendar"'));

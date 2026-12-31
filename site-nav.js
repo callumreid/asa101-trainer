@@ -24,10 +24,14 @@
     if (document.referrer) {
       const previous = new URL(document.referrer);
       if (previous.origin === production && !safeQuery(previous)) return;
+      if (previous.origin !== production &&
+          (!/^https?:$/.test(previous.protocol) || previous.href !== previous.origin + "/")) return;
     }
 
     function eligible() {
       try {
+        // The collector can append stored attribution after beforeSend.
+        if ("__va_attribution" in window.localStorage) return false;
         return window.location.origin === production && window.location.pathname === page.pathname &&
           safeQuery(window.location) && !window.sessionStorage.getItem(exclusion) &&
           !navigator.webdriver && navigator.onLine !== false && !navigator.globalPrivacyControl &&
